@@ -36,6 +36,7 @@ GT034,42,1,Danny,single_speaker_speech,Hey fill me up. Let's do this boys.,136.4
 GT035,43,4,Giorgi,single_speaker_speech,"You know something, Lincoln, you're possibly the baddest mother fucker I ever laid my eyes on.",137.986,142.108,16,14,0.875,0.526,needs_review,68;69;70
 GT036,44,4,Giorgi,single_speaker_speech,But you shouldn't said no.,143.202,143.804,5,3,0.6,0.564,needs_review,71
 GT037,45,5,Marcano,single_speaker_speech,Where the fuck you think you're goin'?,158.303,159.769,7,7,1,0.67,auto_matched,76
+GT037,45,5,Marcano,single_speaker_speech,Stupid fuckin' niggas'?,165.10,166.25,7,7,1,0.67,auto_matched,76
 GT038,47,5,Marcano,single_speaker_speech,"Go on, grab that bag. Let's go.",166.701,167.807,7,7,1,0.66,auto_matched,79
 GT039,48,7,Father James,single_speaker_speech,When I got to Sammy's the whole place was burning. I still don't know what brought me there that night. Luck? Divine providence? Something else?,173.996,191.45,25,21,0.84,0.774,needs_review,80;81;82;83;84
 GT040,49,7,Father James,single_speaker_speech,Lincoln? Sammy? Shit... Lincoln! Lincoln!,206.734,208.765,5,3,0.6,0.755,needs_review,88
