@@ -182,7 +182,7 @@ The original source WAV and excluded environment/model folders are not present i
 ## 7. Repository status at the time of writing
 
 - The benchmark protocol, experiment ledger, verbatim manual transcript CSV, timestamp-candidate reference, event list, and review queue are now committed.
-- The reference currently contains 62 manual speech records (one is a shared multi-speaker utterance) and 9 non-speech/event records; 41 single-speaker rows pass the automatic text-alignment threshold, while 21 require listening review.
+- The reference now contains 63 manually reviewed speech records: 62 single-speaker utterances and one shared multi-speaker phrase, plus a separate inventory of nine non-speech/event rows. All 63 speech rows are marked `manual_verified`.
 - `scripts/supravoice_evaluate_diarization.py` provides a reusable provisional evaluator for ECAPA audit JSON, Pyannote JSON, and RTTM; `scripts/supravoice_export_reference_review_clips.py` exports the audio review queue.
 - The full-file NeMo V3 Streaming RTTM currently contains 86 turns; the scene-level four-part output remains 84 rows including the duplicated overlap across chunks.
 - Latest registry-probe outputs are in `results/nemotron_diarization/scene_level/registry_probe/`.
@@ -209,3 +209,23 @@ The evaluated subset is a different unit and denominator from the legacy 100-ite
 ### Current review batch
 
 The review queue contains 21 uncertain speech records and 9 events. Run the FFmpeg-based clip exporter from the repository root, listen to the resulting clips, then set only verified reference rows to `manual_verified`. Shared laughter and the shared French phrase stay outside the single-speaker score. After review, rerun the evaluator with `--status manual_verified`.
+
+
+## 9. Audacity-reviewed benchmark — 62 single-speaker utterances
+
+The project owner reviewed the dialogue text, speaker assignments and approximate utterance boundaries in Audacity. All 63 speech rows in the reference file are marked `manual_verified`; this includes 62 single-speaker utterances and one multi-speaker spoken phrase. Nine event inventory rows are kept separately and excluded from single-speaker identity metrics. The owner estimates remaining boundary uncertainty at approximately 0.1–0.3 seconds after correcting larger discrepancies. This is a manually reviewed reference for utterance-level identity evaluation; it is not yet a certified DER reference.
+
+| System | Assigned | Coverage | B³ P | B³ R | B³ F1 | Pairwise F1 | Clusters | Count error | Ambiguous |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| ECAPA | 60/62 | 96.8% | 0.555 | 0.788 | 0.651 | 0.618 | 6 | 3 | 1 |
+| Pyannote | 62/62 | 100.0% | 0.431 | 0.669 | 0.525 | 0.391 | 6 | 3 | 10 |
+| NeMo V3 Offline | 47/62 | 75.8% | 0.775 | 0.872 | 0.821 | 0.758 | 8 | 1 | 1 |
+| NeMo V3 Streaming | 51/62 | 82.3% | 0.684 | 0.810 | 0.742 | 0.630 | 7 | 2 | 3 |
+
+End-to-end B³ F1 when each unassigned reference utterance is retained as an unassigned singleton: ECAPA=0.647; Pyannote=0.525; NeMo_V3_Offline=0.685; NeMo_V3_Streaming=0.665. End-to-end Pairwise F1: ECAPA=0.602; Pyannote=0.391; NeMo_V3_Offline=0.606; NeMo_V3_Streaming=0.543.
+
+**Interpretation:** NeMo V3 Offline has the strongest conditional clustering score (B³ F1 0.821, Pairwise F1 0.758), but assigns only 47/62 utterances. NeMo V3 Streaming assigns 51/62 with lower conditional B³ F1 (0.742). ECAPA assigns 60/62 but forms six clusters for nine reference identities. Pyannote assigns all utterances but has the weakest pairwise F1 (0.391). No production model is selected yet.
+
+These scores are based on the manually reviewed utterance intervals and a max-overlap assignment rule (minimum 20% of the reference interval). Candidate interval overlap diagnostics are not DER. DER still requires an explicit collar, exact overlap handling, and separate treatment of shared laughter. The complete JSON is `results/diarization_benchmark/pilot_metrics.json`; the first 41-utterance unverified pilot is preserved as `pilot_metrics_auto_matched_41.json`.
+
+The old 30-row review queue has been cleared after the manual dialogue pass. Continuous/shared laughter was deliberately not forced into discrete timestamps; the event inventory remains separate and out of scope for this speaker-identity benchmark.
