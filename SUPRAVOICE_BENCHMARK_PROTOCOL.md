@@ -133,7 +133,7 @@ Based on the committed RTTM files:
 | Run | Turns | Speaker IDs | Sum of turn durations | Union of covered timeline |
 |---|---:|---:|---:|---:|
 | V3 Offline | 73 | 8 | 147.054 s | 146.484 s |
-| V3 Streaming | 84 | 8 | 159.342 s | 157.826 s |
+| V3 Streaming | 86 | 8 | 161.368 s | 159.852 s |
 
 The union is smaller than the sum when turns overlap. Turn counts and total seconds are activity summaries, not identity accuracy metrics. The model's 8-speaker cap also means its local output cannot be treated as a complete nine-character global registry.
 
@@ -182,10 +182,31 @@ The original source WAV and excluded environment/model folders are not present i
 
 ## 7. Repository status at the time of writing
 
-- The root has no general README or dedicated benchmark protocol file yet.
-- `history_of_creating.txt` contains the manual transcript and previous discussions, but it is not a convenient machine-readable reference.
-- `scripts/` contains inference and probe scripts, but no dedicated reusable diarization evaluator was found.
+- The benchmark protocol, experiment ledger, verbatim manual transcript CSV, timestamp-candidate reference, event list, and review queue are now committed.
+- The reference currently contains 62 manual speech records (one is a shared multi-speaker utterance) and 9 non-speech/event records; 41 single-speaker rows pass the automatic text-alignment threshold, while 21 require listening review.
+- `scripts/supravoice_evaluate_diarization.py` provides a reusable provisional evaluator for ECAPA audit JSON, Pyannote JSON, and RTTM; `scripts/supravoice_export_reference_review_clips.py` exports the audio review queue.
+- The full-file NeMo V3 Streaming RTTM currently contains 86 turns; the scene-level four-part output remains 84 rows including the duplicated overlap across chunks.
 - Latest registry-probe outputs are in `results/nemotron_diarization/scene_level/registry_probe/`.
 - `.gitignore` currently contains `.venv`, `models`, `samples`, `src`, and `venvs`.
 
 This file is a draft for the project owner to commit into the repository. No repository files were modified while preparing it.
+
+
+## 8. Provisional pilot — 41 text-aligned utterances (not final)
+
+A first diagnostic pass was run after extracting the complete manual transcript. It includes 41 single-speaker utterances with `alignment_status=auto_matched`, spanning all nine character IDs. Shared speech and the 21 uncertain utterances are excluded. Candidate timestamps have **not** yet been verified by listening, so the following values are provisional and must not be presented as final benchmark performance.
+
+| System | Assigned | Utterance coverage | Conditional B³ F1 | Conditional Pairwise F1 | Predicted clusters | Ambiguous utterances |
+|---|---:|---:|---:|---:|---:|---:|
+| ECAPA + WhisperX | 39/41 | 95.1% | 0.7385 | 0.6887 | 6 | 0 |
+| Pyannote Community-1 | 41/41 | 100.0% | 0.5822 | 0.4014 | 6 | 7 |
+| NeMo V3 Offline | 32/41 | 78.0% | 0.9034 | 0.8593 | 8 | 0 |
+| NeMo V3 Streaming | 33/41 | 80.5% | 0.8110 | 0.7123 | 7 | 2 |
+
+The conditional scores use only utterances with a predicted speaker. The evaluator also reports end-to-end scores with each unassigned utterance treated as its own singleton, so abstentions are not hidden. These results suggest that NeMo Offline separates the assigned subset more cleanly, but it misses more utterances and does not assign a speaker to either eligible Giorgi utterance in this subset. This is a hypothesis for further testing, not a model selection decision.
+
+The evaluated subset is a different unit and denominator from the legacy 100-item ECAPA baseline; do not compare the F1 values as a controlled before/after change. Candidate-interval overlap ratios include pauses between words and are explicitly not DER or true speech-time coverage. The full JSON diagnostic is `results/diarization_benchmark/pilot_metrics.json`.
+
+### Current review batch
+
+The review queue contains 21 uncertain speech records and 9 events. Run the FFmpeg-based clip exporter from the repository root, listen to the resulting clips, then set only verified reference rows to `manual_verified`. Shared laughter and the shared French phrase stay outside the single-speaker score. After review, rerun the evaluator with `--status manual_verified`.
