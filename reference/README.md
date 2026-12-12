@@ -1,0 +1,34 @@
+# SupraVoice reference-review files
+
+These files are derived from the manually typed transcript in `history_of_creating.txt` and the existing WhisperX word alignment. They are **candidate annotations**, not a completed ground truth.
+
+## Files
+
+- `fmv_0200_channel03_manual_transcript.csv` — all 62 speech records and nine event records copied from the manual transcript. Original character IDs and wording are preserved, including spelling as typed.
+- `fmv_0200_channel03_reference_candidates.csv` — 62 speech records with candidate time bounds inferred by monotonic word-sequence matching against WhisperX.
+- `fmv_0200_channel03_events.csv` — nine manual non-speech vocal/event records. Their actual times are intentionally blank because they are not present in word alignment.
+- `fmv_0200_channel03_review_queue.csv` — 21 speech records that did not meet the automatic text-alignment threshold, the shared multi-speaker phrase, and all nine events.
+
+## Important interpretation
+
+1. `auto_matched` means the manual text aligned to WhisperX words with the configured token-coverage and mean word-score thresholds. It does **not** mean that a human has verified the timestamp or speaker identity.
+2. `needs_review` means the automatic match is incomplete or weak. Do not force these records into the scored subset.
+3. Rows with `reference_type= speech_overlap_multi_speaker` represent shared speech and must not be scored as a single-speaker utterance.
+4. Event queue listen windows are contextual search windows between neighbouring dialogue lines. They are not the real event boundaries.
+5. Keep this reference completely separate from inference. It may be used only after each system has produced its predictions.
+
+## Export review audio
+
+From the repository root, run:
+
+```powershell
+python scripts/supravoice_export_reference_review_clips.py
+```
+
+This uses the existing FFmpeg installation and creates one WAV per queue row under `results/reference_review_clips/`. To use different paths:
+
+```powershell
+python scripts/supravoice_export_reference_review_clips.py --audio "samples/fmv_0200_channel03_full.wav" --queue "reference/fmv_0200_channel03_review_queue.csv" --output "results/reference_review_clips"
+```
+
+Listen to each clip and edit the corresponding CSV row(s) with the verified `start`, `end`, and `alignment_status=manual_verified`. For shared laughter/speech, record the actual overlapping speakers and boundaries without collapsing them to one speaker. Do not set `manual_verified` unless you have checked the original audio.
