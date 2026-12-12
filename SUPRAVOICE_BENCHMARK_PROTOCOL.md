@@ -229,3 +229,8 @@ End-to-end B³ F1 when each unassigned reference utterance is retained as an una
 These scores are based on the manually reviewed utterance intervals and a max-overlap assignment rule (minimum 20% of the reference interval). Candidate interval overlap diagnostics are not DER. DER still requires an explicit collar, exact overlap handling, and separate treatment of shared laughter. The complete JSON is `results/diarization_benchmark/pilot_metrics.json`; the first 41-utterance unverified pilot is preserved as `pilot_metrics_auto_matched_41.json`.
 
 The old 30-row review queue has been cleared after the manual dialogue pass. Continuous/shared laughter was deliberately not forced into discrete timestamps; the event inventory remains separate and out of scope for this speaker-identity benchmark.
+
+
+## 10. Exploratory cross-model consensus fallback
+
+A diagnostic maps ECAPA and NeMo V3 Streaming clusters to NeMo V3 Offline clusters using co-assigned utterances only. It fills an Offline abstention only when both sources map to the same Offline cluster, each source-cluster mapping has at least 90% support, and neither source marks the utterance ambiguous. On this scene it accepts four additional Father James utterances, increasing coverage from 47/62 to 51/62; conditional B³ F1 rises from 0.821 to 0.835 and Pairwise F1 from 0.758 to 0.794. This is an exploratory one-scene result, not a production claim. More scenes and held-out mapping/calibration are required.
