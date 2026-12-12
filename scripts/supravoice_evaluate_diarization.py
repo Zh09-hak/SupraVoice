@@ -27,8 +27,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--status",
         choices=("auto_matched", "manual_verified", "all"),
-        default="auto_matched",
-        help="Reference alignment status to score. auto_matched is provisional until listened to.",
+        default="manual_verified",
+        help="Reference alignment status to score (default: manual_verified). Use auto_matched only for provisional rows.",
     )
     parser.add_argument("--min-overlap-ratio", type=float, default=0.20)
     parser.add_argument("--ambiguity-ratio", type=float, default=0.15)
