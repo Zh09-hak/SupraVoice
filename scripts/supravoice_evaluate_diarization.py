@@ -99,24 +99,37 @@ def load_json_segments(path: Path) -> list[dict[str, Any]]:
         raw = data["segments"]
     elif isinstance(data, dict) and isinstance(data.get("speaker_diarization"), list):
         raw = data["speaker_diarization"]
+    elif (
+        isinstance(data, dict)
+        and data
+        and all(
+            isinstance(item, dict)
+            and "start" in item
+            and ("end" in item or "stop" in item)
+            and "speaker" in item
+            for item in data.values()
+        )
+    ):
+        # 3D-Speaker result format: {segment_key: {start, stop, speaker}}.
+        raw = list(data.values())
     else:
         raise ValueError(
-            f"Unsupported JSON structure in {path}. Expected 'segments' or 'speaker_diarization'."
+            f"Unsupported JSON structure in {path}. Expected 'segments', "
+            "'speaker_diarization', or a segment-keyed mapping."
         )
 
     segments = []
     for item in raw:
         try:
             start = float(item["start"])
-            end = float(item["end"])
+            end = float(item.get("end", item.get("stop")))
         except (KeyError, TypeError, ValueError):
             continue
         speaker = item.get("speaker")
-        segments.append({
-            "start": start,
-            "end": end,
-            "speaker": None if speaker is None else str(speaker),
-        })
+        speaker_text = None if speaker is None else str(speaker)
+        if speaker_text in {"-1", "None", ""}:
+            speaker_text = None
+        segments.append({"start": start, "end": end, "speaker": speaker_text})
     return segments
 
 
