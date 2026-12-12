@@ -32,3 +32,21 @@ python scripts/supravoice_export_reference_review_clips.py --audio "samples/fmv_
 ```
 
 Listen to each clip and edit the corresponding CSV row(s) with the verified `start`, `end`, and `alignment_status=manual_verified`. For shared laughter/speech, record the actual overlapping speakers and boundaries without collapsing them to one speaker. Do not set `manual_verified` unless you have checked the original audio.
+
+## Run a provisional diarization benchmark
+
+From the repository root:
+
+```powershell
+python scripts/supravoice_evaluate_diarization.py --prediction "ECAPA=results/ecapa_whisperx_speaker_count_test/fmv_0200_channel03_auto.audit.json" --prediction "Pyannote=results/large_v3_server_batch/pyannote_diarization.json" --prediction "NeMo_Offline=results/nemotron_diarization/full_scene/full_v3_offline.rttm" --prediction "NeMo_Streaming=results/nemotron_diarization/full_scene/full_v3_streaming.rttm"
+```
+
+The default filter is `auto_matched`, so the output is explicitly **provisional**. The evaluator reports conditional and end-to-end B-cubed and pairwise scores, purity, coverage, speaker-count errors, ambiguous overlaps, and per-character confusion. It supports the ECAPA audit JSON, Pyannote diarization JSON, and RTTM files.
+
+After listening to and verifying rows, set their status to `manual_verified` and run:
+
+```powershell
+python scripts/supravoice_evaluate_diarization.py --status manual_verified --prediction "ECAPA=results/ecapa_whisperx_speaker_count_test/fmv_0200_channel03_auto.audit.json" --prediction "Pyannote=results/large_v3_server_batch/pyannote_diarization.json" --prediction "NeMo_Offline=results/nemotron_diarization/full_scene/full_v3_offline.rttm" --prediction "NeMo_Streaming=results/nemotron_diarization/full_scene/full_v3_streaming.rttm" --output results/diarization_benchmark/verified_metrics.json
+```
+
+The script assigns a hypothesis label by maximum per-speaker union overlap inside each reference candidate interval. Shared-speaker speech is excluded from the single-speaker identity score. Candidate interval overlap ratios are shown for diagnosis only; they are **not DER** or verified speech-time coverage.
