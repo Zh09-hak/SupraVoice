@@ -1,11 +1,10 @@
-event_id,character_ids,event_type,text_manual,notes
-EV001,6;3,laughter,Laughing,Shared laughter; exclude from single-speaker clustering score unless independently separated per person.
-EV002,2;6,laughter,Laughing,Shared laughter.
-EV003,2,laughter,Laughing,Sammy laughing.
-EV004,6;1;3,speech_overlap,"Vouloir, c'est pouvoir.",Simultaneous group repetition; multi-speaker overlap.
-EV005,5,vocalisation,Sneezing,Non-speech vocalisation; do not score as speech identity.
-EV006,1;2;3;4;5;6,laughter,Laughing,Shared laughter; multi-speaker event.
-EV007,1;3;4;6,laughter,Laughing,Shared laughter; multi-speaker event.
-EV008,5,vocalisation,Kissing,Non-speech event; excluded from speaker identity scoring.
-EV009,1;2;3;4;6,laughter,Laughing,Shared laughter; multi-speaker event.
-EV010,5,sound_event,Shooting,"Sound/event marker, not a speaker utterance."
+event_id,source_transcript_line,character_ids,character_names,event_type,text_manual,start,end,alignment_status,notes
+EV001,3,6;3,Ellis; Lincoln,laughing,Laughing,,,needs_review,Timestamp is not present in manual transcript or word-level alignment. Identify from local audio; exclude from single-speaker speech clustering metrics.
+EV002,8,2;6,Sammy; Ellis,laughing,Laughing,,,needs_review,Timestamp is not present in manual transcript or word-level alignment. Identify from local audio; exclude from single-speaker speech clustering metrics.
+EV003,14,2,Sammy,laughing,Laughing,,,needs_review,Timestamp is not present in manual transcript or word-level alignment. Identify from local audio; exclude from single-speaker speech clustering metrics.
+EV004,26,5,Marcano,sneezing,Sneezing,,,needs_review,Timestamp is not present in manual transcript or word-level alignment. Identify from local audio; exclude from single-speaker speech clustering metrics.
+EV005,28,1;2;3;4;5;6,Danny; Sammy; Lincoln; Giorgi; Marcano; Ellis,laughing,Laughing,,,needs_review,Timestamp is not present in manual transcript or word-level alignment. Identify from local audio; exclude from single-speaker speech clustering metrics.
+EV006,34,1;3;4;6,Danny; Lincoln; Giorgi; Ellis,laughing,Laughing,,,needs_review,Timestamp is not present in manual transcript or word-level alignment. Identify from local audio; exclude from single-speaker speech clustering metrics.
+EV007,38,5,Marcano,kissing,Kissing,,,needs_review,Timestamp is not present in manual transcript or word-level alignment. Identify from local audio; exclude from single-speaker speech clustering metrics.
+EV008,40,1;2;3;4;6,Danny; Sammy; Lincoln; Giorgi; Ellis,laughing,Laughing,,,needs_review,Timestamp is not present in manual transcript or word-level alignment. Identify from local audio; exclude from single-speaker speech clustering metrics.
+EV009,46,5,Marcano,shooting,Shooting,,,needs_review,Timestamp is not present in manual transcript or word-level alignment. Identify from local audio; exclude from single-speaker speech clustering metrics.
