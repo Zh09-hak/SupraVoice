@@ -1,0 +1,5 @@
+utterance_id,character_id,character,text,start,end,assigned_cluster,ECAPA_cluster,ECAPA_mapping_support,NeMo_Streaming_cluster,NeMo_Streaming_mapping_support,reason
+GT051,7,Father James,"So those the men you're going to kill, huh?",332.065,333.996,speaker_6,3,1,speaker_6,1,"Both secondary systems map to speaker_6; ECAPA support=100.0%, streaming support=100.0%; neither source flags ambiguity."
+GT053,7,Father James,This is a dangerous course you're contemplating.,338.713,340.679,speaker_6,3,1,speaker_6,1,"Both secondary systems map to speaker_6; ECAPA support=100.0%, streaming support=100.0%; neither source flags ambiguity."
+GT055,7,Father James,"Sal Marcano deserves to die, I won't argue otherwise. Kill him but let that be the end of it.",342.91,349.56,speaker_6,3,1,speaker_6,1,"Both secondary systems map to speaker_6; ECAPA support=100.0%, streaming support=100.0%; neither source flags ambiguity."
+GT057,7,Father James,It's enough if you say it's enough.,350.7,353.387,speaker_6,3,1,speaker_6,1,"Both secondary systems map to speaker_6; ECAPA support=100.0%, streaming support=100.0%; neither source flags ambiguity."
