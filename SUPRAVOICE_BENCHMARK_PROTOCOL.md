@@ -234,3 +234,14 @@ The old 30-row review queue has been cleared after the manual dialogue pass. Con
 ## 10. Exploratory cross-model consensus fallback
 
 A diagnostic maps ECAPA and NeMo V3 Streaming clusters to NeMo V3 Offline clusters using co-assigned utterances only. It fills an Offline abstention only when both sources map to the same Offline cluster, each source-cluster mapping has at least 90% support, and neither source marks the utterance ambiguous. On this scene it accepts four additional Father James utterances, increasing coverage from 47/62 to 51/62; conditional B³ F1 rises from 0.821 to 0.835 and Pairwise F1 from 0.758 to 0.794. This is an exploratory one-scene result, not a production claim. More scenes and held-out mapping/calibration are required.
+
+
+## 11. Extended model comparison and leave-one-out fallback
+
+The full saved 3D-Speaker result set has now been scored against the same 62 manually verified single-speaker utterances. The strongest standalone model remains NeMo V3 Offline (B³ F1 0.821, Pairwise F1 0.758, 47/62 assigned). ERes2Net VoxCeleb reaches full coverage with B³ F1 0.729 and Pairwise F1 0.663. CAM++ VoxCeleb reaches full coverage and exactly nine clusters (B³ F1 0.725, Pairwise F1 0.677) but has 11 ambiguous reference intervals. UMAP_Leaf reaches B³ F1 0.790 on its 51 assigned references but forms 15 clusters, indicating over-fragmentation. The 3D_Speaker, ECAPA_Min1 and No_Merge outputs are identical exports and are not separate independent results.
+
+A leave-one-out multi-model consensus fallback experiment retains NeMo Offline as primary. For each target abstention, target row is omitted from source-cluster-to-NeMo mapping; mapping requires at least 3 co-assigned calibration rows, top share >=0.80 and margin >=0.50. Source evidence also requires >=0.70 target interval overlap, <0.15 second-speaker overlap, and no ambiguity. At least three distinct source outputs must agree on the same Offline cluster.
+
+It accepted eight additional rows (GT045, GT051, GT052, GT053, GT054, GT055, GT057, GT062), increasing coverage from 47/62 to 55/62 (88.7%). Conditional B³ F1=0.8473, Pairwise F1=0.8135; end-to-end B³ F1=0.7879, Pairwise F1=0.7530. Two-vote cases GT004 and GT056 were deliberately rejected because their mappings pointed to the wrong Offline cluster.
+
+This remains a single-scene exploratory result: the target is excluded from its own mapping, but the remainder of the scene is used and model outputs can be correlated. Validate on another scene with held-out mapping/calibration before production selection. Reproduce the fallback with `python scripts/supravoice_loo_consensus_fallback.py` after pulling the updated matrix.
