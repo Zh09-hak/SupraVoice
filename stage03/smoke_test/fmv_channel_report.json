@@ -1,0 +1,84 @@
+{
+  "source_folder": "C:\\Users\\Zhores\\Desktop\\Mafia3VO\\wav_all",
+  "output_folder": "C:\\SupraVoice_Benchmark\\stage03\\smoke_test",
+  "pattern": "fmv_0200_a1_cele_at_sammys_3.wav",
+  "files_found": 1,
+  "files_analysed": 1,
+  "files_with_errors": 0,
+  "channel_layout_file_counts": {
+    "8": 1
+  },
+  "threshold_dbfs": -40.0,
+  "block_seconds": 10.0,
+  "read_only": true,
+  "outputs": [
+    "fmv_channel_metrics.csv",
+    "fmv_channel_summary.csv"
+  ],
+  "channel_summary": [
+    {
+      "channel_number": 1,
+      "files_present": 1,
+      "median_rms_dbfs": -32.314,
+      "mean_rms_dbfs": -32.314,
+      "median_active_fraction": 0.327943,
+      "files_with_active_fraction_over_0_05": 1
+    },
+    {
+      "channel_number": 2,
+      "files_present": 1,
+      "median_rms_dbfs": -32.089,
+      "mean_rms_dbfs": -32.089,
+      "median_active_fraction": 0.355095,
+      "files_with_active_fraction_over_0_05": 1
+    },
+    {
+      "channel_number": 3,
+      "files_present": 1,
+      "median_rms_dbfs": -28.117,
+      "mean_rms_dbfs": -28.117,
+      "median_active_fraction": 0.253195,
+      "files_with_active_fraction_over_0_05": 1
+    },
+    {
+      "channel_number": 4,
+      "files_present": 1,
+      "median_rms_dbfs": -34.216,
+      "mean_rms_dbfs": -34.216,
+      "median_active_fraction": 0.01349,
+      "files_with_active_fraction_over_0_05": 0
+    },
+    {
+      "channel_number": 5,
+      "files_present": 1,
+      "median_rms_dbfs": -43.969,
+      "mean_rms_dbfs": -43.969,
+      "median_active_fraction": 0.091315,
+      "files_with_active_fraction_over_0_05": 1
+    },
+    {
+      "channel_number": 6,
+      "files_present": 1,
+      "median_rms_dbfs": -43.716,
+      "mean_rms_dbfs": -43.716,
+      "median_active_fraction": 0.10195,
+      "files_with_active_fraction_over_0_05": 1
+    },
+    {
+      "channel_number": 7,
+      "files_present": 1,
+      "median_rms_dbfs": -37.54,
+      "mean_rms_dbfs": -37.54,
+      "median_active_fraction": 0.253084,
+      "files_with_active_fraction_over_0_05": 1
+    },
+    {
+      "channel_number": 8,
+      "files_present": 1,
+      "median_rms_dbfs": -37.353,
+      "mean_rms_dbfs": -37.353,
+      "median_active_fraction": 0.27903,
+      "files_with_active_fraction_over_0_05": 1
+    }
+  ]
+}

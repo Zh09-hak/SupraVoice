@@ -1,0 +1,9 @@
+﻿channel,output_file,rms_dbfs,peak_dbfs,fraction_samples_above_minus_40dbfs
+1,channel_01.wav,-47.7,-21.5,0.0218
+2,channel_02.wav,-47.6,-31.43,0.0273
+3,channel_03.wav,-29.75,-4.32,0.2594
+4,channel_04.wav,-91.8,-74.75,0.0
+5,channel_05.wav,-53.05,-37.28,0.0003
+6,channel_06.wav,-52.38,-35.68,0.0011
+7,channel_07.wav,-46.94,-31.27,0.0377
+8,channel_08.wav,-46.27,-29.63,0.0508

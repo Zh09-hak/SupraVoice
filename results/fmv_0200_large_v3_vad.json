@@ -1,0 +1,1319 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | AVX512 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"mels": 128,
+		"ftype": 1
+	},
+	"params": {
+		"model": "C:\\SupraVoice_Benchmark\\models\\whisper\\ggml-large-v3.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:02,760",
+				"to": "00:00:08,320"
+			},
+			"offsets": {
+				"from": 2760,
+				"to": 8320
+			},
+			"text": " -Well, how much is it? -A little over $2 million per split."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,910",
+				"to": "00:00:12,110"
+			},
+			"offsets": {
+				"from": 10910,
+				"to": 12110
+			},
+			"text": " Holy mother of God."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,110",
+				"to": "00:00:14,990"
+			},
+			"offsets": {
+				"from": 12110,
+				"to": 14990
+			},
+			"text": " Once everything's settled up, I'm calling the man I know,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,990",
+				"to": "00:00:16,590"
+			},
+			"offsets": {
+				"from": 14990,
+				"to": 16590
+			},
+			"text": " having him bring over three hookers."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,590",
+				"to": "00:00:19,550"
+			},
+			"offsets": {
+				"from": 16590,
+				"to": 19550
+			},
+			"text": " Boy, ain't no hooker ever stepping foot in this house."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,550",
+				"to": "00:00:21,710"
+			},
+			"offsets": {
+				"from": 19550,
+				"to": 21710
+			},
+			"text": " You sure? 'Cause two of them are for you."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,270",
+				"to": "00:00:25,950"
+			},
+			"offsets": {
+				"from": 24270,
+				"to": 25950
+			},
+			"text": " I'm gonna be fucking in my new drifter."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,950",
+				"to": "00:00:26,750"
+			},
+			"offsets": {
+				"from": 25950,
+				"to": 26750
+			},
+			"text": " I'd appreciate that."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,750",
+				"to": "00:00:30,110"
+			},
+			"offsets": {
+				"from": 26750,
+				"to": 30110
+			},
+			"text": " You know, my entire life, there's always been someone standing over me,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,260",
+				"to": "00:00:33,020"
+			},
+			"offsets": {
+				"from": 31260,
+				"to": 33020
+			},
+			"text": " telling me where I could go."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,620",
+				"to": "00:00:34,740"
+			},
+			"offsets": {
+				"from": 33620,
+				"to": 34740
+			},
+			"text": " What I could do."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,740",
+				"to": "00:00:36,100"
+			},
+			"offsets": {
+				"from": 34740,
+				"to": 36100
+			},
+			"text": " Who I could be seen with."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,160",
+				"to": "00:00:38,660"
+			},
+			"offsets": {
+				"from": 38160,
+				"to": 38660
+			},
+			"text": " This."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,690",
+				"to": "00:00:43,250"
+			},
+			"offsets": {
+				"from": 41690,
+				"to": 43250
+			},
+			"text": " What you boys did tonight."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:46,240",
+				"to": "00:00:49,430"
+			},
+			"offsets": {
+				"from": 46240,
+				"to": 49430
+			},
+			"text": " This changes everything."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,430",
+				"to": "00:00:53,720"
+			},
+			"offsets": {
+				"from": 49430,
+				"to": 53720
+			},
+			"text": " This isn't just money."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,720",
+				"to": "00:00:56,290"
+			},
+			"offsets": {
+				"from": 53720,
+				"to": 56290
+			},
+			"text": " It's freedom."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:58,950",
+				"to": "00:01:01,940"
+			},
+			"offsets": {
+				"from": 58950,
+				"to": 61940
+			},
+			"text": " Real freedom."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:01,940",
+				"to": "00:01:04,150"
+			},
+			"offsets": {
+				"from": 61940,
+				"to": 64150
+			},
+			"text": " Ain't no one standing over me again."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:06,930",
+				"to": "00:01:09,220"
+			},
+			"offsets": {
+				"from": 66930,
+				"to": 69220
+			},
+			"text": " Over any of us, huh?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:09,220",
+				"to": "00:01:11,380"
+			},
+			"offsets": {
+				"from": 69220,
+				"to": 71380
+			},
+			"text": " Vouloir c'est pouvoir, huh?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:11,380",
+				"to": "00:01:13,380"
+			},
+			"offsets": {
+				"from": 71380,
+				"to": 73380
+			},
+			"text": " Vouloir c'est pouvoir."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:15,970",
+				"to": "00:01:17,890"
+			},
+			"offsets": {
+				"from": 75970,
+				"to": 77890
+			},
+			"text": " Well, well, well."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,890",
+				"to": "00:01:19,490"
+			},
+			"offsets": {
+				"from": 77890,
+				"to": 79490
+			},
+			"text": " Aw, look at the man, look at the man."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:19,490",
+				"to": "00:01:20,370"
+			},
+			"offsets": {
+				"from": 79490,
+				"to": 80370
+			},
+			"text": " There he is."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:20,370",
+				"to": "00:01:20,870"
+			},
+			"offsets": {
+				"from": 80370,
+				"to": 80870
+			},
+			"text": " Ho!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:21,410",
+				"to": "00:01:22,930"
+			},
+			"offsets": {
+				"from": 81410,
+				"to": 82930
+			},
+			"text": " And look at what I dug up."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:23,600",
+				"to": "00:01:25,400"
+			},
+			"offsets": {
+				"from": 83600,
+				"to": 85400
+			},
+			"text": " You mind pouring one more of those?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:25,840",
+				"to": "00:01:26,960"
+			},
+			"offsets": {
+				"from": 85840,
+				"to": 86960
+			},
+			"text": " Holy shit."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:27,680",
+				"to": "00:01:28,880"
+			},
+			"offsets": {
+				"from": 87680,
+				"to": 88880
+			},
+			"text": " It'll be my pleasure."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:29,840",
+				"to": "00:01:33,520"
+			},
+			"offsets": {
+				"from": 89840,
+				"to": 93520
+			},
+			"text": " Judge, he told me shit went sideways during the robbery."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:33,520",
+				"to": "00:01:35,280"
+			},
+			"offsets": {
+				"from": 93520,
+				"to": 95280
+			},
+			"text": " Lincoln had to save your ass."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:35,280",
+				"to": "00:01:37,040"
+			},
+			"offsets": {
+				"from": 95280,
+				"to": 97040
+			},
+			"text": " You should be damn proud of that, boy."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:37,040",
+				"to": "00:01:37,840"
+			},
+			"offsets": {
+				"from": 97040,
+				"to": 97840
+			},
+			"text": " I am, Sal."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,480",
+				"to": "00:01:39,460"
+			},
+			"offsets": {
+				"from": 98480,
+				"to": 99460
+			},
+			"text": " More than you'll ever know."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:40,020",
+				"to": "00:01:41,060"
+			},
+			"offsets": {
+				"from": 100020,
+				"to": 101060
+			},
+			"text": " Oh, Jesus Christ."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:41,060",
+				"to": "00:01:42,900"
+			},
+			"offsets": {
+				"from": 101060,
+				"to": 102900
+			},
+			"text": " That is some down-home hooch right there, isn't it?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:43,860",
+				"to": "00:01:44,260"
+			},
+			"offsets": {
+				"from": 103860,
+				"to": 104260
+			},
+			"text": " All right."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:45,300",
+				"to": "00:01:46,500"
+			},
+			"offsets": {
+				"from": 105300,
+				"to": 106500
+			},
+			"text": " Listen, I got a guy outside."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:46,500",
+				"to": "00:01:48,820"
+			},
+			"offsets": {
+				"from": 106500,
+				"to": 108820
+			},
+			"text": " You don't mind if he comes in and packs up my cut?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:48,820",
+				"to": "00:01:49,140"
+			},
+			"offsets": {
+				"from": 108820,
+				"to": 109140
+			},
+			"text": " Not at all."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:49,140",
+				"to": "00:01:50,020"
+			},
+			"offsets": {
+				"from": 109140,
+				"to": 110020
+			},
+			"text": " Look at that."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:50,020",
+				"to": "00:01:51,460"
+			},
+			"offsets": {
+				"from": 110020,
+				"to": 111460
+			},
+			"text": " Let's see if you can handle this down-home hooch."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:51,460",
+				"to": "00:01:52,420"
+			},
+			"offsets": {
+				"from": 111460,
+				"to": 112420
+			},
+			"text": " Yeah, why don't you give me some of that?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:52,420",
+				"to": "00:01:53,700"
+			},
+			"offsets": {
+				"from": 112420,
+				"to": 113700
+			},
+			"text": " Trying to get some corn whiskey?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:53,700",
+				"to": "00:01:54,340"
+			},
+			"offsets": {
+				"from": 113700,
+				"to": 114340
+			},
+			"text": " Make you a man."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:55,300",
+				"to": "00:01:56,100"
+			},
+			"offsets": {
+				"from": 115300,
+				"to": 116100
+			},
+			"text": " They all the same."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:56,740",
+				"to": "00:01:58,340"
+			},
+			"offsets": {
+				"from": 116740,
+				"to": 118340
+			},
+			"text": " Hey, take the one on the end."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:58,340",
+				"to": "00:01:59,740"
+			},
+			"offsets": {
+				"from": 118340,
+				"to": 119740
+			},
+			"text": " It's your cut."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:59,740",
+				"to": "00:02:00,580"
+			},
+			"offsets": {
+				"from": 119740,
+				"to": 120580
+			},
+			"text": " Plus what I owe you."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:01,600",
+				"to": "00:02:04,000"
+			},
+			"offsets": {
+				"from": 121600,
+				"to": 124000
+			},
+			"text": " Even put in a little extra for your trouble."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:04,000",
+				"to": "00:02:05,680"
+			},
+			"offsets": {
+				"from": 124000,
+				"to": 125680
+			},
+			"text": " Couldn't have pulled it off without you, Sammy."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:05,680",
+				"to": "00:02:07,120"
+			},
+			"offsets": {
+				"from": 125680,
+				"to": 127120
+			},
+			"text": " You all done right by me tonight."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:10,850",
+				"to": "00:02:12,450"
+			},
+			"offsets": {
+				"from": 130850,
+				"to": 132450
+			},
+			"text": " Why don't you give us something off the top shelf?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:12,450",
+				"to": "00:02:13,410"
+			},
+			"offsets": {
+				"from": 132450,
+				"to": 133410
+			},
+			"text": " We need to celebrate."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:13,410",
+				"to": "00:02:14,530"
+			},
+			"offsets": {
+				"from": 133410,
+				"to": 134530
+			},
+			"text": " All right."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:14,530",
+				"to": "00:02:16,290"
+			},
+			"offsets": {
+				"from": 134530,
+				"to": 136290
+			},
+			"text": " You ain't got to tell me twice."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:16,290",
+				"to": "00:02:16,850"
+			},
+			"offsets": {
+				"from": 136290,
+				"to": 136850
+			},
+			"text": " Fill me up."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:16,850",
+				"to": "00:02:17,810"
+			},
+			"offsets": {
+				"from": 136850,
+				"to": 137810
+			},
+			"text": " All right, let's do this, boy."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:17,810",
+				"to": "00:02:18,770"
+			},
+			"offsets": {
+				"from": 137810,
+				"to": 138770
+			},
+			"text": " Know something, Lincoln?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:18,770",
+				"to": "00:02:19,570"
+			},
+			"offsets": {
+				"from": 138770,
+				"to": 139570
+			},
+			"text": " I'll fix that right for you."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:19,570",
+				"to": "00:02:22,370"
+			},
+			"offsets": {
+				"from": 139570,
+				"to": 142370
+			},
+			"text": " I'm possibly the baddest motherfucker I ever laid my eyes on."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:23,330",
+				"to": "00:02:24,530"
+			},
+			"offsets": {
+				"from": 143330,
+				"to": 144530
+			},
+			"text": " But you shouldn't have said no."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:38,500",
+				"to": "00:02:45,320"
+			},
+			"offsets": {
+				"from": 158500,
+				"to": 165320
+			},
+			"text": " Where the fuck you think you're going?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:45,320",
+				"to": "00:02:46,920"
+			},
+			"offsets": {
+				"from": 165320,
+				"to": 166920
+			},
+			"text": " Stupid fucking niggas."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:46,920",
+				"to": "00:02:54,310"
+			},
+			"offsets": {
+				"from": 166920,
+				"to": 174310
+			},
+			"text": " Go on, grab that bag and let's go."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:54,310",
+				"to": "00:03:01,110"
+			},
+			"offsets": {
+				"from": 174310,
+				"to": 181110
+			},
+			"text": " When I got to Sammy's, the whole place was burning."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:01,110",
+				"to": "00:03:05,200"
+			},
+			"offsets": {
+				"from": 181110,
+				"to": 185200
+			},
+			"text": " I still don't know what brought me there that night."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:05,200",
+				"to": "00:03:06,750"
+			},
+			"offsets": {
+				"from": 185200,
+				"to": 186750
+			},
+			"text": " Luck?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:06,750",
+				"to": "00:03:10,400"
+			},
+			"offsets": {
+				"from": 186750,
+				"to": 190400
+			},
+			"text": " Divine Providence?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:10,400",
+				"to": "00:03:26,840"
+			},
+			"offsets": {
+				"from": 190400,
+				"to": 206840
+			},
+			"text": " Or something else?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:26,840",
+				"to": "00:03:27,560"
+			},
+			"offsets": {
+				"from": 206840,
+				"to": 207560
+			},
+			"text": " Lincoln!"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:27,560",
+				"to": "00:03:28,280"
+			},
+			"offsets": {
+				"from": 207560,
+				"to": 208280
+			},
+			"text": " Lincoln!"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:28,280",
+				"to": "00:03:49,050"
+			},
+			"offsets": {
+				"from": 208280,
+				"to": 229050
+			},
+			"text": " Lincoln!"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:49,050",
+				"to": "00:03:51,050"
+			},
+			"offsets": {
+				"from": 229050,
+				"to": 231050
+			},
+			"text": " When I was pulling Lincoln out of the fire,"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:51,050",
+				"to": "00:03:56,580"
+			},
+			"offsets": {
+				"from": 231050,
+				"to": 236580
+			},
+			"text": " he woke up long enough to tell me to call John Donovan."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:56,580",
+				"to": "00:03:59,790"
+			},
+			"offsets": {
+				"from": 236580,
+				"to": 239790
+			},
+			"text": " So that's what I did."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:59,790",
+				"to": "00:04:03,680"
+			},
+			"offsets": {
+				"from": 239790,
+				"to": 243680
+			},
+			"text": " Most days, I wish I'd never made that call."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:03,680",
+				"to": "00:04:08,000"
+			},
+			"offsets": {
+				"from": 243680,
+				"to": 248000
+			},
+			"text": " Mr. Donovan, do you know this individual?"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:08,000",
+				"to": "00:04:09,410"
+			},
+			"offsets": {
+				"from": 248000,
+				"to": 249410
+			},
+			"text": " Sure."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:09,410",
+				"to": "00:04:11,310"
+			},
+			"offsets": {
+				"from": 249410,
+				"to": 251310
+			},
+			"text": " Sal Marcano."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:11,310",
+				"to": "00:04:12,750"
+			},
+			"offsets": {
+				"from": 251310,
+				"to": 252750
+			},
+			"text": " And how about this man?"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:12,750",
+				"to": "00:04:15,960"
+			},
+			"offsets": {
+				"from": 252750,
+				"to": 255960
+			},
+			"text": " That's Sal's worthless piece of shit brother, Lou."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:15,960",
+				"to": "00:04:20,990"
+			},
+			"offsets": {
+				"from": 255960,
+				"to": 260990
+			},
+			"text": " Look, enough of the dog and pony bullshit."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:20,990",
+				"to": "00:04:21,790"
+			},
+			"offsets": {
+				"from": 260990,
+				"to": 261790
+			},
+			"text": " What's your real question?"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:21,790",
+				"to": "00:04:24,810"
+			},
+			"offsets": {
+				"from": 261790,
+				"to": 264810
+			},
+			"text": " What's your real question?"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:24,810",
+				"to": "00:04:31,320"
+			},
+			"offsets": {
+				"from": 264810,
+				"to": 271320
+			},
+			"text": " Did you help Lincoln Clay murder Sal Marcano and all prominent members of his crime family?"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:31,320",
+				"to": "00:05:32,300"
+			},
+			"offsets": {
+				"from": 271320,
+				"to": 332300
+			},
+			"text": " You're goddamn right I did."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:32,300",
+				"to": "00:05:35,300"
+			},
+			"offsets": {
+				"from": 332300,
+				"to": 335300
+			},
+			"text": " So those the men you gonna kill, huh?"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:35,300",
+				"to": "00:05:38,660"
+			},
+			"offsets": {
+				"from": 335300,
+				"to": 338660
+			},
+			"text": " That's the plan, Padre?"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:38,660",
+				"to": "00:05:41,860"
+			},
+			"offsets": {
+				"from": 338660,
+				"to": 341860
+			},
+			"text": " It's a dangerous course you're contemplating."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:41,860",
+				"to": "00:05:43,140"
+			},
+			"offsets": {
+				"from": 341860,
+				"to": 343140
+			},
+			"text": " And what do you think we should do?"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:43,140",
+				"to": "00:05:46,620"
+			},
+			"offsets": {
+				"from": 343140,
+				"to": 346620
+			},
+			"text": " Sal Marcano deserves to die, I won't argue otherwise."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:46,620",
+				"to": "00:05:50,090"
+			},
+			"offsets": {
+				"from": 346620,
+				"to": 350090
+			},
+			"text": " Kill him, but let that be the end of it."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:50,090",
+				"to": "00:05:50,970"
+			},
+			"offsets": {
+				"from": 350090,
+				"to": 350970
+			},
+			"text": " That's not enough!"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:50,970",
+				"to": "00:06:04,200"
+			},
+			"offsets": {
+				"from": 350970,
+				"to": 364200
+			},
+			"text": " It's enough if you say it's enough."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:04,200",
+				"to": "00:06:07,210"
+			},
+			"offsets": {
+				"from": 364200,
+				"to": 367210
+			},
+			"text": " I know what Sal did to you, Lincoln."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:07,210",
+				"to": "00:06:10,930"
+			},
+			"offsets": {
+				"from": 367210,
+				"to": 370930
+			},
+			"text": " Nothing you do will bring any of them back."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:10,930",
+				"to": "00:06:19,500"
+			},
+			"offsets": {
+				"from": 370930,
+				"to": 379500
+			},
+			"text": " This isn't about bringing them back, or even exacting some street justice."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:21,580",
+				"to": "00:06:25,180"
+			},
+			"offsets": {
+				"from": 381580,
+				"to": 385180
+			},
+			"text": " It's about making that bastard feel what it's like to lose everything."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:26,900",
+				"to": "00:06:29,380"
+			},
+			"offsets": {
+				"from": 386900,
+				"to": 389380
+			},
+			"text": " Watch as I take it all away from him."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:29,380",
+				"to": "00:06:37,020"
+			},
+			"offsets": {
+				"from": 389380,
+				"to": 397020
+			},
+			"text": " This is a one-way road, Lincoln."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:37,020",
+				"to": "00:06:42,460"
+			},
+			"offsets": {
+				"from": 397020,
+				"to": 402460
+			},
+			"text": " Once you start down it, there ain't no turning back."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:45,450",
+				"to": "00:06:48,270"
+			},
+			"offsets": {
+				"from": 405450,
+				"to": 408270
+			},
+			"text": " I'm going to Sammy's to get my stuff."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:49,950",
+				"to": "00:06:51,040"
+			},
+			"offsets": {
+				"from": 409950,
+				"to": 411040
+			},
+			"text": " You ready?"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:51,040",
+				"to": "00:06:53,630"
+			},
+			"offsets": {
+				"from": 411040,
+				"to": 413630
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:53,630",
+				"to": "00:06:54,570"
+			},
+			"offsets": {
+				"from": 413630,
+				"to": 414570
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:54,570",
+				"to": "00:06:54,930"
+			},
+			"offsets": {
+				"from": 414570,
+				"to": 414930
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:54,930",
+				"to": "00:07:01,900"
+			},
+			"offsets": {
+				"from": 414930,
+				"to": 421900
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:01,900",
+				"to": "00:07:02,000"
+			},
+			"offsets": {
+				"from": 421900,
+				"to": 422000
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:01,900",
+				"to": "00:07:02,000"
+			},
+			"offsets": {
+				"from": 421900,
+				"to": 422000
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:01,980",
+				"to": "00:07:02,140"
+			},
+			"offsets": {
+				"from": 421980,
+				"to": 422140
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:02,140",
+				"to": "00:07:02,240"
+			},
+			"offsets": {
+				"from": 422140,
+				"to": 422240
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:02,220",
+				"to": "00:07:02,380"
+			},
+			"offsets": {
+				"from": 422220,
+				"to": 422380
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:02,380",
+				"to": "00:07:02,480"
+			},
+			"offsets": {
+				"from": 422380,
+				"to": 422480
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:02,460",
+				"to": "00:07:02,700"
+			},
+			"offsets": {
+				"from": 422460,
+				"to": 422700
+			},
+			"text": " I'll be waiting in the car."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:02,700",
+				"to": "00:07:14,290"
+			},
+			"offsets": {
+				"from": 422700,
+				"to": 434290
+			},
+			"text": " I'll be waiting in the car."
+		}
+	]
+}

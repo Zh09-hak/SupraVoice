@@ -1,0 +1,73 @@
+{
+  "source_folder": "C:\\Users\\Zhores\\Desktop\\Mafia3VO\\wav_all",
+  "inventory_created_read_only": true,
+  "wav_files_found": 88549,
+  "wav_files_read": 88549,
+  "wav_files_with_metadata_errors": 0,
+  "total_size_bytes": 31251980060,
+  "total_size_gib": 29.106,
+  "total_duration_seconds": 247683.912,
+  "total_duration_hours": 68.801,
+  "duration_seconds": {
+    "min": 0.117,
+    "median": 1.749,
+    "mean": 2.797,
+    "p90": 4.848,
+    "p95": 6.763,
+    "max": 573.701
+  },
+  "duration_buckets": {
+    "3_to_8s": {
+      "files": 16883,
+      "duration_hours": 21.346
+    },
+    "60s_or_more": {
+      "files": 162,
+      "duration_hours": 7.477
+    },
+    "20_to_60s": {
+      "files": 215,
+      "duration_hours": 1.698
+    },
+    "8_to_20s": {
+      "files": 2699,
+      "duration_hours": 8.576
+    },
+    "1_to_3s": {
+      "files": 56045,
+      "duration_hours": 27.165
+    },
+    "under_1s": {
+      "files": 12545,
+      "duration_hours": 2.538
+    }
+  },
+  "sample_rates": {
+    "48000": 422,
+    "32000": 88127
+  },
+  "channel_counts": {
+    "1": 88340,
+    "8": 172,
+    "2": 37
+  },
+  "subtypes": {
+    "PCM_16": 88549
+  },
+  "formats": {
+    "WAV": 88549
+  },
+  "top_level_folders": {
+    "[root]": {
+      "files": 88549,
+      "duration_hours": 68.801,
+      "size_gib": 29.106
+    }
+  },
+  "benchmark_sample_files": 60,
+  "notes": [
+    "Only file metadata was read; audio samples were not decoded or listened to.",
+    "Source WAV files were not modified, renamed, moved, or deleted.",
+    "The sample list is deterministic and stratified by clip duration, not by speaker identity."
+  ]
+}

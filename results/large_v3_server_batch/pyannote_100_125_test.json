@@ -1,0 +1,163 @@
+{
+  "engine": "pyannote.audio Community-1",
+  "device": "cpu",
+  "source_audio": "C:\\SupraVoice_Benchmark\\results\\qc_100_125.wav",
+  "audio_duration_seconds": 25.0,
+  "audio_decode": {
+    "backend": "FFmpeg to in-memory float32 PCM",
+    "sample_rate": 16000,
+    "channels": 1,
+    "torchcodec_used_for_audio_decode": false
+  },
+  "processing_mode": "local_inference",
+  "important": "Use speaker_diarization for overlap-preserving turns. exclusive_speaker_diarization intentionally removes overlap.",
+  "summary": {
+    "speaker_count": 3,
+    "speaker_labels": [
+      "SPEAKER_00",
+      "SPEAKER_01",
+      "SPEAKER_02"
+    ],
+    "speaker_turns": 12,
+    "exclusive_turns": 11,
+    "overlap_regions": 1,
+    "total_overlap_seconds": 0.405,
+    "max_simultaneous_speakers_detected": 2
+  },
+  "speaker_diarization": [
+    {
+      "start": 0.233,
+      "end": 3.153,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 4.148,
+      "end": 4.418,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 5.431,
+      "end": 10.173,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 10.173,
+      "end": 14.999,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 14.122,
+      "end": 14.527,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 15.353,
+      "end": 15.387,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 15.387,
+      "end": 16.653,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 16.822,
+      "end": 18.104,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 18.475,
+      "end": 19.1,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 19.893,
+      "end": 20.585,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 21.715,
+      "end": 23.723,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 24.128,
+      "end": 24.972,
+      "speaker": "SPEAKER_01"
+    }
+  ],
+  "exclusive_speaker_diarization": [
+    {
+      "start": 0.233,
+      "end": 3.153,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 4.148,
+      "end": 4.418,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 5.431,
+      "end": 10.173,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 10.173,
+      "end": 14.999,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 15.353,
+      "end": 15.387,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 15.387,
+      "end": 16.653,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 16.822,
+      "end": 18.104,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 18.475,
+      "end": 19.1,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 19.893,
+      "end": 20.585,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 21.715,
+      "end": 23.723,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 24.128,
+      "end": 24.972,
+      "speaker": "SPEAKER_01"
+    }
+  ],
+  "overlap_regions": [
+    {
+      "start": 14.122,
+      "end": 14.527,
+      "speakers": [
+        "SPEAKER_00",
+        "SPEAKER_01"
+      ]
+    }
+  ],
+  "notes": [
+    "Audio was decoded by FFmpeg and passed to pyannote as an in-memory waveform mapping; TorchCodec file decoding was bypassed.",
+    "Diarization assigns speaker labels and overlapping time intervals; it does not create isolated audio stems.",
+    "Speaker labels are anonymous cluster IDs and must be mapped to character names after listening.",
+    "Three-to-four simultaneous speakers are a stress case; inspect the target scene acoustically.",
+    "The exclusive diarization is included for comparison only; do not use it as the canonical dubbing timeline when overlap matters."
+  ]
+}
