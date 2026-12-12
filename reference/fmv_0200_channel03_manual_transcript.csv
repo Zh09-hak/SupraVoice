@@ -44,29 +44,30 @@ transcript_line,record_type,character_ids,character_names,text_manual
 43,speech,4,Giorgi,"You know something, Lincoln, you're possibly the baddest mother fucker I ever laid my eyes on."
 44,speech,4,Giorgi,But you shouldn't said no.
 45,speech,5,Marcano,Where the fuck you think you're goin'?
-46,event,5,Marcano,Shooting
-47,speech,5,Marcano,"Go on, grab that bag. Let's go."
-48,speech,7,Father James,When I got to Sammy's the whole place was burning. I still don't know what brought me there that night. Luck? Divine providence? Something else?
-49,speech,7,Father James,Lincoln? Sammy? Shit... Lincoln! Lincoln!
-50,speech,7,Father James,"When I was pulling Lincoln out of the fire, he woke up long enough to tell me to call John Donovan. So that's what I did."
-51,speech,7,Father James,"Most days, I wish I'd never have made that call."
-52,speech,8,Senator Blake,Mr. Donovan do you know this individual?
-53,speech,9,Donovan,Sure. That's Sal Marcano.
-54,speech,8,Senator Blake,And how about this man?
-55,speech,9,Donovan,That's Sal's worthless piece of shit brother Lou.
-56,speech,9,Donovan,Look enough of this dog and pony bullshit. What's your real question?
-57,speech,8,Senator Blake,Did you help Lincoln Clay murder Sal Marcano and all prominent members of his crime family?
-58,speech,9,Donovan,You're goddamn right I did.
-59,speech,7,Father James,"So those the men you're going to kill, huh?"
-60,speech,9,Donovan,"That's the plan, padre."
-61,speech,7,Father James,This is a dangerous course you're contemplating.
-62,speech,9,Donovan,And what do you think we should do?
-63,speech,7,Father James,"Sal Marcano deserves to die, I won't argue otherwise. Kill him but let that be the end of it."
-64,speech,3,Lincoln,That's not enough.
-65,speech,7,Father James,It's enough if you say it's enough.
-66,speech,7,Father James,"I know what Sal did to you, Lincoln. But nothing you do will bring any of them back."
-67,speech,3,Lincoln,"This isn't about bringin''em back, or even exactin' some street justice. It's about makin' that bastard feel what it's like to lose everythin', watch as I take it all away from him."
-68,speech,7,Father James,"This is one-way road, Lincoln, and once you start down it, there ain't no turning back."
-69,speech,3,Lincoln,I'm goin' to Sammy's to get my stuff. You ready?
-70,speech,9,Donovan,I'll be waiting in the car.
-71,speech,3,Lincoln,"You taught us kids to turn the other cheek, not fight back. Problem is, that don't work. Not in the real world."
+46,speech,5,Marcano,Stupid fuckin' niggas.'
+47,event,5,Marcano,Shooting
+48,speech,5,Marcano,"Go on, grab that bag. Let's go."
+49,speech,7,Father James,When I got to Sammy's the whole place was burning. I still don't know what brought me there that night. Luck? Divine providence? Something else?
+50,speech,7,Father James,Lincoln? Sammy? Shit... Lincoln! Lincoln!
+51,speech,7,Father James,"When I was pulling Lincoln out of the fire, he woke up long enough to tell me to call John Donovan. So that's what I did."
+52,speech,7,Father James,"Most days, I wish I'd never have made that call."
+53,speech,8,Senator Blake,Mr. Donovan do you know this individual?
+54,speech,9,Donovan,Sure. That's Sal Marcano.
+55,speech,8,Senator Blake,And how about this man?
+56,speech,9,Donovan,That's Sal's worthless piece of shit brother Lou.
+57,speech,9,Donovan,Look enough of this dog and pony bullshit. What's your real question?
+58,speech,8,Senator Blake,Did you help Lincoln Clay murder Sal Marcano and all prominent members of his crime family?
+59,speech,9,Donovan,You're goddamn right I did.
+60,speech,7,Father James,"So those the men you're going to kill, huh?"
+61,speech,9,Donovan,"That's the plan, padre."
+62,speech,7,Father James,This is a dangerous course you're contemplating.
+63,speech,9,Donovan,And what do you think we should do?
+64,speech,7,Father James,"Sal Marcano deserves to die, I won't argue otherwise. Kill him but let that be the end of it."
+65,speech,3,Lincoln,That's not enough.
+66,speech,7,Father James,It's enough if you say it's enough.
+67,speech,7,Father James,"I know what Sal did to you, Lincoln. But nothing you do will bring any of them back."
+68,speech,3,Lincoln,"This isn't about bringin''em back, or even exactin' some street justice. It's about makin' that bastard feel what it's like to lose everythin', watch as I take it all away from him."
+69,speech,7,Father James,"This is one-way road, Lincoln, and once you start down it, there ain't no turning back."
+70,speech,3,Lincoln,I'm goin' to Sammy's to get my stuff. You ready?
+71,speech,9,Donovan,I'll be waiting in the car.
+72,speech,3,Lincoln,"You taught us kids to turn the other cheek, not fight back. Problem is, that don't work. Not in the real world."
