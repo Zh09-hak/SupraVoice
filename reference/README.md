@@ -50,3 +50,12 @@ python scripts/supravoice_evaluate_diarization.py --status manual_verified --pre
 ```
 
 The script assigns a hypothesis label by maximum per-speaker union overlap inside each reference candidate interval. Shared-speaker speech is excluded from the single-speaker identity score. Candidate interval overlap ratios are shown for diagnosis only; they are **not DER** or verified speech-time coverage.
+
+
+## Audacity review update
+
+The project owner listened through the dialogue in Audacity, checked the character assignments, and reviewed the manually adjusted start/end values. The 63 speech rows in `fmv_0200_channel03_reference_candidates.csv` are now marked `manual_verified`. The stated remaining timing uncertainty is approximately 0.1–0.3 s; boundaries with larger discrepancies were adjusted during review. This is suitable to begin the utterance-level identity benchmark, but DER should still use an explicit timing collar and a separately documented overlap policy.
+
+The added Marcano line at approximately 165.10–166.25 s is `Stupid fuckin' niggas'?`. It is now assigned a unique sequential ID and linked to WhisperX source segment 78 (the old row had copied segment 76 and its seven-token statistics from the previous utterance; those copied values were corrected). The long Sammy line now follows the manually confirmed wording `his changes everything`, as recorded in the latest manual transcript.
+
+The speech review queue is empty after this manual pass. The separate events CSV is retained as an event inventory, but laughter/sneezing/kissing/shooting are not forced into precise time spans for this identity benchmark. Continuous/shared laughter will stay excluded from single-speaker utterance metrics unless a future event-specific task needs it.
