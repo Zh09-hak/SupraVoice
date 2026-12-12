@@ -8,7 +8,7 @@ GT006,6,Ellis,You sure? Cause two of them are for you!,19.732,21.808,2.076,5,0.7
 GT007,1,Danny,I'm gonna be fuckin' in my new Drifter,24.523,25.87,1.347,0,1,,0,false,SPEAKER_04,1,,0,false,speaker_1,1,,0,false,speaker_1,1,,0,false
 GT008,3,Lincoln,I'd appreciate that.,26.093,26.848,0.755,1,1,,0,false,SPEAKER_04,1,SPEAKER_03,0.115,false,speaker_2,0.354,,0,false,speaker_2,0.274,,0,false
 GT009,2,Sammy,"You know. my entire life there ahs always been someone standing over me, telling me where I could go, what I could do, who I could be seen with.",26.93,36.146,9.216,0,0.797,,0,false,SPEAKER_03,0.767,SPEAKER_04,0.106,false,speaker_2,0.918,,0,false,speaker_2,0.916,,0,false
-GT010,2,Sammy,"But this. What you boys did tonight, his changes everything. This isn't just money. It's freedom. Real freedom. Ain't no one standing over me again. Over any of us.",38.274,68.008,29.734,0,0.249,4,0.043,false,SPEAKER_03,0.292,,0,false,speaker_2,0.382,,0,false,speaker_2,0.385,,0,false
+GT010,2,Sammy,"But this. What you boys did tonight, this changes everything. This isn't just money. It's freedom. Real freedom. Ain't no one standing over me again. Over any of us.",38.274,68.008,29.734,0,0.249,4,0.043,false,SPEAKER_03,0.292,,0,false,speaker_2,0.382,,0,false,speaker_2,0.385,,0,false
 GT011,2,Sammy,"Voulair, c'est pauvair.",69.86,70.062,0.202,0,1,,0,false,SPEAKER_03,1,,0,false,speaker_2,1,,0,false,speaker_2,1,,0,false
 GT013,4,Giorgi,"Well, well, well!",76.224,77.819,1.595,1,1,,0,false,SPEAKER_02,1,,0,false,UNASSIGNED,0,,0,false,UNASSIGNED,0,,0,false
 GT014,6,Ellis,Look at the man! Look at the man!,78.042,78.61,0.568,1,1,,0,false,SPEAKER_02,1,SPEAKER_04,0.581,true,UNASSIGNED,0,,0,false,speaker_4,0.967,,0,false
