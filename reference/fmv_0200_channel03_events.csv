@@ -1,0 +1,11 @@
+event_id,character_ids,event_type,text_manual,notes
+EV001,6;3,laughter,Laughing,Shared laughter; exclude from single-speaker clustering score unless independently separated per person.
+EV002,2;6,laughter,Laughing,Shared laughter.
+EV003,2,laughter,Laughing,Sammy laughing.
+EV004,6;1;3,speech_overlap,"Vouloir, c'est pouvoir.",Simultaneous group repetition; multi-speaker overlap.
+EV005,5,vocalisation,Sneezing,Non-speech vocalisation; do not score as speech identity.
+EV006,1;2;3;4;5;6,laughter,Laughing,Shared laughter; multi-speaker event.
+EV007,1;3;4;6,laughter,Laughing,Shared laughter; multi-speaker event.
+EV008,5,vocalisation,Kissing,Non-speech event; excluded from speaker identity scoring.
+EV009,1;2;3;4;6,laughter,Laughing,Shared laughter; multi-speaker event.
+EV010,5,sound_event,Shooting,"Sound/event marker, not a speaker utterance."
