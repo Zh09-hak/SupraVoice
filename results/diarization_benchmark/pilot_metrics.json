@@ -1,16 +1,23 @@
 {
-  "protocol": "SupraVoice provisional utterance-level benchmark",
-  "created_from": "committed manual transcript plus WhisperX timestamp candidates",
-  "provisional": true,
-  "warning": "The 41 auto_matched rows are text-alignment candidates only. They have not been manually verified against the source audio; scores are diagnostic and must not be treated as final benchmark results.",
+  "protocol": "SupraVoice manually verified utterance-level diarization benchmark",
+  "version": "mafia3_fmv_0200_manual_verified_v1",
+  "reference_file": "reference/fmv_0200_channel03_reference_candidates.csv",
+  "reference_status_filter": "manual_verified",
+  "provisional": false,
+  "warnings": [
+    "The project owner manually reviewed the dialogue text, character assignments and utterance timing in Audacity.",
+    "Estimated residual boundary uncertainty is approximately 0.1–0.3 seconds as reported by the project owner. These labels are appropriate for utterance-level identity evaluation, but DER should still use a documented collar and explicit overlap policy.",
+    "One shared multi-speaker phrase and nine event inventory rows are excluded from single-speaker clustering metrics. Laughter is not exhaustively time-annotated."
+  ],
   "reference": {
-    "file": "reference/fmv_0200_channel03_reference_candidates.csv",
-    "status_filter": "auto_matched",
-    "utterances": 41,
+    "marked_manual_verified": 63,
+    "single_speaker_utterances_scored": 62,
+    "shared_speech_excluded": 1,
+    "event_rows_excluded": 9,
     "characters": [
       "Danny",
-      "Ellis",
       "Sammy",
+      "Ellis",
       "Lincoln",
       "Giorgi",
       "Marcano",
@@ -18,363 +25,379 @@
       "Senator Blake",
       "Donovan"
     ],
-    "character_count": 9
+    "character_count": 9,
+    "candidate_interval_seconds": 220.461,
+    "new_added_utterance": {
+      "utterance_id": "GT038",
+      "text": "Stupid fuckin' niggas'?",
+      "start": 165.1,
+      "end": 166.25,
+      "whisperx_source_segment_id": 78
+    }
   },
   "assignment": {
-    "method": "speaker with greatest per-speaker union overlap inside each candidate utterance interval",
-    "min_overlap_ratio": 0.2,
+    "method": "maximum per-speaker union overlap within each candidate utterance interval",
+    "minimum_overlap_ratio": 0.2,
     "ambiguous_when_second_speaker_ratio_at_least": 0.15
   },
   "systems": {
     "ECAPA": {
-      "hypothesis_segments": 137,
-      "assigned_utterances": 39,
-      "utterance_coverage": 0.9512,
-      "predicted_clusters": 6,
-      "reference_characters_in_assigned_subset": 9,
-      "reference_characters_in_full_scope": 9,
-      "speaker_count_error_vs_full_scope": 3,
-      "speaker_count_error_on_assigned_subset": 3,
-      "ambiguous_utterances": 0,
+      "hypothesis_segment_count": 137,
+      "assigned_utterances": 60,
+      "utterance_coverage": 0.9677,
+      "predicted_cluster_count": 6,
+      "reference_characters_with_assignment": 9,
+      "speaker_count_error_vs_full_reference_scope": 3,
+      "ambiguous_utterances": 1,
       "conditional": {
         "b_cubed": {
-          "n": 39,
-          "p": 0.6274,
-          "r": 0.8974,
-          "f1": 0.7385
+          "n": 60,
+          "precision": 0.555,
+          "recall": 0.7881,
+          "f1": 0.6513
         },
         "pairwise": {
-          "tp": 73,
-          "fp": 58,
-          "fn": 8,
-          "p": 0.5573,
-          "r": 0.9012,
-          "f1": 0.6887
+          "tp": 155,
+          "fp": 154,
+          "fn": 38,
+          "precision": 0.5016,
+          "recall": 0.8031,
+          "f1": 0.6175
         },
-        "cluster_purity": 0.7436,
-        "inverse_purity": 0.9231
+        "cluster_purity": 0.7,
+        "inverse_purity": 0.8333
       },
-      "end_to_end_unassigned_singletons": {
+      "end_to_end_unassigned_as_singletons": {
         "b_cubed": {
-          "n": 41,
-          "p": 0.6455,
-          "r": 0.8293,
-          "f1": 0.726
+          "n": 62,
+          "precision": 0.5694,
+          "recall": 0.748,
+          "f1": 0.6466
         },
         "pairwise": {
-          "tp": 73,
-          "fp": 58,
-          "fn": 15,
-          "p": 0.5573,
-          "r": 0.8295,
-          "f1": 0.6667
+          "tp": 155,
+          "fp": 154,
+          "fn": 51,
+          "precision": 0.5016,
+          "recall": 0.7524,
+          "f1": 0.6019
         }
       },
       "candidate_interval_overlap_diagnostic": {
-        "total_candidate_seconds": 161.622,
-        "prediction_detection_overlap_seconds": 110.438,
-        "prediction_attributed_overlap_seconds": 106.617,
-        "detection_overlap_ratio": 0.6833,
-        "attribution_overlap_ratio": 0.6597,
-        "warning": "Candidate intervals can include pauses between words. These ratios are not DER or verified speech-time coverage."
+        "detection_overlap_seconds": 148.748,
+        "attributed_overlap_seconds": 143.352,
+        "detection_overlap_ratio": 0.6747,
+        "attribution_overlap_ratio": 0.6502,
+        "not_der": true,
+        "note": "Candidate utterance intervals can include small pauses; ratios are not DER or exact speech-time coverage."
       },
-      "confusion": {
+      "per_character_confusion": {
         "Danny": {
+          "0": 1,
           "1": 2,
+          "5": 2,
+          "UNASSIGNED": 1
+        },
+        "Sammy": {
+          "0": 8,
           "UNASSIGNED": 1
         },
         "Ellis": {
-          "4": 1,
+          "1": 1,
+          "4": 2,
           "5": 2
         },
-        "Sammy": {
-          "0": 5,
-          "UNASSIGNED": 1
-        },
         "Lincoln": {
-          "1": 5,
+          "1": 6,
           "3": 1
         },
         "Giorgi": {
-          "0": 1,
-          "1": 1
+          "0": 3,
+          "1": 1,
+          "5": 1
         },
         "Marcano": {
-          "5": 8
+          "5": 10
         },
         "Father James": {
-          "3": 5
+          "3": 9,
+          "4": 1
         },
         "Senator Blake": {
           "2": 3
         },
         "Donovan": {
-          "2": 5
+          "2": 7
         }
       }
     },
     "Pyannote": {
-      "hypothesis_segments": 120,
-      "assigned_utterances": 41,
+      "hypothesis_segment_count": 120,
+      "assigned_utterances": 62,
       "utterance_coverage": 1,
-      "predicted_clusters": 6,
-      "reference_characters_in_assigned_subset": 9,
-      "reference_characters_in_full_scope": 9,
-      "speaker_count_error_vs_full_scope": 3,
-      "speaker_count_error_on_assigned_subset": 3,
-      "ambiguous_utterances": 7,
+      "predicted_cluster_count": 6,
+      "reference_characters_with_assignment": 9,
+      "speaker_count_error_vs_full_reference_scope": 3,
+      "ambiguous_utterances": 10,
       "conditional": {
         "b_cubed": {
-          "n": 41,
-          "p": 0.4851,
-          "r": 0.728,
-          "f1": 0.5822
+          "n": 62,
+          "precision": 0.4315,
+          "recall": 0.6695,
+          "f1": 0.5248
         },
         "pairwise": {
-          "tp": 58,
-          "fp": 143,
-          "fn": 30,
-          "p": 0.2886,
-          "r": 0.6591,
-          "f1": 0.4014
+          "tp": 131,
+          "fp": 333,
+          "fn": 75,
+          "precision": 0.2823,
+          "recall": 0.6359,
+          "f1": 0.391
         },
-        "cluster_purity": 0.5854,
-        "inverse_purity": 0.8049
+        "cluster_purity": 0.5484,
+        "inverse_purity": 0.7419
       },
-      "end_to_end_unassigned_singletons": {
+      "end_to_end_unassigned_as_singletons": {
         "b_cubed": {
-          "n": 41,
-          "p": 0.4851,
-          "r": 0.728,
-          "f1": 0.5822
+          "n": 62,
+          "precision": 0.4315,
+          "recall": 0.6695,
+          "f1": 0.5248
         },
         "pairwise": {
-          "tp": 58,
-          "fp": 143,
-          "fn": 30,
-          "p": 0.2886,
-          "r": 0.6591,
-          "f1": 0.4014
+          "tp": 131,
+          "fp": 333,
+          "fn": 75,
+          "precision": 0.2823,
+          "recall": 0.6359,
+          "f1": 0.391
         }
       },
       "candidate_interval_overlap_diagnostic": {
-        "total_candidate_seconds": 161.622,
-        "prediction_detection_overlap_seconds": 112.317,
-        "prediction_attributed_overlap_seconds": 112.317,
-        "detection_overlap_ratio": 0.6949,
-        "attribution_overlap_ratio": 0.6949,
-        "warning": "Candidate intervals can include pauses between words. These ratios are not DER or verified speech-time coverage."
+        "detection_overlap_seconds": 152.888,
+        "attributed_overlap_seconds": 152.888,
+        "detection_overlap_ratio": 0.6935,
+        "attribution_overlap_ratio": 0.6935,
+        "not_der": true,
+        "note": "Candidate utterance intervals can include small pauses; ratios are not DER or exact speech-time coverage."
       },
-      "confusion": {
+      "per_character_confusion": {
         "Danny": {
           "SPEAKER_03": 2,
-          "SPEAKER_02": 1
-        },
-        "Ellis": {
-          "SPEAKER_02": 3
+          "SPEAKER_04": 2,
+          "SPEAKER_02": 2
         },
         "Sammy": {
-          "SPEAKER_02": 4,
-          "SPEAKER_03": 2
+          "SPEAKER_03": 4,
+          "SPEAKER_02": 5
+        },
+        "Ellis": {
+          "SPEAKER_02": 5
         },
         "Lincoln": {
           "SPEAKER_04": 5,
-          "SPEAKER_02": 1
-        },
-        "Giorgi": {
           "SPEAKER_02": 2
         },
+        "Giorgi": {
+          "SPEAKER_02": 4,
+          "SPEAKER_04": 1
+        },
         "Marcano": {
-          "SPEAKER_02": 7,
-          "SPEAKER_03": 1
+          "SPEAKER_02": 8,
+          "SPEAKER_03": 1,
+          "SPEAKER_04": 1
         },
         "Father James": {
-          "SPEAKER_05": 5
+          "SPEAKER_05": 10
         },
         "Senator Blake": {
           "SPEAKER_00": 2,
           "SPEAKER_01": 1
         },
         "Donovan": {
-          "SPEAKER_01": 3,
+          "SPEAKER_01": 5,
           "SPEAKER_05": 2
         }
       }
     },
-    "NeMo_Offline": {
-      "hypothesis_segments": 73,
-      "assigned_utterances": 32,
-      "utterance_coverage": 0.7805,
-      "predicted_clusters": 8,
-      "reference_characters_in_assigned_subset": 8,
-      "reference_characters_in_full_scope": 9,
-      "speaker_count_error_vs_full_scope": 1,
-      "speaker_count_error_on_assigned_subset": 0,
-      "ambiguous_utterances": 0,
+    "NeMo_V3_Offline": {
+      "hypothesis_segment_count": 73,
+      "assigned_utterances": 47,
+      "utterance_coverage": 0.7581,
+      "predicted_cluster_count": 8,
+      "reference_characters_with_assignment": 9,
+      "speaker_count_error_vs_full_reference_scope": 1,
+      "ambiguous_utterances": 1,
       "conditional": {
         "b_cubed": {
-          "n": 32,
-          "p": 0.8984,
-          "r": 0.9083,
-          "f1": 0.9034
+          "n": 47,
+          "precision": 0.7751,
+          "recall": 0.8723,
+          "f1": 0.8209
         },
         "pairwise": {
-          "tp": 58,
-          "fp": 13,
-          "fn": 6,
-          "p": 0.8169,
-          "r": 0.9063,
-          "f1": 0.8593
+          "tp": 113,
+          "fp": 54,
+          "fn": 18,
+          "precision": 0.6766,
+          "recall": 0.8626,
+          "f1": 0.7584
         },
-        "cluster_purity": 0.9375,
-        "inverse_purity": 0.9375
+        "cluster_purity": 0.8511,
+        "inverse_purity": 0.9149
       },
-      "end_to_end_unassigned_singletons": {
+      "end_to_end_unassigned_as_singletons": {
         "b_cubed": {
-          "n": 41,
-          "p": 0.9207,
-          "r": 0.6813,
-          "f1": 0.7831
+          "n": 62,
+          "precision": 0.8295,
+          "recall": 0.5834,
+          "f1": 0.685
         },
         "pairwise": {
-          "tp": 58,
-          "fp": 13,
-          "fn": 30,
-          "p": 0.8169,
-          "r": 0.6591,
-          "f1": 0.7296
+          "tp": 113,
+          "fp": 54,
+          "fn": 93,
+          "precision": 0.6766,
+          "recall": 0.5485,
+          "f1": 0.6059
         }
       },
       "candidate_interval_overlap_diagnostic": {
-        "total_candidate_seconds": 161.622,
-        "prediction_detection_overlap_seconds": 94.301,
-        "prediction_attributed_overlap_seconds": 94.301,
-        "detection_overlap_ratio": 0.5835,
-        "attribution_overlap_ratio": 0.5835,
-        "warning": "Candidate intervals can include pauses between words. These ratios are not DER or verified speech-time coverage."
+        "detection_overlap_seconds": 127.943,
+        "attributed_overlap_seconds": 127.943,
+        "detection_overlap_ratio": 0.5803,
+        "attribution_overlap_ratio": 0.5803,
+        "not_der": true,
+        "note": "Candidate utterance intervals can include small pauses; ratios are not DER or exact speech-time coverage."
       },
-      "confusion": {
+      "per_character_confusion": {
         "Danny": {
-          "speaker_1": 2,
-          "speaker_2": 1
-        },
-        "Ellis": {
-          "UNASSIGNED": 1,
-          "speaker_3": 2
+          "speaker_1": 4,
+          "speaker_2": 1,
+          "speaker_3": 1
         },
         "Sammy": {
-          "speaker_2": 6
+          "speaker_2": 9
+        },
+        "Ellis": {
+          "UNASSIGNED": 3,
+          "speaker_3": 2
         },
         "Lincoln": {
           "speaker_2": 1,
+          "speaker_3": 1,
           "speaker_5": 4,
           "UNASSIGNED": 1
         },
         "Giorgi": {
-          "UNASSIGNED": 2
+          "UNASSIGNED": 2,
+          "speaker_4": 3
         },
         "Marcano": {
-          "speaker_4": 8
+          "speaker_4": 10
         },
         "Father James": {
-          "speaker_6": 3,
-          "UNASSIGNED": 2
+          "speaker_6": 5,
+          "UNASSIGNED": 5
         },
         "Senator Blake": {
           "speaker_7": 3
         },
         "Donovan": {
-          "speaker_8": 2,
-          "UNASSIGNED": 3
+          "UNASSIGNED": 4,
+          "speaker_8": 3
         }
       }
     },
-    "NeMo_Streaming": {
-      "hypothesis_segments": 86,
-      "assigned_utterances": 33,
-      "utterance_coverage": 0.8049,
-      "predicted_clusters": 7,
-      "reference_characters_in_assigned_subset": 8,
-      "reference_characters_in_full_scope": 9,
-      "speaker_count_error_vs_full_scope": 2,
-      "speaker_count_error_on_assigned_subset": 1,
-      "ambiguous_utterances": 2,
+    "NeMo_V3_Streaming": {
+      "hypothesis_segment_count": 86,
+      "assigned_utterances": 51,
+      "utterance_coverage": 0.8226,
+      "predicted_cluster_count": 7,
+      "reference_characters_with_assignment": 9,
+      "speaker_count_error_vs_full_reference_scope": 2,
+      "ambiguous_utterances": 3,
       "conditional": {
         "b_cubed": {
-          "n": 33,
-          "p": 0.7668,
-          "r": 0.8606,
-          "f1": 0.811
+          "n": 51,
+          "precision": 0.6838,
+          "recall": 0.8105,
+          "f1": 0.7418
         },
         "pairwise": {
-          "tp": 52,
-          "fp": 33,
-          "fn": 9,
-          "p": 0.6118,
-          "r": 0.8525,
-          "f1": 0.7123
+          "tp": 121,
+          "fp": 119,
+          "fn": 23,
+          "precision": 0.5042,
+          "recall": 0.8403,
+          "f1": 0.6302
         },
-        "cluster_purity": 0.8485,
-        "inverse_purity": 0.8788
+        "cluster_purity": 0.7843,
+        "inverse_purity": 0.8627
       },
-      "end_to_end_unassigned_singletons": {
+      "end_to_end_unassigned_as_singletons": {
         "b_cubed": {
-          "n": 41,
-          "p": 0.8123,
-          "r": 0.6638,
-          "f1": 0.7306
+          "n": 62,
+          "precision": 0.7399,
+          "recall": 0.6041,
+          "f1": 0.6652
         },
         "pairwise": {
-          "tp": 52,
-          "fp": 33,
-          "fn": 36,
-          "p": 0.6118,
-          "r": 0.5909,
-          "f1": 0.6012
+          "tp": 121,
+          "fp": 119,
+          "fn": 85,
+          "precision": 0.5042,
+          "recall": 0.5874,
+          "f1": 0.5426
         }
       },
       "candidate_interval_overlap_diagnostic": {
-        "total_candidate_seconds": 161.622,
-        "prediction_detection_overlap_seconds": 105.182,
-        "prediction_attributed_overlap_seconds": 105.182,
-        "detection_overlap_ratio": 0.6508,
-        "attribution_overlap_ratio": 0.6508,
-        "warning": "Candidate intervals can include pauses between words. These ratios are not DER or verified speech-time coverage."
+        "detection_overlap_seconds": 141.228,
+        "attributed_overlap_seconds": 141.228,
+        "detection_overlap_ratio": 0.6406,
+        "attribution_overlap_ratio": 0.6406,
+        "not_der": true,
+        "note": "Candidate utterance intervals can include small pauses; ratios are not DER or exact speech-time coverage."
       },
-      "confusion": {
+      "per_character_confusion": {
         "Danny": {
-          "speaker_1": 2,
-          "UNASSIGNED": 1
-        },
-        "Ellis": {
-          "speaker_2": 1,
+          "speaker_1": 4,
           "UNASSIGNED": 1,
           "speaker_4": 1
         },
         "Sammy": {
-          "speaker_2": 6
+          "speaker_2": 9
+        },
+        "Ellis": {
+          "speaker_2": 1,
+          "UNASSIGNED": 2,
+          "speaker_4": 2
         },
         "Lincoln": {
           "speaker_2": 1,
+          "speaker_4": 1,
           "speaker_5": 4,
           "UNASSIGNED": 1
         },
         "Giorgi": {
-          "UNASSIGNED": 2
+          "UNASSIGNED": 2,
+          "speaker_4": 2,
+          "speaker_2": 1
         },
         "Marcano": {
           "UNASSIGNED": 2,
-          "speaker_4": 6
+          "speaker_4": 8
         },
         "Father James": {
-          "speaker_6": 5
+          "speaker_6": 9,
+          "UNASSIGNED": 1
         },
         "Senator Blake": {
           "speaker_7": 3
         },
         "Donovan": {
-          "speaker_8": 2,
-          "UNASSIGNED": 1,
+          "UNASSIGNED": 2,
+          "speaker_8": 3,
           "speaker_4": 2
         }
       }
