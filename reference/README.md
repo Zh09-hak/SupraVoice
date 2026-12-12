@@ -62,3 +62,10 @@ The speech review queue is empty after this manual pass. The separate events CSV
 
 
 The current verified pilot scores 62 single-speaker utterances covering all nine reference characters. One shared spoken phrase and the nine event inventory rows are excluded. See `results/diarization_benchmark/manual_verified_62_report.md` and `results/diarization_benchmark/pilot_metrics.json`. The review queue is now empty; the events CSV is retained as an inventory without forced timestamps.
+
+
+## Extended model benchmark and fallback probe
+
+The repository includes a full 62-utterance scorecard for the saved 3D-Speaker variants, per-utterance predictions, and a leave-one-out cross-model fallback probe. See `results/diarization_benchmark/extended_model_comparison.md`. The evaluator accepts the 3D-Speaker JSON format where segment keys map to objects with `start`, `stop` and `speaker` fields; noise label `-1` is treated as unassigned.
+
+Run the fallback probe with `python scripts/supravoice_loo_consensus_fallback.py` from the repository root. This is a single-scene diagnostic, not production-validated.
