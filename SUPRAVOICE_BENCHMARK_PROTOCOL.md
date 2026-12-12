@@ -31,7 +31,7 @@ The transcript was manually prepared by the project owner. It labels dialogue tu
 
 The transcript does not provide exact start/end times. Use WhisperX word-level alignment only to create *candidate* timestamps for each manually labelled utterance. This does not make WhisperX a diarization ground truth. The alignment must be audited, and ambiguous text matches must be flagged rather than silently accepted.
 
-The repository currently contains `scripts/supravoice_transcription_corrections.json` for ASR text corrections, but it does **not** contain a separate machine-readable character-labelled reference file. The full manual transcript is currently embedded in `history_of_creating.txt`.
+The repository contains `scripts/supravoice_transcription_corrections.json` for ASR text corrections. The complete manually typed transcript remains preserved in `history_of_creating.txt` and is now also extracted into `reference/fmv_0200_channel03_manual_transcript.csv`. Timestamp candidates and separate event annotations are maintained in the adjacent reference CSV files.
 
 ### Reference artefact to create
 
@@ -161,14 +161,13 @@ The union is smaller than the sum when turns overlap. Turn counts and total seco
 
 ---
 
-## 5. Immediate next steps — no new model run yet
+## 5. Immediate next steps — reference review before model tuning
 
-1. Build the machine-readable nine-character reference from the manual transcript already embedded in `history_of_creating.txt`.
-2. Match each manual utterance to WhisperX word timings and produce a review CSV with confidence/status. Keep the three historically ambiguous matches flagged until reviewed.
-3. Verify the few difficult timestamps/overlaps against the original audio. Ask the project owner only about concrete flagged intervals, not for a new full transcription.
-4. Implement one reusable evaluator that reads the reference plus each model's JSON/RTTM and writes the same metrics and per-character confusion matrices.
-5. Recompute the ECAPA K=6 legacy baseline first. Only after it reproduces the historical scores within expected rounding should we score the newer NeMo/scene-level outputs.
-6. Run anchor-level registry verification using labelled same/different pairs. Prioritise the promising `part02/speaker_1` ↔ `part04/speaker_1` candidate, and test suspected false merges such as the full-run cluster that linked the isolated `part01/speaker_5` anchor with late `part04/speaker_3` material.
+1. Review the 21 speech rows in `reference/fmv_0200_channel03_review_queue.csv` and correct any text/time mismatches. A row is eligible for final scoring only after the original audio has been checked and its status is set to `manual_verified`.
+2. Review the nine event windows separately. Add their verified boundaries to `reference/fmv_0200_channel03_events.csv`; shared laughter and the shared French phrase remain multi-speaker events, not single-speaker utterances.
+3. Run `scripts/supravoice_evaluate_diarization.py` on the `auto_matched` subset for a provisional diagnostic, then rerun with `--status manual_verified` once reviewed.
+4. Recompute the legacy ECAPA K=6 baseline on the exact same manually verified reference rows and same scoring rules before treating the historical values as reproduced.
+5. Only after the reference is stable, evaluate the remaining 3D-Speaker and scene-level registry candidates using the same evaluator. Keep the global-speaker stitching test separate from utterance diarization metrics.
 
 ---
 
