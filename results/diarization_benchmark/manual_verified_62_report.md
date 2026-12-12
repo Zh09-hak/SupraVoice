@@ -49,3 +49,12 @@ python scripts/supravoice_evaluate_diarization.py --prediction "ECAPA=results/ec
 ```
 
 The evaluator now defaults to `--status manual_verified`. The complete machine-readable output is `results/diarization_benchmark/pilot_metrics.json`.
+
+
+## Exploratory consensus fallback
+
+A diagnostic aligned the anonymous clusters of ECAPA and NeMo V3 Streaming to NeMo V3 Offline using only utterances where both systems had assigned a speaker. A fallback was accepted only when both mapped the same NeMo Offline cluster with at least 90% support for each source cluster and neither source marked the utterance ambiguous.
+
+This accepted four additional NeMo Offline abstentions (all four were Father James lines), increasing coverage from 47/62 (75.8%) to 51/62 (82.3%). Conditional B³ F1 changed from 0.821 to **0.835**, Pairwise F1 from 0.758 to **0.794**, end-to-end B³ F1 from 0.685 to **0.740**, and end-to-end Pairwise F1 from 0.606 to **0.697**.
+
+This is explicitly an exploratory single-scene diagnostic. The mapping is learned from co-assigned predictions on the same scene, without character labels, but it must be tested on additional scenes and held-out mapping data before production use. Details are in `results/diarization_benchmark/hybrid_consensus_probe.json` and `results/diarization_benchmark/consensus_fallback_probe.md`.
