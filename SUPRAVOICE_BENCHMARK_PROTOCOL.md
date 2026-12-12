@@ -191,7 +191,7 @@ The original source WAV and excluded environment/model folders are not present i
 This file is a draft for the project owner to commit into the repository. No repository files were modified while preparing it.
 
 
-## 8. Provisional pilot — 41 text-aligned utterances (not final)
+## 8. Initial provisional pilot — 41 text-aligned utterances (historical; superseded)
 
 A first diagnostic pass was run after extracting the complete manual transcript. It includes 41 single-speaker utterances with `alignment_status=auto_matched`, spanning all nine character IDs. Shared speech and the 21 uncertain utterances are excluded. Candidate timestamps have **not** yet been verified by listening, so the following values are provisional and must not be presented as final benchmark performance.
 
@@ -206,9 +206,9 @@ The conditional scores use only utterances with a predicted speaker. The evaluat
 
 The evaluated subset is a different unit and denominator from the legacy 100-item ECAPA baseline; do not compare the F1 values as a controlled before/after change. Candidate-interval overlap ratios include pauses between words and are explicitly not DER or true speech-time coverage. The full JSON diagnostic is `results/diarization_benchmark/pilot_metrics.json`.
 
-### Current review batch
+### Initial review batch — completed
 
-The review queue contains 21 uncertain speech records and 9 events. Run the FFmpeg-based clip exporter from the repository root, listen to the resulting clips, then set only verified reference rows to `manual_verified`. Shared laughter and the shared French phrase stay outside the single-speaker score. After review, rerun the evaluator with `--status manual_verified`.
+The previous review queue contained 21 uncertain speech records and nine event-context windows. The project owner subsequently reviewed the dialogue in Audacity and manually adjusted the reference. All 63 speech rows are now marked `manual_verified`, and the speech review queue has been cleared. Event timestamps remain intentionally unassigned; ongoing and shared laughter is not forced into short single-speaker events.
 
 
 ## 9. Audacity-reviewed benchmark — 62 single-speaker utterances
