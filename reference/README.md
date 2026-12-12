@@ -41,9 +41,9 @@ From the repository root:
 python scripts/supravoice_evaluate_diarization.py --prediction "ECAPA=results/ecapa_whisperx_speaker_count_test/fmv_0200_channel03_auto.audit.json" --prediction "Pyannote=results/large_v3_server_batch/pyannote_diarization.json" --prediction "NeMo_Offline=results/nemotron_diarization/full_scene/full_v3_offline.rttm" --prediction "NeMo_Streaming=results/nemotron_diarization/full_scene/full_v3_streaming.rttm"
 ```
 
-The default filter is `auto_matched`, so the output is explicitly **provisional**. The evaluator reports conditional and end-to-end B-cubed and pairwise scores, purity, coverage, speaker-count errors, ambiguous overlaps, and per-character confusion. It supports the ECAPA audit JSON, Pyannote diarization JSON, and RTTM files.
+The default filter is now `manual_verified`, because the project owner has reviewed the utterance text, character identities and approximate timing in Audacity. Use `--status auto_matched` only for a provisional run on unverified rows. The evaluator reports conditional and end-to-end B-cubed and pairwise scores, purity, coverage, speaker-count errors, ambiguous overlaps, and per-character confusion. It supports the ECAPA audit JSON, Pyannote diarization JSON, and RTTM files.
 
-After listening to and verifying rows, set their status to `manual_verified` and run:
+To explicitly restrict scoring to manually verified rows, run:
 
 ```powershell
 python scripts/supravoice_evaluate_diarization.py --status manual_verified --prediction "ECAPA=results/ecapa_whisperx_speaker_count_test/fmv_0200_channel03_auto.audit.json" --prediction "Pyannote=results/large_v3_server_batch/pyannote_diarization.json" --prediction "NeMo_Offline=results/nemotron_diarization/full_scene/full_v3_offline.rttm" --prediction "NeMo_Streaming=results/nemotron_diarization/full_scene/full_v3_streaming.rttm" --output results/diarization_benchmark/verified_metrics.json
@@ -59,3 +59,6 @@ The project owner listened through the dialogue in Audacity, checked the charact
 The added Marcano line at approximately 165.10–166.25 s is `Stupid fuckin' niggas'?`. It is now assigned a unique sequential ID and linked to WhisperX source segment 78 (the old row had copied segment 76 and its seven-token statistics from the previous utterance; those copied values were corrected). The long Sammy line now follows the manually confirmed wording `his changes everything`, as recorded in the latest manual transcript.
 
 The speech review queue is empty after this manual pass. The separate events CSV is retained as an event inventory, but laughter/sneezing/kissing/shooting are not forced into precise time spans for this identity benchmark. Continuous/shared laughter will stay excluded from single-speaker utterance metrics unless a future event-specific task needs it.
+
+
+The current verified pilot scores 62 single-speaker utterances covering all nine reference characters. One shared spoken phrase and the nine event inventory rows are excluded. See `results/diarization_benchmark/manual_verified_62_report.md` and `results/diarization_benchmark/pilot_metrics.json`. The review queue is now empty; the events CSV is retained as an inventory without forced timestamps.
