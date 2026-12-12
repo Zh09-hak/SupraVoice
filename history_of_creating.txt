@@ -30576,3 +30576,7 @@ End-to-end Pairwise F1
 По временным границам зафиксировал твою оценку остаточной погрешности 0.1–0.3 секунды. Это позволяет начинать оценку идентификации говорящих, но для строгого DER ещё понадобится отдельная политика временного допуска и перекрывающейся речи.
 
 **И главное — тебе больше не нужно повторно слушать эту катсцену.** Эту часть работы мы закрыли. Теперь наша задача — превратить полученные результаты в устойчивую архитектуру, которая сможет работать не с девятью заранее известными персонажами, а с неизвестным количеством говорящих в произвольных сценах.
+
+## Correction — Sammy's speech in the Mafia III scene
+
+The manually verified line in `reference/fmv_0200_channel03_reference_candidates.csv` and `reference/fmv_0200_channel03_manual_transcript.csv` must read: `But this. What you boys did tonight, this changes everything. This isn't just money. It's freedom. Real freedom. Ain't no one standing over me again. Over any of us.`. The word is `this`, not `his`. Keep the Audacity-verified start/end times unchanged.
