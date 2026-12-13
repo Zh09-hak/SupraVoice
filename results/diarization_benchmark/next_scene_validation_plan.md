@@ -61,6 +61,7 @@ The candidate CSV reports the best and runner-up first-scene anonymous clusters 
 
 ## Interpretation and safeguards
 
+- The manually verified character labels in the first-scene reference CSV are not loaded by this cross-scene matching path. The probe uses only anonymous first-scene cluster prototypes; character labels remain reserved for post-hoc evaluation and independent confirmation.
 - The first-scene prototypes are anonymous. They must not be treated as character names without a separate verified mapping.
 - Cosine similarity is a ranking score, not a calibrated probability.
 - The script reports candidates but performs no automatic identity merge.
