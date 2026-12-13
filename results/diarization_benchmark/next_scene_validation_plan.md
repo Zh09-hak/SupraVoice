@@ -27,6 +27,8 @@ These are level/activity measurements, not proof that channel 3 contains clean d
 
 The existing file results/nemotron_diarization/scene_level/registry_probe/scene_speaker_registry_probe.embeddings.npz contains 10 anonymous ECAPA cluster prototypes from the first-scene NeMo chunk analysis. Its summary reports 11 local clusters, 10 with usable prototypes, 42 anchor-turn embeddings and 35 cross-part similarity pairs. The prototypes are anonymous chunk-scoped clusters, not character names.
 
+The separate file `reference/fmv_0200_registry_cluster_labels_posthoc.csv` maps first-scene chunk-local clusters to the manually verified character reference using temporal overlap. It is strictly **post-hoc interpretation/evaluation metadata** and must never be loaded by the inference or embedding-matching path.
+
 ## Run the complete second-scene probe
 
 From the repository root, first pull the latest scripts:
