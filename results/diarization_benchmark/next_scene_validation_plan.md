@@ -71,3 +71,23 @@ The candidate CSV reports the best and runner-up first-scene anonymous clusters 
 - Offline and Streaming agreement is useful supporting evidence, but the two presets are related systems, not fully independent biometric votes.
 - A cross-scene link stays provisional until the candidate voices are independently confirmed. Only the few ranked candidate clips should need listening; the whole second scene does not need manual transcription.
 - Final validation should include positive same-speaker pairs and negative different-speaker pairs, with false merges, false splits and abstentions reported separately.
+
+
+## Targeted human listening after the first cross-scene run
+
+The first run produced stable NeMo V3 clusters across the two presets. The candidate rankings are still provisional:
+- scene2/speaker_2 ranks part03/speaker_3 first (cosine about 0.591–0.592; post-hoc reference mapping: Donovan), ahead of part03/speaker_2 (about 0.398; post-hoc reference mapping: Senator Blake).
+- scene2/speaker_1 ranks two low-support Lincoln reference clusters first (about 0.592 and 0.489). Both first-scene reference prototypes have only one anchor each.
+- scene2/speaker_3 has one 8.87-second turn that overlaps scene2/speaker_1 for about 2.94 seconds; it has no ECAPA prototype because the current anchor filter rejects overlapping turns.
+
+No additional NeMo or ECAPA run is required before the listening review.
+
+To export the selected A/B clips, from the repository root run:
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\export_supravoice_cross_scene_review_clips.ps1
+
+The script exports 16 short WAVs and a review_queue.csv to:
+
+    results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/review_clips/
+
+Listen to the Donovan-vs-Senator group first, then Lincoln candidate group, then overlap inspection. The queue contains exact source timestamps and questions. Do not relabel scene2 clusters until listening has confirmed a candidate. The labels on first-scene clips are post-hoc reference labels only.
