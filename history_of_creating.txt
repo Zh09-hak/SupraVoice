@@ -61469,3 +61469,65 @@ git push
 После этого план такой: анализируем каналы, независимо запускаем diarization, строим локальные анонимные кластеры и сопоставляем их с уже существующим Speaker Registry. Тебе не придётся вручную расшифровывать всю новую сцену: только прослушать несколько конкретных голосов, если автоматическое сопоставление окажется неоднозначным.
 
 **Это следующий принципиальный рубеж SupraVoice:** не просто правильно разделить голоса внутри одной записи, а понять, что один и тот же человек вернулся в совершенно другой катсцене.
+
+
+================================================================================
+SUPRAVOICE — SECOND SCENE / CROSS-SCENE SPEAKER REGISTRY
+2026-12-13
+================================================================================
+
+The project owner added the original second FMV source:
+samples/fmv_0620_a3_donovan_counterfeiter_0.wav
+
+GitHub main was checked. The source is present as an eight-channel PCM16 WAV:
+- 82.793479 seconds
+- 48 kHz
+- 8 channels
+- 63,585,436 bytes
+
+The pre-existing archive-wide channel scan already includes this exact recording.
+Channel 3 is the strongest candidate input (RMS -26.109 dBFS; 49.4949% of samples
+above -40 dBFS). Channel 4 is effectively silent (RMS -91.723 dBFS). These are
+signal-activity measurements only; they do not establish that channel 3 contains
+dialogue only or identify any character. Preserve the original 8-channel file.
+
+A reproducible one-command runner is present:
+scripts/run_supravoice_second_scene_validation.ps1
+
+It extracts channel 3 as mono, runs NeMo Nemotron-3 Diarization V3 Offline and
+V3 Streaming on CPU, then uses the existing ECAPA-TDNN VoxCeleb model
+(iic/speech_ecapa-tdnn_sv_en_voxceleb_16k, revision v1.0.1) to rank second-scene
+anonymous clusters against the saved first-scene anonymous prototype gallery.
+Main outputs go to:
+results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/
+
+The cross-scene inference path does not load the manual character labels. Cosine
+similarity is a ranked diagnostic, not a calibrated identity probability. No
+automatic identity merges are made. The first-scene gallery contains 10 anonymous
+prototypes from 11 local chunk clusters; its post-hoc map shows uneven coverage
+and weak/sparse anchors for some characters. It does not contain clean dedicated
+enrollment prototypes for every one of the nine characters (notably Ellis and
+Giorgi), so a nearest-neighbour match must not be interpreted as a confirmed
+character identity.
+
+A separate post-hoc mapping was added:
+reference/fmv_0200_registry_cluster_labels_posthoc.csv
+It maps first-scene chunk-local clusters to manual character labels using temporal
+overlap solely for later interpretation/evaluation. It must never be loaded into
+speaker inference or embedding matching. Weak mappings are explicitly marked.
+
+The current one-command workflow is documented in:
+results/diarization_benchmark/next_scene_validation_plan.md
+
+To run after pulling the latest main, activate the same Python environment used
+for NeMo and 3D-Speaker, then execute:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_supravoice_second_scene_validation.ps1
+
+No second-scene NeMo diarization or ECAPA extraction has been run by the assistant.
+Those computations must run on the project owner's local machine. After the run,
+commit the generated results directory so the RTTM files, logs, candidate rankings,
+embeddings and manifest can be inspected.
+
+A redundant NeMo-only runner was removed; use the one-command validation runner
+above to avoid confusion.
+================================================================================
