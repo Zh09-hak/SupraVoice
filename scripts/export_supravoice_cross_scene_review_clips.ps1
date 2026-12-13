@@ -70,6 +70,8 @@ foreach ($clip in $clips) {
         compare_with = $clip.compare
         review_question = $clip.question
         filename = [System.IO.Path]::GetFileName($target)
+        human_verdict = ""
+        human_notes = ""
     }
 }
 
