@@ -8,6 +8,7 @@ These files are derived from the manually typed transcript in `history_of_creati
 - `fmv_0200_channel03_reference_candidates.csv` — 62 speech records with candidate time bounds inferred by monotonic word-sequence matching against WhisperX.
 - `fmv_0200_channel03_events.csv` — nine manual non-speech vocal/event records. Their actual times are intentionally blank because they are not present in word alignment.
 - `fmv_0200_channel03_review_queue.csv` — 21 speech records that did not meet the automatic text-alignment threshold, the shared multi-speaker phrase, and all nine events.
+- `fmv_0200_registry_cluster_labels_posthoc.csv` — post-hoc mapping of first-scene anonymous NeMo chunk clusters to manual character labels by temporal overlap. This is for interpretation/evaluation only and must not be used by inference.
 
 ## Important interpretation
 
