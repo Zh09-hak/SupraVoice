@@ -1,0 +1,3 @@
+﻿scene2_cluster,top_reference_cluster,top_cosine_similarity,second_reference_cluster,second_cosine_similarity,top_minus_second_margin,decision
+scene2/speaker_1,part01/speaker_5,0.59116,part04/speaker_3,0.48847,0.10269,ranked_candidate_only_manual_confirmation_required
+scene2/speaker_2,part03/speaker_3,0.5922,part03/speaker_2,0.39811,0.19409,ranked_candidate_only_manual_confirmation_required

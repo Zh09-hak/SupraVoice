@@ -1,6 +1,8 @@
 param(
     [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
     [string]$SpeakerLabRoot = "C:\SupraVoice_Benchmark\tools\3D-Speaker",
+    [string]$FfmpegExe = "C:\ffmpeg\bin\ffmpeg.exe",
+    [string]$FfprobeExe = "C:\ffmpeg\bin\ffprobe.exe",
     [int]$Threads = 4
 )
 
@@ -12,13 +14,13 @@ $probeScript = Join-Path $RepoRoot "scripts\supravoice_cross_scene_registry_prob
 $referenceGallery = Join-Path $RepoRoot "results\nemotron_diarization\scene_level\registry_probe\scene_speaker_registry_probe.embeddings.npz"
 $outputDir = Join-Path $RepoRoot "results\cross_scene_validation\fmv_0620_a3_donovan_counterfeiter_0"
 
-foreach ($requiredPath in @($source, $probeScript, $referenceGallery)) {
+foreach ($requiredPath in @($source, $probeScript, $referenceGallery, $FfmpegExe, $FfprobeExe)) {
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
         throw "Required file not found: $requiredPath"
     }
 }
 
-foreach ($commandName in @("ffmpeg", "ffprobe", "nemo-speech", "python")) {
+foreach ($commandName in @("nemo-speech", "python")) {
     if (-not (Get-Command $commandName -ErrorAction SilentlyContinue)) {
         throw "Required command is not available in this PowerShell session: $commandName"
     }
@@ -36,13 +38,13 @@ $mono = Join-Path $outputDir "fmv_0620_channel03.wav"
 $channelInfoPath = Join-Path $outputDir "channel03_stream_info.txt"
 
 Write-Host "STEP 1: EXTRACT CHANNEL 3"
-& ffmpeg -hide_banner -loglevel error -y -i $source -af "pan=mono|c0=c2" -c:a pcm_s16le $mono
+& $FfmpegExe -hide_banner -loglevel error -y -i $source -af "pan=mono|c0=c2" -c:a pcm_s16le $mono
 $ffmpegCode = $LASTEXITCODE
 if ($ffmpegCode -ne 0 -or -not (Test-Path -LiteralPath $mono -PathType Leaf)) {
     throw "FFmpeg failed to extract source channel 3. Exit code: $ffmpegCode"
 }
 
-$streamInfo = & ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -of default=noprint_wrappers=1 $mono
+$streamInfo = & $FfprobeExe -v error -show_entries stream=codec_name,sample_rate,channels -of default=noprint_wrappers=1 $mono
 $ffprobeCode = $LASTEXITCODE
 if ($ffprobeCode -ne 0) {
     throw "ffprobe failed. Exit code: $ffprobeCode"
@@ -59,8 +61,11 @@ $rttmStreaming = Join-Path $outputDir "fmv_0620_channel03_v3_streaming.rttm"
 $logStreaming = Join-Path $outputDir "fmv_0620_channel03_v3_streaming.log"
 
 Write-Host "STEP 2A: NEMO V3 OFFLINE"
+$ErrorActionPreference = "Continue"
 nemo-speech diarize $mono --model nemotron-3-diarization --device cpu --preset v3-offline --format rttm --recording-id fmv_0620_channel03_v3_offline --output $rttmOffline *> $logOffline
 $offlineCode = $LASTEXITCODE
+$ErrorActionPreference = "Stop"
+
 Write-Host "Offline exit code: $offlineCode"
 Get-Content -LiteralPath $logOffline -Tail 30
 if ($offlineCode -ne 0 -or -not (Test-Path -LiteralPath $rttmOffline -PathType Leaf)) {
@@ -68,8 +73,11 @@ if ($offlineCode -ne 0 -or -not (Test-Path -LiteralPath $rttmOffline -PathType L
 }
 
 Write-Host "STEP 2B: NEMO V3 STREAMING"
+$ErrorActionPreference = "Continue"
 nemo-speech diarize $mono --model nemotron-3-diarization --device cpu --preset v3-streaming --format rttm --recording-id fmv_0620_channel03_v3_streaming --output $rttmStreaming *> $logStreaming
 $streamingCode = $LASTEXITCODE
+$ErrorActionPreference = "Stop"
+
 Write-Host "Streaming exit code: $streamingCode"
 Get-Content -LiteralPath $logStreaming -Tail 30
 if ($streamingCode -ne 0 -or -not (Test-Path -LiteralPath $rttmStreaming -PathType Leaf)) {
