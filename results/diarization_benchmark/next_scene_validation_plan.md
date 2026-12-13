@@ -90,4 +90,4 @@ The script exports 16 short WAVs and a review_queue.csv to:
 
     results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/review_clips/
 
-Listen to the Donovan-vs-Senator group first, then Lincoln candidate group, then overlap inspection. The queue contains exact source timestamps and questions. Do not relabel scene2 clusters until listening has confirmed a candidate. The labels on first-scene clips are post-hoc reference labels only.
+Listen to the Donovan-vs-Senator group first, then Lincoln candidate group, then overlap inspection. The queue contains exact source timestamps, questions, and blank human_verdict / human_notes columns. For each clip, fill human_verdict with same, different, uncertain, or not_speech, and add short comments in human_notes. Do not relabel scene2 clusters until listening has confirmed a candidate. The labels on first-scene clips are post-hoc reference labels only. The generated review WAVs are ignored by Git; do not push more derived game audio.
