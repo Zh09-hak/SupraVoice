@@ -61641,3 +61641,58 @@ git push
 Тебе останется прослушать несколько коротких пар и подтвердить, один ли это голос. Всю сцену заново размечать не придётся.
 
 **Наша ближайшая цель — впервые проверить SupraVoice на распознавании возвращающегося персонажа между двумя независимыми катсценами.** Это уже первый реальный шаг от обычной diarization к глобальному Speaker Registry.
+
+
+================================================================================
+SUPRAVOICE — FIRST CROSS-SCENE INFERENCE RESULTS AND LISTENING REVIEW
+2026-12-13
+================================================================================
+
+The project owner pushed the first full second-scene run and corrected the
+PowerShell runner. The latest runner uses explicit paths for FFmpeg and FFprobe
+(default C:\ffmpeg\bin), and temporarily sets ErrorActionPreference=Continue
+around each native nemo-speech invocation so stderr diagnostics do not abort
+Windows PowerShell before LASTEXITCODE can be checked. The script restores Stop
+after each command and checks exit codes and expected output files.
+
+Committed run evidence:
+- channel03_stream_info.txt: pcm_s16le, 48000 Hz, mono.
+- NeMo V3 Offline RTTM: 15 turns, 3 local anonymous clusters.
+- NeMo V3 Streaming RTTM: 16 turns, 3 local anonymous clusters.
+- Both ECAPA registry probes completed, each extracting two usable second-scene
+  cluster prototypes and ranking them against 10 first-scene anonymous prototypes.
+- Run manifest records the 63,585,436-byte original WAV, channel 3, NeMo CPU
+  presets and ECAPA model revision v1.0.1.
+
+NeMo clustering is highly similar across the presets. Streaming adds one short
+0.588-second turn around 21.181-21.769 s; most boundaries differ only slightly.
+The first-scene registry ranking is:
+1) scene2/speaker_2 -> part03/speaker_3 (Donovan, post-hoc mapping), cosine
+   0.59220 Offline / 0.59095 Streaming.
+   Runner-up: part03/speaker_2 (Senator Blake, post-hoc mapping), cosine
+   0.39811 / 0.39770. Margin approximately 0.194.
+2) scene2/speaker_1 -> part01/speaker_5 (Lincoln, post-hoc mapping), cosine
+   0.59116 / 0.59200.
+   Runner-up: part04/speaker_3 (also Lincoln, post-hoc mapping), cosine
+   0.48847 / 0.48963. Margin approximately 0.103.
+These cosine values are rankings, not probabilities. Both Lincoln reference
+prototypes have only one eligible first-scene anchor each; therefore the
+Lincoln candidate has weak enrolment support. Donovan's prototype has two
+eligible first-scene anchors. No identity merge has been made.
+
+scene2/speaker_3 has one 8.878-second turn from 32.001-40.879 s. It overlaps
+scene2/speaker_1 from 36.231-39.169 s for about 2.938 seconds. The anchor filter
+therefore rejects this turn, leaving it without a second-scene embedding
+prototype. This requires listening before changing the filter or interpreting
+the cluster.
+
+A targeted audio-review exporter was added:
+scripts/export_supravoice_cross_scene_review_clips.ps1
+It exports 16 timestamped A/B clips plus review_queue.csv to:
+results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/review_clips/
+
+No further NeMo or ECAPA runs are needed before this listening pass. The project
+owner should first listen to the Donovan-vs-Senator comparison, then the
+Lincoln candidates, then the overlapping speaker_3/speaker_1 interval. The exact
+timestamps and questions are in review_queue.csv.
+================================================================================
