@@ -1,0 +1,130 @@
+# SupraVoice
+
+**[Русский](#russian) | [English](#english)**
+
+> **© 2026 Zhores Hakobyan (Zh09-hak). Все права защищены. / All rights reserved.**
+> Не open source. Лицензия на использование не предоставляется. / Not open source. No license is granted.
+
+---
+
+<a id="russian"></a>
+# Русская версия
+
+## О проекте
+
+SupraVoice — будущая программа нейросетевого дубляжа видеоигр на русский язык. Проект находится на стадии исследований: транскрипция, выравнивание реплик и сравнение моделей определения говорящих. Готового продукта пока нет.
+
+| Путь | Содержимое |
+|---|---|
+| `scripts/` | транскрипция, выравнивание, диаризация, оценка |
+| `results/`, `reference/` | результаты экспериментов и эталонная разметка |
+| `stage02/`, `stage03/`, `tools/` | проверка оборудования и анализ аудио |
+| `history_of_creating.txt` | история создания проекта |
+
+## Правовые условия
+
+### 1. Определения
+**Автор** — Zhores Hakobyan (Zh09-hak). **Материалы** — код, скрипты, документация, архитектура в её конкретном выражении, разметка, результаты экспериментов, история разработки и иные объекты в репозитории, права на которые принадлежат Автору, включая все версии и историю коммитов. **Результаты** — любые реплики, голоса, звуки, дубляж, тексты, данные и модели, созданные с использованием Материалов.
+
+### 2. Исследовательское назначение
+Репозиторий и всё его содержимое используются Автором исключительно в исследовательских и экспериментальных целях для разработки будущей программы. Тестовые аудиофрагменты, транскрипции и иные материалы третьих лиц включены только для проверки технологии и не предназначены для прослушивания, распространения, коммерческого или какого-либо иного использования. Исследовательское назначение не даёт третьим лицам никаких прав.
+
+### 3. Отсутствие лицензии
+Все права, прямо не предоставленные настоящими условиями, сохраняются за Автором. Публичный доступ, скачивание или форк не означают передачу прав или разрешение на использование, в том числе подразумеваемое. Права охраняются законом независимо от того, прочитал ли и принял ли пользователь эти условия.
+
+### 4. Запрещённые действия
+Без предварительного письменного разрешения Автора запрещается полностью или частично, в коммерческих и некоммерческих целях:
+
+1. запускать и использовать Материалы;
+2. копировать, изменять, переводить, перерабатывать, декомпилировать их или создавать производные произведения, в том числе с помощью AI-инструментов и переносом кода на другой язык программирования;
+3. включать их в другие проекты, продукты и сервисы;
+4. распространять, публиковать, продавать, сдавать в аренду, сублицензировать или предоставлять как сервис;
+5. создавать Результаты, а также публиковать, распространять или монетизировать их;
+6. использовать Материалы и Результаты для обучения, дообучения или оценки AI-моделей и для составления датасетов;
+7. удалять или изменять сведения об авторстве, выдавать Материалы за свои.
+
+### 5. Исключения
+Условия не ограничивают:
+- права, предоставленные GitHub и его пользователям по [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), включая просмотр и форк средствами GitHub; форк остаётся связанным настоящими условиями;
+- использование, прямо разрешённое применимым законом;
+- чтение и анализ репозитория AI-ассистентами по поручению Автора.
+
+### 6. Материалы третьих лиц
+Права на игры (включая Mafia III), их аудио, тексты, персонажей, названия и голоса актёров принадлежат соответствующим правообладателям. Автор не заявляет на них прав, не связан с правообладателями и не действует от их имени. Сторонние модели, библиотеки и инструменты распространяются по собственным лицензиям. Настоящие условия не дают никаких прав на материалы третьих лиц.
+
+### 7. Ответственность за нарушение
+Нарушение условий может являться нарушением авторских прав. Автор вправе требовать прекращения нарушения, удаления или изъятия Материалов и незаконных копий, направить жалобу на удаление контента (включая DMCA) и обратиться в суд. Статья 66 Закона Республики Армения «Об авторском праве и смежных правах» от 15 июня 2006 г. предусматривает, в частности, признание прав, пресечение нарушения, возмещение убытков с упущенной выгодой или компенсацию в двойном размере вознаграждения и публикацию судебного решения за счёт нарушителя. В случаях, предусмотренных законом, возможна административная или уголовная ответственность. Отсутствие немедленных действий Автора не является отказом от прав.
+
+### 8. Вклад третьих лиц
+Pull request и иной вклад принимаются только по отдельному письменному соглашению с Автором. Отправка вклада сама по себе не обязывает Автора принять его и не создаёт соавторства по договорённости.
+
+### 9. Отказ от гарантий
+Материалы предоставляются для просмотра «как есть», без каких-либо гарантий. В пределах, допускаемых законом, Автор не несёт ответственности за вред, возникший из доступа к ним или их использования, особенно несанкционированного. Лицо, использующее Материалы в нарушение условий, само отвечает за последствия, включая претензии правообладателей.
+
+### 10. Применимое право
+Применяется право Республики Армения, споры передаются в компетентные суды Республики Армения, если иное не предусмотрено обязательными нормами закона или международными договорами. Недействительность отдельного положения не затрагивает остальные. При расхождении языковых версий преимущество имеет русская.
+
+### 11. Разрешения
+Разрешение действительно только в письменной форме от Автора. Связь: [@Zh09-hak](https://github.com/Zh09-hak).
+
+---
+
+<a id="english"></a>
+# English version
+
+## About
+
+SupraVoice is a future application for AI dubbing of video games into Russian. It is at the research stage: transcription, line alignment and comparison of speaker diarization models. There is no finished product yet.
+
+| Path | Contents |
+|---|---|
+| `scripts/` | transcription, alignment, diarization, evaluation |
+| `results/`, `reference/` | experiment results and reference annotations |
+| `stage02/`, `stage03/`, `tools/` | hardware checks and audio analysis |
+| `history_of_creating.txt` | development history |
+
+## Legal terms
+
+### 1. Definitions
+**Author**: Zhores Hakobyan (Zh09-hak). **Materials**: code, scripts, documentation, the architecture as specifically expressed, annotations, experiment results, development history and other items in this repository in which the Author holds rights, including all versions and the commit history. **Outputs**: any lines, voices, sounds, dubbing, text, data or models created using the Materials.
+
+### 2. Research purpose
+The Author uses this repository and all of its contents solely for research and experimentation toward a future program. Third-party test audio, transcripts and other material are included only to test the technology and are not intended for listening, distribution, commercial or any other use. The research purpose grants no rights to anyone else.
+
+### 3. No license
+All rights not expressly granted here are reserved. Public availability, downloading or forking does not transfer any right or grant any permission, express or implied. These rights are protected by law whether or not a person has read or accepted these terms.
+
+### 4. Prohibited acts
+Without the Author's prior written permission, you may not, in whole or in part, for commercial or non-commercial purposes:
+
+1. run or use the Materials;
+2. copy, modify, translate, adapt, decompile or create derivative works of them, including with AI tools or by porting the code to another programming language;
+3. incorporate them into other projects, products or services;
+4. distribute, publish, sell, rent, sublicense or offer them as a service;
+5. create Outputs, or publish, distribute or monetize them;
+6. use the Materials or Outputs to train, fine-tune or evaluate AI models or to build datasets;
+7. remove or alter authorship notices, or present the Materials as your own.
+
+### 5. Exceptions
+These terms do not restrict:
+- rights granted to GitHub and its users under the [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), including viewing and forking through GitHub; forks remain subject to these terms;
+- uses expressly permitted by applicable law;
+- reading and analysis of the repository by AI assistants at the Author's direction.
+
+### 6. Third-party material
+Rights in games (including Mafia III), their audio, text, characters, names and actors' voices belong to their respective owners. The Author claims no rights in them, is not affiliated with those owners and does not act on their behalf. Third-party models, libraries and tools are governed by their own licenses. These terms grant no rights in third-party material.
+
+### 7. Violations
+Violating these terms may constitute copyright infringement. The Author may demand that the infringement stop and that Materials and unlawful copies be removed or seized, file takedown notices (including under the DMCA) and go to court. Article 66 of the Law of the Republic of Armenia on Copyright and Related Rights of 15 June 2006 provides, among other remedies, for recognition of rights, prevention of infringement, damages including lost profit or compensation of double the royalty, and publication of the judgment at the infringer's expense. Administrative or criminal liability may apply where the law so provides. Delay in enforcement is not a waiver.
+
+### 8. Contributions
+Pull requests and other contributions are accepted only under a separate written agreement with the Author. Submitting a contribution does not oblige the Author to accept it and does not by agreement make the contributor a co-author.
+
+### 9. Disclaimer
+The Materials are made available for viewing "as is", without warranty of any kind. To the extent permitted by law, the Author is not liable for any harm arising from access to or use of them, especially unauthorized use. Anyone using the Materials in breach of these terms bears responsibility for the consequences, including claims by rights holders.
+
+### 10. Governing law
+The law of the Republic of Armenia applies and disputes go to the competent courts of the Republic of Armenia, unless mandatory law or international treaties provide otherwise. If any provision is invalid, the rest remain in force. If the language versions differ, the Russian version prevails.
+
+### 11. Permissions
+Permission is valid only if given by the Author in writing. Contact: [@Zh09-hak](https://github.com/Zh09-hak).
