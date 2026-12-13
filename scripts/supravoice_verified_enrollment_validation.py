@@ -484,7 +484,6 @@ def main() -> int:
             })
 
     # ---- leave-one-out enrollment scoring --------------------------------
-    by_id = {item["clip_id"]: item for item in manifest}
     loo_rows: list[dict[str, Any]] = []
     margins: list[float] = []
     top1_correct = 0
@@ -655,7 +654,7 @@ def main() -> int:
     # ---- markdown report --------------------------------------------------
     def stats_line(stats: dict[str, Any]) -> str:
         if not stats["count"]:
-            return "| — | 0 | — | — | — | — |"
+            return "| 0 | — | — | — | — |"
         return (
             f"| {stats['count']} | {stats['min']:.4f} | {stats['median']:.4f} "
             f"| {stats['mean']:.4f} | {stats['max']:.4f} |"
@@ -725,7 +724,8 @@ def main() -> int:
         "|---|---|",
     ]
     for (ch, chn), ids in sorted(galleries.items()):
-        report_lines.append(f"| {ch}\|{chn} | {len(ids)} |")
+        gallery_label = ch + "|" + chn
+        report_lines.append(f"| {gallery_label} | {len(ids)} |")
     report_lines += [
         "",
         "Prototype×prototype cosines are in "
