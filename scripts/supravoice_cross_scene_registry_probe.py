@@ -413,7 +413,7 @@ def main():
         "ranked_candidates": candidate_rows,
         "important": (
             "Cosine similarity is a ranking diagnostic, not a calibrated identity probability. "
-            "The first-scene gallery contains anonymous cluster prototypes, not character names. "
+            "The first-scene gallery contains anonymous cluster prototypes. The manually verified character labels are not loaded by this inference path and remain reserved for post-hoc evaluation. "
             "No speaker identities are merged automatically. A cross-scene link remains provisional "
             "until the candidate voices are independently confirmed by listening or a held-out "
             "same/different-speaker evaluation."
