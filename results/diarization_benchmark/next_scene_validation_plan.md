@@ -72,7 +72,6 @@ The candidate CSV reports the best and runner-up first-scene anonymous clusters 
 - A cross-scene link stays provisional until the candidate voices are independently confirmed. Only the few ranked candidate clips should need listening; the whole second scene does not need manual transcription.
 - Final validation should include positive same-speaker pairs and negative different-speaker pairs, with false merges, false splits and abstentions reported separately.
 
-
 ## Targeted human listening after the first cross-scene run
 
 The first run produced stable NeMo V3 clusters across the two presets. The candidate rankings are still provisional:
@@ -91,3 +90,38 @@ The script exports 16 short WAVs and a review_queue.csv to:
     results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/review_clips/
 
 Listen to the Donovan-vs-Senator group first, then Lincoln candidate group, then overlap inspection. The queue contains exact source timestamps, questions, and blank human_verdict / human_notes columns. For each clip, fill human_verdict with same, different, uncertain, or not_speech, and add short comments in human_notes. Do not relabel scene2 clusters until listening has confirmed a candidate. The labels on first-scene clips are post-hoc reference labels only. The generated review WAVs are ignored by Git; do not push more derived game audio.
+
+## Listening review results — completed (2026-12-13)
+
+The owner filled all 16 verdicts in `review_queue.csv` (commit `ec63149`). Both main cross-scene hypotheses matched the independent listening check:
+
+| Anonymous cluster | Verified identity | Human evidence |
+|---|---|---|
+| `scene2/speaker_2` | **Donovan — confirmed** | 4 scene-2 clips `same`; 3 scene-1 clips `same` with a note that they sound slightly different because of an old TV/radio effect |
+| `scene2/speaker_1` | **Lincoln — confirmed** | 3 scene-2 clips `same`; both scene-1 reference clips `same` |
+| `scene2/speaker_3` | radio police voice, mixed — **no identity** | `uncertain`: mostly unintelligible police radio, with Lincoln speaking the same words near the end |
+| `part03/speaker_2` (scene 1) | Senator Blake — confirmed negative | both clips `different` vs Donovan |
+
+The automated ranking agreed with the listening check: ECAPA placed Donovan (`part03/speaker_3`, cosine ≈0.592, margin ≈0.194) above Senator Blake (`part03/speaker_2`, ≈0.398) for `scene2/speaker_2`, and the low-support Lincoln prototype first for `scene2/speaker_1` (≈0.592, margin ≈0.102).
+
+### Confirmed overlap case
+
+The owner confirmed simultaneous speech in the overlap window. RTTM agreement between presets:
+
+| Preset | `speaker_3` (radio) | `speaker_1` (Lincoln) | Overlap |
+|---|---|---|---|
+| V3 Offline | 32.001–40.879 | 36.231–39.169 | 2.938 s |
+| V3 Streaming | 32.011–40.879 | 36.221–39.259 | 3.038 s |
+
+NeMo detected two simultaneous speakers, and both presets produced nearly identical intervals. `scene2/speaker_3` must not be assigned a known identity or used as a clean ECAPA reference; it is preserved as a dedicated overlap-handling test case.
+
+### Technical notes
+
+- The filled CSV stores times with decimal commas (`15,031`) because `Export-Csv` used the owner's locale. The CSV is valid (quoted fields), but Python `float("15,031")` fails. The enrollment validator parses both separators; the exporter now writes invariant-culture decimals and refuses to overwrite a queue that already contains human verdicts (unless `-Force`).
+- The 16 review WAVs stay local; only the CSV is tracked.
+
+### Next stage
+
+**Verified Enrollment Validation** — see `verified_enrollment_validation_plan.md`. Turn the confirmed Donovan/Lincoln clips into channel-aware enrollment sets, run an ECAPA-only same/different pair evaluation (91 labeled pairs), and prepare the ground for open-set `unknown` handling. No NeMo rerun is needed:
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_supravoice_verified_enrollment_validation.ps1
