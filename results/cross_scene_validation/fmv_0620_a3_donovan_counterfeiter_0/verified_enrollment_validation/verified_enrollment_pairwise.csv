@@ -1,0 +1,92 @@
+﻿anchor_a,character_a,scene_a,condition_a,anchor_b,character_b,scene_b,condition_b,character_pair,comparison_group,same_speaker,same_scene,cosine_similarity
+D_S1_01,Donovan,scene1,broadcast_filtered,D_S1_02,Donovan,scene1,broadcast_filtered,Donovan | Donovan,same_speaker_same_scene,true,true,0.403114
+D_S1_01,Donovan,scene1,broadcast_filtered,D_S1_03,Donovan,scene1,broadcast_filtered,Donovan | Donovan,same_speaker_same_scene,true,true,0.397765
+D_S1_01,Donovan,scene1,broadcast_filtered,D_S2_01,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.184403
+D_S1_01,Donovan,scene1,broadcast_filtered,D_S2_02,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.338931
+D_S1_01,Donovan,scene1,broadcast_filtered,D_S2_03,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.410233
+D_S1_01,Donovan,scene1,broadcast_filtered,D_S2_04,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.527008
+D_S1_01,Donovan,scene1,broadcast_filtered,L_S1_01,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.03481
+D_S1_01,Donovan,scene1,broadcast_filtered,L_S1_02,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.203659
+D_S1_01,Donovan,scene1,broadcast_filtered,L_S2_01,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.22703
+D_S1_01,Donovan,scene1,broadcast_filtered,L_S2_02,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.076415
+D_S1_01,Donovan,scene1,broadcast_filtered,L_S2_03,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.286195
+D_S1_01,Donovan,scene1,broadcast_filtered,SEN_S1_01,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_same_scene,false,true,0.150909
+D_S1_01,Donovan,scene1,broadcast_filtered,SEN_S1_02,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_same_scene,false,true,0.446704
+D_S1_02,Donovan,scene1,broadcast_filtered,D_S1_03,Donovan,scene1,broadcast_filtered,Donovan | Donovan,same_speaker_same_scene,true,true,0.565162
+D_S1_02,Donovan,scene1,broadcast_filtered,D_S2_01,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.428168
+D_S1_02,Donovan,scene1,broadcast_filtered,D_S2_02,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.502967
+D_S1_02,Donovan,scene1,broadcast_filtered,D_S2_03,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.399079
+D_S1_02,Donovan,scene1,broadcast_filtered,D_S2_04,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.472126
+D_S1_02,Donovan,scene1,broadcast_filtered,L_S1_01,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.042566
+D_S1_02,Donovan,scene1,broadcast_filtered,L_S1_02,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.198328
+D_S1_02,Donovan,scene1,broadcast_filtered,L_S2_01,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.198731
+D_S1_02,Donovan,scene1,broadcast_filtered,L_S2_02,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.172966
+D_S1_02,Donovan,scene1,broadcast_filtered,L_S2_03,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.190185
+D_S1_02,Donovan,scene1,broadcast_filtered,SEN_S1_01,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_same_scene,false,true,0.211321
+D_S1_02,Donovan,scene1,broadcast_filtered,SEN_S1_02,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_same_scene,false,true,0.341493
+D_S1_03,Donovan,scene1,broadcast_filtered,D_S2_01,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.389329
+D_S1_03,Donovan,scene1,broadcast_filtered,D_S2_02,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.466352
+D_S1_03,Donovan,scene1,broadcast_filtered,D_S2_03,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.488708
+D_S1_03,Donovan,scene1,broadcast_filtered,D_S2_04,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_cross_scene,true,false,0.565541
+D_S1_03,Donovan,scene1,broadcast_filtered,L_S1_01,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,-0.03165
+D_S1_03,Donovan,scene1,broadcast_filtered,L_S1_02,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.224945
+D_S1_03,Donovan,scene1,broadcast_filtered,L_S2_01,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.125169
+D_S1_03,Donovan,scene1,broadcast_filtered,L_S2_02,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.051234
+D_S1_03,Donovan,scene1,broadcast_filtered,L_S2_03,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.220733
+D_S1_03,Donovan,scene1,broadcast_filtered,SEN_S1_01,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_same_scene,false,true,0.143246
+D_S1_03,Donovan,scene1,broadcast_filtered,SEN_S1_02,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_same_scene,false,true,0.308987
+D_S2_01,Donovan,scene2,scene2_mix,D_S2_02,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_same_scene,true,true,0.690383
+D_S2_01,Donovan,scene2,scene2_mix,D_S2_03,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_same_scene,true,true,0.467006
+D_S2_01,Donovan,scene2,scene2_mix,D_S2_04,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_same_scene,true,true,0.540422
+D_S2_01,Donovan,scene2,scene2_mix,L_S1_01,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,-0.073929
+D_S2_01,Donovan,scene2,scene2_mix,L_S1_02,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.11772
+D_S2_01,Donovan,scene2,scene2_mix,L_S2_01,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.128822
+D_S2_01,Donovan,scene2,scene2_mix,L_S2_02,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.060307
+D_S2_01,Donovan,scene2,scene2_mix,L_S2_03,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.117625
+D_S2_01,Donovan,scene2,scene2_mix,SEN_S1_01,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_cross_scene,false,false,0.183115
+D_S2_01,Donovan,scene2,scene2_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_cross_scene,false,false,0.365349
+D_S2_02,Donovan,scene2,scene2_mix,D_S2_03,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_same_scene,true,true,0.602413
+D_S2_02,Donovan,scene2,scene2_mix,D_S2_04,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_same_scene,true,true,0.715674
+D_S2_02,Donovan,scene2,scene2_mix,L_S1_01,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,-0.05477
+D_S2_02,Donovan,scene2,scene2_mix,L_S1_02,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.109242
+D_S2_02,Donovan,scene2,scene2_mix,L_S2_01,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.127204
+D_S2_02,Donovan,scene2,scene2_mix,L_S2_02,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,-0.014754
+D_S2_02,Donovan,scene2,scene2_mix,L_S2_03,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.132606
+D_S2_02,Donovan,scene2,scene2_mix,SEN_S1_01,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_cross_scene,false,false,0.162554
+D_S2_02,Donovan,scene2,scene2_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_cross_scene,false,false,0.342581
+D_S2_03,Donovan,scene2,scene2_mix,D_S2_04,Donovan,scene2,scene2_mix,Donovan | Donovan,same_speaker_same_scene,true,true,0.752771
+D_S2_03,Donovan,scene2,scene2_mix,L_S1_01,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,-0.053787
+D_S2_03,Donovan,scene2,scene2_mix,L_S1_02,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.086179
+D_S2_03,Donovan,scene2,scene2_mix,L_S2_01,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.054069
+D_S2_03,Donovan,scene2,scene2_mix,L_S2_02,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.02468
+D_S2_03,Donovan,scene2,scene2_mix,L_S2_03,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.09055
+D_S2_03,Donovan,scene2,scene2_mix,SEN_S1_01,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_cross_scene,false,false,0.134286
+D_S2_03,Donovan,scene2,scene2_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_cross_scene,false,false,0.396373
+D_S2_04,Donovan,scene2,scene2_mix,L_S1_01,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,-0.083984
+D_S2_04,Donovan,scene2,scene2_mix,L_S1_02,Lincoln,scene1,scene1_mix,Donovan | Lincoln,different_speaker_cross_scene,false,false,0.074244
+D_S2_04,Donovan,scene2,scene2_mix,L_S2_01,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.068626
+D_S2_04,Donovan,scene2,scene2_mix,L_S2_02,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,-0.048836
+D_S2_04,Donovan,scene2,scene2_mix,L_S2_03,Lincoln,scene2,scene2_mix,Donovan | Lincoln,different_speaker_same_scene,false,true,0.077363
+D_S2_04,Donovan,scene2,scene2_mix,SEN_S1_01,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_cross_scene,false,false,0.152379
+D_S2_04,Donovan,scene2,scene2_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Donovan | Senator Blake,different_speaker_cross_scene,false,false,0.386879
+L_S1_01,Lincoln,scene1,scene1_mix,L_S1_02,Lincoln,scene1,scene1_mix,Lincoln | Lincoln,same_speaker_same_scene,true,true,0.396084
+L_S1_01,Lincoln,scene1,scene1_mix,L_S2_01,Lincoln,scene2,scene2_mix,Lincoln | Lincoln,same_speaker_cross_scene,true,false,0.518784
+L_S1_01,Lincoln,scene1,scene1_mix,L_S2_02,Lincoln,scene2,scene2_mix,Lincoln | Lincoln,same_speaker_cross_scene,true,false,0.459237
+L_S1_01,Lincoln,scene1,scene1_mix,L_S2_03,Lincoln,scene2,scene2_mix,Lincoln | Lincoln,same_speaker_cross_scene,true,false,0.542397
+L_S1_01,Lincoln,scene1,scene1_mix,SEN_S1_01,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_same_scene,false,true,0.144117
+L_S1_01,Lincoln,scene1,scene1_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_same_scene,false,true,0.081962
+L_S1_02,Lincoln,scene1,scene1_mix,L_S2_01,Lincoln,scene2,scene2_mix,Lincoln | Lincoln,same_speaker_cross_scene,true,false,0.440992
+L_S1_02,Lincoln,scene1,scene1_mix,L_S2_02,Lincoln,scene2,scene2_mix,Lincoln | Lincoln,same_speaker_cross_scene,true,false,0.361822
+L_S1_02,Lincoln,scene1,scene1_mix,L_S2_03,Lincoln,scene2,scene2_mix,Lincoln | Lincoln,same_speaker_cross_scene,true,false,0.468424
+L_S1_02,Lincoln,scene1,scene1_mix,SEN_S1_01,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_same_scene,false,true,0.168084
+L_S1_02,Lincoln,scene1,scene1_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_same_scene,false,true,0.125745
+L_S2_01,Lincoln,scene2,scene2_mix,L_S2_02,Lincoln,scene2,scene2_mix,Lincoln | Lincoln,same_speaker_same_scene,true,true,0.596385
+L_S2_01,Lincoln,scene2,scene2_mix,L_S2_03,Lincoln,scene2,scene2_mix,Lincoln | Lincoln,same_speaker_same_scene,true,true,0.673455
+L_S2_01,Lincoln,scene2,scene2_mix,SEN_S1_01,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_cross_scene,false,false,0.090508
+L_S2_01,Lincoln,scene2,scene2_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_cross_scene,false,false,0.141421
+L_S2_02,Lincoln,scene2,scene2_mix,L_S2_03,Lincoln,scene2,scene2_mix,Lincoln | Lincoln,same_speaker_same_scene,true,true,0.509504
+L_S2_02,Lincoln,scene2,scene2_mix,SEN_S1_01,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_cross_scene,false,false,0.152592
+L_S2_02,Lincoln,scene2,scene2_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_cross_scene,false,false,0.121018
+L_S2_03,Lincoln,scene2,scene2_mix,SEN_S1_01,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_cross_scene,false,false,0.089396
+L_S2_03,Lincoln,scene2,scene2_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Lincoln | Senator Blake,different_speaker_cross_scene,false,false,0.131555
+SEN_S1_01,Senator Blake,scene1,scene1_mix,SEN_S1_02,Senator Blake,scene1,scene1_mix,Senator Blake | Senator Blake,same_speaker_same_scene,true,true,0.425165

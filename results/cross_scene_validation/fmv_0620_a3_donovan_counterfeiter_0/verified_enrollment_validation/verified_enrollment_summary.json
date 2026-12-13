@@ -1,0 +1,148 @@
+{
+  "experiment": "verified_cross_scene_enrollment_validation",
+  "model": {
+    "id": "iic/speech_ecapa-tdnn_sv_en_voxceleb_16k",
+    "revision": "v1.0.1",
+    "embedding_dimension": 192,
+    "device": "cpu"
+  },
+  "inputs": {
+    "scene1_wav": "samples/fmv_0200_channel03_full.wav",
+    "scene2_wav": "results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/fmv_0620_channel03.wav",
+    "anchor_manifest": "reference/verified_cross_scene_enrollment_anchors.csv",
+    "source_durations_seconds": {
+      "scene1": 573.701,
+      "scene2": 82.793
+    }
+  },
+  "configuration": {
+    "threads": 4,
+    "minimum_anchor_seconds": 1.5,
+    "context_seconds": 0.0,
+    "normalization": "L2 per embedding; cosine is the dot product"
+  },
+  "anchor_count": 14,
+  "anchor_count_by_character": {
+    "Donovan": 7,
+    "Lincoln": 5,
+    "Senator Blake": 2
+  },
+  "pairwise_comparison_count": 91,
+  "pairwise_groups": {
+    "different_speaker_cross_scene": {
+      "count": 31,
+      "mean": 0.145793,
+      "std": 0.121862,
+      "min": -0.083984,
+      "median": 0.134286,
+      "max": 0.396373
+    },
+    "different_speaker_same_scene": {
+      "count": 28,
+      "mean": 0.129053,
+      "std": 0.109071,
+      "min": -0.048836,
+      "median": 0.126474,
+      "max": 0.446704
+    },
+    "same_speaker_cross_scene": {
+      "count": 18,
+      "mean": 0.442472,
+      "std": 0.086948,
+      "min": 0.184403,
+      "median": 0.462794,
+      "max": 0.565541
+    },
+    "same_speaker_same_scene": {
+      "count": 14,
+      "mean": 0.552522,
+      "std": 0.11988,
+      "min": 0.396084,
+      "median": 0.552792,
+      "max": 0.752771
+    }
+  },
+  "character_pair_distributions": {
+    "Donovan | Donovan": {
+      "count": 21,
+      "mean": 0.490836,
+      "std": 0.129183,
+      "min": 0.184403,
+      "median": 0.472126,
+      "max": 0.752771
+    },
+    "Donovan | Lincoln": {
+      "count": 35,
+      "mean": 0.0903,
+      "std": 0.094406,
+      "min": -0.083984,
+      "median": 0.086179,
+      "max": 0.286195
+    },
+    "Donovan | Senator Blake": {
+      "count": 14,
+      "mean": 0.266155,
+      "std": 0.109113,
+      "min": 0.134286,
+      "median": 0.260154,
+      "max": 0.446704
+    },
+    "Lincoln | Lincoln": {
+      "count": 10,
+      "mean": 0.496708,
+      "std": 0.088058,
+      "min": 0.361822,
+      "median": 0.488964,
+      "max": 0.673455
+    },
+    "Lincoln | Senator Blake": {
+      "count": 10,
+      "mean": 0.12464,
+      "std": 0.027605,
+      "min": 0.081962,
+      "median": 0.12865,
+      "max": 0.168084
+    },
+    "Senator Blake | Senator Blake": {
+      "count": 1,
+      "mean": 0.425165,
+      "std": 0.0,
+      "min": 0.425165,
+      "median": 0.425165,
+      "max": 0.425165
+    }
+  },
+  "scene1_gallery_to_scene2_query_ranking": {
+    "gallery_scene": "scene1",
+    "query_scene": "scene2",
+    "gallery_anchor_count_by_character": {
+      "Donovan": 3,
+      "Lincoln": 2,
+      "Senator Blake": 2
+    },
+    "query_anchor_count": 7,
+    "top1_correct_count": 7,
+    "top1_accuracy": 1.0,
+    "mean_correct_identity_rank": 1.0,
+    "correct_identity_rank_counts": {
+      "1": 7
+    },
+    "interpretation": "Small closed-set scene-1-to-scene-2 ranking over only the manually verified identities in this manifest. This does not test rejection of unknown speakers."
+  },
+  "limitations": [
+    "Small owner-reviewed evaluation set; not a representative benchmark.",
+    "Some anchors share a scene or recording condition and are correlated.",
+    "Scene-1-to-scene-2 ranking is closed-set over only this manifest's identities.",
+    "No open-set unknown-speaker rejection threshold is calibrated.",
+    "Cosine similarity is a score, not an identity probability.",
+    "No fine-tuning, NeMo run, source separation or automatic identity merge.",
+    "Character labels in the manifest are evaluation metadata, not inference inputs."
+  ],
+  "outputs": [
+    "verified_enrollment_anchors_embedded.csv",
+    "verified_enrollment_pairwise.csv",
+    "verified_enrollment_cross_scene_ranking.csv",
+    "verified_enrollment_summary.json",
+    "verified_enrollment_anchor_embeddings.npz (local; Git-ignored)"
+  ]
+}
