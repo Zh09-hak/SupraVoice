@@ -1,87 +1,73 @@
-# SupraVoice — Next Phase Plan
+# SupraVoice — Universal Next Phase Plan
 
 **Working branch:** `gpt/supravoice-next-phase`  
-**Status:** research pipeline and first speaker-registry prototype exist; dubbing generation is the next product-facing milestone.  
-**Scope:** continue with the three existing owner-reviewed Mafia III samples. Do not request or add another scene merely to repeat already completed experiments.
+**Architecture objective:** a reusable dubbing pipeline for different games, video files, and audio sources.  
+**Current datasets:** the three reviewed Mafia III scenes are development fixtures and regression tests only. No core module may assume their file names, character list, duration, channel layout, language, or recording conditions.
 
-## 1. Current project baseline
+## 1. Universal design rules
 
-The working pipeline is:
+1. Keep reusable code separate from project-specific media, annotations, speaker names, and correction manifests.
+2. Put source-specific settings in a project profile: media paths, channel selection, language, ASR/embedding model, thresholds, speaker catalog, and output locations.
+3. Use replaceable adapters for ASR, alignment, embeddings, diarization, translation, TTS, and mixing.
+4. Use stable IDs for projects, scenes, utterances, speakers, and generated assets. Do not use display names or source filenames as identity keys.
+5. Preserve source text, reviewed text, timestamps, model/version, preprocessing, and confidence/provenance.
+6. Unknown, overlap, and low-confidence outputs are valid states. Never force an uncertain speaker into the registry.
+7. Keep evaluation labels out of inference. Evaluate with held-out scenes/projects and report abstentions and coverage.
 
-1. Parakeet word-level ASR.
-2. Word-to-utterance grouping using pauses and sentence boundaries.
-3. ERes2Net speaker embeddings.
-4. Two-stage clustering: cluster longer utterances first, then attach short utterances with a low-confidence flag.
-5. A human-reviewed speaker registry that links confirmed identities between scenes.
-6. Export of a time-aligned dialogue table (`*_dub_script.csv`) for downstream dubbing.
+See `docs/UNIVERSAL_ARCHITECTURE.md` for the data contracts and project layout.
 
-Current development settings in the research scripts include a cosine clustering threshold of 0.75 and a 0.8-second boundary between long and short utterances. The six-column sensitivity study reports a mean B-cubed F1 of 0.869 for the two-stage 0.75/0.8s variant (worst column 0.810), compared with 0.830 / 0.762 for flat 0.75 clustering. These are development results on the current three scenes, not an independent final benchmark: the two-stage rule was selected after inspecting scene 3.
+## 2. Reusable core now added
 
-The scene-3 reference contains 88 utterances from six named characters. The original flat run reports B-cubed F1 0.909 and Pairwise F1 0.919, with 12 predicted clusters. The reference intervals are based on ASR alignment candidates, so these values should not be presented as DER or as fully independent timing-ground-truth scores.
+### Transcript correction engine
 
-Cross-scene matching has correctly ranked the owner-confirmed Donovan and Lincoln clips in the small existing evaluation. The registry prototype has also produced useful dialogue exports, but its 0.55 identity-match threshold is not calibrated for open-set recognition. Unknown speakers and short/ambiguous utterances must remain unknown rather than being forced into a known character.
+`supravoice/transcripts.py` supports arbitrary dialogue CSVs and version-1 JSON correction manifests. It requires a stable line ID and the exact source text expected by each approved correction. It is idempotent, preserves original text, records correction status, rejects duplicate/missing IDs, and fails closed on source-text drift.
 
-The merged main-line Verified Enrollment implementation is the authoritative pairwise validation path. It should be used instead of treating the older branch-level enrollment script as the final implementation.
+CLI: `scripts/supravoice_apply_text_corrections.py`.
 
-## 2. Immediate engineering priorities
+### Canonical speaker IDs
 
-### P0 — make corrected dialogue the source of truth
+`supravoice/speakers.py` maps project-defined display labels and aliases to stable canonical IDs. It uses exact normalized alias matching, detects collisions, preserves original labels, and leaves unknown/unmapped labels unresolved.
 
-Scene 3 has 35 owner-supplied text corrections in `results/scene3/scene3_text_corrections.txt`. The current `results/dub/scene3_dub_script.csv` still contains the uncorrected ASR text. These corrections must be converted into a structured mapping keyed by stable utterance IDs and then applied when generating the dubbing script.
+Catalog example: `reference/speaker_catalog.json`.
 
-Requirements:
-- Preserve the original ASR hypothesis for audit.
-- Store the owner-corrected text separately.
-- Apply corrections by stable line/utterance ID, not by broad fuzzy replacement.
-- Report unmatched, duplicate, or conflicting correction entries.
-- Do not silently guess a correction when a match is ambiguous.
+### Generator integration
 
-### P1 — stabilize identity labels and confidence
+`scripts/supravoice_dub_script.py` now accepts optional `--corrections` and `--speaker-catalog` arguments. These settings are optional inputs; the code does not assume a particular game or character catalog.
 
-- Normalize canonical character IDs across scenes (for example, `Senator Blade` in scene 3 vs `Senator Blake` in scene 1).
-- Keep display names separate from stable character IDs.
-- Preserve `unknown`, overlap, and low-confidence states in every export.
-- Do not enroll a short or uncertain utterance into the persistent registry.
-- Keep the verified speaker registry separate from evaluation-only labels and manifests.
+## 3. Current dataset migration example
 
-### P2 — produce a reliable dubbing script
+The 35 reviewed Scene 3 text corrections are stored at `reference/transcription_corrections/scene3.json`. This manifest demonstrates the generic correction format; it is not embedded as a hardcoded correction rule in the engine.
 
-For each of the three existing scenes, produce a reviewed table with:
-- stable line ID;
-- start/end time;
-- canonical speaker ID and display name;
-- corrected source-language text;
-- confidence / review status;
-- target-language translation field;
-- target audio path and timing status.
+Apply it to an existing dialogue export:
 
-The three existing scenes have distinct value and should be retained as complementary development cases, not replaced by new samples.
+```powershell
+python scripts/supravoice_apply_text_corrections.py --input results/dub/scene3_dub_script.csv --corrections reference/transcription_corrections/scene3.json --output results/dub/scene3_dub_script_corrected.csv --scene-id scene3 --report results/dub/scene3_correction_report.json
+```
 
-## 3. First end-to-end dubbing pilot
+One owner note differs slightly from the actual ASR text in the existing CSV (the line ending uses "ain't" rather than "isn't"). The manifest records the exact CSV source as `expected_text` and retains the owner's wording separately in `owner_note_original`; the replacement itself is tied to the stable line ID.
 
-Use scene 2 as the first controlled pilot because its dialogue is short and its main voices, Donovan and Lincoln, have already been checked across scenes.
+## 4. Validation
 
-Recommended sequence:
+Core modules are dependency-free and tested with synthetic dialogue data, so correctness can be checked without Mafia III WAVs, local model downloads, or a GPU.
 
-1. Finalize the corrected English dialogue and verify speaker IDs.
-2. Check whether an authorized Russian subtitle source is available. Otherwise create a draft translation and have the owner review it; do not treat machine translation as final dialogue.
-3. Generate a small batch of Russian voice samples for Donovan and Lincoln with a local TTS / voice-cloning candidate.
-4. Compare voice identity, pronunciation, intelligibility, emotion, and duration against the original lines.
-5. Fit each generated line to its original time window and retain the original timing metadata.
-6. Export a separate dubbed WAV/video preview first. Keep the original multichannel audio intact and compare the dialogue replacement against the untouched music/effects channels.
+```powershell
+python -m unittest discover -s tests -v
+```
 
-Do not start by modifying the game's packaged files. First prove that the standalone dubbed scene is understandable, correctly attributed, and synchronized. Game-file replacement can be a separate compatibility investigation after the audio pipeline works.
+GitHub Actions compiles the reusable package/CLI and runs these tests on the working branch and on pull requests.
 
-## 4. Evaluation and safety rules
+Before extending the audio pipeline, parameterize ingestion and normalization: input format, sample rate, channel policy, offsets, language, ASR adapter, and embedding profile must all be explicit. In particular, never assume channel 3 is the dialogue channel.
 
-- Do not feed reference character labels into inference, clustering, or embedding matching.
-- Keep development/tuning results separate from any future held-out final evaluation.
-- Report coverage and abstentions alongside clustering scores.
-- Do not call candidate-interval overlap ratios DER.
-- Treat cosine similarity as a score, not a calibrated probability.
-- Do not automatically merge identities based on a single similarity score.
-- Keep copyrighted game audio and generated test material private; repository access and model licenses do not grant redistribution rights.
+## 5. Next implementation sequence
 
-## 5. Definition of the next milestone
+1. Generalize media ingestion and source manifests, including explicit channel selection and time-offset provenance.
+2. Normalize ASR and alignment outputs to a common word/utterance schema.
+3. Define model adapter interfaces and versioned embedding profiles; prevent incompatible embeddings from being mixed.
+4. Upgrade the speaker registry to stable speaker IDs, model metadata, multiple enrollment samples, unknown rejection, and review history.
+5. Make dialogue exports carry source/corrected text, canonical speaker IDs, confidence, overlap, target-language text, and generated-audio references.
+6. Implement translation, TTS, timing, and mixing as independent replaceable stages.
+7. Use the three existing scenes as regression fixtures, then validate generalization on separate projects/scenes before calling the system universal.
 
-The next milestone is **a corrected, speaker-attributed, time-aligned scene-2 dialogue script plus a short Russian dubbed audio preview**. That gives the project a concrete end-to-end result while keeping diarization, transcript correction, translation, TTS, timing, and mixing independently testable.
+## 6. Immediate milestone
+
+The immediate deliverable is not a Mafia-III-specific dub. It is a project-independent core with versioned dialogue/correction/speaker contracts, deterministic validation, and tests that run without source audio. Then we will generalize audio ingestion and model adapters using configuration rather than scene-specific branches.
