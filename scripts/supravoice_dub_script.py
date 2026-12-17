@@ -22,13 +22,14 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from supravoice.speakers import add_canonical_speaker_ids, load_speaker_catalog
+from supravoice.audio import load_mono_audio
+from supravoice.speakers import add_canonical_speaker_ids, load_speaker_catalog, resolve_speaker_label
 from supravoice.transcripts import apply_corrections, load_correction_manifest
 
 import numpy as np
 import sherpa_onnx
 
-from supravoice_embedding_benchmark import embed, load_16k
+from supravoice_embedding_benchmark import embed
 from supravoice_word_turn_diarize import cluster_two_stage, parakeet_words, turns_from_words
 
 THRESHOLD, PAUSE, MIN_SECONDS, SHORT_SECONDS = 0.75, 0.3, 0.3, 0.8   # grouping, same as the blind test
@@ -47,7 +48,9 @@ def unit(v):
 def scan(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    audio = load_16k(args.wav)
+    audio, audio_metadata = load_mono_audio(
+        args.wav, channel_index=args.channel, downmix=args.downmix
+    )
     if args.words:
         words = json.loads(Path(args.words).read_text(encoding="utf-8"))
     else:
@@ -87,6 +90,21 @@ def scan(args):
 
     (out / f"{args.scene}_centroids.json").write_text(
         json.dumps({"model": model_name, "scene": args.scene, "groups": centroids}), encoding="utf-8")
+    run_manifest = {
+        "scene_id": args.scene,
+        "source_audio": audio_metadata,
+        "asr": {"backend": "Parakeet/sherpa-onnx" if args.asr_dir else "saved_word_timestamps",
+                "model_path": args.asr_dir},
+        "speaker_embedding_model": model_name,
+        "segmentation": {"pause_seconds": PAUSE, "minimum_turn_seconds": MIN_SECONDS},
+        "clustering": {"threshold": THRESHOLD, "short_turn_seconds": SHORT_SECONDS},
+        "registry": str(registry_path) if registry else None,
+        "correction_manifest": str(args.corrections) if args.corrections else None,
+        "speaker_catalog": str(args.speaker_catalog) if args.speaker_catalog else None,
+    }
+    (out / f"{args.scene}_run_manifest.json").write_text(
+        json.dumps(run_manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     with (out / f"{args.scene}_groups.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["group", "turns", "seconds", "character", "closest_in_registry", "closest_score"])
@@ -138,8 +156,16 @@ def enroll(args):
                 else {"model": scene["model"], "characters": {}})
     if registry["model"] != scene["model"]:
         raise SystemExit(f"registry was built with {registry['model']}, not {scene['model']}")
+    speaker_catalog = load_speaker_catalog(args.speaker_catalog) if args.speaker_catalog else None
     for pair in args.name:
         group, name = (x.strip() for x in pair.split("=", 1))
+        if speaker_catalog:
+            canonical = resolve_speaker_label(name, speaker_catalog)
+            if canonical is None:
+                raise SystemExit(
+                    f"{name!r} is not in the speaker catalog. Add a canonical speaker_id before enrolling it."
+                )
+            name = canonical["display_name"]
         g = scene["groups"].get(group)
         if g is None:
             raise SystemExit(f"{group} is not in {args.scene}")
@@ -169,11 +195,14 @@ def main():
     s.add_argument("--words", help="reuse saved words .json instead of running recognition")
     s.add_argument("--corrections", help="optional version-1 JSON correction manifest keyed by line_id")
     s.add_argument("--speaker-catalog", help="optional canonical speaker-ID catalog JSON")
+    s.add_argument("--channel", type=int, help="zero-based channel to select from a multi-channel source")
+    s.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
     s.add_argument("--threads", type=int, default=4)
     e = sub.add_parser("enroll")
     e.add_argument("--scene", required=True)
     e.add_argument("--out", required=True)
     e.add_argument("--name", action="append", required=True, metavar="GROUP=CHARACTER")
+    e.add_argument("--speaker-catalog", help="optional canonical speaker-ID catalog JSON")
     args = ap.parse_args()
     if args.cmd == "scan" and not (args.words or args.asr_dir):
         ap.error("scan needs --asr-dir or --words")
