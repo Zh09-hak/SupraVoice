@@ -58,7 +58,8 @@ def scan(args):
     audio, audio_metadata = load_source_mono_audio(
         args.wav, target_sample_rate=args.sample_rate_hz,
         channel_index=args.channel, downmix=args.downmix,
-        audio_stream_index=args.audio_stream_index
+        audio_stream_index=args.audio_stream_index,
+        time_offset_seconds=args.time_offset_seconds
     )
     if args.words:
         word_data = json.loads(Path(args.words).read_text(encoding="utf-8-sig"))
@@ -150,8 +151,8 @@ def scan(args):
     for i, ((start, end), group_id) in enumerate(zip(turns, groups), 1):
         dub_rows.append({
             "line_id": f"{args.scene}_L{i:03d}",
-            "start": f"{start:.2f}",
-            "end": f"{end:.2f}",
+            "start": f"{start + float(audio_metadata.get('timeline_offset_seconds', 0.0)):.2f}",
+            "end": f"{end + float(audio_metadata.get('timeline_offset_seconds', 0.0)):.2f}",
             "group": f"speaker_{group_id}",
             "character": name_of.get(group_id, ""),
             "low_confidence": int(end - start < args.short_turn_seconds),
@@ -249,6 +250,8 @@ def _apply_project_profile(args, parser):
             args.downmix = audio_options.get("downmix")
         if args.audio_stream_index is None:
             args.audio_stream_index = audio_options.get("audio_stream_index")
+        if args.time_offset_seconds is None:
+            args.time_offset_seconds = audio_options.get("time_offset_seconds", 0.0)
         args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
 
         asr_config = data["asr"]
@@ -313,6 +316,7 @@ def _apply_project_profile(args, parser):
     else:
         args.sample_rate_hz = 16000
         args.audio_stream_index = args.audio_stream_index
+        args.time_offset_seconds = args.time_offset_seconds if args.time_offset_seconds is not None else 0.0
         args.pause = args.pause if args.pause is not None else PAUSE
         args.min_turn_seconds = args.min_turn_seconds if args.min_turn_seconds is not None else MIN_SECONDS
         args.split_on_punctuation = args.split_on_punctuation if args.split_on_punctuation is not None else True
@@ -353,6 +357,8 @@ def main():
     channel_policy.add_argument("--channel", type=int, help="zero-based channel to select from a multi-channel source")
     channel_policy.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
     s.add_argument("--audio-stream-index", type=int, help="absolute ffprobe stream index for media with multiple audio tracks")
+    s.add_argument("--time-offset-seconds", type=float, default=None,
+                   help="additional offset from the extracted audio timeline to the original media timeline")
     s.add_argument("--pause", type=float, default=None, help="minimum pause separating utterances")
     s.add_argument("--min-turn-seconds", type=float, default=None)
     punctuation = s.add_mutually_exclusive_group(required=False)
