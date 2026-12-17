@@ -18,7 +18,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from supravoice.audio import TARGET_SAMPLE_RATE
-from supravoice.media import load_source_mono_audio
+from supravoice.media import load_source_mono_audio, map_interval_to_source_timeline
 from supravoice.clustering import cluster_embeddings, cluster_two_stage
 from supravoice.embeddings import extract_embedding
 from supravoice.segmentation import turns_from_words
@@ -283,17 +283,21 @@ def main():
         durations = np.array([e - s for s, e in turns])
         labels, sims = cluster_two_stage(emb, durations, threshold, args.short_seconds)
         path = out / f"{name}_{model}_t{int(round(threshold * 100)):03d}.rttm"
-        path.write_text("".join(
-            f"SPEAKER {name} 1 {s + float(audio_metadata.get('timeline_offset_seconds', 0.0)):.3f} "
-            f"{e - s:.3f} <NA> <NA> speaker_{k} <NA> <NA>\n"
-            for (s, e), k in zip(turns, labels)), encoding="utf-8")
+        rttm_rows = []
+        for (start, end), label in zip(turns, labels):
+            source_start, _ = map_interval_to_source_timeline(start, end, audio_metadata)
+            rttm_rows.append(
+                f"SPEAKER {name} 1 {source_start:.3f} {end - start:.3f} "
+                f"<NA> <NA> speaker_{label} <NA> <NA>\\n"
+            )
+        path.write_text("".join(rttm_rows), encoding="utf-8")
         with path.with_suffix(".csv").open("w", encoding="utf-8-sig", newline="") as f:
             w = csv.writer(f)
             w.writerow(["start", "end", "group", "low_confidence", "similarity_to_group"])
-            for (a, b), k, sim in zip(turns, labels, sims):
-                offset = float(audio_metadata.get("timeline_offset_seconds", 0.0))
-                w.writerow([f"{a + offset:.3f}", f"{b + offset:.3f}", f"speaker_{k}",
-                            int(b - a < args.short_seconds), f"{sim:.3f}"])
+            for (start, end), label, sim in zip(turns, labels, sims):
+                source_start, source_end = map_interval_to_source_timeline(start, end, audio_metadata)
+                w.writerow([f"{source_start:.3f}", f"{source_end:.3f}", f"speaker_{label}",
+                            int(end - start < args.short_seconds), f"{sim:.3f}"])
         print(f"turns={len(turns)} threshold={threshold} speakers={len(set(labels))} -> {path}")
 
 
