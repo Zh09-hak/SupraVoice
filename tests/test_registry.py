@@ -7,6 +7,7 @@ import numpy as np
 from supravoice.registry import (
     SpeakerRegistryError,
     create_speaker_registry,
+    model_profile_from_project_config,
     enroll_embedding,
     load_speaker_registry,
     match_embedding,
@@ -34,6 +35,24 @@ class SpeakerRegistryV2Tests(unittest.TestCase):
         self.profile = model_profile()
         self.registry = create_speaker_registry(self.profile)
 
+
+    def test_model_profile_can_be_built_from_project_config(self):
+        project_config = {
+            "speaker_embedding": {
+                "backend": "sherpa_onnx",
+                "model_id": "speaker-model",
+                "revision": "v1",
+                "dimension": 3,
+                "sample_rate_hz": 16000,
+                "normalization": "l2",
+                "preprocessing_profile_id": "mono_16k_channel0_v1",
+            }
+        }
+        self.assertEqual(
+            model_profile_from_project_config(project_config),
+            self.profile,
+        )
+
     def test_empty_registry_returns_unknown(self):
         result = match_embedding(
             self.registry, [1.0, 0.0, 0.0], model_profile=self.profile,
@@ -55,15 +74,21 @@ class SpeakerRegistryV2Tests(unittest.TestCase):
             model_profile=self.profile, scene_id="scene_two", asset_id="asset_002",
             start_seconds=5.0, end_seconds=6.0,
         )
+        registry = enroll_embedding(
+            registry, speaker_id="speaker_a", display_name="Speaker A",
+            embedding=[0.0, 0.0, 1.0], duration_seconds=1.0,
+            model_profile=self.profile, scene_id="scene_three", asset_id="asset_003",
+            start_seconds=8.0, end_seconds=9.0,
+        )
         record = registry["speakers"]["speaker_a"]
-        expected = np.array([2.0, 1.0, 0.0], dtype=np.float64)
+        expected = np.array([2.0, 1.0, 1.0], dtype=np.float64)
         expected /= np.linalg.norm(expected)
         self.assertTrue(np.allclose(record["centroid"], expected))
-        self.assertTrue(np.allclose(record["weighted_embedding_sum"], [2.0, 1.0, 0.0]))
-        self.assertEqual(record["sample_count"], 2)
-        self.assertEqual(record["enrolled_seconds"], 3.0)
-        self.assertEqual(record["scenes"], ["scene_one", "scene_two"])
-        self.assertEqual(len(record["enrollments"]), 2)
+        self.assertTrue(np.allclose(record["weighted_embedding_sum"], [2.0, 1.0, 1.0]))
+        self.assertEqual(record["sample_count"], 3)
+        self.assertEqual(record["enrolled_seconds"], 4.0)
+        self.assertEqual(record["scenes"], ["scene_one", "scene_two", "scene_three"])
+        self.assertEqual(len(record["enrollments"]), 3)
 
     def test_without_threshold_registry_only_ranks_and_does_not_assign(self):
         registry = enroll_embedding(
