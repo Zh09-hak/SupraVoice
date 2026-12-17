@@ -28,6 +28,10 @@ CLI: `scripts/supravoice_apply_text_corrections.py`.
 
 `supravoice/speakers.py` maps project-defined display labels and aliases to stable canonical IDs. It uses exact normalized alias matching, detects collisions, preserves original labels, and leaves unknown/unmapped labels unresolved.
 
+### Project profiles
+
+`supravoice/project.py` validates versioned JSON project configuration. `examples/project.template.json` shows source media, languages, audio channel policy, ASR, speaker embedding, segmentation, clustering, registry and output paths. `scripts/supravoice_validate_project.py` validates a profile; `scripts/supravoice_dub_script.py scan --config project.json` can load it directly. Runtime adapter support is explicit: Parakeet, WhisperX alignment and precomputed word timestamps are currently wired in. Unknown future backends are rejected by the scan CLI.
+
 ### Audio ingestion
 
 `supravoice/audio.py` loads libsndfile-supported sources, resamples to a declared sample rate, and returns provenance metadata. Multi-channel input now requires an explicit zero-based `--channel` selection or explicit `--downmix mean`; no hidden averaging is performed. The scan and word-turn diarization CLIs now require an explicit audio source and explicit ASR/alignment input, and save per-run manifests.
