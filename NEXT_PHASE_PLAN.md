@@ -28,6 +28,10 @@ CLI: `scripts/supravoice_apply_text_corrections.py`.
 
 `supravoice/speakers.py` maps project-defined display labels and aliases to stable canonical IDs. It uses exact normalized alias matching, detects collisions, preserves original labels, and leaves unknown/unmapped labels unresolved.
 
+### Audio ingestion
+
+`supravoice/audio.py` loads libsndfile-supported sources, resamples to a declared sample rate, and returns provenance metadata. Multi-channel input now requires an explicit zero-based `--channel` selection or explicit `--downmix mean`; no hidden averaging is performed. The scan and word-turn diarization CLIs now require an explicit audio source and explicit ASR/alignment input, and save per-run manifests.
+
 Catalog example: `reference/speaker_catalog.json`.
 
 ### Generator integration
@@ -48,7 +52,7 @@ One owner note differs slightly from the actual ASR text in the existing CSV (th
 
 ## 4. Validation
 
-Core modules are dependency-free and tested with synthetic dialogue data, so correctness can be checked without Mafia III WAVs, local model downloads, or a GPU.
+The transcript and speaker-catalog utilities use the Python standard library. Audio ingestion additionally requires NumPy, SciPy, and SoundFile. The 17 current tests use synthetic dialogue and generated tiny WAV fixtures; they do not require Mafia III source audio, downloaded ASR/embedding models, or a GPU.
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -56,14 +60,14 @@ python -m unittest discover -s tests -v
 
 GitHub Actions compiles the reusable package/CLI and runs these tests on the working branch and on pull requests.
 
-Before extending the audio pipeline, parameterize ingestion and normalization: input format, sample rate, channel policy, offsets, language, ASR adapter, and embedding profile must all be explicit. In particular, never assume channel 3 is the dialogue channel.
+Audio ingestion and normalization now require explicit sample-rate and channel policies. The remaining generalization work is to add source time-offset support, richer media metadata (codec/bit depth), additional decoder/ASR adapters, and language-specific punctuation/tokenization profiles. Never assume channel 3 is the dialogue channel.
 
 ## 5. Next implementation sequence
 
-1. Generalize media ingestion and source manifests, including explicit channel selection and time-offset provenance.
-2. Normalize ASR and alignment outputs to a common word/utterance schema.
-3. Define model adapter interfaces and versioned embedding profiles; prevent incompatible embeddings from being mixed.
-4. Upgrade the speaker registry to stable speaker IDs, model metadata, multiple enrollment samples, unknown rejection, and review history.
+1. Add source time-offset support and richer container/codec/bit-depth metadata to audio ingestion.
+2. Normalize ASR and alignment outputs from different backends to a common word/utterance schema.
+3. Define replaceable model adapter interfaces and versioned embedding profiles; prevent incompatible embeddings from being mixed.
+4. Upgrade the speaker registry to stable speaker IDs, model metadata, multiple enrollment samples, calibrated unknown rejection, and review history.
 5. Make dialogue exports carry source/corrected text, canonical speaker IDs, confidence, overlap, target-language text, and generated-audio references.
 6. Implement translation, TTS, timing, and mixing as independent replaceable stages.
 7. Use the three existing scenes as regression fixtures, then validate generalization on separate projects/scenes before calling the system universal.
