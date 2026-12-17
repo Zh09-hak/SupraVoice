@@ -5,11 +5,14 @@ scan   : transcribe a scene, cut it into turns, group turns by voice, name group
          the registry, and write <scene>_dub_script.csv and <scene>_groups.csv.
 enroll : after you check <scene>_groups.csv, tell the registry which group is which character.
 
-    python scripts/supravoice_dub_script.py scan --wav samples\\fmv_0391_channel03.wav --scene scene3 ^
-        --asr-dir models\\sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 ^
-        --model models\\sherpa\\3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx --out results\\dub
-    python scripts/supravoice_dub_script.py enroll --scene scene3 --out results\\dub ^
-        --name "speaker_3=Donovan" --name "speaker_5=Father James"
+    python scripts/supravoice_dub_script.py scan --wav path\\to\\scene.wav --scene scene_001 ^
+        --asr-dir path\\to\\parakeet_model --model path\\to\\speaker_model.onnx --out output\\dialogue ^
+        --channel 2 --speaker-catalog reference\\speaker_catalog.json
+    python scripts/supravoice_dub_script.py enroll --scene scene_001 --out output\\dialogue ^
+        --name "speaker_3=donovan" --speaker-catalog reference\\speaker_catalog.json
+
+For multi-channel media, select a zero-based channel with --channel or explicitly use --downmix mean.
+Registry matching is disabled unless a project-calibrated --match-score is supplied.
 
 Registry file: <out>/registry.json. It works only with the voice model it was built with.
 """
