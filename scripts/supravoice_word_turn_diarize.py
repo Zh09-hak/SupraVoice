@@ -6,17 +6,23 @@ No reference data is used. Writes an RTTM for the project evaluator.
 
     python scripts/supravoice_word_turn_diarize.py --model models/sherpa/wespeaker_en_voxceleb_resnet34_LM.onnx
 """
-import argparse, csv, json, re
+import argparse, csv, json, re, sys
 from pathlib import Path
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from supravoice.audio import TARGET_SAMPLE_RATE, load_mono_audio
 
 import numpy as np
 import sherpa_onnx
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import squareform
 
-from supravoice_embedding_benchmark import SCENE1, SR, embed, load_16k
+from supravoice_embedding_benchmark import embed
 
-ALIGNMENT = "results/large_v3_server_batch/whisperx_alignment.json"
+SR = TARGET_SAMPLE_RATE
 EVENT = re.compile(r"\*[^*]*\*")
 
 
@@ -123,10 +129,13 @@ def cluster_two_stage(emb, durations, threshold, short_seconds):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--wav", default=SCENE1)
-    ap.add_argument("--alignment", default=ALIGNMENT)
-    ap.add_argument("--asr-dir", help="Parakeet model folder; transcribes --wav instead of reading --alignment")
-    ap.add_argument("--out", default="results/word_turn_diarization")
+    ap.add_argument("--wav", required=True, help="Source audio file")
+    source = ap.add_mutually_exclusive_group(required=True)
+    source.add_argument("--alignment", help="WhisperX alignment JSON for this source audio")
+    source.add_argument("--asr-dir", help="Parakeet model folder; transcribes the source audio")
+    ap.add_argument("--out", required=True, help="Output directory for this run")
+    ap.add_argument("--channel", type=int, help="zero-based channel to select from multi-channel source audio")
+    ap.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
     ap.add_argument("--pause", type=float, default=0.3)
     ap.add_argument("--no-punctuation", action="store_true")
     ap.add_argument("--min-seconds", type=float, default=0.3)
@@ -136,13 +145,13 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
 
-    audio = load_16k(args.wav)
+    audio, audio_metadata = load_mono_audio(
+        args.wav, channel_index=args.channel, downmix=args.downmix
+    )
     if args.asr_dir:
         words = parakeet_words(audio, args.asr_dir, args.threads)
-    elif args.wav == SCENE1 or args.alignment != ALIGNMENT:
-        words = whisperx_words(args.alignment)
     else:
-        ap.error("--wav needs its own --alignment or --asr-dir")
+        words = whisperx_words(args.alignment)
     turns = [t for t in turns_from_words(words, args.pause, not args.no_punctuation)
              if t[1] - t[0] >= args.min_seconds]
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
@@ -152,6 +161,19 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     name, model = Path(args.wav).stem, Path(args.model).stem
     (out / f"{name}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
+    run_manifest = {
+        "source_audio": audio_metadata,
+        "asr": {"backend": "Parakeet/sherpa-onnx" if args.asr_dir else "WhisperX alignment JSON",
+                "model_or_alignment": args.asr_dir or args.alignment},
+        "speaker_embedding_model": model,
+        "segmentation": {"pause_seconds": args.pause, "punctuation_enabled": not args.no_punctuation,
+                         "minimum_turn_seconds": args.min_seconds},
+        "clustering": {"thresholds": args.thresholds, "short_turn_seconds": args.short_seconds},
+        "threads": args.threads,
+    }
+    (out / f"{name}_{model}_run_manifest.json").write_text(
+        json.dumps(run_manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     for threshold in args.thresholds:
         durations = np.array([e - s for s, e in turns])
         labels, sims = cluster_two_stage(emb, durations, threshold, args.short_seconds)
