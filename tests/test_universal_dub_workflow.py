@@ -137,6 +137,10 @@ class UniversalDubWorkflowTests(unittest.TestCase):
             self.assertEqual(first_rows[0]["source_text"], "Hello.")
             self.assertEqual(first_rows[0]["correction_status"], "corrected")
             self.assertEqual(first_rows[0]["start"], "1.25")
+            self.assertEqual(first_rows[0]["timestamp_source"], "precomputed")
+            self.assertEqual(first_rows[0]["timing_quality"], "source_provided")
+            self.assertEqual(first_rows[0]["asr_backend"], "precomputed_words")
+            self.assertEqual(first_rows[0]["source_language"], "en")
             self.assertEqual(first_rows[0]["speaker_identity_status"], "not_enrolled")
             self.assertEqual(first_rows[0]["speaker_id"], "")
 
