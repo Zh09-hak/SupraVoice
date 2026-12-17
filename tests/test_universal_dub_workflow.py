@@ -1,11 +1,10 @@
 import csv
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -86,6 +85,13 @@ class UniversalDubWorkflowTests(unittest.TestCase):
                 short_turn_seconds=0.8,
                 min_group_seconds=0.5,
                 model_profile=model_profile(),
+                embedding_backend="sherpa_onnx",
+                embedding_model_id="synthetic-embedding-model",
+                embedding_revision="test-v1",
+                asr_backend="precomputed_words",
+                asr_model_id=None,
+                asr_revision=None,
+                source_language="en",
                 speaker_registry=str(registry_path),
                 match_score=None,
                 minimum_margin=0.05,
@@ -98,10 +104,6 @@ class UniversalDubWorkflowTests(unittest.TestCase):
                 speaker_catalog=str(catalog_path),
             )
 
-            fake_sherpa = SimpleNamespace(
-                SpeakerEmbeddingExtractorConfig=lambda **kwargs: kwargs,
-                SpeakerEmbeddingExtractor=lambda config: object(),
-            )
             audio = np.zeros(8 * 16000, dtype=np.float32)
             metadata = {
                 "source_path": args.wav,
@@ -110,11 +112,20 @@ class UniversalDubWorkflowTests(unittest.TestCase):
                 "source_channels": 1,
             }
 
-            with patch.dict(sys.modules, {"sherpa_onnx": fake_sherpa}), \
-                 patch("scripts.supravoice_dub_script.load_source_mono_audio",
+            def fake_embedding_adapter():
+                return SimpleNamespace(
+                    model=SimpleNamespace(
+                        backend="sherpa_onnx",
+                        model_id="synthetic-embedding-model",
+                        revision="test-v1",
+                    ),
+                    embed=Mock(side_effect=list(vectors)),
+                )
+
+            with patch("scripts.supravoice_dub_script.load_source_mono_audio",
                        return_value=(audio, metadata)), \
-                 patch("scripts.supravoice_dub_script.embed",
-                       side_effect=vectors):
+                 patch("scripts.supravoice_dub_script.create_embedding_adapter",
+                       side_effect=lambda *args, **kwargs: fake_embedding_adapter()):
                 scan(args)
 
             first_output = output / "demo_scene_dub_script.csv"
@@ -139,11 +150,18 @@ class UniversalDubWorkflowTests(unittest.TestCase):
             self.assertEqual(provenance["scene_id"], "demo_scene")
 
             args.match_score = 0.8
-            with patch.dict(sys.modules, {"sherpa_onnx": fake_sherpa}), \
-                 patch("scripts.supravoice_dub_script.load_source_mono_audio",
+            audio = np.zeros(8 * 16000, dtype=np.float32)
+            metadata = {
+                "source_path": args.wav,
+                "timeline_offset_seconds": 0.25,
+                "source_sample_rate": 16000,
+                "source_channels": 1,
+            }
+
+            with patch("scripts.supravoice_dub_script.load_source_mono_audio",
                        return_value=(audio, metadata)), \
-                 patch("scripts.supravoice_dub_script.embed",
-                       side_effect=vectors):
+                 patch("scripts.supravoice_dub_script.create_embedding_adapter",
+                       side_effect=lambda *args, **kwargs: fake_embedding_adapter()):
                 scan(args)
 
             with first_output.open("r", encoding="utf-8-sig", newline="") as handle:
