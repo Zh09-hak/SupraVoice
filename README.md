@@ -76,7 +76,9 @@ python -m pip install -e ".[sherpa]"
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions запускает эти проверки на нашей рабочей ветке и в pull request.
+Для проверки настоящего ONNX runtime и запуска моделей на локальном игровом аудио см. [docs/LOCAL_RUNTIME_VALIDATION.md](docs/LOCAL_RUNTIME_VALIDATION.md). Первый реальный запуск Parakeet и ERes2Net успешно завершён; обезличенная техническая сводка находится в [results/runtime_validation/local_model_smoke_test_2026-12-18.json](results/runtime_validation/local_model_smoke_test_2026-12-18.json).
+
+GitHub Actions запускает синтетические core tests на рабочей ветке и в pull request. Они дополняются локальной проверкой реальных моделей; успешный smoke test не заменяет оценку качества на полной сцене.
 
 ## Правовые условия
 
@@ -157,6 +159,8 @@ Core tests do not require game WAV files or downloaded models. Install the optio
 python -m pip install -e ".[sherpa]"
 python -m unittest discover -s tests -v
 ```
+
+For a real local ONNX runtime check, see [docs/LOCAL_RUNTIME_VALIDATION.md](docs/LOCAL_RUNTIME_VALIDATION.md). A first real Parakeet and ERes2Net run has succeeded; a sanitized technical summary is stored in [results/runtime_validation/local_model_smoke_test_2026-12-18.json](results/runtime_validation/local_model_smoke_test_2026-12-18.json).
 
 ### Project profile
 

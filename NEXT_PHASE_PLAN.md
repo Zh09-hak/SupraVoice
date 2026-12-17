@@ -76,16 +76,29 @@ GitHub Actions compiles the reusable package/CLI and runs these tests on the wor
 
 Audio ingestion and normalization now require explicit sample-rate and channel policies. FFmpeg stream start times and configured manual offsets are preserved in the source timeline and applied to exported timestamps. Tests cover both direct WAV offsets and FFmpeg audio-stream start-time plus manual-offset composition. The remaining generalization work is to add richer media metadata (codec/bit depth), additional decoder/ASR adapters, and language-specific punctuation/tokenization profiles. Never assume channel 3 is the dialogue channel.
 
+### Real local model smoke test — 2026-12-18
+
+The project owner ran `scripts/supravoice_runtime_check.py` against local game audio and the actual ONNX models. The sanitized machine-readable result is stored at `results/runtime_validation/local_model_smoke_test_2026-12-18.json`.
+
+- Media decoding and resampling: passed; mono audio at 48 kHz was converted to 16 kHz.
+- Parakeet ASR: passed; Sherpa-ONNX 2.0.4 / Parakeet TDT 0.6B v2 INT8 returned 22 word records over the selected 24-second interval.
+- Speaker embedding: passed; ERes2Net returned a finite 192-dimensional L2-normalized vector (norm 1.0) for a 2.08-second detected utterance.
+- Python 3.14.6 and NumPy 2.4.6 were used on Windows 11.
+- No runtime warnings or errors were reported.
+
+This proves that the configured local media decoder, real Parakeet ASR inference, real ERes2Net model loading, and one embedding inference work together on the owner's machine. It does **not** establish transcript accuracy, accurate word boundaries, full-scene speaker diarization quality, calibrated identity matching, or GPU acceleration. Parakeet timing remains explicitly marked `approximate_token_end`.
+
 ## 5. Next implementation sequence
 
-1. Add richer container/codec/bit-depth metadata and extend media ingestion coverage to more real-world container layouts.
-2. Normalize ASR and alignment outputs from different backends to a common word/utterance schema.
-3. Define replaceable model adapter interfaces and versioned embedding profiles; prevent incompatible embeddings from being mixed.
-4. Validate Registry v2 across additional project profiles, calibrate unknown rejection on held-out data, and add review history/versioned registry migrations.
-5. Make dialogue exports carry source/corrected text, canonical speaker IDs, confidence, overlap, target-language text, and generated-audio references.
-6. Implement translation, TTS, timing, and mixing as independent replaceable stages.
-7. Use the three existing scenes as regression fixtures, then validate generalization on separate projects/scenes before calling the system universal.
+1. Run a complete scene scan through the universal CLI using the same local game-audio source; review the dialogue CSV, groups CSV, run manifest, and word timestamps.
+2. Inspect transcript content and speaker-group boundaries against the audio; record manual corrections and identify failure cases before changing thresholds.
+3. Add richer container/codec/bit-depth metadata and expand media-ingestion tests to more real-world container layouts.
+4. Add a real forced-alignment adapter so approximate Parakeet token ends can be replaced by reliable word boundaries.
+5. Validate Registry v2 across further project profiles, calibrate unknown rejection on held-out data, and add review history/versioned registry migrations.
+6. Extend dialogue exports with target-language text, overlap/review status, and generated-audio references.
+7. Implement translation, TTS, timing-fit, and mixing as independent replaceable stages.
+8. Use existing scenes as regression fixtures, then validate generalization on separate games/scenes before calling the system universal.
 
-## 6. Immediate milestone
+## 6. Immediate next milestone
 
-The immediate deliverable is not a Mafia-III-specific dub. It is a project-independent core with versioned dialogue/correction/speaker contracts, deterministic validation, and tests that run without source audio. Then we will generalize audio ingestion and model adapters using configuration rather than scene-specific branches.
+The next deliverable is a reviewed full-scene dialogue and speaker-group export from the real local model stack. Keep the current successful 24-second smoke test as a runtime baseline. Do not enroll new speakers or calibrate registry thresholds until the complete scene output has been listened to and manually reviewed.
