@@ -59,6 +59,7 @@ class SpeakerRegistryV2Tests(unittest.TestCase):
         expected = np.array([2.0, 1.0, 0.0], dtype=np.float64)
         expected /= np.linalg.norm(expected)
         self.assertTrue(np.allclose(record["centroid"], expected))
+        self.assertTrue(np.allclose(record["weighted_embedding_sum"], [2.0, 1.0, 0.0]))
         self.assertEqual(record["sample_count"], 2)
         self.assertEqual(record["enrolled_seconds"], 3.0)
         self.assertEqual(record["scenes"], ["scene_one", "scene_two"])
