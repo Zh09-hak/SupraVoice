@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Per-scene dub script with character names, and a registry that remembers voices between scenes.
+
+scan   : transcribe a scene, cut it into turns, group turns by voice, name groups that match
+         the registry, and write <scene>_dub_script.csv and <scene>_groups.csv.
+enroll : after you check <scene>_groups.csv, tell the registry which group is which character.
+
+    python scripts/supravoice_dub_script.py scan --wav samples\\fmv_0391_channel03.wav --scene scene3 ^
+        --asr-dir models\\sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 ^
+        --model models\\sherpa\\3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx --out results\\dub
+    python scripts/supravoice_dub_script.py enroll --scene scene3 --out results\\dub ^
+        --name "speaker_3=Donovan" --name "speaker_5=Father James"
+
+Registry file: <out>/registry.json. It works only with the voice model it was built with.
+"""
+import argparse, csv, json
+from pathlib import Path
+
+import numpy as np
+import sherpa_onnx
+
+from supravoice_embedding_benchmark import embed, load_16k
+from supravoice_word_turn_diarize import cluster_two_stage, parakeet_words, turns_from_words
+
+THRESHOLD, PAUSE, MIN_SECONDS, SHORT_SECONDS = 0.75, 0.3, 0.3, 0.8   # grouping, same as the blind test
+MATCH_SCORE = 0.55    # between the highest different-person score (0.48) and the lowest same-person score (0.68)
+MIN_GROUP_SECONDS = 4.0   # groups with less speech are too unreliable to name or to enroll
+
+
+def text_of(words, start, end):
+    return " ".join(w["word"] for w in words if start - 0.05 <= w["start"] < end + 0.05)
+
+
+def unit(v):
+    return v / np.linalg.norm(v)
+
+
+def scan(args):
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    audio = load_16k(args.wav)
+    if args.words:
+        words = json.loads(Path(args.words).read_text(encoding="utf-8"))
+    else:
+        words = parakeet_words(audio, args.asr_dir, args.threads)
+        (out / f"{args.scene}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
+    turns = [t for t in turns_from_words(list(words), PAUSE, True) if t[1] - t[0] >= MIN_SECONDS]
+    ex = sherpa_onnx.SpeakerEmbeddingExtractor(
+        sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
+    model_name = Path(args.model).stem
+    emb = np.stack([embed(ex, audio, s, e) for s, e in turns])
+    dur = np.array([e - s for s, e in turns])
+    groups, sims = cluster_two_stage(emb, dur, THRESHOLD, SHORT_SECONDS)
+
+    registry_path = out / "registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8")) if registry_path.exists() else None
+    if registry and registry["model"] != model_name:
+        raise SystemExit(f"registry was built with {registry['model']}, not {model_name}")
+
+    centroids, group_rows, name_of = {}, [], {}
+    for k in sorted(set(groups)):
+        idx = np.where(groups == k)[0]
+        seconds = float(dur[idx].sum())
+        c = unit((emb[idx] * dur[idx][:, None]).sum(axis=0))
+        centroids[f"speaker_{k}"] = {"centroid": c.tolist(), "seconds": seconds}
+        best, score = "", 0.0
+        if registry:
+            scored = {n: float(c @ np.array(v["centroid"])) for n, v in registry["characters"].items()}
+            if scored:
+                best, score = max(scored.items(), key=lambda kv: kv[1])
+        if seconds < MIN_GROUP_SECONDS:
+            verdict = "too little speech"
+        elif registry and score >= MATCH_SCORE:
+            verdict, name_of[k] = best, best
+        else:
+            verdict = "unknown"
+        group_rows.append([f"speaker_{k}", len(idx), f"{seconds:.1f}", verdict, best, f"{score:.2f}"])
+
+    (out / f"{args.scene}_centroids.json").write_text(
+        json.dumps({"model": model_name, "scene": args.scene, "groups": centroids}), encoding="utf-8")
+    with (out / f"{args.scene}_groups.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["group", "turns", "seconds", "character", "closest_in_registry", "closest_score"])
+        w.writerows(group_rows)
+    with (out / f"{args.scene}_dub_script.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["line_id", "start", "end", "group", "character", "low_confidence", "text"])
+        for i, ((s, e), k) in enumerate(zip(turns, groups), 1):
+            w.writerow([f"{args.scene}_L{i:03d}", f"{s:.2f}", f"{e:.2f}", f"speaker_{k}", name_of.get(k, ""),
+                        int(e - s < SHORT_SECONDS), text_of(words, s, e)])
+    print(f"{len(turns)} lines, {len(set(groups))} groups, {len(name_of)} named from the registry")
+    print(f"check {out / (args.scene + '_groups.csv')}, then run `enroll` for groups you want to remember")
+
+
+def enroll(args):
+    out = Path(args.out)
+    scene = json.loads((out / f"{args.scene}_centroids.json").read_text(encoding="utf-8"))
+    registry_path = out / "registry.json"
+    registry = (json.loads(registry_path.read_text(encoding="utf-8")) if registry_path.exists()
+                else {"model": scene["model"], "characters": {}})
+    if registry["model"] != scene["model"]:
+        raise SystemExit(f"registry was built with {registry['model']}, not {scene['model']}")
+    for pair in args.name:
+        group, name = (x.strip() for x in pair.split("=", 1))
+        g = scene["groups"].get(group)
+        if g is None:
+            raise SystemExit(f"{group} is not in {args.scene}")
+        if g["seconds"] < MIN_GROUP_SECONDS:
+            print(f"skipped {group}: only {g['seconds']:.1f} s of speech")
+            continue
+        entry = registry["characters"].setdefault(name, {"centroid": g["centroid"], "seconds": 0.0, "scenes": []})
+        total = entry["seconds"] + g["seconds"]
+        merged = unit(np.array(entry["centroid"]) * entry["seconds"] + np.array(g["centroid"]) * g["seconds"]) \
+            if entry["seconds"] else np.array(g["centroid"])
+        entry.update(centroid=merged.tolist(), seconds=total)
+        if args.scene not in entry["scenes"]:
+            entry["scenes"].append(args.scene)
+        print(f"{name}: {total:.0f} s from scenes {entry['scenes']}")
+    registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("scan")
+    s.add_argument("--wav", required=True)
+    s.add_argument("--scene", required=True)
+    s.add_argument("--model", required=True)
+    s.add_argument("--out", required=True)
+    s.add_argument("--asr-dir", help="Parakeet folder")
+    s.add_argument("--words", help="reuse saved words .json instead of running recognition")
+    s.add_argument("--threads", type=int, default=4)
+    e = sub.add_parser("enroll")
+    e.add_argument("--scene", required=True)
+    e.add_argument("--out", required=True)
+    e.add_argument("--name", action="append", required=True, metavar="GROUP=CHARACTER")
+    args = ap.parse_args()
+    if args.cmd == "scan" and not (args.words or args.asr_dir):
+        ap.error("scan needs --asr-dir or --words")
+    scan(args) if args.cmd == "scan" else enroll(args)
+
+
+if __name__ == "__main__":
+    main()
