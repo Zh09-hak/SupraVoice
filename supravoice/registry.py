@@ -151,6 +151,7 @@ def enroll_embedding(
     start_seconds: float | None = None,
     end_seconds: float | None = None,
     aliases: Sequence[str] | None = None,
+    source_group_id: str | None = None,
 ) -> dict[str, Any]:
     """Enroll one human-approved sample and update a duration-weighted centroid."""
     if not isinstance(speaker_id, str) or not _ID.fullmatch(speaker_id):
@@ -224,6 +225,7 @@ def enroll_embedding(
         "start_seconds": start_seconds,
         "end_seconds": end_seconds,
         "duration_seconds": duration,
+        "source_group_id": source_group_id,
     })
     return output
 
