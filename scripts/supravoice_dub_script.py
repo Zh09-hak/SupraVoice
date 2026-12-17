@@ -240,6 +240,8 @@ def _apply_project_profile(args, parser):
         args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
 
         asr_config = data["asr"]
+        if asr_config.get("backend") == "sherpa_parakeet" and args.sample_rate_hz != 16000:
+            parser.error("The current Parakeet adapter requires 16000 Hz input audio.")
         if not any((args.asr_dir, args.alignment, args.words)):
             backend = asr_config["backend"]
             if backend == "sherpa_parakeet":
@@ -265,7 +267,7 @@ def _apply_project_profile(args, parser):
 
         segmentation = data["diarization"]["segmentation"]
         clustering = data["diarization"]["clustering"]
-        registry = data["diarization"].get("registry", {})
+        registry = data["diarization"].get("registry") or {}
         args.pause = args.pause if args.pause is not None else segmentation.get("pause_seconds", PAUSE)
         args.min_turn_seconds = (args.min_turn_seconds if args.min_turn_seconds is not None
                                  else segmentation.get("min_turn_seconds", MIN_SECONDS))
