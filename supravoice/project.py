@@ -60,6 +60,11 @@ def validate_project_config(data: Mapping[str, Any]) -> dict[str, Any]:
     source_file = media.get("source_file")
     if not isinstance(source_file, str) or not source_file.strip():
         raise ProjectConfigError("'media.source_file' must be a non-empty path")
+    audio_stream_index = media.get("audio_stream_index")
+    if audio_stream_index is not None and (
+        isinstance(audio_stream_index, bool) or not isinstance(audio_stream_index, int) or audio_stream_index < 0
+    ):
+        raise ProjectConfigError("'media.audio_stream_index' must be a non-negative ffprobe stream index")
 
     audio = _mapping(data.get("audio"), "audio")
     sample_rate = audio.get("sample_rate_hz", 16000)
@@ -181,6 +186,9 @@ class ProjectProfile:
         audio = self.data["audio"]
         policy = audio["channel_policy"]
         result: dict[str, Any] = {"target_sample_rate": audio.get("sample_rate_hz", 16000)}
+        stream_index = self.data["media"].get("audio_stream_index")
+        if stream_index is not None:
+            result["audio_stream_index"] = stream_index
         if policy["mode"] == "select":
             result["channel_index"] = policy["channel_index"]
         else:
