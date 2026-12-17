@@ -204,11 +204,11 @@ def enroll_embedding(
         if record["display_name"].casefold() != display_name.strip().casefold():
             raise SpeakerRegistryError(f"Display name mismatch for '{speaker_id}'")
         previous_seconds = float(record["enrolled_seconds"])
-        previous = np.asarray(record["centroid"], dtype=np.float64)
-        weighted = previous * previous_seconds + vector * duration
+        weighted = np.asarray(record["weighted_embedding_sum"], dtype=np.float64) + vector * duration
         norm = float(np.linalg.norm(weighted))
         if norm <= 1e-12:
             raise SpeakerRegistryError("Enrollment would collapse the speaker centroid")
+        record["weighted_embedding_sum"] = weighted.tolist()
         record["centroid"] = (weighted / norm).tolist()
         record["enrolled_seconds"] = previous_seconds + duration
         record["sample_count"] += 1
