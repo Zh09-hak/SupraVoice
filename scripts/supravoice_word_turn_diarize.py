@@ -48,22 +48,23 @@ def chunks(audio, max_s=28.0, min_s=18.0):
     yield pos / SR, audio[pos:]
 
 
-def parakeet_words(audio, model_dir, threads):
-    """Words with timestamps from a sherpa-onnx NeMo transducer (Parakeet)."""
+def parakeet_words(audio, model_dir, threads, chunk_min_seconds=18.0, chunk_max_seconds=28.0,
+                   token_duration_seconds=0.16):
+    """Words with approximate timestamps from a sherpa-onnx Parakeet transducer."""
     d = Path(model_dir)
     rec = sherpa_onnx.OfflineRecognizer.from_transducer(
         encoder=str(d / "encoder.int8.onnx"), decoder=str(d / "decoder.int8.onnx"),
         joiner=str(d / "joiner.int8.onnx"), tokens=str(d / "tokens.txt"),
         model_type="nemo_transducer", num_threads=threads)
     words = []
-    for offset, part in chunks(audio):
+    for offset, part in chunks(audio, max_s=chunk_max_seconds, min_s=chunk_min_seconds):
         stream = rec.create_stream()
         stream.accept_waveform(SR, part)
         rec.decode_stream(stream)
         new_word = True
         for token, ts in zip(stream.result.tokens, stream.result.timestamps):
             text = token.replace("\u2581", " ")
-            start, end = offset + ts, offset + ts + 0.16  # token end is approximate
+            start, end = offset + ts, offset + ts + token_duration_seconds  # approximate token end
             if new_word or text.startswith(" "):
                 if not text.strip():
                     new_word = True
@@ -142,6 +143,10 @@ def main():
     ap.add_argument("--short-seconds", type=float, default=0.8,
                     help="turns shorter than this join the nearest group instead of forming their own (0 = off)")
     ap.add_argument("--thresholds", type=float, nargs="+", default=[0.65, 0.70, 0.75])
+    ap.add_argument("--chunk-min-seconds", type=float, default=18.0)
+    ap.add_argument("--chunk-max-seconds", type=float, default=28.0)
+    ap.add_argument("--token-duration-seconds", type=float, default=0.16,
+                    help="approximate token end extension used by this Parakeet adapter")
     ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
 
@@ -149,7 +154,14 @@ def main():
         args.wav, channel_index=args.channel, downmix=args.downmix
     )
     if args.asr_dir:
-        words = parakeet_words(audio, args.asr_dir, args.threads)
+        if not 0 < args.chunk_min_seconds < args.chunk_max_seconds:
+            ap.error("--chunk-min-seconds must be positive and smaller than --chunk-max-seconds")
+        if args.token_duration_seconds <= 0:
+            ap.error("--token-duration-seconds must be positive")
+        words = parakeet_words(
+            audio, args.asr_dir, args.threads, args.chunk_min_seconds,
+            args.chunk_max_seconds, args.token_duration_seconds
+        )
     else:
         words = whisperx_words(args.alignment)
     turns = [t for t in turns_from_words(words, args.pause, not args.no_punctuation)
@@ -169,6 +181,10 @@ def main():
         "segmentation": {"pause_seconds": args.pause, "punctuation_enabled": not args.no_punctuation,
                          "minimum_turn_seconds": args.min_seconds},
         "clustering": {"thresholds": args.thresholds, "short_turn_seconds": args.short_seconds},
+        "parakeet_chunking": {"minimum_chunk_seconds": args.chunk_min_seconds,
+                              "maximum_chunk_seconds": args.chunk_max_seconds,
+                              "approximate_token_duration_seconds": args.token_duration_seconds}
+                           if args.asr_dir else None,
         "threads": args.threads,
     }
     (out / f"{name}_{model}_run_manifest.json").write_text(
