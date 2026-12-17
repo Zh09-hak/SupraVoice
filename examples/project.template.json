@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "project_id": "sample_game_localization",
+  "languages": {
+    "source": "en",
+    "target": "ru"
+  },
+  "media": {
+    "source_file": "media/source_scene.wav"
+  },
+  "audio": {
+    "sample_rate_hz": 16000,
+    "channel_policy": {
+      "mode": "select",
+      "channel_index": 0
+    }
+  },
+  "asr": {
+    "backend": "sherpa_parakeet",
+    "model_path": "models/asr/parakeet"
+  },
+  "speaker_embedding": {
+    "backend": "sherpa_onnx",
+    "model_path": "models/speaker_embedding.onnx",
+    "sample_rate_hz": 16000,
+    "dimension": 192
+  },
+  "diarization": {
+    "segmentation": {
+      "pause_seconds": 0.3,
+      "min_turn_seconds": 0.3,
+      "split_on_punctuation": true
+    },
+    "clustering": {
+      "distance_threshold": 0.75,
+      "short_turn_seconds": 0.8
+    },
+    "registry": {
+      "match_score_threshold": null,
+      "min_group_seconds": 4.0,
+      "speaker_catalog": "reference/speaker_catalog.json"
+    }
+  },
+  "translation": {
+    "backend": "manual_review",
+    "source_language": "en",
+    "target_language": "ru"
+  },
+  "tts": {
+    "backend": "not_configured"
+  },
+  "paths": {
+    "work_dir": "work",
+    "output_dir": "output"
+  }
+}
