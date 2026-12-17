@@ -137,6 +137,8 @@ Speaker IDs must be stable and unique. Aliases use exact normalized matching (ca
 
 Embedding registries must additionally record model identifier/revision, embedding dimension, sample rate, channel/preprocessing policy, and enrollment provenance. Embeddings from incompatible model/preprocessing profiles must never be averaged together.
 
+Timeline offsets are preserved separately from local waveform indices. FFmpeg stream `start_time` is recorded as the base offset, and `media.time_offset_seconds` can add a manually reviewed synchronization correction. The exported RTTM and dialogue CSV use the original source-media timeline; embedding extraction continues to use the zero-based extracted waveform timeline.
+
 ## Audio ingestion contract
 
 The reusable loader is `supravoice/audio.py`. It supports formats decodable by libsndfile, resamples with polyphase resampling, and returns mono float32 plus a source manifest. `supravoice/media.py` adds an optional FFmpeg/ffprobe demux path for audio and video containers (MP4, MKV, and other FFmpeg-supported formats). For multi-channel files it deliberately requires an explicit zero-based channel selection or `downmix='mean'` policy; it never silently averages channels.
