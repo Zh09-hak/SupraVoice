@@ -148,6 +148,26 @@ def validate_project_config(data: Mapping[str, Any]) -> dict[str, Any]:
                                      allow_zero=True)
             if value > 1:
                 raise ProjectConfigError("'diarization.registry.match_score_threshold' must be at most 1")
+        minimum_margin = registry.get("minimum_margin", 0.05)
+        margin_value = _positive_number(
+            minimum_margin, "diarization.registry.minimum_margin", allow_zero=True
+        )
+        if margin_value > 2:
+            raise ProjectConfigError("'diarization.registry.minimum_margin' must be at most 2")
+        minimum_group = registry.get("min_group_seconds", 4.0)
+        _positive_number(
+            minimum_group, "diarization.registry.min_group_seconds", allow_zero=True
+        )
+        registry_file = registry.get("file")
+        if registry_file is not None and (
+            not isinstance(registry_file, str) or not registry_file.strip()
+        ):
+            raise ProjectConfigError("'diarization.registry.file' must be a non-empty path")
+        speaker_catalog = registry.get("speaker_catalog")
+        if speaker_catalog is not None and (
+            not isinstance(speaker_catalog, str) or not speaker_catalog.strip()
+        ):
+            raise ProjectConfigError("'diarization.registry.speaker_catalog' must be a non-empty path")
 
     paths = data.get("paths", {})
     if paths is not None:
