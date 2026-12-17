@@ -358,6 +358,11 @@ def scan(args):
             "speaker_candidate_name": identity.get("top_candidate_name") or "",
             "speaker_similarity": "" if identity.get("top_score") is None else f"{identity['top_score']:.4f}",
             "speaker_margin": "" if identity.get("margin") is None else f"{identity['margin']:.4f}",
+            "source_language": getattr(args, "source_language", None) or "",
+            "timestamp_source": transcript.source_kind,
+            "timing_quality": transcript.timing_quality,
+            "asr_backend": transcript.model.backend,
+            "asr_model_id": transcript.model.model_id,
             "low_confidence": int(end - start < args.short_turn_seconds),
             "text": text_of(words, start, end),
         })
@@ -376,7 +381,8 @@ def scan(args):
     dub_fields = [
         "line_id", "start", "end", "group", "character", "speaker_id",
         "speaker_identity_status", "speaker_candidate_id", "speaker_candidate_name",
-        "speaker_similarity", "speaker_margin", "low_confidence", "text",
+        "speaker_similarity", "speaker_margin", "source_language", "timestamp_source",
+        "timing_quality", "asr_backend", "asr_model_id", "low_confidence", "text",
     ]
     if args.corrections:
         dub_fields += ["source_text", "corrected_text", "correction_status"]
