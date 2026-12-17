@@ -7,6 +7,7 @@ from .contracts import (
     EmbeddingAdapter,
     ModelIdentity,
     WordRecord,
+    WordTimestampLoader,
     WordTranscript,
     normalize_word_records,
 )
@@ -19,6 +20,7 @@ __all__ = [
     "AdapterError",
     "ModelIdentity",
     "WordRecord",
+    "WordTimestampLoader",
     "WordTranscript",
     "normalize_word_records",
     "create_embedding_adapter",
