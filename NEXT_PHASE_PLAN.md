@@ -34,7 +34,11 @@ CLI: `scripts/supravoice_apply_text_corrections.py`.
 
 ### Audio ingestion
 
-`supravoice/audio.py` loads libsndfile-supported sources, resamples to a declared sample rate, and returns provenance metadata. Multi-channel input now requires an explicit zero-based `--channel` selection or explicit `--downmix mean`; no hidden averaging is performed. The scan and word-turn diarization CLIs now require an explicit audio source and explicit ASR/alignment input, and save per-run manifests.
+`supravoice/audio.py` loads libsndfile-supported sources, resamples to a declared sample rate, and returns provenance metadata. Multi-channel input now requires an explicit zero-based `--channel` selection or explicit `--downmix mean`; no hidden averaging is performed. The scan and word-turn diarization CLIs now accept explicit source/ASR inputs or a validated `project.json` profile, and save per-run manifests.
+
+### Reusable model primitives
+
+`supravoice/embeddings.py`, `supravoice/segmentation.py`, and `supravoice/clustering.py` isolate speaker embedding extraction, word-to-utterance segmentation, and cosine/two-stage clustering from dataset-specific benchmark scripts. The existing scripts preserve backward-compatible function aliases for historical experiment code.
 
 Catalog example: `reference/speaker_catalog.json`.
 
