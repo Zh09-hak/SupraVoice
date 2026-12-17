@@ -139,6 +139,16 @@ Embedding registries must additionally record model identifier/revision, embeddi
 
 Timeline offsets are preserved separately from local waveform indices. FFmpeg stream `start_time` is recorded as the base offset, and `media.time_offset_seconds` can add a manually reviewed synchronization correction. The exported RTTM and dialogue CSV use the original source-media timeline; embedding extraction continues to use the zero-based extracted waveform timeline.
 
+## Model-aware speaker registry — schema version 2
+
+`supravoice/registry.py` provides a separate registry format for verified voice enrollment. It stores a fixed model profile (backend, model ID, revision, embedding dimension, sample rate, L2 normalization and preprocessing profile ID), canonical speaker IDs, duration-weighted centroids, total enrolled speech seconds, sample counts, scene/asset provenance and sample intervals.
+
+The registry rejects model/preprocessing mismatches. Its matcher returns ranked candidates, top score and runner-up margin. Without an explicitly calibrated similarity threshold it returns `uncalibrated` and never assigns a speaker ID. With a threshold it can still return `unknown` or `ambiguous`.
+
+Template: `examples/speaker_registry.v2.template.json`.
+
+This v2 module is currently a reusable standalone core component. The existing research `results/dub/registry.json` and its CLI path remain legacy development fixtures; migration/integration into the active dubbing workflow is a separate task and must not be done by silently rewriting the existing results.
+
 ## Audio ingestion contract
 
 The reusable loader is `supravoice/audio.py`. It supports formats decodable by libsndfile, resamples with polyphase resampling, and returns mono float32 plus a source manifest. `supravoice/media.py` adds an optional FFmpeg/ffprobe demux path for audio and video containers (MP4, MKV, and other FFmpeg-supported formats). For multi-channel files it deliberately requires an explicit zero-based channel selection or `downmix='mean'` policy; it never silently averages channels.
