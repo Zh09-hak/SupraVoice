@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from supravoice.registry import create_speaker_registry, enroll_embedding
+from supravoice.registry import SpeakerRegistryError, create_speaker_registry, enroll_embedding
 from supravoice.registry_pipeline import (
     enroll_group_embedding,
     match_group_embedding,
