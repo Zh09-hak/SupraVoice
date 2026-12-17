@@ -18,7 +18,7 @@ The three existing Mafia III scenes are regression fixtures for research. They a
 
 ## Project profile
 
-The version-1 JSON profile template is `examples/project.template.json`. Validate it with:
+The version-1 JSON profile template is `examples/project.template.json`; generic speaker and correction manifests are in `examples/speaker_catalog.template.json` and `examples/transcript_corrections.template.json`. Validate it with:
 
 ```powershell
 python scripts/supravoice_validate_project.py --config path\to\project.json
