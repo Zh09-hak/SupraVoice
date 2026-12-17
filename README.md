@@ -23,7 +23,7 @@ SupraVoice — будущая программа нейросетевого ду
 
 ## Универсальная архитектура
 
-SupraVoice проектируется как переиспользуемый pipeline для разных игр, видео и аудиозаписей. Три текущие сцены Mafia III — только исследовательские regression fixtures; ядро не должно зависеть от их названий, персонажей, длительности, формата или номера аудиоканала.
+SupraVoice проектируется прежде всего для локализации разных видеоигр и их аудиоресурсов — диалогов, игровых кат-сцен и записанного геймплея. Три текущие сцены Mafia III — только исследовательские regression fixtures; ядро не должно зависеть от их названий, персонажей, длительности, формата или номера аудиоканала.
 
 Общие компоненты вынесены в `supravoice/`:
 - `audio.py` — загрузка и resampling аудио с обязательным явным выбором канала или downmix для multichannel источников;
@@ -41,11 +41,11 @@ SupraVoice проектируется как переиспользуемый pi
 python scripts/supravoice_apply_text_corrections.py --input path\to\dialogue.csv --corrections path\to\corrections.json --output path\to\dialogue_corrected.csv
 ```
 
-Спецификация форматов, project profile, адаптеров ASR/diarization/embeddings и правил оценки находится в [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md). Для multichannel источников скрипты требуют явно указать `--channel 2` (нулевая индексация) либо `--downmix mean`. Для контейнеров с несколькими аудиодорожками укажи `--audio-stream-index N`; посмотреть доступные дорожки можно через `python scripts/supravoice_probe_media.py --input path/to/video.mkv`. Для ручной синхронизации задай `media.time_offset_seconds` в `project.json`: `start_time` потока FFmpeg и дополнительное смещение будут учтены в экспортируемых таймкодах. Ядро должно получать scene/audio/model settings извне; игровые данные и эталонные метки не являются настройками по умолчанию.
+Спецификация игровых data contracts, project profile, адаптеров ASR/alignment/embeddings и правил оценки находится в [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md). Для multichannel источников скрипты требуют явно указать `--channel 2` (нулевая индексация) либо `--downmix mean`. Для контейнеров с несколькими аудиодорожками укажи `--audio-stream-index N`; посмотреть доступные дорожки можно через `python scripts/supravoice_probe_media.py --input path/to/video.mkv`. Для ручной синхронизации задай `media.time_offset_seconds` в `project.json`: `start_time` потока FFmpeg и дополнительное смещение будут учтены в экспортируемых таймкодах. Ядро должно получать scene/audio/model settings извне; игровые данные и эталонные метки не являются настройками по умолчанию.
 
 ### Project profile
 
-Базовые настройки новой игры или аудиопроекта хранятся в JSON-конфигурации. Шаблоны: `examples/project.template.json`, `examples/speaker_catalog.template.json` и `examples/transcript_corrections.template.json`. Скопируй каталог/манифест в папку конкретного проекта и заполни собственными данными.
+Настройки локализации конкретной игры хранятся в JSON-конфигурации. Шаблоны: `examples/project.template.json`, `examples/speaker_catalog.template.json` и `examples/transcript_corrections.template.json`. Скопируй каталог/манифест в папку конкретного проекта и заполни собственными данными.
 
 Проверка конфигурации:
 
@@ -63,13 +63,14 @@ python scripts/supravoice_dub_script.py enroll --config path\to\project.json --n
 Registry v2 хранит точный профиль модели и preprocessing, не смешивает несовместимые embeddings и требует настроенных порога и margin для автоматического присвоения личности. Без калиброванного порога система только ранжирует кандидатов; группы закрепляются за персонажами вручную через `enroll`.
 ```
 
-Путь к медиа, язык, audio channel policy, ASR backend, speaker embedding model, segmentation и clustering берутся из профиля. Параметры CLI можно использовать для переопределения настроек. Поддержка backend ограничена реально подключёнными адаптерами: Parakeet, WhisperX alignment и предварительно подготовленные word timestamps; другие backend можно добавить без изменения формата project profile.
+Путь к игровому аудиоисточнику, языки, audio channel policy, ASR backend, speaker embedding model, segmentation и clustering берутся из профиля. Параметры CLI можно использовать для переопределения настроек. Основной dialogue scan использует общий adapter API. Рабочие word-source варианты сейчас: Sherpa-ONNX Parakeet, загрузчик WhisperX alignment JSON и предварительно подготовленные word timestamps; рабочий embedding adapter — Sherpa-ONNX. JSON loader для WhisperX читает готовые alignment timestamps, но сам WhisperX aligner пока не запускает. Другие модели подключаются отдельным adapter без изменения downstream-логики.
 
 ### Проверки
 
-Core tests не требуют игровых WAV или скачивания моделей:
+Core tests не требуют игровых WAV или скачивания голосовых моделей. Для Parakeet и Sherpa-ONNX локально установи optional dependency:
 
 ```powershell
+python -m pip install -e ".[sherpa]"
 python -m unittest discover -s tests -v
 ```
 
@@ -139,7 +140,7 @@ SupraVoice is a future application for AI dubbing of video games into Russian. I
 
 ## Universal architecture
 
-SupraVoice is being designed as a reusable pipeline for different games, videos, and audio recordings. The three current Mafia III scenes are research regression fixtures only; the core must not depend on their filenames, characters, duration, format, or channel number.
+SupraVoice is primarily designed for localizing different video games and their audio assets, including dialogue, in-game cutscenes, and recorded gameplay. The three current Mafia III scenes are research regression fixtures only; the core must not depend on their filenames, characters, duration, format, or channel number.
 
 Reusable components live in `supravoice/`:
 - `transcripts.py` applies correction manifests by stable `line_id`, validates expected source text, and safely exports CSV;
@@ -170,7 +171,7 @@ Run the dialogue script builder from a project profile:
 python scripts/supravoice_dub_script.py scan --config path\to\project.json --scene scene_001
 ```
 
-Media path, languages, audio channel policy, ASR backend, embedding model, segmentation and clustering are loaded from the profile. CLI arguments can override profile values. Only implemented adapters are runnable today: Parakeet, WhisperX alignment and precomputed word timestamps; other backends can be added without changing the profile schema.
+Game-audio source path, languages, audio channel policy, ASR backend, embedding model, segmentation and clustering are loaded from the profile. CLI arguments can override profile values. The dialogue scan uses common model-adapter contracts. Runnable word sources today are Sherpa-ONNX Parakeet, a loader for completed WhisperX alignment JSON, and precomputed word timestamps; the current speaker-embedding adapter is Sherpa-ONNX. The WhisperX loader consumes alignment output; it does not launch WhisperX itself. Other backends can be added without changing downstream pipeline logic.
 
 ## Legal terms
 
