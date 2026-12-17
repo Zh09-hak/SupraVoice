@@ -30,7 +30,7 @@ The current dialogue-script builder can load the profile directly:
 python scripts/supravoice_dub_script.py scan --config path\to\project.json --scene scene_001
 ```
 
-The profile declares a stable project ID, source/target languages, media path, sample-rate and explicit channel policy, ASR backend/model, speaker embedding backend/model, segmentation and clustering parameters, optional registry matching, and output paths. Relative paths resolve from the directory containing the project JSON. CLI arguments override profile values. Current Sherpa Parakeet and Sherpa-ONNX embedding adapters require 16 kHz input; project validation and scan-time checks should reject incompatible settings rather than silently passing audio at the wrong rate.
+The profile declares a stable project ID, source/target languages, media path, optional absolute ffprobe audio-stream index, sample-rate and explicit channel policy, ASR backend/model, speaker embedding backend/model, segmentation and clustering parameters, optional registry matching, and output paths. Relative paths resolve from the directory containing the project JSON. CLI arguments override profile values. Current Sherpa Parakeet and Sherpa-ONNX embedding adapters require 16 kHz input; project validation and scan-time checks should reject incompatible settings rather than silently passing audio at the wrong rate.
 
 The reusable validator does not assume a particular game. Runtime adapter support remains explicit: the current dialogue scan supports Sherpa-ONNX Parakeet, WhisperX alignment JSON, and precomputed word timestamps. A profile may describe future adapters, but the scan CLI rejects backends that are not yet implemented instead of pretending they work.
 
@@ -139,7 +139,7 @@ Embedding registries must additionally record model identifier/revision, embeddi
 
 ## Audio ingestion contract
 
-The reusable loader is `supravoice/audio.py`. It currently supports formats decodable by libsndfile, resamples with polyphase resampling, and returns mono float32 plus a source manifest. For multi-channel files it deliberately requires an explicit zero-based channel selection or `downmix='mean'` policy; it never silently averages channels.
+The reusable loader is `supravoice/audio.py`. It supports formats decodable by libsndfile, resamples with polyphase resampling, and returns mono float32 plus a source manifest. `supravoice/media.py` adds an optional FFmpeg/ffprobe demux path for audio and video containers (MP4, MKV, and other FFmpeg-supported formats). For multi-channel files it deliberately requires an explicit zero-based channel selection or `downmix='mean'` policy; it never silently averages channels.
 
 The generic model primitives are separated into `embeddings.py`, `segmentation.py`, and `clustering.py`. The active diarization and dubbing-script CLIs import these primitives directly; they no longer obtain reusable embedding logic from the dataset-specific benchmark module.
 
@@ -161,7 +161,7 @@ The ingest stage should preserve the untouched source and emit normalized deriva
 - time offset, if any, introduced by extraction or preprocessing;
 - derivative path and transformation version.
 
-Never assume channel 3 is the dialogue channel. Channel selection is a project/source configuration decision. Do not average channels unless the source layout has been inspected.
+Never assume channel 3 is the dialogue channel. Channel selection is a project/source configuration decision. Do not average channels unless the source layout has been inspected. If a video/audio container has multiple language or mix streams, inspect it first with `scripts/supravoice_probe_media.py` and set `media.audio_stream_index` or `--audio-stream-index` explicitly. The FFmpeg adapter only selects/extracts an audio stream; channel selection/downmix still happens separately in `audio.py`.
 
 ## Model adapter contracts
 
