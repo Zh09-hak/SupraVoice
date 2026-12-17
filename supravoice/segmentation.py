@@ -45,7 +45,7 @@ def turns_from_words(
     for word in ordered:
         if current:
             gap = word[0] - current[-1][1]
-            last_text = current[-1][2].rstrip('"\\u201d\\u2019')
+            last_text = current[-1][2].rstrip('"”’')
             sentence_end = split_on_punctuation and last_text.endswith(sentence_endings)
             if gap >= pause_seconds or sentence_end:
                 turns.append((current[0][0], max(item[1] for item in current)))
