@@ -34,7 +34,6 @@ from supravoice.transcripts import apply_corrections, load_correction_manifest
 from supravoice.project import ProjectConfigError, load_project_profile
 
 import numpy as np
-import sherpa_onnx
 
 from supravoice_word_turn_diarize import parakeet_words
 
@@ -77,6 +76,7 @@ def scan(args):
     ) if t[1] - t[0] >= args.min_turn_seconds]
     if not turns:
         raise SystemExit("No usable speech turns were produced. Check the source channel, ASR input, and segmentation settings.")
+    import sherpa_onnx
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
         sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
     model_name = Path(args.model).stem
