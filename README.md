@@ -38,6 +38,24 @@ python scripts/supravoice_apply_text_corrections.py --input path\to\dialogue.csv
 
 Спецификация форматов, project profile, адаптеров ASR/diarization/embeddings и правил оценки находится в [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md). Для multichannel источников скрипты требуют явно указать `--channel 2` (нулевая индексация) либо `--downmix mean`. Ядро должно получать scene/audio/model settings извне; игровые данные и эталонные метки не являются настройками по умолчанию.
 
+### Project profile
+
+Базовые настройки новой игры или аудиопроекта хранятся в JSON-конфигурации. Шаблон: `examples/project.template.json`.
+
+Проверка конфигурации:
+
+```powershell
+python scripts/supravoice_validate_project.py --config path\to\project.json
+```
+
+Запуск генератора диалогового сценария по конфигурации:
+
+```powershell
+python scripts/supravoice_dub_script.py scan --config path\to\project.json --scene scene_001
+```
+
+Путь к медиа, язык, audio channel policy, ASR backend, speaker embedding model, segmentation и clustering берутся из профиля. Параметры CLI можно использовать для переопределения настроек. Поддержка backend ограничена реально подключёнными адаптерами: Parakeet, WhisperX alignment и предварительно подготовленные word timestamps; другие backend можно добавить без изменения формата project profile.
+
 ### Проверки
 
 Core tests не требуют игровых WAV или скачивания моделей:
@@ -126,6 +144,24 @@ Core tests do not require game WAV files or downloaded models:
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+### Project profile
+
+Project-specific settings are stored in JSON. Template: `examples/project.template.json`.
+
+Validate a profile:
+
+```powershell
+python scripts/supravoice_validate_project.py --config path\to\project.json
+```
+
+Run the dialogue script builder from a project profile:
+
+```powershell
+python scripts/supravoice_dub_script.py scan --config path\to\project.json --scene scene_001
+```
+
+Media path, languages, audio channel policy, ASR backend, embedding model, segmentation and clustering are loaded from the profile. CLI arguments can override profile values. Only implemented adapters are runnable today: Parakeet, WhisperX alignment and precomputed word timestamps; other backends can be added without changing the profile schema.
 
 ## Legal terms
 
