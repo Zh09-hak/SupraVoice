@@ -21,6 +21,7 @@ from supravoice.audio import TARGET_SAMPLE_RATE, load_mono_audio
 from supravoice.clustering import cluster_embeddings, cluster_two_stage
 from supravoice.embeddings import extract_embedding
 from supravoice.segmentation import turns_from_words
+from supravoice.project import ProjectConfigError, load_project_profile
 
 import numpy as np
 
@@ -89,43 +90,141 @@ def cluster(emb, threshold):
 
 
 
+def _apply_project_profile(args, parser):
+    """Resolve source, model and algorithm settings from an optional project profile."""
+    args.project_id = None
+    if args.config:
+        try:
+            profile = load_project_profile(args.config)
+        except ProjectConfigError as exc:
+            parser.error(str(exc))
+        data = profile.data
+        args.project_id = profile.project_id
+        if args.wav is None:
+            args.wav = str(profile.source_media_path)
+        if args.model is None:
+            args.model = str(profile.embedding_model_path)
+        if args.out is None:
+            args.out = str(profile.output_dir / "diarization")
+
+        if args.channel is None and args.downmix is None:
+            audio_options = profile.audio_loader_kwargs
+            args.channel = audio_options.get("channel_index")
+            args.downmix = audio_options.get("downmix")
+        args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
+
+        asr = data["asr"]
+        if not any((args.asr_dir, args.alignment, args.words)):
+            backend = asr["backend"]
+            if backend == "sherpa_parakeet":
+                model_path = asr.get("model_path")
+                if not model_path:
+                    parser.error("project asr.model_path is required for sherpa_parakeet")
+                args.asr_dir = str(profile.resolve_path(model_path))
+            elif backend == "whisperx_alignment":
+                alignment_path = asr.get("alignment_path")
+                if not alignment_path:
+                    parser.error("project asr.alignment_path is required for whisperx_alignment")
+                args.alignment = str(profile.resolve_path(alignment_path))
+            elif backend == "precomputed_words":
+                words_path = asr.get("words_path")
+                if not words_path:
+                    parser.error("project asr.words_path is required for precomputed_words")
+                args.words = str(profile.resolve_path(words_path))
+            else:
+                parser.error(
+                    f"ASR backend {backend!r} is not supported by this CLI. "
+                    "Supported backends: sherpa_parakeet, whisperx_alignment, precomputed_words."
+                )
+
+        segmentation = data["diarization"]["segmentation"]
+        clustering = data["diarization"]["clustering"]
+        args.pause = args.pause if args.pause is not None else segmentation.get("pause_seconds", 0.3)
+        args.min_seconds = args.min_seconds if args.min_seconds is not None else segmentation.get("min_turn_seconds", 0.3)
+        args.split_on_punctuation = (
+            args.split_on_punctuation if args.split_on_punctuation is not None
+            else segmentation.get("split_on_punctuation", True)
+        )
+        args.short_seconds = (
+            args.short_seconds if args.short_seconds is not None
+            else clustering.get("short_turn_seconds", 0.8)
+        )
+        if args.thresholds is None:
+            args.thresholds = [clustering.get("distance_threshold", 0.75)]
+        chunking = asr.get("chunking", {})
+        args.chunk_min_seconds = args.chunk_min_seconds if args.chunk_min_seconds is not None else chunking.get("min_seconds", 18.0)
+        args.chunk_max_seconds = args.chunk_max_seconds if args.chunk_max_seconds is not None else chunking.get("max_seconds", 28.0)
+        args.token_duration_seconds = args.token_duration_seconds if args.token_duration_seconds is not None else chunking.get("token_duration_seconds", 0.16)
+    else:
+        args.sample_rate_hz = 16000
+        args.pause = args.pause if args.pause is not None else 0.3
+        args.min_seconds = args.min_seconds if args.min_seconds is not None else 0.3
+        args.split_on_punctuation = args.split_on_punctuation if args.split_on_punctuation is not None else True
+        args.short_seconds = args.short_seconds if args.short_seconds is not None else 0.8
+        args.thresholds = args.thresholds if args.thresholds is not None else [0.65, 0.70, 0.75]
+        args.chunk_min_seconds = args.chunk_min_seconds if args.chunk_min_seconds is not None else 18.0
+        args.chunk_max_seconds = args.chunk_max_seconds if args.chunk_max_seconds is not None else 28.0
+        args.token_duration_seconds = args.token_duration_seconds if args.token_duration_seconds is not None else 0.16
+
+    missing = [name for name in ("wav", "model", "out") if getattr(args, name) is None]
+    if missing:
+        parser.error("Without --config, these arguments are required: " + ", ".join("--" + x for x in missing))
+    if not any((args.asr_dir, args.alignment, args.words)):
+        parser.error("Specify --asr-dir, --alignment, or --words (or configure an ASR backend).")
+    if args.asr_dir and args.sample_rate_hz != SR:
+        parser.error("The current Parakeet adapter requires 16000 Hz input audio.")
+    if args.asr_dir and not 0 < args.chunk_min_seconds < args.chunk_max_seconds:
+        parser.error("--chunk-min-seconds must be positive and smaller than --chunk-max-seconds")
+    if args.asr_dir and args.token_duration_seconds <= 0:
+        parser.error("--token-duration-seconds must be positive")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True)
-    ap.add_argument("--wav", required=True, help="Source audio file")
-    source = ap.add_mutually_exclusive_group(required=True)
+    ap.add_argument("--config", help="optional universal project.json profile")
+    ap.add_argument("--model", help="speaker embedding model path")
+    ap.add_argument("--wav", help="source audio file")
+    source = ap.add_mutually_exclusive_group(required=False)
     source.add_argument("--alignment", help="WhisperX alignment JSON for this source audio")
     source.add_argument("--asr-dir", help="Parakeet model folder; transcribes the source audio")
-    ap.add_argument("--out", required=True, help="Output directory for this run")
-    ap.add_argument("--channel", type=int, help="zero-based channel to select from multi-channel source audio")
-    ap.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
-    ap.add_argument("--pause", type=float, default=0.3)
-    ap.add_argument("--no-punctuation", action="store_true")
-    ap.add_argument("--min-seconds", type=float, default=0.3)
-    ap.add_argument("--short-seconds", type=float, default=0.8,
+    source.add_argument("--words", help="precomputed word timestamps JSON")
+    ap.add_argument("--out", help="output directory for this run")
+    channel_policy = ap.add_mutually_exclusive_group(required=False)
+    channel_policy.add_argument("--channel", type=int, help="zero-based channel to select from multi-channel source audio")
+    channel_policy.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
+    ap.add_argument("--pause", type=float, default=None)
+    punctuation = ap.add_mutually_exclusive_group(required=False)
+    punctuation.add_argument("--split-on-punctuation", dest="split_on_punctuation", action="store_true")
+    punctuation.add_argument("--no-punctuation", dest="split_on_punctuation", action="store_false")
+    ap.set_defaults(split_on_punctuation=None)
+    ap.add_argument("--min-seconds", type=float, default=None)
+    ap.add_argument("--short-seconds", type=float, default=None,
                     help="turns shorter than this join the nearest group instead of forming their own (0 = off)")
-    ap.add_argument("--thresholds", type=float, nargs="+", default=[0.65, 0.70, 0.75])
-    ap.add_argument("--chunk-min-seconds", type=float, default=18.0)
-    ap.add_argument("--chunk-max-seconds", type=float, default=28.0)
-    ap.add_argument("--token-duration-seconds", type=float, default=0.16,
+    ap.add_argument("--thresholds", type=float, nargs="+", default=None)
+    ap.add_argument("--chunk-min-seconds", type=float, default=None)
+    ap.add_argument("--chunk-max-seconds", type=float, default=None)
+    ap.add_argument("--token-duration-seconds", type=float, default=None,
                     help="approximate token end extension used by this Parakeet adapter")
     ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
 
+    args = ap.parse_args()
+    _apply_project_profile(args, ap)
+
     audio, audio_metadata = load_mono_audio(
-        args.wav, channel_index=args.channel, downmix=args.downmix
+        args.wav, target_sample_rate=args.sample_rate_hz,
+        channel_index=args.channel, downmix=args.downmix
     )
     if args.asr_dir:
-        if not 0 < args.chunk_min_seconds < args.chunk_max_seconds:
-            ap.error("--chunk-min-seconds must be positive and smaller than --chunk-max-seconds")
-        if args.token_duration_seconds <= 0:
-            ap.error("--token-duration-seconds must be positive")
         words = parakeet_words(
             audio, args.asr_dir, args.threads, args.chunk_min_seconds,
             args.chunk_max_seconds, args.token_duration_seconds
         )
-    else:
+    elif args.alignment:
         words = whisperx_words(args.alignment)
+    else:
+        word_data = json.loads(Path(args.words).read_text(encoding="utf-8-sig"))
+        words = word_data.get("words", word_data) if isinstance(word_data, dict) else word_data
     turns = [t for t in turns_from_words(words, args.pause, not args.no_punctuation)
              if t[1] - t[0] >= args.min_seconds]
     if not turns:
@@ -133,12 +232,16 @@ def main():
     import sherpa_onnx
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
         sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
-    emb = np.stack([embed(ex, audio, s, e) for s, e in turns])
+    emb = np.stack([embed(ex, audio, s, e, sample_rate=args.sample_rate_hz) for s, e in turns])
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    name, model = Path(args.wav).stem, Path(args.model).stem
+    name = args.project_id or Path(args.wav).stem
+    name = re.sub(r"[^A-Za-z0-9._-]+", "_", name).strip("._-") or "scene"
+    model = Path(args.model).stem
     (out / f"{name}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
     run_manifest = {
+        "project_id": args.project_id,
+        "config_path": str(args.config) if args.config else None,
         "source_audio": audio_metadata,
         "asr": {"backend": "Parakeet/sherpa-onnx" if args.asr_dir else "WhisperX alignment JSON",
                 "model_or_alignment": args.asr_dir or args.alignment},
