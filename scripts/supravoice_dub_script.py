@@ -27,7 +27,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 from supravoice.media import load_source_mono_audio, map_interval_to_source_timeline
 from supravoice.clustering import cluster_two_stage
-from supravoice.embeddings import extract_embedding as embed
+from supravoice.adapters import AdapterError, create_embedding_adapter, create_word_transcript
 from supravoice.segmentation import turns_from_words
 from supravoice.speakers import add_canonical_speaker_ids, load_speaker_catalog, resolve_speaker_label
 from supravoice.transcripts import TranscriptError, apply_corrections, load_correction_manifest
@@ -44,11 +44,6 @@ from supravoice.registry_pipeline import (
 )
 
 import numpy as np
-
-try:
-    from .supravoice_word_turn_diarize import parakeet_words, whisperx_words
-except ImportError:
-    from supravoice_word_turn_diarize import parakeet_words, whisperx_words
 
 THRESHOLD, PAUSE, MIN_SECONDS, SHORT_SECONDS = 0.75, 0.3, 0.3, 0.8   # grouping, same as the blind test
 MIN_GROUP_SECONDS = 4.0   # groups with less speech are too unreliable to name or to enroll
@@ -78,22 +73,49 @@ def scan(args):
         time_offset_seconds=args.time_offset_seconds
     )
     if args.words:
-        word_data = json.loads(Path(args.words).read_text(encoding="utf-8-sig"))
-        words = word_data.get("words", word_data) if isinstance(word_data, dict) else word_data
+        word_backend = "precomputed_words"
     elif args.alignment:
-        words = whisperx_words(args.alignment)
+        word_backend = "whisperx_alignment"
+    elif args.asr_dir:
+        word_backend = "sherpa_parakeet"
     else:
+        word_backend = getattr(args, "asr_backend", None)
+        if word_backend not in {"sherpa_parakeet", "whisperx_alignment", "precomputed_words"}:
+            raise SystemExit(
+                "No supported word source was configured. Choose Parakeet, a WhisperX alignment, "
+                "or precomputed word timestamps."
+            )
+
+    if word_backend == "sherpa_parakeet":
         if not 0 < args.chunk_min_seconds < args.chunk_max_seconds:
             raise SystemExit("--chunk-min-seconds must be positive and smaller than --chunk-max-seconds")
         if args.token_duration_seconds <= 0:
             raise SystemExit("--token-duration-seconds must be positive")
-        words = parakeet_words(
-            audio, args.asr_dir, args.threads, args.chunk_min_seconds,
-            args.chunk_max_seconds, args.token_duration_seconds
+
+    try:
+        transcript = create_word_transcript(
+            word_backend,
+            audio=audio,
+            sample_rate=args.sample_rate_hz,
+            words_path=args.words,
+            alignment_path=args.alignment,
+            model_path=args.asr_dir,
+            language=getattr(args, "source_language", None),
+            num_threads=args.threads,
+            chunk_min_seconds=args.chunk_min_seconds,
+            chunk_max_seconds=args.chunk_max_seconds,
+            token_duration_seconds=args.token_duration_seconds,
+            model_id=getattr(args, "asr_model_id", None),
+            revision=getattr(args, "asr_revision", None),
         )
-        (out / f"{args.scene}_words.json").write_text(
-            json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8"
-        )
+    except AdapterError as exc:
+        raise SystemExit(str(exc)) from exc
+
+    words = transcript.to_mappings()
+    (out / f"{args.scene}_words.json").write_text(
+        json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+
 
     turns = [t for t in turns_from_words(
         list(words), args.pause, args.split_on_punctuation
@@ -103,13 +125,23 @@ def scan(args):
             "No usable speech turns were produced. Check the source channel, ASR input, and segmentation settings."
         )
 
-    import sherpa_onnx
-    ex = sherpa_onnx.SpeakerEmbeddingExtractor(
-        sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads)
-    )
+    embedding_backend = getattr(args, "embedding_backend", "sherpa_onnx")
+    try:
+        embedding_adapter = create_embedding_adapter(
+            embedding_backend,
+            model_path=args.model,
+            num_threads=args.threads,
+            sample_rate=args.sample_rate_hz,
+            model_id=getattr(args, "embedding_model_id", None),
+            revision=getattr(args, "embedding_revision", None),
+        )
+    except AdapterError as exc:
+        raise SystemExit(str(exc)) from exc
     model_name = Path(args.model).stem
     embeddings = np.stack([
-        embed(ex, audio, start, end, sample_rate=args.sample_rate_hz)
+        embedding_adapter.embed(
+            audio, start, end, sample_rate=args.sample_rate_hz
+        )
         for start, end in turns
     ])
     durations = np.asarray([end - start for start, end in turns], dtype=np.float64)
@@ -253,13 +285,23 @@ def scan(args):
         "config_path": str(args.config) if args.config else None,
         "source_audio": audio_metadata,
         "asr": {
-            "backend": "Parakeet/sherpa-onnx" if args.asr_dir else
-                      "WhisperX alignment" if args.alignment else "precomputed word timestamps",
+            "backend": transcript.model.backend,
+            "model_id": transcript.model.model_id,
+            "revision": transcript.model.revision,
+            "source_kind": transcript.source_kind,
+            "timing_quality": transcript.timing_quality,
+            "language": getattr(args, "source_language", None),
+            "metadata": dict(transcript.metadata),
             "model_path": args.asr_dir,
             "alignment_path": args.alignment,
             "words_path": args.words,
         },
-        "speaker_embedding": model_profile or {"model_path": model_name},
+        "speaker_embedding": model_profile or {
+            "backend": embedding_adapter.model.backend,
+            "model_id": embedding_adapter.model.model_id,
+            "revision": embedding_adapter.model.revision,
+            "model_path": model_name,
+        },
         "segmentation": {
             "pause_seconds": args.pause,
             "minimum_turn_seconds": args.min_turn_seconds,
@@ -282,7 +324,7 @@ def scan(args):
             "minimum_chunk_seconds": args.chunk_min_seconds,
             "maximum_chunk_seconds": args.chunk_max_seconds,
             "approximate_token_duration_seconds": args.token_duration_seconds,
-        } if args.asr_dir else None,
+        } if word_backend == "sherpa_parakeet" else None,
         "correction_manifest": str(args.corrections) if args.corrections else None,
         "speaker_catalog": str(args.speaker_catalog) if args.speaker_catalog else None,
     }
@@ -481,12 +523,6 @@ def _apply_project_profile(args, parser):
         data = profile.data
         args.project_id = profile.project_id
         args.model_profile = model_profile
-        embedding_backend = data["speaker_embedding"]["backend"]
-        if embedding_backend != "sherpa_onnx":
-            parser.error(
-                f"Speaker embedding backend {embedding_backend!r} is not implemented by this CLI. "
-                "Currently supported: sherpa_onnx."
-            )
         if args.wav is None:
             args.wav = str(profile.source_media_path)
         if args.scene is None:
@@ -507,6 +543,15 @@ def _apply_project_profile(args, parser):
         args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
 
         asr_config = data["asr"]
+        args.asr_backend = asr_config["backend"]
+        args.asr_model_id = asr_config.get("model_id")
+        args.asr_revision = asr_config.get("revision")
+        args.source_language = data["languages"]["source"]
+        embedding_config = data["speaker_embedding"]
+        args.embedding_backend = embedding_config["backend"]
+        args.embedding_model_id = embedding_config["model_id"]
+        args.embedding_revision = embedding_config.get("revision")
+
         if args.sample_rate_hz != 16000:
             parser.error("The current sherpa_onnx speaker embedding adapter requires 16000 Hz input audio.")
         if not any((args.asr_dir, args.alignment, args.words)):
@@ -594,6 +639,13 @@ def _apply_project_profile(args, parser):
         if args.speaker_registry:
             parser.error("--speaker-registry requires --config to verify the model/preprocessing profile.")
         args.sample_rate_hz = 16000
+        args.asr_backend = "sherpa_parakeet"
+        args.asr_model_id = None
+        args.asr_revision = None
+        args.source_language = None
+        args.embedding_backend = "sherpa_onnx"
+        args.embedding_model_id = None
+        args.embedding_revision = None
         args.time_offset_seconds = args.time_offset_seconds if args.time_offset_seconds is not None else 0.0
         args.pause = args.pause if args.pause is not None else PAUSE
         args.min_turn_seconds = args.min_turn_seconds if args.min_turn_seconds is not None else MIN_SECONDS
