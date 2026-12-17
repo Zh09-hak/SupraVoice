@@ -87,6 +87,13 @@ def _validate_registry(registry: Mapping[str, Any]) -> dict[str, Any]:
         if not isinstance(name, str) or not name.strip():
             raise SpeakerRegistryError(f"Speaker '{speaker_id}' needs a display_name")
         centroid = _vector(record.get("centroid", []), model["embedding_dimension"])
+        weighted_sum = np.asarray(record.get("weighted_embedding_sum", []), dtype=np.float64).reshape(-1)
+        if len(weighted_sum) != model["embedding_dimension"] or not np.isfinite(weighted_sum).all():
+            raise SpeakerRegistryError(f"Speaker '{speaker_id}' weighted_embedding_sum has an invalid dimension or value")
+        if np.linalg.norm(weighted_sum) <= 1e-12:
+            raise SpeakerRegistryError(f"Speaker '{speaker_id}' weighted_embedding_sum is a zero vector")
+        if not np.allclose(weighted_sum / np.linalg.norm(weighted_sum), centroid, atol=1e-5):
+            raise SpeakerRegistryError(f"Speaker '{speaker_id}' centroid does not match weighted_embedding_sum")
         try:
             seconds = float(record.get("enrolled_seconds", 0))
         except (TypeError, ValueError) as exc:
@@ -109,6 +116,7 @@ def _validate_registry(registry: Mapping[str, Any]) -> dict[str, Any]:
             "display_name": name.strip(),
             "aliases": list(aliases),
             "centroid": centroid.tolist(),
+            "weighted_embedding_sum": weighted_sum.tolist(),
             "enrolled_seconds": seconds,
             "sample_count": count,
             "scenes": list(scenes),
@@ -185,6 +193,7 @@ def enroll_embedding(
             "display_name": display_name.strip(),
             "aliases": [],
             "centroid": vector.tolist(),
+            "weighted_embedding_sum": (vector * duration).tolist(),
             "enrolled_seconds": duration,
             "sample_count": 1,
             "scenes": [],
@@ -300,7 +309,7 @@ def save_speaker_registry(registry: Mapping[str, Any], path: str | Path) -> None
         ) as handle:
             temporary = handle.name
             json.dump(valid, handle, ensure_ascii=False, indent=2)
-            handle.write("\\n")
+            handle.write("\n")
         os.replace(temporary, destination)
     except OSError:
         if temporary and os.path.exists(temporary):
