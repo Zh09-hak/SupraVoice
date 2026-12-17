@@ -56,13 +56,13 @@ def scan(args):
     else:
         words = parakeet_words(audio, args.asr_dir, args.threads)
         (out / f"{args.scene}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
-    turns = [t for t in turns_from_words(list(words), PAUSE, True) if t[1] - t[0] >= MIN_SECONDS]
+    turns = [t for t in turns_from_words(list(words), args.pause, True) if t[1] - t[0] >= args.min_turn_seconds]
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
         sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
     model_name = Path(args.model).stem
     emb = np.stack([embed(ex, audio, s, e) for s, e in turns])
     dur = np.array([e - s for s, e in turns])
-    groups, sims = cluster_two_stage(emb, dur, THRESHOLD, SHORT_SECONDS)
+    groups, sims = cluster_two_stage(emb, dur, args.threshold, args.short_turn_seconds)
 
     registry_path = out / "registry.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8")) if registry_path.exists() else None
@@ -76,13 +76,13 @@ def scan(args):
         c = unit((emb[idx] * dur[idx][:, None]).sum(axis=0))
         centroids[f"speaker_{k}"] = {"centroid": c.tolist(), "seconds": seconds}
         best, score = "", 0.0
-        if registry:
+        if registry and args.match_score is not None:
             scored = {n: float(c @ np.array(v["centroid"])) for n, v in registry["characters"].items()}
             if scored:
                 best, score = max(scored.items(), key=lambda kv: kv[1])
-        if seconds < MIN_GROUP_SECONDS:
+        if seconds < args.min_group_seconds:
             verdict = "too little speech"
-        elif registry and score >= MATCH_SCORE:
+        elif registry and args.match_score is not None and score >= args.match_score:
             verdict, name_of[k] = best, best
         else:
             verdict = "unknown"
@@ -119,7 +119,7 @@ def scan(args):
             "end": f"{end:.2f}",
             "group": f"speaker_{group_id}",
             "character": name_of.get(group_id, ""),
-            "low_confidence": int(end - start < SHORT_SECONDS),
+            "low_confidence": int(end - start < args.short_turn_seconds),
             "text": text_of(words, start, end),
         })
 
@@ -169,7 +169,7 @@ def enroll(args):
         g = scene["groups"].get(group)
         if g is None:
             raise SystemExit(f"{group} is not in {args.scene}")
-        if g["seconds"] < MIN_GROUP_SECONDS:
+        if g["seconds"] < args.min_group_seconds:
             print(f"skipped {group}: only {g['seconds']:.1f} s of speech")
             continue
         entry = registry["characters"].setdefault(name, {"centroid": g["centroid"], "seconds": 0.0, "scenes": []})
@@ -197,12 +197,20 @@ def main():
     s.add_argument("--speaker-catalog", help="optional canonical speaker-ID catalog JSON")
     s.add_argument("--channel", type=int, help="zero-based channel to select from a multi-channel source")
     s.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
+    s.add_argument("--pause", type=float, default=PAUSE, help="minimum pause separating utterances")
+    s.add_argument("--min-turn-seconds", type=float, default=MIN_SECONDS)
+    s.add_argument("--short-turn-seconds", type=float, default=SHORT_SECONDS)
+    s.add_argument("--threshold", type=float, default=THRESHOLD, help="voice-cluster distance threshold")
+    s.add_argument("--min-group-seconds", type=float, default=MIN_GROUP_SECONDS)
+    s.add_argument("--match-score", type=float, default=None,
+                   help="optional calibrated registry match threshold; omitted means do not auto-name groups")
     s.add_argument("--threads", type=int, default=4)
     e = sub.add_parser("enroll")
     e.add_argument("--scene", required=True)
     e.add_argument("--out", required=True)
     e.add_argument("--name", action="append", required=True, metavar="GROUP=CHARACTER")
     e.add_argument("--speaker-catalog", help="optional canonical speaker-ID catalog JSON")
+    e.add_argument("--min-group-seconds", type=float, default=MIN_GROUP_SECONDS)
     args = ap.parse_args()
     if args.cmd == "scan" and not (args.words or args.asr_dir):
         ap.error("scan needs --asr-dir or --words")
