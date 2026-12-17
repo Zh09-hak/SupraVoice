@@ -119,6 +119,16 @@ class AlignmentAdapter(Protocol):
 
 
 @runtime_checkable
+class WordTimestampLoader(Protocol):
+    """Loads a previously generated word-level timestamp file."""
+
+    model: ModelIdentity
+
+    def load(self, path: str | Path) -> WordTranscript:
+        ...
+
+
+@runtime_checkable
 class EmbeddingAdapter(Protocol):
     """Extracts one normalized speaker embedding from a mono audio interval."""
 
