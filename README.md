@@ -21,6 +21,32 @@ SupraVoice — будущая программа нейросетевого ду
 | `stage02/`, `stage03/`, `tools/` | проверка оборудования и анализ аудио |
 | `history_of_creating.txt` | история создания проекта |
 
+## Универсальная архитектура
+
+SupraVoice проектируется как переиспользуемый pipeline для разных игр, видео и аудиозаписей. Три текущие сцены Mafia III — только исследовательские regression fixtures; ядро не должно зависеть от их названий, персонажей, длительности, формата или номера аудиоканала.
+
+Общие компоненты вынесены в `supravoice/`:
+- `transcripts.py` — correction manifests по стабильному `line_id`, проверка ожидаемого исходного текста и безопасный экспорт CSV;
+- `speakers.py` — канонические speaker ID и точные aliases без неявного fuzzy matching.
+
+Пример универсального запуска коррекции:
+
+```powershell
+python scripts/supravoice_apply_text_corrections.py --input path\to\dialogue.csv --corrections path\to\corrections.json --output path\to\dialogue_corrected.csv
+```
+
+Спецификация форматов, project profile, адаптеров ASR/diarization/embeddings и правил оценки находится в [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md). Ядро должно получать scene/audio/model settings извне; игровые данные и эталонные метки не являются настройками по умолчанию.
+
+### Проверки
+
+Core tests не требуют игровых WAV или скачивания моделей:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions запускает эти проверки на нашей рабочей ветке и в pull request.
+
 ## Правовые условия
 
 ### 1. Определения
@@ -82,6 +108,22 @@ SupraVoice is a future application for AI dubbing of video games into Russian. I
 | `results/`, `reference/` | experiment results and reference annotations |
 | `stage02/`, `stage03/`, `tools/` | hardware checks and audio analysis |
 | `history_of_creating.txt` | development history |
+
+## Universal architecture
+
+SupraVoice is being designed as a reusable pipeline for different games, videos, and audio recordings. The three current Mafia III scenes are research regression fixtures only; the core must not depend on their filenames, characters, duration, format, or channel number.
+
+Reusable components live in `supravoice/`:
+- `transcripts.py` applies correction manifests by stable `line_id`, validates expected source text, and safely exports CSV;
+- `speakers.py` resolves canonical speaker IDs and exact aliases without implicit fuzzy matching.
+
+See [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md) for the universal data contracts, project profiles, model adapters and evaluation principles. Scene/audio/model settings must be supplied as configuration; game-specific annotations are never core defaults.
+
+Core tests do not require game WAV files or downloaded models:
+
+```powershell
+python -m unittest discover -s tests -v
+```
 
 ## Legal terms
 
