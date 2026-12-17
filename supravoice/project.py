@@ -7,6 +7,7 @@ this object instead of embedding filenames, languages, channels or thresholds.
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -70,7 +71,7 @@ def validate_project_config(data: Mapping[str, Any]) -> dict[str, Any]:
         time_offset = float(time_offset)
     except (TypeError, ValueError) as exc:
         raise ProjectConfigError("'media.time_offset_seconds' must be numeric") from exc
-    if not __import__("math").isfinite(time_offset):
+    if not math.isfinite(time_offset):
         raise ProjectConfigError("'media.time_offset_seconds' must be finite")
 
     audio = _mapping(data.get("audio"), "audio")
