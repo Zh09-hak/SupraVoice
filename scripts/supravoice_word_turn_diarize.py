@@ -4,7 +4,11 @@
 Turns are split at sentence punctuation or a pause, then embedded and clustered.
 No reference data is used. Writes an RTTM for the project evaluator.
 
-    python scripts/supravoice_word_turn_diarize.py --model models/sherpa/wespeaker_en_voxceleb_resnet34_LM.onnx
+    python scripts/supravoice_word_turn_diarize.py --wav path/to/audio.wav \\
+        --asr-dir path/to/parakeet_model --model path/to/speaker_model.onnx --out output/diarization
+
+For an alignment file, replace --asr-dir with --alignment path/to/alignment.json.
+For multi-channel media, pass --channel N (zero-based) or explicitly --downmix mean.
 """
 import argparse, csv, json, re, sys
 from pathlib import Path
