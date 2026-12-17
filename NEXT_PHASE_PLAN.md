@@ -60,7 +60,7 @@ One owner note differs slightly from the actual ASR text in the existing CSV (th
 
 ## 4. Validation
 
-The transcript and speaker-catalog utilities use the Python standard library. Audio ingestion additionally requires NumPy, SciPy, and SoundFile. The 17 current tests use synthetic dialogue and generated tiny WAV fixtures; they do not require Mafia III source audio, downloaded ASR/embedding models, or a GPU.
+The transcript and speaker-catalog utilities use the Python standard library. Audio ingestion additionally requires NumPy, SciPy, and SoundFile. The 48 current tests use synthetic dialogue and generated tiny WAV fixtures; they do not require Mafia III source audio, downloaded ASR/embedding models, or a GPU.
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -68,7 +68,7 @@ python -m unittest discover -s tests -v
 
 GitHub Actions compiles the reusable package/CLI and runs these tests on the working branch and on pull requests.
 
-Audio ingestion and normalization now require explicit sample-rate and channel policies. FFmpeg stream start times and configured manual offsets are preserved in the source timeline and applied to exported timestamps. The remaining generalization work is to add richer media metadata (codec/bit depth), additional decoder/ASR adapters, and language-specific punctuation/tokenization profiles. Never assume channel 3 is the dialogue channel.
+Audio ingestion and normalization now require explicit sample-rate and channel policies. FFmpeg stream start times and configured manual offsets are preserved in the source timeline and applied to exported timestamps. Tests cover both direct WAV offsets and FFmpeg audio-stream start-time plus manual-offset composition. The remaining generalization work is to add richer media metadata (codec/bit depth), additional decoder/ASR adapters, and language-specific punctuation/tokenization profiles. Never assume channel 3 is the dialogue channel.
 
 ## 5. Next implementation sequence
 
