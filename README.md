@@ -33,7 +33,9 @@ SupraVoice проектируется прежде всего для локал�
 - `clustering.py` — cosine-distance clustering и двухэтапная группировка;
 - `transcripts.py` — correction manifests по стабильному `line_id`, проверка ожидаемого исходного текста и безопасный экспорт CSV;
 - `speakers.py` — канонические speaker ID и точные aliases без неявного fuzzy matching;
-- `project.py` — versioned project profiles и разрешение относительных путей.
+- `project.py` — versioned project profiles и разрешение относительных путей;
+- `adapters/` — общие контракты ASR/alignment/embeddings, word-source loaders, Parakeet/Sherpa реализации и backend factories;
+- `registry.py` / `registry_pipeline.py` — versioned speaker registry и консервативная cross-scene идентификация.
 
 Пример универсального запуска коррекции:
 
@@ -59,9 +61,9 @@ python scripts/supravoice_validate_project.py --config path\to\project.json
 python scripts/supravoice_dub_script.py scan --config path\to\project.json --scene scene_001
 # После проверки *_groups.csv вручную закрепить группу за персонажем:
 python scripts/supravoice_dub_script.py enroll --config path\to\project.json --name "speaker_3=Example Speaker"
+```
 
 Registry v2 хранит точный профиль модели и preprocessing, не смешивает несовместимые embeddings и требует настроенных порога и margin для автоматического присвоения личности. Без калиброванного порога система только ранжирует кандидатов; группы закрепляются за персонажами вручную через `enroll`.
-```
 
 Путь к игровому аудиоисточнику, языки, audio channel policy, ASR backend, speaker embedding model, segmentation и clustering берутся из профиля. Параметры CLI можно использовать для переопределения настроек. Основной dialogue scan использует общий adapter API. Рабочие word-source варианты сейчас: Sherpa-ONNX Parakeet, загрузчик WhisperX alignment JSON и предварительно подготовленные word timestamps; рабочий embedding adapter — Sherpa-ONNX. JSON loader для WhisperX читает готовые alignment timestamps, но сам WhisperX aligner пока не запускает. Другие модели подключаются отдельным adapter без изменения downstream-логики.
 
@@ -149,9 +151,10 @@ Reusable components live in `supravoice/`:
 
 See [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md) for the universal data contracts, project profiles, model adapters and evaluation principles. For multichannel sources, pass an explicit `--channel 2` (zero-based) or `--downmix mean`. For containers with multiple audio streams, pass `--audio-stream-index N`; inspect available streams with `python scripts/supravoice_probe_media.py --input path/to/video.mkv`. For manual synchronization, set `media.time_offset_seconds` in `project.json`; FFmpeg stream `start_time` and the additional offset are included in exported timestamps. Scene/audio/model settings must be supplied as configuration; game-specific annotations are never core defaults.
 
-Core tests do not require game WAV files or downloaded models:
+Core tests do not require game WAV files or downloaded models. Install the optional Sherpa runtime only when you want to run the local Parakeet and speaker-embedding adapters:
 
 ```powershell
+python -m pip install -e ".[sherpa]"
 python -m unittest discover -s tests -v
 ```
 
