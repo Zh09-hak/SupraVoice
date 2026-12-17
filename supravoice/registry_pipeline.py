@@ -114,6 +114,18 @@ def enroll_group_embedding(
     """Enroll a human-approved diarization group and retain its provenance."""
     if not scene_id.strip() or not asset_id.strip() or not group_id.strip():
         raise SpeakerRegistryError("scene_id, asset_id, and group_id must be non-empty")
+    for existing_id, record in registry.get("speakers", {}).items():
+        for enrollment in record.get("enrollments", []):
+            same_source = (
+                enrollment.get("scene_id") == scene_id
+                and enrollment.get("asset_id") == asset_id
+                and enrollment.get("source_group_id") == group_id
+            )
+            if same_source:
+                raise SpeakerRegistryError(
+                    f"Group '{group_id}' from scene '{scene_id}' is already enrolled "
+                    f"as '{existing_id}'. Do not enroll the same group twice."
+                )
     return enroll_embedding(
         registry,
         speaker_id=speaker_id,
