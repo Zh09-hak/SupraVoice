@@ -1,0 +1,26 @@
+{
+ "Lincoln": {
+  "gender": "male",
+  "note": "leader, ex-soldier, speaks in short commands"
+ },
+ "Cassandra": {
+  "gender": "female",
+  "note": "Haitian underboss, sharp, distrusts the others"
+ },
+ "Vito": {
+  "gender": "male",
+  "note": "Italian-American, sarcastic"
+ },
+ "Burke": {
+  "gender": "male",
+  "note": "Irish, hot-headed, jokes"
+ },
+ "Donovan": {
+  "gender": "male",
+  "note": "CIA handler, dry, testifying later"
+ },
+ "Senator Blake": {
+  "gender": "male",
+  "note": "interrogating Donovan at a hearing"
+ }
+}

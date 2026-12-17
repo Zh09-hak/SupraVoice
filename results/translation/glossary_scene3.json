@@ -1,0 +1,78 @@
+{
+ "note": "Names and terms for Mafia III scene 3. 'asr_variants' are wrong spellings produced by speech recognition.",
+ "terms": [
+  {
+   "en": "Marcano",
+   "ru": "Маркано",
+   "asr_variants": [
+    "Markana",
+    "Markano",
+    "Mark Connor"
+   ]
+  },
+  {
+   "en": "Burke",
+   "ru": "Бёрк"
+  },
+  {
+   "en": "Cassandra",
+   "ru": "Кассандра",
+   "asr_variants": [
+    "Sandra"
+   ]
+  },
+  {
+   "en": "Lincoln",
+   "ru": "Линкольн"
+  },
+  {
+   "en": "Vito",
+   "ru": "Вито"
+  },
+  {
+   "en": "Donovan",
+   "ru": "Донован"
+  },
+  {
+   "en": "Barbieri",
+   "ru": "Барбьери"
+  },
+  {
+   "en": "Doucet",
+   "ru": "Дусе",
+   "asr_variants": [
+    "Dousette"
+   ]
+  },
+  {
+   "en": "Greco",
+   "ru": "Греко"
+  },
+  {
+   "en": "Sal",
+   "ru": "Сал"
+  },
+  {
+   "en": "'Nam",
+   "ru": "Вьетнам"
+  },
+  {
+   "en": "capo",
+   "ru": "капо",
+   "asr_variants": [
+    "Capos"
+   ]
+  },
+  {
+   "en": "lieutenant",
+   "ru": "лейтенант"
+  }
+ ],
+ "unresolved_asr": [
+  {
+   "line": "scene3_L016",
+   "heard": "this Canard",
+   "note": "unclear what word was spoken, check by ear"
+  }
+ ]
+}
