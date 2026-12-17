@@ -147,7 +147,16 @@ The registry rejects model/preprocessing mismatches. Its matcher returns ranked 
 
 Template: `examples/speaker_registry.v2.template.json`.
 
-This v2 module is currently a reusable standalone core component. The existing research `results/dub/registry.json` and its CLI path remain legacy development fixtures; migration/integration into the active dubbing workflow is a separate task and must not be done by silently rewriting the existing results.
+Registry v2 is now connected to the universal `supravoice_dub_script.py` workflow when a project profile is supplied. The `scan` command loads the model-aware registry, records the top candidate and margin, and assigns a canonical speaker ID only when both a calibrated similarity threshold and minimum margin are configured. Without a calibrated threshold it returns `uncalibrated`; low-duration groups remain `too_little_speech`; ambiguous and unknown results remain unassigned. The `enroll` command accepts only human-approved groups, resolves display names through the project's canonical speaker catalog, verifies model/preprocessing compatibility, and records scene/asset/group provenance. Repeated enrollment of the same source group is rejected.
+
+The existing research `results/dub/registry.json` and its outputs remain legacy development fixtures. They are not automatically migrated or overwritten. A new project should configure `diarization.registry.file` (default template: `reference/speaker_registry.v2.json`) and use the v2 enrollment command:
+
+```powershell
+python scripts/supravoice_dub_script.py scan --config project.json
+# Inspect *_groups.csv and listen to the suggested voice groups.
+python scripts/supravoice_dub_script.py enroll --config project.json --name "speaker_3=Example Speaker"
+# Set a calibrated match_score_threshold in project.json before enabling automatic naming.
+```
 
 ## Audio ingestion contract
 
