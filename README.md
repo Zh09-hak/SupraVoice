@@ -27,6 +27,7 @@ SupraVoice проектируется как переиспользуемый pi
 
 Общие компоненты вынесены в `supravoice/`:
 - `audio.py` — загрузка и resampling аудио с обязательным явным выбором канала или downmix для multichannel источников;
+- `media.py` — FFmpeg/ffprobe demuxer для аудио- и видеоконтейнеров с явным выбором аудиопотока;
 - `embeddings.py` — проверенное извлечение и L2-нормализация векторов говорящих;
 - `segmentation.py` — перевод word timestamps в utterance intervals с настраиваемыми паузами и пунктуацией;
 - `clustering.py` — cosine-distance clustering и двухэтапная группировка;
@@ -40,7 +41,7 @@ SupraVoice проектируется как переиспользуемый pi
 python scripts/supravoice_apply_text_corrections.py --input path\to\dialogue.csv --corrections path\to\corrections.json --output path\to\dialogue_corrected.csv
 ```
 
-Спецификация форматов, project profile, адаптеров ASR/diarization/embeddings и правил оценки находится в [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md). Для multichannel источников скрипты требуют явно указать `--channel 2` (нулевая индексация) либо `--downmix mean`. Ядро должно получать scene/audio/model settings извне; игровые данные и эталонные метки не являются настройками по умолчанию.
+Спецификация форматов, project profile, адаптеров ASR/diarization/embeddings и правил оценки находится в [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md). Для multichannel источников скрипты требуют явно указать `--channel 2` (нулевая индексация) либо `--downmix mean`. Для контейнеров с несколькими аудиодорожками укажи `--audio-stream-index N`; посмотреть доступные дорожки можно через `python scripts/supravoice_probe_media.py --input path/to/video.mkv`. Ядро должно получать scene/audio/model settings извне; игровые данные и эталонные метки не являются настройками по умолчанию.
 
 ### Project profile
 
@@ -141,7 +142,7 @@ Reusable components live in `supravoice/`:
 - `speakers.py` resolves canonical speaker IDs and exact aliases without implicit fuzzy matching;
 - `audio.py` loads and resamples audio, requiring an explicit channel selection or downmix policy for multichannel sources.
 
-See [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md) for the universal data contracts, project profiles, model adapters and evaluation principles. For multichannel sources, pass an explicit `--channel 2` (zero-based) or `--downmix mean`. Scene/audio/model settings must be supplied as configuration; game-specific annotations are never core defaults.
+See [docs/UNIVERSAL_ARCHITECTURE.md](docs/UNIVERSAL_ARCHITECTURE.md) for the universal data contracts, project profiles, model adapters and evaluation principles. For multichannel sources, pass an explicit `--channel 2` (zero-based) or `--downmix mean`. For containers with multiple audio streams, pass `--audio-stream-index N`; inspect available streams with `python scripts/supravoice_probe_media.py --input path/to/video.mkv`. Scene/audio/model settings must be supplied as configuration; game-specific annotations are never core defaults.
 
 Core tests do not require game WAV files or downloaded models:
 
