@@ -26,9 +26,13 @@ SupraVoice — будущая программа нейросетевого ду
 SupraVoice проектируется как переиспользуемый pipeline для разных игр, видео и аудиозаписей. Три текущие сцены Mafia III — только исследовательские regression fixtures; ядро не должно зависеть от их названий, персонажей, длительности, формата или номера аудиоканала.
 
 Общие компоненты вынесены в `supravoice/`:
+- `audio.py` — загрузка и resampling аудио с обязательным явным выбором канала или downmix для multichannel источников;
+- `embeddings.py` — проверенное извлечение и L2-нормализация векторов говорящих;
+- `segmentation.py` — перевод word timestamps в utterance intervals с настраиваемыми паузами и пунктуацией;
+- `clustering.py` — cosine-distance clustering и двухэтапная группировка;
 - `transcripts.py` — correction manifests по стабильному `line_id`, проверка ожидаемого исходного текста и безопасный экспорт CSV;
 - `speakers.py` — канонические speaker ID и точные aliases без неявного fuzzy matching;
-- `audio.py` — загрузка и resampling аудио с обязательным явным выбором канала или downmix для multichannel источников.
+- `project.py` — versioned project profiles и разрешение относительных путей.
 
 Пример универсального запуска коррекции:
 
