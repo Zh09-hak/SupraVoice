@@ -57,6 +57,10 @@ python scripts/supravoice_validate_project.py --config path\to\project.json
 
 ```powershell
 python scripts/supravoice_dub_script.py scan --config path\to\project.json --scene scene_001
+# После проверки *_groups.csv вручную закрепить группу за персонажем:
+python scripts/supravoice_dub_script.py enroll --config path\to\project.json --name "speaker_3=Example Speaker"
+
+Registry v2 хранит точный профиль модели и preprocessing, не смешивает несовместимые embeddings и требует настроенных порога и margin для автоматического присвоения личности. Без калиброванного порога система только ранжирует кандидатов; группы закрепляются за персонажами вручную через `enroll`.
 ```
 
 Путь к медиа, язык, audio channel policy, ASR backend, speaker embedding model, segmentation и clustering берутся из профиля. Параметры CLI можно использовать для переопределения настроек. Поддержка backend ограничена реально подключёнными адаптерами: Parakeet, WhisperX alignment и предварительно подготовленные word timestamps; другие backend можно добавить без изменения формата project profile.
