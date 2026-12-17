@@ -23,7 +23,6 @@ from supravoice.embeddings import extract_embedding
 from supravoice.segmentation import turns_from_words
 
 import numpy as np
-import sherpa_onnx
 
 # Backward-compatible alias for existing experimental scripts that import embed.
 embed = extract_embedding
@@ -56,6 +55,7 @@ def chunks(audio, max_s=28.0, min_s=18.0):
 def parakeet_words(audio, model_dir, threads, chunk_min_seconds=18.0, chunk_max_seconds=28.0,
                    token_duration_seconds=0.16):
     """Words with approximate timestamps from a sherpa-onnx Parakeet transducer."""
+    import sherpa_onnx
     d = Path(model_dir)
     rec = sherpa_onnx.OfflineRecognizer.from_transducer(
         encoder=str(d / "encoder.int8.onnx"), decoder=str(d / "decoder.int8.onnx"),
@@ -130,6 +130,7 @@ def main():
              if t[1] - t[0] >= args.min_seconds]
     if not turns:
         ap.error("No usable speech turns were produced. Check the audio channel, ASR/alignment input, and segmentation settings.")
+    import sherpa_onnx
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
         sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
     emb = np.stack([embed(ex, audio, s, e) for s, e in turns])
