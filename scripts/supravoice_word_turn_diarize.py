@@ -114,6 +114,8 @@ def _apply_project_profile(args, parser):
         args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
 
         asr = data["asr"]
+        if asr.get("backend") == "sherpa_parakeet" and args.sample_rate_hz != SR:
+            parser.error("The current Parakeet adapter requires 16000 Hz input audio.")
         if not any((args.asr_dir, args.alignment, args.words)):
             backend = asr["backend"]
             if backend == "sherpa_parakeet":
@@ -207,8 +209,6 @@ def main():
                     help="approximate token end extension used by this Parakeet adapter")
     ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
-
-    args = ap.parse_args()
     _apply_project_profile(args, ap)
 
     audio, audio_metadata = load_mono_audio(
@@ -225,7 +225,7 @@ def main():
     else:
         word_data = json.loads(Path(args.words).read_text(encoding="utf-8-sig"))
         words = word_data.get("words", word_data) if isinstance(word_data, dict) else word_data
-    turns = [t for t in turns_from_words(words, args.pause, not args.no_punctuation)
+    turns = [t for t in turns_from_words(words, args.pause, args.split_on_punctuation)
              if t[1] - t[0] >= args.min_seconds]
     if not turns:
         ap.error("No usable speech turns were produced. Check the audio channel, ASR/alignment input, and segmentation settings.")
@@ -243,10 +243,11 @@ def main():
         "project_id": args.project_id,
         "config_path": str(args.config) if args.config else None,
         "source_audio": audio_metadata,
-        "asr": {"backend": "Parakeet/sherpa-onnx" if args.asr_dir else "WhisperX alignment JSON",
-                "model_or_alignment": args.asr_dir or args.alignment},
+        "asr": {"backend": "Parakeet/sherpa-onnx" if args.asr_dir else
+                "WhisperX alignment JSON" if args.alignment else "precomputed word timestamps",
+                "model_or_alignment": args.asr_dir or args.alignment or args.words},
         "speaker_embedding_model": model,
-        "segmentation": {"pause_seconds": args.pause, "punctuation_enabled": not args.no_punctuation,
+        "segmentation": {"pause_seconds": args.pause, "punctuation_enabled": args.split_on_punctuation,
                          "minimum_turn_seconds": args.min_seconds},
         "clustering": {"thresholds": args.thresholds, "short_turn_seconds": args.short_seconds},
         "parakeet_chunking": {"minimum_chunk_seconds": args.chunk_min_seconds,
