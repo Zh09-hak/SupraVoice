@@ -1,0 +1,90 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from supravoice.project import ProjectConfigError, load_project_profile, validate_project_config
+
+
+def sample_config():
+    return {
+        "schema_version": 1,
+        "project_id": "demo_game",
+        "languages": {"source": "en", "target": "ru"},
+        "media": {"source_file": "media/scene.wav"},
+        "audio": {
+            "sample_rate_hz": 16000,
+            "channel_policy": {"mode": "select", "channel_index": 2},
+        },
+        "asr": {"backend": "sherpa_parakeet", "model_path": "models/asr"},
+        "speaker_embedding": {
+            "backend": "sherpa_onnx",
+            "model_path": "models/embedding.onnx",
+            "sample_rate_hz": 16000,
+        },
+        "diarization": {
+            "segmentation": {
+                "pause_seconds": 0.3,
+                "min_turn_seconds": 0.3,
+                "split_on_punctuation": True,
+            },
+            "clustering": {
+                "distance_threshold": 0.75,
+                "short_turn_seconds": 0.8,
+            },
+        },
+        "paths": {"output_dir": "output", "work_dir": "work"},
+    }
+
+
+class ProjectProfileTests(unittest.TestCase):
+    def test_loads_profile_and_resolves_relative_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config_path = root / "project.json"
+            config_path.write_text(json.dumps(sample_config()), encoding="utf-8")
+            profile = load_project_profile(config_path)
+            self.assertEqual(profile.project_id, "demo_game")
+            self.assertEqual(profile.source_language, "en")
+            self.assertEqual(profile.target_language, "ru")
+            self.assertEqual(profile.source_media_path, root / "media" / "scene.wav")
+            self.assertEqual(profile.embedding_model_path, root / "models" / "embedding.onnx")
+            self.assertEqual(profile.audio_loader_kwargs["channel_index"], 2)
+
+    def test_downmix_policy_maps_to_explicit_loader_argument(self):
+        config = sample_config()
+        config["audio"]["channel_policy"] = {"mode": "downmix", "method": "mean"}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "project.json"
+            path.write_text(json.dumps(config), encoding="utf-8")
+            profile = load_project_profile(path)
+        self.assertEqual(profile.audio_loader_kwargs["downmix"], "mean")
+        self.assertNotIn("channel_index", profile.audio_loader_kwargs)
+
+    def test_rejects_unknown_channel_policy(self):
+        config = sample_config()
+        config["audio"]["channel_policy"] = {"mode": "automatic_guess"}
+        with self.assertRaisesRegex(ProjectConfigError, "mode"):
+            validate_project_config(config)
+
+    def test_rejects_invalid_embedding_model_settings(self):
+        config = sample_config()
+        config["speaker_embedding"]["model_path"] = ""
+        with self.assertRaisesRegex(ProjectConfigError, "model_path"):
+            validate_project_config(config)
+
+    def test_rejects_sample_rate_mismatch(self):
+        config = sample_config()
+        config["speaker_embedding"]["sample_rate_hz"] = 8000
+        with self.assertRaisesRegex(ProjectConfigError, "must match"):
+            validate_project_config(config)
+
+    def test_rejects_nonexistent_schema_version(self):
+        config = sample_config()
+        config["schema_version"] = 2
+        with self.assertRaisesRegex(ProjectConfigError, "schema_version"):
+            validate_project_config(config)
+
+
+if __name__ == "__main__":
+    unittest.main()
