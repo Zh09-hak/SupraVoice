@@ -25,7 +25,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from supravoice.audio import load_mono_audio
+from supravoice.media import load_source_mono_audio
 from supravoice.clustering import cluster_two_stage
 from supravoice.embeddings import extract_embedding as embed
 from supravoice.segmentation import turns_from_words
@@ -52,9 +52,10 @@ def unit(v):
 def scan(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    audio, audio_metadata = load_mono_audio(
+    audio, audio_metadata = load_source_mono_audio(
         args.wav, target_sample_rate=args.sample_rate_hz,
-        channel_index=args.channel, downmix=args.downmix
+        channel_index=args.channel, downmix=args.downmix,
+        audio_stream_index=args.audio_stream_index
     )
     if args.words:
         word_data = json.loads(Path(args.words).read_text(encoding="utf-8-sig"))
@@ -233,10 +234,12 @@ def _apply_project_profile(args, parser):
         if args.out is None:
             args.out = str(profile.output_dir)
 
+        audio_options = profile.audio_loader_kwargs
         if args.channel is None and args.downmix is None:
-            audio_options = profile.audio_loader_kwargs
             args.channel = audio_options.get("channel_index")
             args.downmix = audio_options.get("downmix")
+        if args.audio_stream_index is None:
+            args.audio_stream_index = audio_options.get("audio_stream_index")
         args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
 
         asr_config = data["asr"]
@@ -298,6 +301,7 @@ def _apply_project_profile(args, parser):
                                        else asr_chunking.get("token_duration_seconds", 0.16))
     else:
         args.sample_rate_hz = 16000
+        args.audio_stream_index = args.audio_stream_index
         args.pause = args.pause if args.pause is not None else PAUSE
         args.min_turn_seconds = args.min_turn_seconds if args.min_turn_seconds is not None else MIN_SECONDS
         args.split_on_punctuation = args.split_on_punctuation if args.split_on_punctuation is not None else True
@@ -337,6 +341,7 @@ def main():
     channel_policy = s.add_mutually_exclusive_group(required=False)
     channel_policy.add_argument("--channel", type=int, help="zero-based channel to select from a multi-channel source")
     channel_policy.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
+    s.add_argument("--audio-stream-index", type=int, help="absolute ffprobe stream index for media with multiple audio tracks")
     s.add_argument("--pause", type=float, default=None, help="minimum pause separating utterances")
     s.add_argument("--min-turn-seconds", type=float, default=None)
     punctuation = s.add_mutually_exclusive_group(required=False)
