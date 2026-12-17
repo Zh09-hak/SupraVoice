@@ -54,7 +54,14 @@ def scan(args):
     if args.words:
         words = json.loads(Path(args.words).read_text(encoding="utf-8"))
     else:
-        words = parakeet_words(audio, args.asr_dir, args.threads)
+        if not 0 < args.chunk_min_seconds < args.chunk_max_seconds:
+            raise SystemExit("--chunk-min-seconds must be positive and smaller than --chunk-max-seconds")
+        if args.token_duration_seconds <= 0:
+            raise SystemExit("--token-duration-seconds must be positive")
+        words = parakeet_words(
+            audio, args.asr_dir, args.threads, args.chunk_min_seconds,
+            args.chunk_max_seconds, args.token_duration_seconds
+        )
         (out / f"{args.scene}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
     turns = [t for t in turns_from_words(list(words), args.pause, True) if t[1] - t[0] >= args.min_turn_seconds]
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
@@ -96,8 +103,14 @@ def scan(args):
         "asr": {"backend": "Parakeet/sherpa-onnx" if args.asr_dir else "saved_word_timestamps",
                 "model_path": args.asr_dir},
         "speaker_embedding_model": model_name,
-        "segmentation": {"pause_seconds": PAUSE, "minimum_turn_seconds": MIN_SECONDS},
-        "clustering": {"threshold": THRESHOLD, "short_turn_seconds": SHORT_SECONDS},
+        "segmentation": {"pause_seconds": args.pause, "minimum_turn_seconds": args.min_turn_seconds},
+        "clustering": {"threshold": args.threshold, "short_turn_seconds": args.short_turn_seconds},
+        "identity_matching": {"match_score_threshold": args.match_score,
+                              "minimum_group_seconds": args.min_group_seconds},
+        "parakeet_chunking": {"minimum_chunk_seconds": args.chunk_min_seconds,
+                              "maximum_chunk_seconds": args.chunk_max_seconds,
+                              "approximate_token_duration_seconds": args.token_duration_seconds}
+                           if args.asr_dir else None,
         "registry": str(registry_path) if registry else None,
         "correction_manifest": str(args.corrections) if args.corrections else None,
         "speaker_catalog": str(args.speaker_catalog) if args.speaker_catalog else None,
@@ -191,8 +204,9 @@ def main():
     s.add_argument("--scene", required=True)
     s.add_argument("--model", required=True)
     s.add_argument("--out", required=True)
-    s.add_argument("--asr-dir", help="Parakeet folder")
-    s.add_argument("--words", help="reuse saved words .json instead of running recognition")
+    word_source = s.add_mutually_exclusive_group(required=True)
+    word_source.add_argument("--asr-dir", help="Parakeet model folder")
+    word_source.add_argument("--words", help="reuse saved word timestamps JSON instead of running recognition")
     s.add_argument("--corrections", help="optional version-1 JSON correction manifest keyed by line_id")
     s.add_argument("--speaker-catalog", help="optional canonical speaker-ID catalog JSON")
     s.add_argument("--channel", type=int, help="zero-based channel to select from a multi-channel source")
@@ -204,6 +218,9 @@ def main():
     s.add_argument("--min-group-seconds", type=float, default=MIN_GROUP_SECONDS)
     s.add_argument("--match-score", type=float, default=None,
                    help="optional calibrated registry match threshold; omitted means do not auto-name groups")
+    s.add_argument("--chunk-min-seconds", type=float, default=18.0)
+    s.add_argument("--chunk-max-seconds", type=float, default=28.0)
+    s.add_argument("--token-duration-seconds", type=float, default=0.16)
     s.add_argument("--threads", type=int, default=4)
     e = sub.add_parser("enroll")
     e.add_argument("--scene", required=True)
@@ -212,8 +229,6 @@ def main():
     e.add_argument("--speaker-catalog", help="optional canonical speaker-ID catalog JSON")
     e.add_argument("--min-group-seconds", type=float, default=MIN_GROUP_SECONDS)
     args = ap.parse_args()
-    if args.cmd == "scan" and not (args.words or args.asr_dir):
-        ap.error("scan needs --asr-dir or --words")
     scan(args) if args.cmd == "scan" else enroll(args)
 
 
