@@ -124,7 +124,6 @@ class ProjectProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ProjectConfigError, "must match"):
             validate_project_config(config)
 
-
     def test_rejects_missing_model_identity_metadata(self):
         config = sample_config()
         del config["speaker_embedding"]["model_id"]
@@ -136,6 +135,23 @@ class ProjectProfileTests(unittest.TestCase):
         config["schema_version"] = 2
         with self.assertRaisesRegex(ProjectConfigError, "schema_version"):
             validate_project_config(config)
+
+    def test_example_model_paths_match_the_download_script(self):
+        repository_root = Path(__file__).resolve().parents[1]
+        template = json.loads(
+            (repository_root / "examples" / "project.template.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            template["asr"]["model_path"],
+            "models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8",
+        )
+        self.assertEqual(
+            template["speaker_embedding"]["model_path"],
+            "models/sherpa/3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx",
+        )
+        downloader = (repository_root / "scripts" / "download_onnx_models.ps1").read_text(encoding="utf-8")
+        self.assertIn("models\\sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8", downloader)
+        self.assertIn("models\\sherpa\\3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx", downloader)
 
 
 if __name__ == "__main__":
