@@ -6,7 +6,7 @@
     "target": "ru"
   },
   "media": {
-    "source_file": "media/source_scene.wav",
+    "source_file": "media/game_scene_audio.wav",
     "audio_stream_index": null,
     "time_offset_seconds": 0
   },
