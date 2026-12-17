@@ -318,7 +318,8 @@ def main():
             "metadata": dict(transcript.metadata),
             "model_or_alignment": args.asr_dir or args.alignment or args.words,
         },
-        "speaker_embedding_model": {
+        "speaker_embedding_model": model,
+        "speaker_embedding": {
             "backend": embedding_adapter.model.backend,
             "model_id": embedding_adapter.model.model_id,
             "revision": embedding_adapter.model.revision,
