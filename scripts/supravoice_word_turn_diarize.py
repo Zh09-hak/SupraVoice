@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Fully automatic speaker grouping on turns cut from ASR word timestamps.
+
+Turns are split at sentence punctuation or a pause, then embedded and clustered.
+No reference data is used. Writes an RTTM for the project evaluator.
+
+    python scripts/supravoice_word_turn_diarize.py --model models/sherpa/wespeaker_en_voxceleb_resnet34_LM.onnx
+"""
+import argparse, json, re
+from pathlib import Path
+
+import numpy as np
+import sherpa_onnx
+from scipy.cluster.hierarchy import fcluster, linkage
+from scipy.spatial.distance import squareform
+
+from supravoice_embedding_benchmark import SCENE1, SR, embed, load_16k
+
+ALIGNMENT = "results/large_v3_server_batch/whisperx_alignment.json"
+EVENT = re.compile(r"\*[^*]*\*")
+
+
+def whisperx_words(path):
+    data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    words = []
+    for record in data["aligned_records"]:
+        if EVENT.search(record.get("source_text", "")):  # *gunshot*, *sniff*
+            continue
+        words += [w for w in record["words"] if "start" in w and "end" in w]
+    return words
+
+
+def chunks(audio, max_s=28.0, min_s=18.0):
+    """Cut long audio at the quietest 100 ms between min_s and max_s."""
+    hop, pos = SR // 10, 0
+    while len(audio) - pos > max_s * SR:
+        a, b = pos + int(min_s * SR), pos + int(max_s * SR)
+        energy = [np.mean(audio[i:i + hop] ** 2) for i in range(a, b, hop)]
+        cut = a + int(np.argmin(energy)) * hop + hop // 2
+        yield pos / SR, audio[pos:cut]
+        pos = cut
+    yield pos / SR, audio[pos:]
+
+
+def parakeet_words(audio, model_dir, threads):
+    """Words with timestamps from a sherpa-onnx NeMo transducer (Parakeet)."""
+    d = Path(model_dir)
+    rec = sherpa_onnx.OfflineRecognizer.from_transducer(
+        encoder=str(d / "encoder.int8.onnx"), decoder=str(d / "decoder.int8.onnx"),
+        joiner=str(d / "joiner.int8.onnx"), tokens=str(d / "tokens.txt"),
+        model_type="nemo_transducer", num_threads=threads)
+    words = []
+    for offset, part in chunks(audio):
+        stream = rec.create_stream()
+        stream.accept_waveform(SR, part)
+        rec.decode_stream(stream)
+        new_word = True
+        for token, ts in zip(stream.result.tokens, stream.result.timestamps):
+            text = token.replace("\u2581", " ")
+            start, end = offset + ts, offset + ts + 0.16  # token end is approximate
+            if new_word or text.startswith(" "):
+                if not text.strip():
+                    new_word = True
+                    continue
+                words.append({"word": text.strip(), "start": start, "end": end})
+                new_word = False
+            else:
+                words[-1]["word"] += text
+                if text.strip(".?!,"):  # punctuation does not extend the word
+                    words[-1]["end"] = end
+    return words
+
+
+def turns_from_words(words, pause, punctuation):
+    words.sort(key=lambda w: w["start"])
+    turns, current = [], []
+    for w in words:
+        if current:
+            gap = w["start"] - current[-1]["end"]
+            sentence_end = punctuation and current[-1]["word"].rstrip('"').endswith((".", "?", "!"))
+            if gap >= pause or sentence_end:
+                turns.append(current)
+                current = []
+        current.append(w)
+    if current:
+        turns.append(current)
+    return [(t[0]["start"], max(w["end"] for w in t)) for t in turns]
+
+
+def cluster(emb, threshold):
+    dist = np.clip(1 - emb @ emb.T, 0, None)
+    dist = (dist + dist.T) / 2
+    np.fill_diagonal(dist, 0)
+    return fcluster(linkage(squareform(dist, checks=False), method="average"), threshold, criterion="distance")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--wav", default=SCENE1)
+    ap.add_argument("--alignment", default=ALIGNMENT)
+    ap.add_argument("--asr-dir", help="Parakeet model folder; transcribes --wav instead of reading --alignment")
+    ap.add_argument("--out", default="results/word_turn_diarization")
+    ap.add_argument("--pause", type=float, default=0.3)
+    ap.add_argument("--no-punctuation", action="store_true")
+    ap.add_argument("--min-seconds", type=float, default=0.3)
+    ap.add_argument("--thresholds", type=float, nargs="+", default=[0.65, 0.70, 0.75])
+    ap.add_argument("--threads", type=int, default=4)
+    args = ap.parse_args()
+
+    audio = load_16k(args.wav)
+    if args.asr_dir:
+        words = parakeet_words(audio, args.asr_dir, args.threads)
+    elif args.wav == SCENE1 or args.alignment != ALIGNMENT:
+        words = whisperx_words(args.alignment)
+    else:
+        ap.error("--wav needs its own --alignment or --asr-dir")
+    turns = [t for t in turns_from_words(words, args.pause, not args.no_punctuation)
+             if t[1] - t[0] >= args.min_seconds]
+    ex = sherpa_onnx.SpeakerEmbeddingExtractor(
+        sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
+    emb = np.stack([embed(ex, audio, s, e) for s, e in turns])
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    name, model = Path(args.wav).stem, Path(args.model).stem
+    (out / f"{name}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
+    for threshold in args.thresholds:
+        labels = cluster(emb, threshold)
+        path = out / f"{name}_{model}_t{int(round(threshold * 100)):03d}.rttm"
+        path.write_text("".join(
+            f"SPEAKER {name} 1 {s:.3f} {e - s:.3f} <NA> <NA> speaker_{k} <NA> <NA>\n"
+            for (s, e), k in zip(turns, labels)), encoding="utf-8")
+        print(f"turns={len(turns)} threshold={threshold} speakers={len(set(labels))} -> {path}")
+
+
+if __name__ == "__main__":
+    main()
