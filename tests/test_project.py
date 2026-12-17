@@ -88,6 +88,30 @@ class ProjectProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ProjectConfigError, "mode"):
             validate_project_config(config)
 
+    def test_registry_file_and_match_margin_are_project_settings(self):
+        config = sample_config()
+        config["diarization"]["registry"] = {
+            "file": "reference/voices.json",
+            "match_score_threshold": 0.62,
+            "minimum_margin": 0.12,
+            "min_group_seconds": 3.5,
+            "speaker_catalog": "reference/speakers.json",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "project.json"
+            path.write_text(json.dumps(config), encoding="utf-8")
+            profile = load_project_profile(path)
+        self.assertEqual(
+            profile.data["diarization"]["registry"]["file"],
+            "reference/voices.json",
+        )
+
+    def test_rejects_invalid_registry_margin(self):
+        config = sample_config()
+        config["diarization"]["registry"] = {"minimum_margin": 2.1}
+        with self.assertRaisesRegex(ProjectConfigError, "minimum_margin"):
+            validate_project_config(config)
+
     def test_rejects_invalid_embedding_model_settings(self):
         config = sample_config()
         config["speaker_embedding"]["model_path"] = ""
