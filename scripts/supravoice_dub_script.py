@@ -35,7 +35,7 @@ from supravoice.project import ProjectConfigError, load_project_profile
 
 import numpy as np
 
-from supravoice_word_turn_diarize import parakeet_words
+from supravoice_word_turn_diarize import parakeet_words, whisperx_words
 
 THRESHOLD, PAUSE, MIN_SECONDS, SHORT_SECONDS = 0.75, 0.3, 0.3, 0.8   # grouping, same as the blind test
 MIN_GROUP_SECONDS = 4.0   # groups with less speech are too unreliable to name or to enroll
