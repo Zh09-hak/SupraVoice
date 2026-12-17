@@ -6,7 +6,7 @@ No reference data is used. Writes an RTTM for the project evaluator.
 
     python scripts/supravoice_word_turn_diarize.py --model models/sherpa/wespeaker_en_voxceleb_resnet34_LM.onnx
 """
-import argparse, json, re
+import argparse, csv, json, re
 from pathlib import Path
 
 import numpy as np
@@ -94,6 +94,32 @@ def cluster(emb, threshold):
     return fcluster(linkage(squareform(dist, checks=False), method="average"), threshold, criterion="distance")
 
 
+def cluster_two_stage(emb, durations, threshold, short_seconds):
+    """Group turns of at least short_seconds, then give each short turn to the nearest group.
+
+    Very short turns (a word or two) carry too little voice to be grouped on their own.
+    Returns (labels, similarity to the chosen group).
+    """
+    if short_seconds <= 0 or not (durations >= short_seconds).any():
+        labels = cluster(emb, threshold)
+        centers = {k: emb[labels == k].mean(axis=0) for k in set(labels)}
+        sims = np.array([emb[i] @ centers[k] / np.linalg.norm(centers[k]) for i, k in enumerate(labels)])
+        return labels, sims
+    long_idx = np.where(durations >= short_seconds)[0]
+    labels = np.zeros(len(emb), dtype=int)
+    labels[long_idx] = cluster(emb[long_idx], threshold)
+    ids = sorted(set(labels[long_idx]))
+    centers = np.stack([emb[long_idx][labels[long_idx] == k].mean(axis=0) for k in ids])
+    centers /= np.linalg.norm(centers, axis=1, keepdims=True)
+    sims = np.zeros(len(emb))
+    for i in range(len(emb)):
+        scores = centers @ emb[i]
+        if durations[i] < short_seconds:
+            labels[i] = ids[int(np.argmax(scores))]
+        sims[i] = scores[ids.index(labels[i])]
+    return labels, sims
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -104,6 +130,8 @@ def main():
     ap.add_argument("--pause", type=float, default=0.3)
     ap.add_argument("--no-punctuation", action="store_true")
     ap.add_argument("--min-seconds", type=float, default=0.3)
+    ap.add_argument("--short-seconds", type=float, default=0.8,
+                    help="turns shorter than this join the nearest group instead of forming their own (0 = off)")
     ap.add_argument("--thresholds", type=float, nargs="+", default=[0.65, 0.70, 0.75])
     ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
@@ -125,11 +153,17 @@ def main():
     name, model = Path(args.wav).stem, Path(args.model).stem
     (out / f"{name}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
     for threshold in args.thresholds:
-        labels = cluster(emb, threshold)
+        durations = np.array([e - s for s, e in turns])
+        labels, sims = cluster_two_stage(emb, durations, threshold, args.short_seconds)
         path = out / f"{name}_{model}_t{int(round(threshold * 100)):03d}.rttm"
         path.write_text("".join(
             f"SPEAKER {name} 1 {s:.3f} {e - s:.3f} <NA> <NA> speaker_{k} <NA> <NA>\n"
             for (s, e), k in zip(turns, labels)), encoding="utf-8")
+        with path.with_suffix(".csv").open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["start", "end", "group", "low_confidence", "similarity_to_group"])
+            for (a, b), k, sim in zip(turns, labels, sims):
+                w.writerow([f"{a:.3f}", f"{b:.3f}", f"speaker_{k}", int(b - a < args.short_seconds), f"{sim:.3f}"])
         print(f"turns={len(turns)} threshold={threshold} speakers={len(set(labels))} -> {path}")
 
 

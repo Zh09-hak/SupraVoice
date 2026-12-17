@@ -20,10 +20,10 @@ import sherpa_onnx
 import soundfile as sf
 
 from supravoice_embedding_benchmark import embed, load_16k
-from supravoice_word_turn_diarize import cluster, parakeet_words, turns_from_words
+from supravoice_word_turn_diarize import cluster_two_stage, parakeet_words, turns_from_words
 
 # Settings frozen before the scene was seen. Do not tune them on the new scene.
-THRESHOLD, PAUSE, MIN_SECONDS = 0.75, 0.3, 0.3
+THRESHOLD, PAUSE, MIN_SECONDS, SHORT_SECONDS = 0.75, 0.3, 0.3, 0.8
 HEADER = """# Впиши имя говорящего после "=>" в каждой строке (в Блокноте, сохрани файл).
 # Имена пиши одинаково везде (например Danny, а не danny и не Дэнни).
 # MIX  = в этой реплике говорят двое или больше.
@@ -47,7 +47,7 @@ def make(args):
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
         sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
     emb = np.stack([embed(ex, audio, s, e) for s, e in turns])
-    groups = cluster(emb, THRESHOLD)
+    groups, _ = cluster_two_stage(emb, np.array([e - s for s, e in turns]), THRESHOLD, SHORT_SECONDS)
 
     (out / f"{scene}_prediction.rttm").write_text("".join(
         f"SPEAKER {scene} 1 {s:.3f} {e - s:.3f} <NA> <NA> speaker_{g} <NA> <NA>\n"
