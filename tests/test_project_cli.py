@@ -56,8 +56,8 @@ def dub_namespace(config_path):
         channel=None, downmix=None, audio_stream_index=None, time_offset_seconds=None, sample_rate_hz=None,
         asr_dir=None, alignment=None, words=None, pause=None, min_turn_seconds=None,
         split_on_punctuation=None, short_turn_seconds=None, threshold=None,
-        min_group_seconds=None, match_score=None, corrections=None, speaker_catalog=None,
-        chunk_min_seconds=None, chunk_max_seconds=None, token_duration_seconds=None,
+        min_group_seconds=None, match_score=None, minimum_margin=None, speaker_registry=None,
+        corrections=None, speaker_catalog=None, chunk_min_seconds=None, chunk_max_seconds=None, token_duration_seconds=None,
     )
 
 
@@ -97,6 +97,8 @@ class ProjectCliProfileTests(unittest.TestCase):
         self.assertFalse(args.split_on_punctuation)
         self.assertEqual(args.threshold, 0.68)
         self.assertIsNone(args.match_score)
+        self.assertEqual(args.minimum_margin, 0.05)
+        self.assertEqual(args.speaker_registry, str(self.root / "reference" / "speaker_registry.v2.json"))
         self.assertEqual(args.speaker_catalog, str(self.root / "reference" / "speakers.json"))
         self.assertEqual(args.corrections, str(self.root / "reference" / "corrections.json"))
 
@@ -107,12 +109,16 @@ class ProjectCliProfileTests(unittest.TestCase):
         args.channel = 0
         args.threshold = 0.5
         args.match_score = 0.8
+        args.minimum_margin = 0.12
+        args.speaker_registry = "registry/voices.json"
         apply_dub_profile(args, argparse.ArgumentParser())
         self.assertEqual(args.wav, "override.wav")
         self.assertEqual(args.scene, "different_scene")
         self.assertEqual(args.channel, 0)
         self.assertEqual(args.threshold, 0.5)
         self.assertEqual(args.match_score, 0.8)
+        self.assertEqual(args.minimum_margin, 0.12)
+        self.assertEqual(args.speaker_registry, str(self.root / "registry" / "voices.json"))
 
     def test_word_turn_cli_receives_profile_settings(self):
         args = diarization_namespace(self.profile_path)
