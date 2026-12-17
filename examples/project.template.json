@@ -6,7 +6,8 @@
     "target": "ru"
   },
   "media": {
-    "source_file": "media/source_scene.wav"
+    "source_file": "media/source_scene.wav",
+    "audio_stream_index": null
   },
   "audio": {
     "sample_rate_hz": 16000,
@@ -37,8 +38,8 @@
     },
     "registry": {
       "match_score_threshold": null,
-      "min_group_seconds": 4.0,
-      "speaker_catalog": "reference/speaker_catalog.json"
+      "min_group_seconds": 4,
+      "speaker_catalog": "reference/speakers.json"
     }
   },
   "translation": {
@@ -52,5 +53,8 @@
   "paths": {
     "work_dir": "work",
     "output_dir": "output"
+  },
+  "transcripts": {
+    "corrections_manifest": null
   }
 }
