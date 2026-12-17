@@ -98,6 +98,10 @@ def cluster(emb, threshold):
     dist = np.clip(1 - emb @ emb.T, 0, None)
     dist = (dist + dist.T) / 2
     np.fill_diagonal(dist, 0)
+    if len(emb) == 0:
+        raise ValueError("Cannot cluster an empty embedding array")
+    if len(emb) == 1:
+        return np.ones(1, dtype=int)
     return fcluster(linkage(squareform(dist, checks=False), method="average"), threshold, criterion="distance")
 
 
@@ -166,6 +170,8 @@ def main():
         words = whisperx_words(args.alignment)
     turns = [t for t in turns_from_words(words, args.pause, not args.no_punctuation)
              if t[1] - t[0] >= args.min_seconds]
+    if not turns:
+        ap.error("No usable speech turns were produced. Check the audio channel, ASR/alignment input, and segmentation settings.")
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
         sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
     emb = np.stack([embed(ex, audio, s, e) for s, e in turns])
