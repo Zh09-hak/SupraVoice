@@ -20,7 +20,12 @@ def sample_config():
         "speaker_embedding": {
             "backend": "sherpa_onnx",
             "model_path": "models/embedding.onnx",
+            "model_id": "test-model",
+            "revision": "test-v1",
+            "dimension": 192,
             "sample_rate_hz": 16000,
+            "normalization": "l2",
+            "preprocessing_profile_id": "mono_16k_channel2_v1",
         },
         "diarization": {
             "segmentation": {
@@ -93,6 +98,13 @@ class ProjectProfileTests(unittest.TestCase):
         config = sample_config()
         config["speaker_embedding"]["sample_rate_hz"] = 8000
         with self.assertRaisesRegex(ProjectConfigError, "must match"):
+            validate_project_config(config)
+
+
+    def test_rejects_missing_model_identity_metadata(self):
+        config = sample_config()
+        del config["speaker_embedding"]["model_id"]
+        with self.assertRaisesRegex(ProjectConfigError, "model_id"):
             validate_project_config(config)
 
     def test_rejects_nonexistent_schema_version(self):
