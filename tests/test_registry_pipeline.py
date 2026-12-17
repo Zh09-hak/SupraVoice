@@ -96,6 +96,21 @@ class RegistryPipelineTests(unittest.TestCase):
         self.assertEqual(result["status"], "ambiguous")
         self.assertIsNone(result["speaker_id"])
 
+    def test_rejects_duplicate_source_group_enrollment(self):
+        registry = enroll_group_embedding(
+            self.empty, speaker_id="speaker_a", display_name="Speaker A",
+            embedding=[1.0, 0.0, 0.0], duration_seconds=8.0,
+            model_profile=self.model, scene_id="scene_x", asset_id="asset_x",
+            group_id="speaker_4",
+        )
+        with self.assertRaisesRegex(SpeakerRegistryError, "already enrolled"):
+            enroll_group_embedding(
+                registry, speaker_id="speaker_a", display_name="Speaker A",
+                embedding=[1.0, 0.0, 0.0], duration_seconds=8.0,
+                model_profile=self.model, scene_id="scene_x", asset_id="asset_x",
+                group_id="speaker_4",
+            )
+
     def test_group_enrollment_preserves_source_group_provenance(self):
         result = enroll_group_embedding(
             self.empty,
