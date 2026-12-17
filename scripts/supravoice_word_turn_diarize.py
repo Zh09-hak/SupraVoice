@@ -288,7 +288,7 @@ def main():
             source_start, _ = map_interval_to_source_timeline(start, end, audio_metadata)
             rttm_rows.append(
                 f"SPEAKER {name} 1 {source_start:.3f} {end - start:.3f} "
-                f"<NA> <NA> speaker_{label} <NA> <NA>\\n"
+                f"<NA> <NA> speaker_{label} <NA> <NA>\n"
             )
         path.write_text("".join(rttm_rows), encoding="utf-8")
         with path.with_suffix(".csv").open("w", encoding="utf-8-sig", newline="") as f:
