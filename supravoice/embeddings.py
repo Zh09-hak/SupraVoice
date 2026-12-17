@@ -25,7 +25,9 @@ def extract_embedding(
     if start_seconds < 0 or end_seconds <= start_seconds:
         raise ValueError("Expected 0 <= start_seconds < end_seconds")
 
-    waveform = np.asarray(audio, dtype=np.float32).reshape(-1)
+    waveform = np.asarray(audio, dtype=np.float32)
+    if waveform.ndim != 1:
+        raise ValueError("audio must be a mono one-dimensional waveform")
     if not np.isfinite(waveform).all():
         raise ValueError("Audio contains NaN or infinite values")
     start_index = int(start_seconds * sample_rate)
