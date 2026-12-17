@@ -8,7 +8,8 @@ import soundfile as sf
 from pathlib import Path
 from unittest.mock import patch
 
-from supravoice.media import MediaInputError, load_source_mono_audio, probe_media, select_audio_stream
+from supravoice.media import (MediaInputError, load_source_mono_audio, map_interval_to_source_timeline,
+                              probe_media, select_audio_stream)
 
 
 class MediaStreamSelectionTests(unittest.TestCase):
@@ -55,6 +56,55 @@ class MediaStreamSelectionTests(unittest.TestCase):
             sf.write(path, np.zeros(10, dtype=np.float32), 16000)
             with self.assertRaisesRegex(ValueError, "must be finite"):
                 load_source_mono_audio(path, time_offset_seconds=float("nan"))
+
+
+    def test_ffmpeg_stream_start_time_and_manual_offset_are_combined(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "video.mkv"
+            source.write_bytes(b"fixture")
+            probe = {
+                "streams": [{
+                    "index": 2,
+                    "codec_type": "audio",
+                    "codec_name": "aac",
+                    "sample_rate": "16000",
+                    "channels": 1,
+                    "start_time": "0.479",
+                    "tags": {"language": "eng"},
+                }],
+                "format": {"format_name": "matroska"},
+            }
+
+            def fake_run(command, capture_output, text, check):
+                output_path = Path(command[-1])
+                sf.write(output_path, np.zeros(1600, dtype=np.float32), 16000, subtype="FLOAT")
+                return subprocess.CompletedProcess(args=command, returncode=0, stdout="", stderr="")
+
+            with patch("supravoice.media.probe_media", return_value=probe):
+                with patch("supravoice.media.subprocess.run", side_effect=fake_run) as run_mock:
+                    audio, metadata = load_source_mono_audio(
+                        source,
+                        audio_stream_index=2,
+                        time_offset_seconds=0.1,
+                        ffmpeg_binary="fake-ffmpeg",
+                    )
+            self.assertEqual(len(audio), 1600)
+            self.assertAlmostEqual(metadata["audio_stream_start_time_seconds"], 0.479)
+            self.assertAlmostEqual(metadata["additional_time_offset_seconds"], 0.1)
+            self.assertAlmostEqual(metadata["timeline_offset_seconds"], 0.579)
+            command = run_mock.call_args.args[0]
+            self.assertIn("0:2", command)
+
+    def test_maps_intervals_back_to_original_media_timeline(self):
+        start, end = map_interval_to_source_timeline(
+            2.0, 3.25, {"timeline_offset_seconds": 0.479}
+        )
+        self.assertAlmostEqual(start, 2.479)
+        self.assertAlmostEqual(end, 3.729)
+
+    def test_rejects_invalid_timeline_intervals(self):
+        with self.assertRaisesRegex(ValueError, "Expected"):
+            map_interval_to_source_timeline(3.0, 2.0, {"timeline_offset_seconds": 0.0})
 
     def test_probe_media_parses_ffprobe_json(self):
         with tempfile.TemporaryDirectory() as tmp:
