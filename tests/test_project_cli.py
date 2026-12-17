@@ -13,7 +13,7 @@ def make_profile():
         "schema_version": 1,
         "project_id": "other_game",
         "languages": {"source": "ja", "target": "ru"},
-        "media": {"source_file": "assets/cutscene.mkv", "audio_stream_index": 3},
+        "media": {"source_file": "assets/cutscene.mkv", "audio_stream_index": 3, "time_offset_seconds": 0.375},
         "audio": {
             "sample_rate_hz": 16000,
             "channel_policy": {"mode": "select", "channel_index": 1},
@@ -49,7 +49,7 @@ def make_profile():
 def dub_namespace(config_path):
     return argparse.Namespace(
         config=str(config_path), project_id=None, wav=None, scene=None, model=None, out=None,
-        channel=None, downmix=None, audio_stream_index=None, sample_rate_hz=None,
+        channel=None, downmix=None, audio_stream_index=None, time_offset_seconds=None, sample_rate_hz=None,
         asr_dir=None, alignment=None, words=None, pause=None, min_turn_seconds=None,
         split_on_punctuation=None, short_turn_seconds=None, threshold=None,
         min_group_seconds=None, match_score=None, corrections=None, speaker_catalog=None,
@@ -60,7 +60,7 @@ def dub_namespace(config_path):
 def diarization_namespace(config_path):
     return argparse.Namespace(
         config=str(config_path), project_id=None, wav=None, model=None, out=None,
-        channel=None, downmix=None, audio_stream_index=None, sample_rate_hz=None,
+        channel=None, downmix=None, audio_stream_index=None, time_offset_seconds=None, sample_rate_hz=None,
         asr_dir=None, alignment=None, words=None, pause=None, min_seconds=None,
         split_on_punctuation=None, short_seconds=None, thresholds=None,
         chunk_min_seconds=None, chunk_max_seconds=None, token_duration_seconds=None,
@@ -87,6 +87,7 @@ class ProjectCliProfileTests(unittest.TestCase):
         self.assertEqual(args.out, str(self.root / "build"))
         self.assertEqual(args.words, str(self.root / "work" / "words.json"))
         self.assertEqual(args.audio_stream_index, 3)
+        self.assertEqual(args.time_offset_seconds, 0.375)
         self.assertEqual(args.channel, 1)
         self.assertEqual(args.pause, 0.45)
         self.assertFalse(args.split_on_punctuation)
@@ -118,6 +119,7 @@ class ProjectCliProfileTests(unittest.TestCase):
         self.assertEqual(args.out, str(self.root / "build" / "diarization"))
         self.assertEqual(args.words, str(self.root / "work" / "words.json"))
         self.assertEqual(args.audio_stream_index, 3)
+        self.assertEqual(args.time_offset_seconds, 0.375)
         self.assertEqual(args.channel, 1)
         self.assertEqual(args.pause, 0.45)
         self.assertFalse(args.split_on_punctuation)
