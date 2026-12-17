@@ -50,6 +50,7 @@ class ProjectProfileTests(unittest.TestCase):
             self.assertEqual(profile.source_media_path, root / "media" / "scene.wav")
             self.assertEqual(profile.embedding_model_path, root / "models" / "embedding.onnx")
             self.assertEqual(profile.audio_loader_kwargs["channel_index"], 2)
+            self.assertEqual(profile.audio_loader_kwargs["time_offset_seconds"], 0.0)
 
     def test_downmix_policy_maps_to_explicit_loader_argument(self):
         config = sample_config()
@@ -60,6 +61,21 @@ class ProjectProfileTests(unittest.TestCase):
             profile = load_project_profile(path)
         self.assertEqual(profile.audio_loader_kwargs["downmix"], "mean")
         self.assertNotIn("channel_index", profile.audio_loader_kwargs)
+
+    def test_explicit_media_timeline_offset_is_preserved(self):
+        config = sample_config()
+        config["media"]["time_offset_seconds"] = 0.375
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "project.json"
+            path.write_text(json.dumps(config), encoding="utf-8")
+            profile = load_project_profile(path)
+        self.assertEqual(profile.audio_loader_kwargs["time_offset_seconds"], 0.375)
+
+    def test_rejects_non_finite_media_timeline_offset(self):
+        config = sample_config()
+        config["media"]["time_offset_seconds"] = float("inf")
+        with self.assertRaisesRegex(ProjectConfigError, "must be finite"):
+            validate_project_config(config)
 
     def test_rejects_unknown_channel_policy(self):
         config = sample_config()
