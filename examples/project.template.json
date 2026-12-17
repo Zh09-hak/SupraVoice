@@ -42,9 +42,11 @@
       "short_turn_seconds": 0.8
     },
     "registry": {
+      "file": "reference/speaker_registry.v2.json",
       "match_score_threshold": null,
+      "minimum_margin": 0.05,
       "min_group_seconds": 4,
-      "speaker_catalog": "reference/speakers.json"
+      "speaker_catalog": "reference/speaker_catalog.json"
     }
   },
   "translation": {
