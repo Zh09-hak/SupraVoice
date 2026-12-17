@@ -8,6 +8,7 @@ selection, then delegates channel selection and resampling to audio.py.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import tempfile
 from pathlib import Path
@@ -90,6 +91,7 @@ def _load_via_ffmpeg(
     audio_stream_index: int | None,
     ffmpeg_binary: str,
     ffprobe_binary: str,
+    time_offset_seconds: float,
 ) -> tuple[Any, dict[str, Any]]:
     probe = probe_media(source, ffprobe_binary=ffprobe_binary)
     stream = select_audio_stream(probe, audio_stream_index)
@@ -130,7 +132,14 @@ def _load_via_ffmpeg(
         )
 
     media_format = probe.get("format", {})
+    try:
+        stream_start_time = float(stream.get("start_time") or 0.0)
+    except (TypeError, ValueError):
+        stream_start_time = 0.0
     audio_metadata["source_path"] = str(source.resolve())
+    audio_metadata["audio_stream_start_time_seconds"] = stream_start_time
+    audio_metadata["additional_time_offset_seconds"] = time_offset_seconds
+    audio_metadata["timeline_offset_seconds"] = stream_start_time + time_offset_seconds
     audio_metadata["media_demuxer"] = "ffmpeg"
     audio_metadata["container_format"] = media_format.get("format_name")
     audio_metadata["audio_stream"] = {
@@ -154,6 +163,7 @@ def load_source_mono_audio(
     audio_stream_index: int | None = None,
     ffmpeg_binary: str = "ffmpeg",
     ffprobe_binary: str = "ffprobe",
+    time_offset_seconds: float = 0.0,
 ) -> tuple[Any, dict[str, Any]]:
     """Load a media source through SoundFile, falling back to FFmpeg if needed.
 
@@ -162,6 +172,12 @@ def load_source_mono_audio(
     callers must supply an absolute stream index from ffprobe.
     """
     source = Path(path).expanduser()
+    try:
+        time_offset_seconds = float(time_offset_seconds)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("time_offset_seconds must be numeric") from exc
+    if not math.isfinite(time_offset_seconds):
+        raise ValueError("time_offset_seconds must be finite")
     if audio_stream_index is not None:
         return _load_via_ffmpeg(
             source,
@@ -171,15 +187,20 @@ def load_source_mono_audio(
             audio_stream_index=audio_stream_index,
             ffmpeg_binary=ffmpeg_binary,
             ffprobe_binary=ffprobe_binary,
+            time_offset_seconds=time_offset_seconds,
         )
 
     try:
-        return load_mono_audio(
+        audio, audio_metadata = load_mono_audio(
             source,
             target_sample_rate=target_sample_rate,
             channel_index=channel_index,
             downmix=downmix,
         )
+        audio_metadata["audio_stream_start_time_seconds"] = 0.0
+        audio_metadata["additional_time_offset_seconds"] = time_offset_seconds
+        audio_metadata["timeline_offset_seconds"] = time_offset_seconds
+        return audio, audio_metadata
     except RuntimeError as direct_error:
         try:
             return _load_via_ffmpeg(
@@ -190,6 +211,7 @@ def load_source_mono_audio(
                 audio_stream_index=None,
                 ffmpeg_binary=ffmpeg_binary,
                 ffprobe_binary=ffprobe_binary,
+                time_offset_seconds=time_offset_seconds,
             )
         except MediaInputError as ffmpeg_error:
             raise MediaInputError(
