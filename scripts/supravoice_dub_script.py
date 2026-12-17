@@ -31,6 +31,7 @@ from supravoice.embeddings import extract_embedding as embed
 from supravoice.segmentation import turns_from_words
 from supravoice.speakers import add_canonical_speaker_ids, load_speaker_catalog, resolve_speaker_label
 from supravoice.transcripts import apply_corrections, load_correction_manifest
+from supravoice.project import ProjectConfigError, load_project_profile
 
 import numpy as np
 import sherpa_onnx
@@ -53,10 +54,14 @@ def scan(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     audio, audio_metadata = load_mono_audio(
-        args.wav, channel_index=args.channel, downmix=args.downmix
+        args.wav, target_sample_rate=args.sample_rate_hz,
+        channel_index=args.channel, downmix=args.downmix
     )
     if args.words:
-        words = json.loads(Path(args.words).read_text(encoding="utf-8"))
+        word_data = json.loads(Path(args.words).read_text(encoding="utf-8-sig"))
+        words = word_data.get("words", word_data) if isinstance(word_data, dict) else word_data
+    elif args.alignment:
+        words = whisperx_words(args.alignment)
     else:
         if not 0 < args.chunk_min_seconds < args.chunk_max_seconds:
             raise SystemExit("--chunk-min-seconds must be positive and smaller than --chunk-max-seconds")
@@ -67,13 +72,15 @@ def scan(args):
             args.chunk_max_seconds, args.token_duration_seconds
         )
         (out / f"{args.scene}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
-    turns = [t for t in turns_from_words(list(words), args.pause, True) if t[1] - t[0] >= args.min_turn_seconds]
+    turns = [t for t in turns_from_words(
+        list(words), args.pause, args.split_on_punctuation
+    ) if t[1] - t[0] >= args.min_turn_seconds]
     if not turns:
         raise SystemExit("No usable speech turns were produced. Check the source channel, ASR input, and segmentation settings.")
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
         sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
     model_name = Path(args.model).stem
-    emb = np.stack([embed(ex, audio, s, e) for s, e in turns])
+    emb = np.stack([embed(ex, audio, s, e, sample_rate=args.sample_rate_hz) for s, e in turns])
     dur = np.array([e - s for s, e in turns])
     groups, sims = cluster_two_stage(emb, dur, args.threshold, args.short_turn_seconds)
 
@@ -104,12 +111,17 @@ def scan(args):
     (out / f"{args.scene}_centroids.json").write_text(
         json.dumps({"model": model_name, "scene": args.scene, "groups": centroids}), encoding="utf-8")
     run_manifest = {
+        "project_id": args.project_id,
         "scene_id": args.scene,
+        "config_path": str(args.config) if args.config else None,
         "source_audio": audio_metadata,
-        "asr": {"backend": "Parakeet/sherpa-onnx" if args.asr_dir else "saved_word_timestamps",
-                "model_path": args.asr_dir},
+        "asr": {"backend": "Parakeet/sherpa-onnx" if args.asr_dir else
+                "WhisperX alignment" if args.alignment else "precomputed word timestamps",
+                "model_path": args.asr_dir, "alignment_path": args.alignment,
+                "words_path": args.words},
         "speaker_embedding_model": model_name,
-        "segmentation": {"pause_seconds": args.pause, "minimum_turn_seconds": args.min_turn_seconds},
+        "segmentation": {"pause_seconds": args.pause, "minimum_turn_seconds": args.min_turn_seconds,
+                         "split_on_punctuation": args.split_on_punctuation},
         "clustering": {"threshold": args.threshold, "short_turn_seconds": args.short_turn_seconds},
         "identity_matching": {"match_score_threshold": args.match_score,
                               "minimum_group_seconds": args.min_group_seconds},
@@ -202,31 +214,141 @@ def enroll(args):
     registry_path.write_text(json.dumps(registry), encoding="utf-8")
 
 
+def _apply_project_profile(args, parser):
+    """Resolve generic scan defaults from an optional project.json profile."""
+    args.project_id = None
+    if args.config:
+        try:
+            profile = load_project_profile(args.config)
+        except ProjectConfigError as exc:
+            parser.error(str(exc))
+        data = profile.data
+        args.project_id = profile.project_id
+        if args.wav is None:
+            args.wav = str(profile.source_media_path)
+        if args.scene is None:
+            args.scene = profile.project_id
+        if args.model is None:
+            args.model = str(profile.embedding_model_path)
+        if args.out is None:
+            args.out = str(profile.output_dir)
+
+        if args.channel is None and args.downmix is None:
+            audio_options = profile.audio_loader_kwargs
+            args.channel = audio_options.get("channel_index")
+            args.downmix = audio_options.get("downmix")
+        args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
+
+        asr_config = data["asr"]
+        if not any((args.asr_dir, args.alignment, args.words)):
+            backend = asr_config["backend"]
+            if backend == "sherpa_parakeet":
+                model_path = asr_config.get("model_path")
+                if not model_path:
+                    parser.error("project asr.model_path is required for sherpa_parakeet")
+                args.asr_dir = str(profile.resolve_path(model_path))
+            elif backend == "whisperx_alignment":
+                alignment_path = asr_config.get("alignment_path")
+                if not alignment_path:
+                    parser.error("project asr.alignment_path is required for whisperx_alignment")
+                args.alignment = str(profile.resolve_path(alignment_path))
+            elif backend == "precomputed_words":
+                words_path = asr_config.get("words_path")
+                if not words_path:
+                    parser.error("project asr.words_path is required for precomputed_words")
+                args.words = str(profile.resolve_path(words_path))
+            else:
+                parser.error(
+                    f"ASR backend {backend!r} is not supported by this scan adapter. "
+                    "Supported backends: sherpa_parakeet, whisperx_alignment, precomputed_words."
+                )
+
+        segmentation = data["diarization"]["segmentation"]
+        clustering = data["diarization"]["clustering"]
+        registry = data["diarization"].get("registry", {})
+        args.pause = args.pause if args.pause is not None else segmentation.get("pause_seconds", PAUSE)
+        args.min_turn_seconds = (args.min_turn_seconds if args.min_turn_seconds is not None
+                                 else segmentation.get("min_turn_seconds", MIN_SECONDS))
+        args.split_on_punctuation = (args.split_on_punctuation if args.split_on_punctuation is not None
+                                     else segmentation.get("split_on_punctuation", True))
+        args.short_turn_seconds = (args.short_turn_seconds if args.short_turn_seconds is not None
+                                   else clustering.get("short_turn_seconds", SHORT_SECONDS))
+        args.threshold = (args.threshold if args.threshold is not None
+                          else clustering.get("distance_threshold", THRESHOLD))
+        args.min_group_seconds = (args.min_group_seconds if args.min_group_seconds is not None
+                                  else registry.get("min_group_seconds", MIN_GROUP_SECONDS))
+        args.match_score = (args.match_score if args.match_score is not None
+                            else registry.get("match_score_threshold"))
+        if args.corrections is None:
+            correction_path = data.get("transcripts", {}).get("corrections_manifest")
+            if correction_path:
+                args.corrections = str(profile.resolve_path(correction_path))
+        if args.speaker_catalog is None:
+            catalog_path = registry.get("speaker_catalog")
+            if catalog_path:
+                args.speaker_catalog = str(profile.resolve_path(catalog_path))
+        asr_chunking = asr_config.get("chunking", {})
+        args.chunk_min_seconds = (args.chunk_min_seconds if args.chunk_min_seconds is not None
+                                  else asr_chunking.get("min_seconds", 18.0))
+        args.chunk_max_seconds = (args.chunk_max_seconds if args.chunk_max_seconds is not None
+                                  else asr_chunking.get("max_seconds", 28.0))
+        args.token_duration_seconds = (args.token_duration_seconds if args.token_duration_seconds is not None
+                                       else asr_chunking.get("token_duration_seconds", 0.16))
+    else:
+        args.sample_rate_hz = 16000
+        args.pause = args.pause if args.pause is not None else PAUSE
+        args.min_turn_seconds = args.min_turn_seconds if args.min_turn_seconds is not None else MIN_SECONDS
+        args.split_on_punctuation = args.split_on_punctuation if args.split_on_punctuation is not None else True
+        args.short_turn_seconds = args.short_turn_seconds if args.short_turn_seconds is not None else SHORT_SECONDS
+        args.threshold = args.threshold if args.threshold is not None else THRESHOLD
+        args.min_group_seconds = args.min_group_seconds if args.min_group_seconds is not None else MIN_GROUP_SECONDS
+        args.chunk_min_seconds = args.chunk_min_seconds if args.chunk_min_seconds is not None else 18.0
+        args.chunk_max_seconds = args.chunk_max_seconds if args.chunk_max_seconds is not None else 28.0
+        args.token_duration_seconds = args.token_duration_seconds if args.token_duration_seconds is not None else 0.16
+
+    missing = [name for name in ("wav", "scene", "model", "out") if getattr(args, name) is None]
+    if missing:
+        parser.error("Without --config, these scan arguments are required: " + ", ".join("--" + x for x in missing))
+    if not any((args.asr_dir, args.alignment, args.words)):
+        parser.error("Specify one of --asr-dir, --alignment, or --words (or configure an ASR backend in --config).")
+    if args.asr_dir and not (0 < args.chunk_min_seconds < args.chunk_max_seconds):
+        parser.error("--chunk-min-seconds must be positive and smaller than --chunk-max-seconds")
+    if args.asr_dir and args.token_duration_seconds <= 0:
+        parser.error("--token-duration-seconds must be positive")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("scan")
-    s.add_argument("--wav", required=True)
-    s.add_argument("--scene", required=True)
-    s.add_argument("--model", required=True)
-    s.add_argument("--out", required=True)
-    word_source = s.add_mutually_exclusive_group(required=True)
+    s.add_argument("--config", help="optional universal project.json profile")
+    s.add_argument("--wav", help="source audio file (overrides project profile)")
+    s.add_argument("--scene", help="scene identifier (defaults to project_id)")
+    s.add_argument("--model", help="speaker embedding model path")
+    s.add_argument("--out", help="output directory")
+    word_source = s.add_mutually_exclusive_group(required=False)
     word_source.add_argument("--asr-dir", help="Parakeet model folder")
-    word_source.add_argument("--words", help="reuse saved word timestamps JSON instead of running recognition")
+    word_source.add_argument("--alignment", help="WhisperX alignment JSON")
+    word_source.add_argument("--words", help="precomputed word timestamps JSON")
     s.add_argument("--corrections", help="optional version-1 JSON correction manifest keyed by line_id")
     s.add_argument("--speaker-catalog", help="optional canonical speaker-ID catalog JSON")
-    s.add_argument("--channel", type=int, help="zero-based channel to select from a multi-channel source")
-    s.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
-    s.add_argument("--pause", type=float, default=PAUSE, help="minimum pause separating utterances")
-    s.add_argument("--min-turn-seconds", type=float, default=MIN_SECONDS)
-    s.add_argument("--short-turn-seconds", type=float, default=SHORT_SECONDS)
-    s.add_argument("--threshold", type=float, default=THRESHOLD, help="voice-cluster distance threshold")
-    s.add_argument("--min-group-seconds", type=float, default=MIN_GROUP_SECONDS)
+    channel_policy = s.add_mutually_exclusive_group(required=False)
+    channel_policy.add_argument("--channel", type=int, help="zero-based channel to select from a multi-channel source")
+    channel_policy.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
+    s.add_argument("--pause", type=float, default=None, help="minimum pause separating utterances")
+    s.add_argument("--min-turn-seconds", type=float, default=None)
+    punctuation = s.add_mutually_exclusive_group(required=False)
+    punctuation.add_argument("--split-on-punctuation", dest="split_on_punctuation", action="store_true")
+    punctuation.add_argument("--no-punctuation", dest="split_on_punctuation", action="store_false")
+    s.set_defaults(split_on_punctuation=None)
+    s.add_argument("--short-turn-seconds", type=float, default=None)
+    s.add_argument("--threshold", type=float, default=None, help="voice-cluster distance threshold")
+    s.add_argument("--min-group-seconds", type=float, default=None)
     s.add_argument("--match-score", type=float, default=None,
                    help="optional calibrated registry match threshold; omitted means do not auto-name groups")
-    s.add_argument("--chunk-min-seconds", type=float, default=18.0)
-    s.add_argument("--chunk-max-seconds", type=float, default=28.0)
-    s.add_argument("--token-duration-seconds", type=float, default=0.16)
+    s.add_argument("--chunk-min-seconds", type=float, default=None)
+    s.add_argument("--chunk-max-seconds", type=float, default=None)
+    s.add_argument("--token-duration-seconds", type=float, default=None)
     s.add_argument("--threads", type=int, default=4)
     e = sub.add_parser("enroll")
     e.add_argument("--scene", required=True)
@@ -235,7 +357,13 @@ def main():
     e.add_argument("--speaker-catalog", help="optional canonical speaker-ID catalog JSON")
     e.add_argument("--min-group-seconds", type=float, default=MIN_GROUP_SECONDS)
     args = ap.parse_args()
-    scan(args) if args.cmd == "scan" else enroll(args)
+    if args.cmd == "scan":
+        _apply_project_profile(args, ap)
+        scan(args)
+    else:
+        if args.speaker_catalog is None:
+            args.min_group_seconds = args.min_group_seconds or MIN_GROUP_SECONDS
+        enroll(args)
 
 
 if __name__ == "__main__":
