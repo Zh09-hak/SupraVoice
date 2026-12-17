@@ -2,10 +2,13 @@ import json
 import subprocess
 import tempfile
 import unittest
+
+import numpy as np
+import soundfile as sf
 from pathlib import Path
 from unittest.mock import patch
 
-from supravoice.media import MediaInputError, probe_media, select_audio_stream
+from supravoice.media import MediaInputError, load_source_mono_audio, probe_media, select_audio_stream
 
 
 class MediaStreamSelectionTests(unittest.TestCase):
@@ -34,6 +37,24 @@ class MediaStreamSelectionTests(unittest.TestCase):
     def test_single_audio_stream_can_be_selected_automatically(self):
         probe = {"streams": [{"index": 4, "codec_type": "audio"}]}
         self.assertEqual(select_audio_stream(probe)["index"], 4)
+
+    def test_soundfile_audio_preserves_explicit_timeline_offset(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "audio.wav"
+            samples = np.zeros(1600, dtype=np.float32)
+            sf.write(path, samples, 16000)
+            audio, metadata = load_source_mono_audio(path, time_offset_seconds=0.375)
+        self.assertEqual(len(audio), 1600)
+        self.assertEqual(metadata["audio_stream_start_time_seconds"], 0.0)
+        self.assertEqual(metadata["additional_time_offset_seconds"], 0.375)
+        self.assertEqual(metadata["timeline_offset_seconds"], 0.375)
+
+    def test_rejects_non_finite_timeline_offset(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "audio.wav"
+            sf.write(path, np.zeros(10, dtype=np.float32), 16000)
+            with self.assertRaisesRegex(ValueError, "must be finite"):
+                load_source_mono_audio(path, time_offset_seconds=float("nan"))
 
     def test_probe_media_parses_ffprobe_json(self):
         with tempfile.TemporaryDirectory() as tmp:
