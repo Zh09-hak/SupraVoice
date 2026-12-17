@@ -68,11 +68,11 @@ python -m unittest discover -s tests -v
 
 GitHub Actions compiles the reusable package/CLI and runs these tests on the working branch and on pull requests.
 
-Audio ingestion and normalization now require explicit sample-rate and channel policies. The remaining generalization work is to add source time-offset support, richer media metadata (codec/bit depth), additional decoder/ASR adapters, and language-specific punctuation/tokenization profiles. Never assume channel 3 is the dialogue channel.
+Audio ingestion and normalization now require explicit sample-rate and channel policies. FFmpeg stream start times and configured manual offsets are preserved in the source timeline and applied to exported timestamps. The remaining generalization work is to add source time-offset support, richer media metadata (codec/bit depth), additional decoder/ASR adapters, and language-specific punctuation/tokenization profiles. Never assume channel 3 is the dialogue channel.
 
 ## 5. Next implementation sequence
 
-1. Add source time-offset support and richer container/codec/bit-depth metadata to audio ingestion.
+1. Add richer container/codec/bit-depth metadata and explicit source time-offset regression coverage to audio ingestion.
 2. Normalize ASR and alignment outputs from different backends to a common word/utterance schema.
 3. Define replaceable model adapter interfaces and versioned embedding profiles; prevent incompatible embeddings from being mixed.
 4. Upgrade the speaker registry to stable speaker IDs, model metadata, multiple enrollment samples, calibrated unknown rejection, and review history.
