@@ -43,7 +43,7 @@ project/
     mixes/
 ```
 
-The repository's `scripts/`, `supravoice/`, `tests/`, and `docs/` contain reusable implementation. The `reference/` manifests are examples or project-specific data; they must not be imported as global defaults.
+The repository's `scripts/`, `supravoice/`, `tests/`, and `docs/` contain reusable implementation. The current audio loader covers libsndfile-compatible formats; an FFmpeg adapter can be added for formats outside that decoder's support. The `reference/` manifests are examples or project-specific data; they must not be imported as global defaults.
 
 ## Canonical dialogue row
 
@@ -120,6 +120,18 @@ Speaker IDs must be stable and unique. Aliases use exact normalized matching (ca
 Embedding registries must additionally record model identifier/revision, embedding dimension, sample rate, channel/preprocessing policy, and enrollment provenance. Embeddings from incompatible model/preprocessing profiles must never be averaged together.
 
 ## Audio ingestion contract
+
+The reusable loader is `supravoice/audio.py`. It currently supports formats decodable by libsndfile, resamples with polyphase resampling, and returns mono float32 plus a source manifest. For multi-channel files it deliberately requires an explicit zero-based channel selection or `downmix='mean'` policy; it never silently averages channels.
+
+Example CLI flags on the current scan/diarization entry points:
+
+```powershell
+# Select the third channel (zero-based index 2)
+--channel 2
+
+# Or explicitly average all channels
+--downmix mean
+```
 
 The ingest stage should preserve the untouched source and emit normalized derivatives with a manifest containing:
 
