@@ -42,7 +42,7 @@ A future project can follow this structure:
 project/
   project.json
   media/
-    source_video_or_audio.*
+    game_scene_audio.*
   reference/
     speaker_catalog.json
     corrections/
@@ -71,7 +71,11 @@ CSV is convenient for manual review, while JSONL is better for nested metadata. 
 |---|---|
 | `project_id`, `scene_id` | Stable project and scene identifiers |
 | `line_id` | Stable utterance identifier within the project |
-| `start`, `end` | Time in seconds on the original media timeline |
+| `start`, `end` | Time in seconds on the original game-audio timeline |
+| `source_language` | Language of the recognized dialogue |
+| `timestamp_source` | ASR, alignment or precomputed word source |
+| `timing_quality` | Timing provenance, such as approximate token timestamps or forced alignment |
+| `asr_backend`, `asr_model_id` | Provider and model responsible for the recognized/loaded words |
 | `text` | Effective text shown to downstream stages |
 | `source_text` | Original ASR hypothesis |
 | `corrected_text` | Human-reviewed text, when available |
