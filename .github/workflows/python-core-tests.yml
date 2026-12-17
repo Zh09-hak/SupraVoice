@@ -20,6 +20,11 @@ jobs:
         run: python -m compileall -q supravoice scripts/supravoice_apply_text_corrections.py scripts/supravoice_dub_script.py scripts/supravoice_word_turn_diarize.py
       - name: Run standard-library tests
         run: python -m unittest discover -s tests -v
+      - name: Smoke-test project profile and CLI help
+        run: |
+          python scripts/supravoice_validate_project.py --config examples/project.template.json
+          python scripts/supravoice_dub_script.py --help
+          python scripts/supravoice_word_turn_diarize.py --help
       - name: Smoke-test a project correction manifest
         run: |
           python scripts/supravoice_apply_text_corrections.py \
