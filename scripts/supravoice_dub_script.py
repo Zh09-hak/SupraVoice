@@ -25,7 +25,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from supravoice.media import load_source_mono_audio
+from supravoice.media import load_source_mono_audio, map_interval_to_source_timeline
 from supravoice.clustering import cluster_two_stage
 from supravoice.embeddings import extract_embedding as embed
 from supravoice.segmentation import turns_from_words
@@ -149,10 +149,11 @@ def scan(args):
     # Keep the generated transcript independent from any particular title or scene.
     dub_rows = []
     for i, ((start, end), group_id) in enumerate(zip(turns, groups), 1):
+        source_start, source_end = map_interval_to_source_timeline(start, end, audio_metadata)
         dub_rows.append({
             "line_id": f"{args.scene}_L{i:03d}",
-            "start": f"{start + float(audio_metadata.get('timeline_offset_seconds', 0.0)):.2f}",
-            "end": f"{end + float(audio_metadata.get('timeline_offset_seconds', 0.0)):.2f}",
+            "start": f"{source_start:.2f}",
+            "end": f"{source_end:.2f}",
             "group": f"speaker_{group_id}",
             "character": name_of.get(group_id, ""),
             "low_confidence": int(end - start < args.short_turn_seconds),
