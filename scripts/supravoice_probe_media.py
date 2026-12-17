@@ -29,8 +29,8 @@ def main() -> int:
                 "sample_rate": item.get("sample_rate"),
                 "channels": item.get("channels"),
                 "channel_layout": item.get("channel_layout"),
-                "language": item.get("tags", {}).get("language"),
-                "title": item.get("tags", {}).get("title"),
+                "language": (item.get("tags") or {}).get("language"),
+                "title": (item.get("tags") or {}).get("title"),
             }
             for item in probe.get("streams", [])
             if item.get("codec_type") == "audio"
