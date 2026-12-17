@@ -99,6 +99,19 @@ def validate_project_config(data: Mapping[str, Any]) -> dict[str, Any]:
         raise ProjectConfigError("'speaker_embedding.backend' must be a non-empty string")
     if not isinstance(embedding.get("model_path"), str) or not embedding["model_path"].strip():
         raise ProjectConfigError("'speaker_embedding.model_path' must be a non-empty path")
+    if not isinstance(embedding.get("model_id"), str) or not embedding["model_id"].strip():
+        raise ProjectConfigError("'speaker_embedding.model_id' must be a stable non-empty model identifier")
+    revision = embedding.get("revision")
+    if revision is not None and not isinstance(revision, str):
+        raise ProjectConfigError("'speaker_embedding.revision' must be a string or null")
+    dimension = embedding.get("dimension")
+    if isinstance(dimension, bool) or not isinstance(dimension, int) or dimension <= 0:
+        raise ProjectConfigError("'speaker_embedding.dimension' must be a positive integer")
+    if embedding.get("normalization", "l2") != "l2":
+        raise ProjectConfigError("Current speaker embedding pipeline requires L2 normalization")
+    preprocessing_id = embedding.get("preprocessing_profile_id")
+    if not isinstance(preprocessing_id, str) or not preprocessing_id.strip():
+        raise ProjectConfigError("'speaker_embedding.preprocessing_profile_id' must be a non-empty string")
     embedding_rate = embedding.get("sample_rate_hz", sample_rate)
     if isinstance(embedding_rate, bool) or not isinstance(embedding_rate, int) or embedding_rate <= 0:
         raise ProjectConfigError("'speaker_embedding.sample_rate_hz' must be a positive integer")
