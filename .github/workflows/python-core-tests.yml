@@ -1,0 +1,20 @@
+name: Python core tests
+
+on:
+  push:
+    branches:
+      - gpt/supravoice-next-phase
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile reusable modules and CLI
+        run: python -m compileall -q supravoice scripts/supravoice_apply_text_corrections.py
+      - name: Run standard-library tests
+        run: python -m unittest discover -s tests -v
