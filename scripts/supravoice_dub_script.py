@@ -16,6 +16,15 @@ Registry file: <out>/registry.json. It works only with the voice model it was bu
 import argparse, csv, json
 from pathlib import Path
 
+import sys
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from supravoice.speakers import add_canonical_speaker_ids, load_speaker_catalog
+from supravoice.transcripts import apply_corrections, load_correction_manifest
+
 import numpy as np
 import sherpa_onnx
 
@@ -82,12 +91,41 @@ def scan(args):
         w = csv.writer(f)
         w.writerow(["group", "turns", "seconds", "character", "closest_in_registry", "closest_score"])
         w.writerows(group_rows)
+
+    # Keep the generated transcript independent from any particular title or scene.
+    dub_rows = []
+    for i, ((start, end), group_id) in enumerate(zip(turns, groups), 1):
+        dub_rows.append({
+            "line_id": f"{args.scene}_L{i:03d}",
+            "start": f"{start:.2f}",
+            "end": f"{end:.2f}",
+            "group": f"speaker_{group_id}",
+            "character": name_of.get(group_id, ""),
+            "low_confidence": int(end - start < SHORT_SECONDS),
+            "text": text_of(words, start, end),
+        })
+
+    if args.corrections:
+        correction_manifest = load_correction_manifest(args.corrections)
+        dub_rows, correction_report = apply_corrections(
+            dub_rows, correction_manifest, scene_id=args.scene
+        )
+        print("Transcript correction report: " + json.dumps(correction_report, ensure_ascii=False))
+
+    if args.speaker_catalog:
+        speaker_catalog = load_speaker_catalog(args.speaker_catalog)
+        dub_rows = add_canonical_speaker_ids(dub_rows, speaker_catalog, label_field="character")
+
+    dub_fields = ["line_id", "start", "end", "group", "character", "low_confidence", "text"]
+    if args.corrections:
+        dub_fields += ["source_text", "corrected_text", "correction_status"]
+    if args.speaker_catalog:
+        dub_fields += ["speaker_id", "canonical_display_name", "speaker_identity_status"]
     with (out / f"{args.scene}_dub_script.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["line_id", "start", "end", "group", "character", "low_confidence", "text"])
-        for i, ((s, e), k) in enumerate(zip(turns, groups), 1):
-            w.writerow([f"{args.scene}_L{i:03d}", f"{s:.2f}", f"{e:.2f}", f"speaker_{k}", name_of.get(k, ""),
-                        int(e - s < SHORT_SECONDS), text_of(words, s, e)])
+        w = csv.DictWriter(f, fieldnames=dub_fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(dub_rows)
+
     print(f"{len(turns)} lines, {len(set(groups))} groups, {len(name_of)} named from the registry")
     print(f"check {out / (args.scene + '_groups.csv')}, then run `enroll` for groups you want to remember")
 
@@ -129,6 +167,8 @@ def main():
     s.add_argument("--out", required=True)
     s.add_argument("--asr-dir", help="Parakeet folder")
     s.add_argument("--words", help="reuse saved words .json instead of running recognition")
+    s.add_argument("--corrections", help="optional version-1 JSON correction manifest keyed by line_id")
+    s.add_argument("--speaker-catalog", help="optional canonical speaker-ID catalog JSON")
     s.add_argument("--threads", type=int, default=4)
     e = sub.add_parser("enroll")
     e.add_argument("--scene", required=True)
