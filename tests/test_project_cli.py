@@ -22,8 +22,12 @@ def make_profile():
         "speaker_embedding": {
             "backend": "sherpa_onnx",
             "model_path": "models/embedding.onnx",
+            "model_id": "test-model",
+            "revision": "test-v1",
             "sample_rate_hz": 16000,
             "dimension": 192,
+            "normalization": "l2",
+            "preprocessing_profile_id": "mono_16k_channel1_v1",
         },
         "diarization": {
             "segmentation": {
