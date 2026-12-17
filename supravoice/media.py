@@ -154,6 +154,25 @@ def _load_via_ffmpeg(
     return audio, audio_metadata
 
 
+
+def map_interval_to_source_timeline(
+    start_seconds: float,
+    end_seconds: float,
+    audio_metadata: dict[str, Any],
+) -> tuple[float, float]:
+    """Map an interval on the extracted-audio timeline to the original media timeline."""
+    try:
+        start = float(start_seconds)
+        end = float(end_seconds)
+        offset = float(audio_metadata.get("timeline_offset_seconds", 0.0))
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Interval boundaries and timeline offset must be numeric") from exc
+    if not all(math.isfinite(value) for value in (start, end, offset)):
+        raise ValueError("Interval boundaries and timeline offset must be finite")
+    if start < 0 or end <= start:
+        raise ValueError("Expected 0 <= start_seconds < end_seconds")
+    return start + offset, end + offset
+
 def load_source_mono_audio(
     path: str | Path,
     *,
