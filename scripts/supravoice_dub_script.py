@@ -33,7 +33,6 @@ from supravoice_embedding_benchmark import embed
 from supravoice_word_turn_diarize import cluster_two_stage, parakeet_words, turns_from_words
 
 THRESHOLD, PAUSE, MIN_SECONDS, SHORT_SECONDS = 0.75, 0.3, 0.3, 0.8   # grouping, same as the blind test
-MATCH_SCORE = 0.55    # between the highest different-person score (0.48) and the lowest same-person score (0.68)
 MIN_GROUP_SECONDS = 4.0   # groups with less speech are too unreliable to name or to enroll
 
 
@@ -64,6 +63,8 @@ def scan(args):
         )
         (out / f"{args.scene}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
     turns = [t for t in turns_from_words(list(words), args.pause, True) if t[1] - t[0] >= args.min_turn_seconds]
+    if not turns:
+        raise SystemExit("No usable speech turns were produced. Check the source channel, ASR input, and segmentation settings.")
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
         sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=args.model, num_threads=args.threads))
     model_name = Path(args.model).stem
