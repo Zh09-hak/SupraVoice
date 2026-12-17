@@ -139,8 +139,8 @@ def _load_via_ffmpeg(
         "sample_rate": stream.get("sample_rate"),
         "channels": stream.get("channels"),
         "channel_layout": stream.get("channel_layout"),
-        "language": stream.get("tags", {}).get("language"),
-        "title": stream.get("tags", {}).get("title"),
+        "language": (stream.get("tags") or {}).get("language"),
+        "title": (stream.get("tags") or {}).get("title"),
     }
     return audio, audio_metadata
 
