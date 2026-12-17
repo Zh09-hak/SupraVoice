@@ -2,9 +2,9 @@
 
 ## Design objective
 
-SupraVoice is intended to become a reusable dubbing pipeline for different games and recordings, not a collection of scripts tied to one title or a fixed set of WAV files.
+SupraVoice is intended to become a reusable video-game localization and dubbing pipeline for different game titles and their audio assets, not a collection of scripts tied to one game or a fixed set of WAV files.
 
-The three existing Mafia III scenes are regression fixtures for research. They are not assumptions that belong in the core implementation. A new project should work by supplying a project profile, source media, optional reference data, and model adapters.
+The three existing Mafia III scenes are regression fixtures for research. They are not assumptions that belong in the core implementation. A new game project should work by supplying a project profile, game-audio sources, optional speaker/reference data, and model adapters.
 
 ## Core principles
 
@@ -30,9 +30,9 @@ The current dialogue-script builder can load the profile directly:
 python scripts/supravoice_dub_script.py scan --config path\to\project.json --scene scene_001
 ```
 
-The profile declares a stable project ID, source/target languages, media path, optional absolute ffprobe audio-stream index, sample-rate and explicit channel policy, ASR backend/model, speaker embedding backend/model, segmentation and clustering parameters, optional registry matching, and output paths. Relative paths resolve from the directory containing the project JSON. CLI arguments override profile values. Current Sherpa Parakeet and Sherpa-ONNX embedding adapters require 16 kHz input; project validation and scan-time checks should reject incompatible settings rather than silently passing audio at the wrong rate.
+The profile declares a stable project ID, source/target languages, media path, optional absolute ffprobe audio-stream index, sample-rate and explicit channel policy, ASR backend/model, speaker embedding backend/model, segmentation and clustering parameters, optional registry matching, and output paths. Relative paths resolve from the directory containing the project JSON. CLI arguments override profile values. The current Parakeet ASR adapter requires 16 kHz input. The speaker-embedding adapter uses the sample rate recorded in the project profile and refuses an interval call at a mismatched rate.
 
-The reusable validator does not assume a particular game. Runtime adapter support remains explicit: the current dialogue scan supports Sherpa-ONNX Parakeet, WhisperX alignment JSON, and precomputed word timestamps. A profile may describe future adapters, but the scan CLI rejects backends that are not yet implemented instead of pretending they work.
+The reusable validator does not assume a particular game. Runtime adapter support remains explicit: the current dialogue scan supports Sherpa-ONNX Parakeet, a loader for completed WhisperX alignment JSON, and precomputed word timestamps; speaker embeddings currently use Sherpa-ONNX. A profile may describe future adapters, but the scan CLI rejects backends that are not yet implemented instead of pretending they work.
 
 ## Project layout
 
@@ -186,19 +186,34 @@ Never assume channel 3 is the dialogue channel. Channel selection is a project/s
 
 ## Model adapter contracts
 
-### ASR adapter
+Runtime contracts are implemented in `supravoice/adapters/contracts.py`:
 
-Input: normalized audio plus language/model configuration.
+- `ASRAdapter`: mono float audio + sample rate + optional language → `WordTranscript`;
+- `AlignmentAdapter`: mono float audio + reviewed text + language → `WordTranscript`;
+- `EmbeddingAdapter`: mono float audio + interval → an L2-normalized vector;
+- `WordRecord` and `WordTranscript`: normalized word-level timestamps, model identity, source kind, timing quality and provenance.
 
-Output: ordered word records with `text`, `start`, `end`, optional `confidence`, and source/model metadata.
+`supravoice/adapters/factory.py` selects the currently implemented backends. The main dialogue scan uses these factories instead of importing vendor SDKs directly.
 
-### Alignment adapter
+### Current word-source implementations
 
-Input: audio plus reviewed or recognized text.
+| Backend | Runtime behavior | Timing status |
+|---|---|---|
+| `sherpa_parakeet` | Runs the Parakeet transducer through Sherpa-ONNX | Token starts with estimated token ends (`approximate_token_end`) |
+| `whisperx_alignment` | Loads an existing WhisperX alignment JSON export | Forced-alignment timestamps |
+| `precomputed_words` | Loads normalized external word timestamps | Uses timing quality supplied by the source file contract |
 
-Output: word/phrase timing records on the original media timeline, with alignment provenance and confidence.
+The WhisperX loader is a result loader, not a wrapper that launches WhisperX. A dedicated live WhisperX alignment adapter remains future work.
 
-### Speaker embedding adapter
+### Speaker embedding implementation
+
+`SherpaOnnxSpeakerEmbeddingAdapter` wraps the current ONNX extractor and uses the shared interval-validation and L2-normalization implementation. The `sherpa-onnx` package is optional and imported only when this adapter is instantiated; synthetic core tests do not download or require voice models.
+
+### Adding another model
+
+An implementation should satisfy the appropriate Protocol in `contracts.py`, convert its vendor-specific output into `WordTranscript` or a normalized embedding, and register its backend in `factory.py`. Downstream segmentation, clustering, registry, transcript corrections and exports should not need model-specific branches.
+
+### Audio and embedding eligibility
 
 Input: an audio interval and a declared preprocessing profile.
 
