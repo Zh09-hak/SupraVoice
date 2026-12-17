@@ -32,7 +32,7 @@ CLI: `scripts/supravoice_apply_text_corrections.py`.
 
 `supravoice/registry.py` now supplies a versioned registry keyed by canonical speaker IDs. It stores exact embedding-model and preprocessing metadata, duration-weighted embedding sums/centroids, enrollment samples and provenance. Matching requires an explicit threshold; with no calibrated threshold it only ranks candidates and returns `uncalibrated`, never a guessed identity. Unit tests cover compatibility, enrollment, unknown/ambiguous decisions and persistence.
 
-The existing research `results/dub/registry.json` remains a legacy development fixture. Wiring registry v2 into the dubbing-script runtime and migrating reviewed enrollments is still pending.
+The existing research `results/dub/registry.json` remains a legacy development fixture. Registry v2 is now wired into the universal dubbing-script runtime through project-profile `scan` and human-approved `enroll` commands. Existing research outputs are not silently migrated.
 
 ### Project profiles
 
@@ -81,7 +81,7 @@ Audio ingestion and normalization now require explicit sample-rate and channel p
 1. Add richer container/codec/bit-depth metadata and extend media ingestion coverage to more real-world container layouts.
 2. Normalize ASR and alignment outputs from different backends to a common word/utterance schema.
 3. Define replaceable model adapter interfaces and versioned embedding profiles; prevent incompatible embeddings from being mixed.
-4. Upgrade the speaker registry to stable speaker IDs, model metadata, multiple enrollment samples, calibrated unknown rejection, and review history.
+4. Validate Registry v2 across additional project profiles, calibrate unknown rejection on held-out data, and add review history/versioned registry migrations.
 5. Make dialogue exports carry source/corrected text, canonical speaker IDs, confidence, overlap, target-language text, and generated-audio references.
 6. Implement translation, TTS, timing, and mixing as independent replaceable stages.
 7. Use the three existing scenes as regression fixtures, then validate generalization on separate projects/scenes before calling the system universal.
