@@ -34,7 +34,7 @@ CLI: `scripts/supravoice_apply_text_corrections.py`.
 
 ### Audio ingestion
 
-`supravoice/audio.py` loads libsndfile-supported sources, resamples to a declared sample rate, and returns provenance metadata. Multi-channel input now requires an explicit zero-based `--channel` selection or explicit `--downmix mean`; no hidden averaging is performed. The scan and word-turn diarization CLIs now accept explicit source/ASR inputs or a validated `project.json` profile, and save per-run manifests.
+`supravoice/audio.py` loads libsndfile-supported sources, resamples to a declared sample rate, and returns provenance metadata. `supravoice/media.py` adds FFmpeg/ffprobe demux for audio/video containers. Multi-channel input now requires an explicit zero-based `--channel` selection or explicit `--downmix mean`; no hidden averaging is performed. Multi-audio-stream media requires explicit stream selection with `--audio-stream-index` or `media.audio_stream_index` in the project profile. The scan and word-turn diarization CLIs now accept explicit source/ASR inputs or a validated `project.json` profile, and save per-run manifests.
 
 ### Reusable model primitives
 
