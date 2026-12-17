@@ -14,8 +14,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile reusable modules and CLI
-        run: python -m compileall -q supravoice scripts/supravoice_apply_text_corrections.py
+      - name: Install audio-core dependencies
+        run: python -m pip install numpy scipy soundfile
+      - name: Compile reusable modules and pipeline CLIs
+        run: python -m compileall -q supravoice scripts/supravoice_apply_text_corrections.py scripts/supravoice_dub_script.py scripts/supravoice_word_turn_diarize.py
       - name: Run standard-library tests
         run: python -m unittest discover -s tests -v
       - name: Smoke-test a project correction manifest
