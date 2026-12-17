@@ -315,3 +315,20 @@ def save_speaker_registry(registry: Mapping[str, Any], path: str | Path) -> None
         if temporary and os.path.exists(temporary):
             os.unlink(temporary)
         raise
+
+
+
+def model_profile_from_project_config(config: Mapping[str, Any]) -> dict[str, Any]:
+    """Build registry model metadata from the validated project profile data."""
+    embedding = config.get("speaker_embedding")
+    if not isinstance(embedding, Mapping):
+        raise SpeakerRegistryError("project config needs a speaker_embedding object")
+    return validate_model_profile({
+        "backend": embedding.get("backend"),
+        "model_id": embedding.get("model_id"),
+        "revision": embedding.get("revision"),
+        "embedding_dimension": embedding.get("dimension"),
+        "sample_rate_hz": embedding.get("sample_rate_hz"),
+        "normalization": embedding.get("normalization", "l2"),
+        "preprocessing_profile_id": embedding.get("preprocessing_profile_id"),
+    })
