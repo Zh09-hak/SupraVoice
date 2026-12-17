@@ -263,7 +263,7 @@ class SherpaOnnxSpeakerEmbeddingAdapter:
         waveform = _validate_audio(audio, sample_rate)
         if sample_rate != self.sample_rate:
             raise AdapterError(
-                f"Speaker model expects {self.sample_rate} Hz audio, received {sample_rate} Hz"
+                f"Invalid sample rate: expected {self.sample_rate} Hz audio, received {sample_rate} Hz"
             )
         try:
             return extract_embedding(
