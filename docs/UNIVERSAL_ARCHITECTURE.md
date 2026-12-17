@@ -16,6 +16,24 @@ The three existing Mafia III scenes are regression fixtures for research. They a
 6. **Unknown is valid.** Uncertain speaker identity, overlapping speech, incomplete text, and low-confidence timing must remain explicit states.
 7. **Evaluate without leakage.** Reference labels may be used for evaluation and human review, not fed into inference or automatic speaker matching.
 
+## Project profile
+
+The version-1 JSON profile template is `examples/project.template.json`. Validate it with:
+
+```powershell
+python scripts/supravoice_validate_project.py --config path\to\project.json
+```
+
+The current dialogue-script builder can load the profile directly:
+
+```powershell
+python scripts/supravoice_dub_script.py scan --config path\to\project.json --scene scene_001
+```
+
+The profile declares a stable project ID, source/target languages, media path, sample-rate and explicit channel policy, ASR backend/model, speaker embedding backend/model, segmentation and clustering parameters, optional registry matching, and output paths. Relative paths resolve from the directory containing the project JSON. CLI arguments override profile values.
+
+The reusable validator does not assume a particular game. Runtime adapter support remains explicit: the current dialogue scan supports Sherpa-ONNX Parakeet, WhisperX alignment JSON, and precomputed word timestamps. A profile may describe future adapters, but the scan CLI rejects backends that are not yet implemented instead of pretending they work.
+
 ## Project layout
 
 A future project can follow this structure:
