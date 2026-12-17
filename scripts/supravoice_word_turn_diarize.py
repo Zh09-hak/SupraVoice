@@ -120,6 +120,8 @@ def _apply_project_profile(args, parser):
             args.downmix = audio_options.get("downmix")
         if args.audio_stream_index is None:
             args.audio_stream_index = audio_options.get("audio_stream_index")
+        if args.time_offset_seconds is None:
+            args.time_offset_seconds = audio_options.get("time_offset_seconds", 0.0)
         args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
 
         asr = data["asr"]
@@ -171,6 +173,7 @@ def _apply_project_profile(args, parser):
     else:
         args.sample_rate_hz = 16000
         args.audio_stream_index = args.audio_stream_index
+        args.time_offset_seconds = args.time_offset_seconds if args.time_offset_seconds is not None else 0.0
         args.pause = args.pause if args.pause is not None else 0.3
         args.min_seconds = args.min_seconds if args.min_seconds is not None else 0.3
         args.split_on_punctuation = args.split_on_punctuation if args.split_on_punctuation is not None else True
@@ -207,6 +210,8 @@ def main():
     channel_policy.add_argument("--channel", type=int, help="zero-based channel to select from multi-channel source audio")
     channel_policy.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
     ap.add_argument("--audio-stream-index", type=int, help="absolute ffprobe stream index for media with multiple audio tracks")
+    ap.add_argument("--time-offset-seconds", type=float, default=None,
+                    help="additional offset from the extracted audio timeline to the original media timeline")
     ap.add_argument("--pause", type=float, default=None)
     punctuation = ap.add_mutually_exclusive_group(required=False)
     punctuation.add_argument("--split-on-punctuation", dest="split_on_punctuation", action="store_true")
@@ -227,7 +232,8 @@ def main():
     audio, audio_metadata = load_source_mono_audio(
         args.wav, target_sample_rate=args.sample_rate_hz,
         channel_index=args.channel, downmix=args.downmix,
-        audio_stream_index=args.audio_stream_index
+        audio_stream_index=args.audio_stream_index,
+        time_offset_seconds=args.time_offset_seconds
     )
     if args.asr_dir:
         words = parakeet_words(
@@ -278,13 +284,16 @@ def main():
         labels, sims = cluster_two_stage(emb, durations, threshold, args.short_seconds)
         path = out / f"{name}_{model}_t{int(round(threshold * 100)):03d}.rttm"
         path.write_text("".join(
-            f"SPEAKER {name} 1 {s:.3f} {e - s:.3f} <NA> <NA> speaker_{k} <NA> <NA>\n"
+            f"SPEAKER {name} 1 {s + float(audio_metadata.get('timeline_offset_seconds', 0.0)):.3f} "
+            f"{e - s:.3f} <NA> <NA> speaker_{k} <NA> <NA>\n"
             for (s, e), k in zip(turns, labels)), encoding="utf-8")
         with path.with_suffix(".csv").open("w", encoding="utf-8-sig", newline="") as f:
             w = csv.writer(f)
             w.writerow(["start", "end", "group", "low_confidence", "similarity_to_group"])
             for (a, b), k, sim in zip(turns, labels, sims):
-                w.writerow([f"{a:.3f}", f"{b:.3f}", f"speaker_{k}", int(b - a < args.short_seconds), f"{sim:.3f}"])
+                offset = float(audio_metadata.get("timeline_offset_seconds", 0.0))
+                w.writerow([f"{a + offset:.3f}", f"{b + offset:.3f}", f"speaker_{k}",
+                            int(b - a < args.short_seconds), f"{sim:.3f}"])
         print(f"turns={len(turns)} threshold={threshold} speakers={len(set(labels))} -> {path}")
 
 
