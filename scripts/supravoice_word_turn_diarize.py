@@ -101,6 +101,12 @@ def _apply_project_profile(args, parser):
             parser.error(str(exc))
         data = profile.data
         args.project_id = profile.project_id
+        embedding_backend = data["speaker_embedding"]["backend"]
+        if embedding_backend != "sherpa_onnx":
+            parser.error(
+                f"Speaker embedding backend {embedding_backend!r} is not implemented by this CLI. "
+                "Currently supported: sherpa_onnx."
+            )
         if args.wav is None:
             args.wav = str(profile.source_media_path)
         if args.model is None:
@@ -117,6 +123,8 @@ def _apply_project_profile(args, parser):
         args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
 
         asr = data["asr"]
+        if args.sample_rate_hz != SR:
+            parser.error("The current sherpa_onnx speaker embedding adapter requires 16000 Hz input audio.")
         if asr.get("backend") == "sherpa_parakeet" and args.sample_rate_hz != SR:
             parser.error("The current Parakeet adapter requires 16000 Hz input audio.")
         if not any((args.asr_dir, args.alignment, args.words)):
