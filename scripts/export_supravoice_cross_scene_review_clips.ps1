@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
-    [string]$FfmpegExe = "C:\ffmpeg\bin\ffmpeg.exe"
+    [string]$FfmpegExe = "C:\ffmpeg\bin\ffmpeg.exe",
+    [switch]$Force
 )
 
 $ErrorActionPreference = "Stop"
@@ -15,6 +16,16 @@ $queuePath = Join-Path $outputDir "review_queue.csv"
 foreach ($requiredPath in @($scene1, $scene2, $FfmpegExe)) {
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
         throw "Required file not found: $requiredPath"
+    }
+}
+
+# Protect manual review work: refuse to overwrite a queue that already
+# contains human verdicts unless -Force was explicitly requested.
+if ((Test-Path -LiteralPath $queuePath -PathType Leaf) -and -not $Force) {
+    $existingQueue = Import-Csv -LiteralPath $queuePath
+    $filledVerdicts = @($existingQueue | Where-Object { -not [string]::IsNullOrWhiteSpace($_.human_verdict) })
+    if ($filledVerdicts.Count -gt 0) {
+        throw "review_queue.csv already contains $($filledVerdicts.Count) human verdict(s). Re-exporting would erase the manual review. Use -Force only if you intentionally want a fresh blank queue."
     }
 }
 
@@ -42,6 +53,10 @@ $clips = @(
     [pscustomobject]@{ id="S2_OVERLAP_02"; group="Overlap_inspection"; scene="scene2"; cluster="speaker_1"; start=36.231; end=39.169; compare="S2_OVERLAP_01"; question="This speaker_1 interval is entirely inside the speaker_3 interval. Is it a distinct simultaneous voice or a diarization error?" }
 )
 
+# Write times with invariant-culture decimal dots so Python float() can
+# parse them directly regardless of the owner's Windows locale.
+$invariant = [System.Globalization.CultureInfo]::InvariantCulture
+
 $queue = @()
 foreach ($clip in $clips) {
     $source = if ($clip.scene -eq "scene1") { $scene1 } else { $scene2 }
@@ -64,9 +79,9 @@ foreach ($clip in $clips) {
         review_group = $clip.group
         scene = $clip.scene
         anonymous_cluster = $clip.cluster
-        source_start_seconds = $clip.start
-        source_end_seconds = $clip.end
-        duration_seconds = $duration
+        source_start_seconds = ([double]$clip.start).ToString("F3", $invariant)
+        source_end_seconds = ([double]$clip.end).ToString("F3", $invariant)
+        duration_seconds = $duration.ToString("F3", $invariant)
         compare_with = $clip.compare
         review_question = $clip.question
         filename = [System.IO.Path]::GetFileName($target)
