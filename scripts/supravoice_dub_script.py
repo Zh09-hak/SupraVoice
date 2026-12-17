@@ -30,7 +30,7 @@ from supravoice.clustering import cluster_two_stage
 from supravoice.embeddings import extract_embedding as embed
 from supravoice.segmentation import turns_from_words
 from supravoice.speakers import add_canonical_speaker_ids, load_speaker_catalog, resolve_speaker_label
-from supravoice.transcripts import apply_corrections, load_correction_manifest
+from supravoice.transcripts import TranscriptError, apply_corrections, load_correction_manifest
 from supravoice.project import ProjectConfigError, load_project_profile
 from supravoice.registry import (
     SpeakerRegistryError,
@@ -55,7 +55,11 @@ MIN_GROUP_SECONDS = 4.0   # groups with less speech are too unreliable to name o
 
 
 def text_of(words, start, end):
-    return " ".join(w["word"] for w in words if start - 0.05 <= w["start"] < end + 0.05)
+    return " ".join(
+        str(w.get("word", w.get("text", "")))
+        for w in words
+        if start - 0.05 <= float(w["start"]) < end + 0.05
+    )
 
 
 def unit(v):
@@ -468,7 +472,6 @@ def _apply_project_profile(args, parser):
     """Resolve reusable scan defaults from an optional project.json profile."""
     args.project_id = None
     args.model_profile = None
-    args.minimum_margin = args.minimum_margin if args.minimum_margin is not None else 0.05
     if args.config:
         try:
             profile = load_project_profile(args.config)
@@ -558,7 +561,7 @@ def _apply_project_profile(args, parser):
             else registry_config.get("match_score_threshold")
         )
         args.minimum_margin = (
-            args.minimum_margin if args.minimum_margin != 0.05
+            args.minimum_margin if args.minimum_margin is not None
             else registry_config.get("minimum_margin", 0.05)
         )
         registry_file = args.speaker_registry or registry_config.get("file") or "reference/speaker_registry.v2.json"
@@ -601,6 +604,7 @@ def _apply_project_profile(args, parser):
         args.chunk_min_seconds = args.chunk_min_seconds if args.chunk_min_seconds is not None else 18.0
         args.chunk_max_seconds = args.chunk_max_seconds if args.chunk_max_seconds is not None else 28.0
         args.token_duration_seconds = args.token_duration_seconds if args.token_duration_seconds is not None else 0.16
+        args.minimum_margin = args.minimum_margin if args.minimum_margin is not None else 0.05
 
     missing = [name for name in ("wav", "scene", "model", "out") if getattr(args, name) is None]
     if missing:
