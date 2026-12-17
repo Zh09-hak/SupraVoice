@@ -45,7 +45,7 @@ python scripts/supravoice_apply_text_corrections.py --input path\to\dialogue.csv
 
 ### Project profile
 
-Базовые настройки новой игры или аудиопроекта хранятся в JSON-конфигурации. Шаблон: `examples/project.template.json`.
+Базовые настройки новой игры или аудиопроекта хранятся в JSON-конфигурации. Шаблоны: `examples/project.template.json`, `examples/speaker_catalog.template.json` и `examples/transcript_corrections.template.json`. Скопируй каталог/манифест в папку конкретного проекта и заполни собственными данными.
 
 Проверка конфигурации:
 
@@ -152,7 +152,7 @@ python -m unittest discover -s tests -v
 
 ### Project profile
 
-Project-specific settings are stored in JSON. Template: `examples/project.template.json`.
+Project-specific settings are stored in JSON. Templates: `examples/project.template.json`, `examples/speaker_catalog.template.json`, and `examples/transcript_corrections.template.json`. Copy them into the new project's folder and fill them with project-owned values.
 
 Validate a profile:
 
