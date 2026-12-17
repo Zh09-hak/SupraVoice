@@ -17,7 +17,8 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from supravoice.audio import TARGET_SAMPLE_RATE, load_mono_audio
+from supravoice.audio import TARGET_SAMPLE_RATE
+from supravoice.media import load_source_mono_audio
 from supravoice.clustering import cluster_embeddings, cluster_two_stage
 from supravoice.embeddings import extract_embedding
 from supravoice.segmentation import turns_from_words
@@ -107,10 +108,12 @@ def _apply_project_profile(args, parser):
         if args.out is None:
             args.out = str(profile.output_dir / "diarization")
 
+        audio_options = profile.audio_loader_kwargs
         if args.channel is None and args.downmix is None:
-            audio_options = profile.audio_loader_kwargs
             args.channel = audio_options.get("channel_index")
             args.downmix = audio_options.get("downmix")
+        if args.audio_stream_index is None:
+            args.audio_stream_index = audio_options.get("audio_stream_index")
         args.sample_rate_hz = data["audio"].get("sample_rate_hz", 16000)
 
         asr = data["asr"]
@@ -159,6 +162,7 @@ def _apply_project_profile(args, parser):
         args.token_duration_seconds = args.token_duration_seconds if args.token_duration_seconds is not None else chunking.get("token_duration_seconds", 0.16)
     else:
         args.sample_rate_hz = 16000
+        args.audio_stream_index = args.audio_stream_index
         args.pause = args.pause if args.pause is not None else 0.3
         args.min_seconds = args.min_seconds if args.min_seconds is not None else 0.3
         args.split_on_punctuation = args.split_on_punctuation if args.split_on_punctuation is not None else True
@@ -194,6 +198,7 @@ def main():
     channel_policy = ap.add_mutually_exclusive_group(required=False)
     channel_policy.add_argument("--channel", type=int, help="zero-based channel to select from multi-channel source audio")
     channel_policy.add_argument("--downmix", choices=["mean"], help="explicitly average all source channels")
+    ap.add_argument("--audio-stream-index", type=int, help="absolute ffprobe stream index for media with multiple audio tracks")
     ap.add_argument("--pause", type=float, default=None)
     punctuation = ap.add_mutually_exclusive_group(required=False)
     punctuation.add_argument("--split-on-punctuation", dest="split_on_punctuation", action="store_true")
@@ -211,9 +216,10 @@ def main():
     args = ap.parse_args()
     _apply_project_profile(args, ap)
 
-    audio, audio_metadata = load_mono_audio(
+    audio, audio_metadata = load_source_mono_audio(
         args.wav, target_sample_rate=args.sample_rate_hz,
-        channel_index=args.channel, downmix=args.downmix
+        channel_index=args.channel, downmix=args.downmix,
+        audio_stream_index=args.audio_stream_index
     )
     if args.asr_dir:
         words = parakeet_words(
