@@ -26,14 +26,16 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from supravoice.audio import load_mono_audio
+from supravoice.clustering import cluster_two_stage
+from supravoice.embeddings import extract_embedding as embed
+from supravoice.segmentation import turns_from_words
 from supravoice.speakers import add_canonical_speaker_ids, load_speaker_catalog, resolve_speaker_label
 from supravoice.transcripts import apply_corrections, load_correction_manifest
 
 import numpy as np
 import sherpa_onnx
 
-from supravoice_embedding_benchmark import embed
-from supravoice_word_turn_diarize import cluster_two_stage, parakeet_words, turns_from_words
+from supravoice_word_turn_diarize import parakeet_words
 
 THRESHOLD, PAUSE, MIN_SECONDS, SHORT_SECONDS = 0.75, 0.3, 0.3, 0.8   # grouping, same as the blind test
 MIN_GROUP_SECONDS = 4.0   # groups with less speech are too unreliable to name or to enroll

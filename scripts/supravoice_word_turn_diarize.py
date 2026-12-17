@@ -18,14 +18,15 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from supravoice.audio import TARGET_SAMPLE_RATE, load_mono_audio
+from supravoice.clustering import cluster_embeddings, cluster_two_stage
+from supravoice.embeddings import extract_embedding
+from supravoice.segmentation import turns_from_words
 
 import numpy as np
 import sherpa_onnx
-from scipy.cluster.hierarchy import fcluster, linkage
-from scipy.spatial.distance import squareform
 
-from supravoice_embedding_benchmark import embed
-
+# Backward-compatible alias for existing experimental scripts that import embed.
+embed = extract_embedding
 SR = TARGET_SAMPLE_RATE
 EVENT = re.compile(r"\*[^*]*\*")
 
@@ -82,57 +83,10 @@ def parakeet_words(audio, model_dir, threads, chunk_min_seconds=18.0, chunk_max_
     return words
 
 
-def turns_from_words(words, pause, punctuation):
-    words.sort(key=lambda w: w["start"])
-    turns, current = [], []
-    for w in words:
-        if current:
-            gap = w["start"] - current[-1]["end"]
-            sentence_end = punctuation and current[-1]["word"].rstrip('"').endswith((".", "?", "!"))
-            if gap >= pause or sentence_end:
-                turns.append(current)
-                current = []
-        current.append(w)
-    if current:
-        turns.append(current)
-    return [(t[0]["start"], max(w["end"] for w in t)) for t in turns]
-
-
 def cluster(emb, threshold):
-    dist = np.clip(1 - emb @ emb.T, 0, None)
-    dist = (dist + dist.T) / 2
-    np.fill_diagonal(dist, 0)
-    if len(emb) == 0:
-        raise ValueError("Cannot cluster an empty embedding array")
-    if len(emb) == 1:
-        return np.ones(1, dtype=int)
-    return fcluster(linkage(squareform(dist, checks=False), method="average"), threshold, criterion="distance")
+    """Backward-compatible alias for the reusable clustering implementation."""
+    return cluster_embeddings(emb, threshold)
 
-
-def cluster_two_stage(emb, durations, threshold, short_seconds):
-    """Group turns of at least short_seconds, then give each short turn to the nearest group.
-
-    Very short turns (a word or two) carry too little voice to be grouped on their own.
-    Returns (labels, similarity to the chosen group).
-    """
-    if short_seconds <= 0 or not (durations >= short_seconds).any():
-        labels = cluster(emb, threshold)
-        centers = {k: emb[labels == k].mean(axis=0) for k in set(labels)}
-        sims = np.array([emb[i] @ centers[k] / np.linalg.norm(centers[k]) for i, k in enumerate(labels)])
-        return labels, sims
-    long_idx = np.where(durations >= short_seconds)[0]
-    labels = np.zeros(len(emb), dtype=int)
-    labels[long_idx] = cluster(emb[long_idx], threshold)
-    ids = sorted(set(labels[long_idx]))
-    centers = np.stack([emb[long_idx][labels[long_idx] == k].mean(axis=0) for k in ids])
-    centers /= np.linalg.norm(centers, axis=1, keepdims=True)
-    sims = np.zeros(len(emb))
-    for i in range(len(emb)):
-        scores = centers @ emb[i]
-        if durations[i] < short_seconds:
-            labels[i] = ids[int(np.argmax(scores))]
-        sims[i] = scores[ids.index(labels[i])]
-    return labels, sims
 
 
 def main():
