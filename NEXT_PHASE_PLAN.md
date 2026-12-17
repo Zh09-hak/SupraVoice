@@ -30,7 +30,7 @@ CLI: `scripts/supravoice_apply_text_corrections.py`.
 
 ### Project profiles
 
-`supravoice/project.py` validates versioned JSON project configuration. `examples/project.template.json` shows source media, languages, audio channel policy, ASR, speaker embedding, segmentation, clustering, registry and output paths. `scripts/supravoice_validate_project.py` validates a profile; `scripts/supravoice_dub_script.py scan --config project.json` can load it directly. Runtime adapter support is explicit: Parakeet, WhisperX alignment and precomputed word timestamps are currently wired in. Unknown future backends are rejected by the scan CLI.
+`supravoice/project.py` validates versioned JSON project configuration. `examples/project.template.json` shows source media, languages, audio-stream/channel policies, ASR, speaker embedding, segmentation, clustering, registry and output paths. Generic speaker and correction manifest templates live beside it. `scripts/supravoice_validate_project.py` validates a profile; `scripts/supravoice_dub_script.py scan --config project.json` can load it directly. Runtime adapter support is explicit: Parakeet, WhisperX alignment and precomputed word timestamps are currently wired in. Unknown future backends are rejected by the scan CLI.
 
 ### Audio ingestion
 
@@ -40,7 +40,7 @@ CLI: `scripts/supravoice_apply_text_corrections.py`.
 
 `supravoice/embeddings.py`, `supravoice/segmentation.py`, and `supravoice/clustering.py` isolate speaker embedding extraction, word-to-utterance segmentation, and cosine/two-stage clustering from dataset-specific benchmark scripts. The existing scripts preserve backward-compatible function aliases for historical experiment code.
 
-Catalog example: `reference/speaker_catalog.json`.
+Generic starter templates: `examples/speaker_catalog.template.json` and `examples/transcript_corrections.template.json`. The existing `reference/speaker_catalog.json` is a development fixture, not a global default.
 
 ### Generator integration
 
