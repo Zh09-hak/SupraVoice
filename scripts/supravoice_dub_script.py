@@ -552,8 +552,8 @@ def _apply_project_profile(args, parser):
         args.embedding_model_id = embedding_config["model_id"]
         args.embedding_revision = embedding_config.get("revision")
 
-        if args.sample_rate_hz != 16000:
-            parser.error("The current sherpa_onnx speaker embedding adapter requires 16000 Hz input audio.")
+        if asr_config["backend"] == "sherpa_parakeet" and args.sample_rate_hz != 16000:
+            parser.error("The current Parakeet ASR adapter requires 16000 Hz input audio.")
         if not any((args.asr_dir, args.alignment, args.words)):
             backend = asr_config["backend"]
             if backend == "sherpa_parakeet":
