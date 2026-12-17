@@ -65,6 +65,13 @@ def validate_project_config(data: Mapping[str, Any]) -> dict[str, Any]:
         isinstance(audio_stream_index, bool) or not isinstance(audio_stream_index, int) or audio_stream_index < 0
     ):
         raise ProjectConfigError("'media.audio_stream_index' must be a non-negative ffprobe stream index")
+    time_offset = media.get("time_offset_seconds", 0.0)
+    try:
+        time_offset = float(time_offset)
+    except (TypeError, ValueError) as exc:
+        raise ProjectConfigError("'media.time_offset_seconds' must be numeric") from exc
+    if not __import__("math").isfinite(time_offset):
+        raise ProjectConfigError("'media.time_offset_seconds' must be finite")
 
     audio = _mapping(data.get("audio"), "audio")
     sample_rate = audio.get("sample_rate_hz", 16000)
@@ -185,7 +192,10 @@ class ProjectProfile:
     def audio_loader_kwargs(self) -> dict[str, Any]:
         audio = self.data["audio"]
         policy = audio["channel_policy"]
-        result: dict[str, Any] = {"target_sample_rate": audio.get("sample_rate_hz", 16000)}
+        result: dict[str, Any] = {
+            "target_sample_rate": audio.get("sample_rate_hz", 16000),
+            "time_offset_seconds": float(self.data["media"].get("time_offset_seconds", 0.0)),
+        }
         stream_index = self.data["media"].get("audio_stream_index")
         if stream_index is not None:
             result["audio_stream_index"] = stream_index
