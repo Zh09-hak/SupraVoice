@@ -1,0 +1,89 @@
+﻿line_id,start,end,character,en,ru,budget_chars,ru_chars,over_budget,attempts,model
+scene3_L001,16.32,18.00,Cassandra,You think I forgot what you did?,"Думаешь, я забыла, что ты сделал?",37,33,0,1,openai/gpt-oss-20b
+scene3_L002,18.72,22.08,Cassandra,"You can blame Marcano all you want, but it was your men who ambushed us.","Ты можешь обвинять Маркано сколько хочешь, но твои люди напали.",75,63,0,2,openai/gpt-oss-20b
+scene3_L003,22.24,23.84,Vito,My men were following orders.,Мои люди следовали приказам.,35,28,0,1,openai/gpt-oss-20b
+scene3_L004,24.55,25.83,Vito,We got rules.,У нас есть правила.,28,19,0,1,openai/gpt-oss-20b
+scene3_L005,26.31,28.31,Vito,It's not my fucking problem that you people don't understand that.,"Это не моя чертовая проблема, вы понимаете.",44,43,0,1,openai/gpt-oss-20b
+scene3_L006,28.71,30.79,Cassandra,"Yeah, well, I'm about to make it your fucking problem.","Да, ну, я сделаю это твоей плохой проблемой.",46,44,0,1,openai/gpt-oss-20b
+scene3_L007,31.11,32.15,Burke,What the shit is this then?,Что за хрень это?,23,17,0,1,openai/gpt-oss-20b
+scene3_L008,32.71,33.35,Vito,God damn.,"Боже, черт.",14,11,0,1,openai/gpt-oss-20b
+scene3_L009,33.67,36.55,Vito,If it isn't the city's favorite pot-licking donkey Thomas Burke.,Если это не любимый городом лизящийся осел Томас Бёрк.,64,54,0,1,openai/gpt-oss-20b
+scene3_L010,36.55,38.07,Burke,What the fuck did you just say to me?,"Что ты только сказал, блядь?",34,28,0,2,openai/gpt-oss-20b
+scene3_L011,38.23,39.43,Lincoln,"Put the gun down, Burke.","Положи оружие, Бёрк.",26,20,0,1,openai/gpt-oss-20b
+scene3_L012,45.52,49.92,Lincoln,"It's gonna take all four of us to bring down Marcano, so I don't want to hear any more of this stupid bullshit.","Нам всем четырём надо свергнуть Маркано, так что больше этой глупой чепухи не слышу.",98,84,0,1,openai/gpt-oss-20b
+scene3_L013,50.08,51.28,Cassandra,Bring down Marcano?,Свергнуть Маркано?,26,18,0,1,openai/gpt-oss-20b
+scene3_L014,51.44,53.60,Cassandra,These two used to work for Marcano!,Эти двое раньше работали на Маркано!,48,36,0,1,openai/gpt-oss-20b
+scene3_L015,54.00,54.56,Cassandra,And this one?,А этот?,12,7,0,1,openai/gpt-oss-20b
+scene3_L016,55.28,59.60,Cassandra,Do you know how many of my men this Canard killed because Marcano told him to?,"Ты знаешь, сколько моих людей убил этот Канар, потому что Маркано сказал ему?",96,77,0,1,openai/gpt-oss-20b
+scene3_L017,60.40,60.88,Cassandra,"Fuck him,",Пошёл к чёрту,10,13,1,3,openai/gpt-oss-20b
+scene3_L018,61.20,63.20,Cassandra,and fuck you if you think I'd ever trust these two.,"Пошёл к чёрту, если думаешь, что доверю.",44,40,0,2,openai/gpt-oss-20b
+scene3_L019,63.28,64.40,Vito,"Then, get the fuck out then.","Тогда, выкинись.",25,16,0,1,openai/gpt-oss-20b
+scene3_L020,64.48,65.52,Vito,It's no sweat off my ass.,Мне это не по зубам.,23,20,0,1,openai/gpt-oss-20b
+scene3_L021,65.76,66.48,Lincoln,You don't trust him?,Ты не веришь?,16,13,0,1,openai/gpt-oss-20b
+scene3_L022,67.47,67.79,Lincoln,Good.,Хорошо.,7,7,0,1,openai/gpt-oss-20b
+scene3_L023,68.27,69.79,Lincoln,Cause I don't trust any of you.,Потому что я не доверяю вам.,34,28,0,1,openai/gpt-oss-20b
+scene3_L024,70.35,77.71,Lincoln,"But that doesn't change the fact that I destroyed Barbieri's operations, killed Doucet and those other redneck motherfuckers, and saved your ass from Greco's men.","Но это не меняет того, что я уничтожил операции Барбьери, убил Дусе и тех других красных задних ублюдков, и спас вашу задницу от людей Греко.",165,141,0,1,openai/gpt-oss-20b
+scene3_L025,78.03,80.43,Lincoln,So here's what you need to decide right fucking here and now.,"Вот что надо решить прямо здесь и сейчас, черт.",53,47,0,1,openai/gpt-oss-20b
+scene3_L026,80.75,82.67,Lincoln,Either fall in line or you get the fuck out.,"Либо выпрямись, либо выкинись.",43,30,0,1,openai/gpt-oss-20b
+scene3_L027,82.91,83.39,Lincoln,Just know.,Знай.,10,5,0,1,openai/gpt-oss-20b
+scene3_L028,84.11,89.31,Lincoln,"Second you step out that door, your name's getting added to my list right beneath Marcano's.","Если выйдёшь за дверь, твое имя добавится к моему списку прямо под Маркано.",116,75,0,1,openai/gpt-oss-20b
+scene3_L029,96.08,99.68,Lincoln,"Now if we're all done acting like goddamn children, let's go over the plan","Если мы уже закончили играть в чертовых детей, давай разберём план.",80,67,0,1,openai/gpt-oss-20b
+scene3_L030,106.24,112.64,Lincoln,In order to bring down an organization the size of Marcano's we need to eliminate the people at the base and work our way up.,"Чтобы свергнуть организацию такой же, как Маркано, нам надо уничтожить базу и подниматься вверх.",143,96,0,1,openai/gpt-oss-20b
+scene3_L031,112.88,114.48,Lincoln,It's the same thing I did in 'Nam,"То же, что я делал в Вьетнаме",35,29,0,1,openai/gpt-oss-20b
+scene3_L032,115.36,121.05,Burke,I know the military filled your noggin with all manner of tactics and schemes But let's not overthink this shit.,"Я знаю, как военные заполнили твою голову тактиками и схемами, но не переусердствуй с этой чёртовой хренью.",127,107,0,1,openai/gpt-oss-20b
+scene3_L033,121.61,123.53,Burke,I say we go out to his house and shoot him.,Пойдем к его дому и выстрелим в него.,43,37,0,1,openai/gpt-oss-20b
+scene3_L034,124.01,125.77,Burke,Shouldn't take more than an hour or so.,Не должно занять больше часа.,39,29,0,1,openai/gpt-oss-20b
+scene3_L035,126.09,127.13,Burke,Depending on traffic.,По движению.,23,12,0,1,openai/gpt-oss-20b
+scene3_L036,127.21,128.65,Cassandra,And what do you think will happen after?,"А что, думаешь, будет после?",32,28,0,1,openai/gpt-oss-20b
+scene3_L037,129.13,132.49,Cassandra,"Everybody else just gonna lay down and die, you stupid ass motherfucker?","Все остальные просто отложат руки и умрут, ты тупой, мать твою?",75,63,0,1,openai/gpt-oss-20b
+scene3_L038,133.21,134.01,Lincoln,Cassandra's right,Кассандра права.,17,16,0,1,openai/gpt-oss-20b
+scene3_L039,134.73,137.05,Lincoln,Just killing Marcano doesn't get us anywhere.,Только убить Маркано не даст нам ничего.,52,40,0,1,openai/gpt-oss-20b
+scene3_L040,137.37,139.93,Lincoln,"One of his brothers will take over, and we'd right back where we started.","Один из братьев взят контроль вернемся туда, где начали.",57,56,0,3,openai/gpt-oss-20b
+scene3_L041,142.50,144.26,Lincoln,"So, first we go after his lieutenants.",Сначала пойдем за его лейтенантами.,39,35,0,1,openai/gpt-oss-20b
+scene3_L042,144.66,148.66,Lincoln,"Then, as they're killed, we seize their territory and move on to the capos.","Затем, пока они убиты, мы захватываем их территорию и идём к капо.",89,66,0,1,openai/gpt-oss-20b
+scene3_L043,149.06,151.22,Lincoln,"Once the lieutenants and the capo are killed,","Когда лейтенанты и капо убиты,",48,30,0,1,openai/gpt-oss-20b
+scene3_L044,151.54,154.10,Lincoln,Marcano will be isolated and alone.,Маркано окажется изолированным и одиноким.,57,42,0,1,openai/gpt-oss-20b
+scene3_L045,154.66,155.94,Lincoln,And that's when we go after him.,И тогда мы идём за ним.,28,23,0,1,openai/gpt-oss-20b
+scene3_L046,157.94,160.90,Vito,Hold on. What happens to those territories we get from Marcano's guys?,"Подожди. Что с теми территориями, что получим от парней Маркано?",66,64,0,1,openai/gpt-oss-20b
+scene3_L047,162.69,164.13,Lincoln,"Once it's in our hands,","Когда в наших руках,",32,20,0,1,openai/gpt-oss-20b
+scene3_L048,164.61,166.85,Lincoln,I'll decide who gets to run the day-to-day.,"Я решу, кто будет управлять повседневной жизнью.",50,48,0,1,openai/gpt-oss-20b
+scene3_L049,168.29,171.09,Lincoln,"I give you a district, you get the rackets, and everything else.","Я дам тебе район, ты берёшь рикеты, и всё остальное.",62,52,0,1,openai/gpt-oss-20b
+scene3_L050,171.49,173.17,Lincoln,But I'm also counting on you to hold it.,"Но я рассчитываю, что ты удержишь.",37,34,0,1,openai/gpt-oss-20b
+scene3_L051,173.65,175.33,Lincoln,Keep that bastard from reclaiming it.,Не дай этому ублюдку вернуть это.,37,33,0,1,openai/gpt-oss-20b
+scene3_L052,175.65,176.21,Lincoln,One last thing,Последнее,12,9,0,1,openai/gpt-oss-20b
+scene3_L053,177.73,179.97,Lincoln,Y'all know that building that's going up across the lake?,"Вы знаете, как строится здание над озером?",50,42,0,1,openai/gpt-oss-20b
+scene3_L054,180.21,180.61,Lincoln,Hmm?,Хм?,8,3,0,1,openai/gpt-oss-20b
+scene3_L055,181.41,182.93,Lincoln,He's building a casino.,Он строит казино.,34,17,0,1,openai/gpt-oss-20b
+scene3_L056,185.12,187.52,Lincoln,Marcano's constructing it so he can go legit.,"Маркано строит это, чтобы стать легальным.",53,42,0,1,openai/gpt-oss-20b
+scene3_L057,189.12,190.88,Lincoln,"All his money's tied up into that thing,",Все его деньги вложены в это.,39,29,0,1,openai/gpt-oss-20b
+scene3_L058,191.20,194.00,Lincoln,"so when he figures out what we're up to, it'll limit his options.","Когда он поймет, что мы делаем, это ограничит его возможности.",62,62,0,1,openai/gpt-oss-20b
+scene3_L059,194.24,196.72,Lincoln,"More importantly, it's an emotional attachment.","Более важно, это эмоциональная привязка.",55,40,0,1,openai/gpt-oss-20b
+scene3_L060,197.28,199.04,Lincoln,"Emotions make people irrational,",Эмоции делают людей иррациональными.,39,36,0,1,openai/gpt-oss-20b
+scene3_L061,199.76,200.64,Lincoln,greedy.,жадный.,19,7,0,1,openai/gpt-oss-20b
+scene3_L062,201.44,203.20,Lincoln,So that's where we hit him:,Вот где мы его ударим:,39,22,0,1,openai/gpt-oss-20b
+scene3_L063,203.68,205.28,Lincoln,right in the goddamn heart.,прямо в чертовом сердце.,35,24,0,1,openai/gpt-oss-20b
+scene3_L064,218.73,219.21,Donovan,"Hey,","Эй,",10,3,0,1,openai/gpt-oss-20b
+scene3_L065,219.93,220.81,Donovan,nice speech.,хорошая речь.,19,13,0,1,openai/gpt-oss-20b
+scene3_L066,221.13,221.93,Donovan,Think they bought it?,"Думаешь, купили?",17,16,0,1,openai/gpt-oss-20b
+scene3_L067,222.25,222.73,Lincoln,Don't care.,Не важно.,10,9,0,1,openai/gpt-oss-20b
+scene3_L068,223.29,226.41,Lincoln,They're all too greedy or pissed off at Marcano to back out now.,Все они слишком жадны или разозлены Маркано и не отступят сейчас.,69,65,0,1,openai/gpt-oss-20b
+scene3_L069,226.65,229.13,Donovan,At least until one of them decides to try the crown on for size.,Пока один из них не решит попробовать себя в короне.,55,52,0,1,openai/gpt-oss-20b
+scene3_L070,229.45,231.13,Lincoln,"Well, if it comes to that, I'll handle it.","Если понадобится, я справлюсь.",37,30,0,2,openai/gpt-oss-20b
+scene3_L071,231.61,236.01,Lincoln,"The photos were a nice start and all, but I'm going to need some actionable intel on those lieutenants.","Фотки были неплохим стартом, но мне понадобится конкретная инфа о тех лейтенантах.",98,82,0,1,openai/gpt-oss-20b
+scene3_L072,236.09,238.57,Lincoln,"Place of business, where I can find them, you name it.","Место бизнеса, где их найти, назови.",55,36,0,1,openai/gpt-oss-20b
+scene3_L073,238.60,240.20,Donovan,The dossiers are nearly complete.,Досье почти готовы.,35,19,0,1,openai/gpt-oss-20b
+scene3_L074,240.44,241.96,Donovan,I'll be ready to move when you are.,"Буду готов к движению, когда ты.",34,32,0,1,openai/gpt-oss-20b
+scene3_L075,242.76,249.64,Donovan,"I was also able to recruit some ""concerned citizens"" who are more than happy to share what they know about Sal's coalition of wop assholes.","Я также смог набрать несколько «заботливых граждан», которые с радостью поделятся тем, что знают о коалиции Сала из итальянец-суки.",154,131,0,1,openai/gpt-oss-20b
+scene3_L076,249.88,253.08,Donovan,Information on how to contact them will be included with the other intel.,"Инфо о том, как с ними связаться, будет включено с остальной инфой.",71,67,0,1,openai/gpt-oss-20b
+scene3_L077,253.48,254.20,Lincoln,Appreciate it.,Круто.,16,6,0,1,openai/gpt-oss-20b
+scene3_L078,254.68,255.80,Donovan,"Sure, you don't need a ride?",Тебе не нужна поездка?,25,22,0,2,openai/gpt-oss-20b
+scene3_L079,256.12,257.56,Lincoln,"Oh, I do my own driving.","О, я сам вожу.",32,14,0,1,openai/gpt-oss-20b
+scene3_L080,260.20,260.60,Senator Blake,And the,И то,8,4,0,1,openai/gpt-oss-20b
+scene3_L081,261.00,262.44,Senator Blake,systematic killing,систематическое убийство,32,24,0,1,openai/gpt-oss-20b
+scene3_L082,262.76,264.12,Senator Blake,of Marcano's.,у Маркано.,30,10,0,1,openai/gpt-oss-20b
+scene3_L083,264.53,267.17,Senator Blake,"capo and lieutenants, that was part of the plan.","капо и лейтенанты, это была часть плана.",59,40,0,1,openai/gpt-oss-20b
+scene3_L084,267.65,270.45,Donovan,"We weren't playing fucking paddy-cake, Christ.","Мы не играли чертовски пати-каке, Христа.",62,41,0,1,openai/gpt-oss-20b
+scene3_L085,272.05,272.45,Donovan,"Look,","Слушай,",8,7,0,1,openai/gpt-oss-20b
+scene3_L086,273.65,274.93,Donovan,"you want to bring somebody down,","ты хочешь кого-нибудь сбить,",28,28,0,1,openai/gpt-oss-20b
+scene3_L087,275.41,277.49,Donovan,you destroy the foundation they're standing on.,"ты разрушишь фундамент, на котором они стоят.",46,45,0,1,openai/gpt-oss-20b
+scene3_L088,277.89,280.21,Donovan,It's the same basic OP we ran over 'Nam.,"Это та же операция, которую мы делали в Вьетнаме.",52,49,0,1,openai/gpt-oss-20b

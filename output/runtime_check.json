@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "project_id": "sample_game_localization",
+  "config_path": "C:\\SupraVoice_Benchmark\\project.json",
+  "environment": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.4.6",
+    "sherpa_onnx": "2.0.4"
+  },
+  "stages": {
+    "media": {
+      "status": "passed"
+    },
+    "asr": {
+      "status": "passed",
+      "note": null
+    },
+    "speaker_embedding": {
+      "status": "passed"
+    }
+  },
+  "warnings": [],
+  "errors": [],
+  "media": {
+    "source_file": "C:\\SupraVoice_Benchmark\\samples\\fmv_0200_channel03_full.wav",
+    "duration_seconds": 573.701,
+    "sample_rate_hz": 16000,
+    "sample_count": 9179221,
+    "audio_metadata": {
+      "source_path": "C:\\SupraVoice_Benchmark\\samples\\fmv_0200_channel03_full.wav",
+      "source_sample_rate": 48000,
+      "target_sample_rate": 16000,
+      "source_channels": 1,
+      "source_frames": 27537661,
+      "duration_seconds": 573.701271,
+      "selected_channel_zero_based": 0,
+      "downmix_policy": null,
+      "resampling": {
+        "method": "scipy.signal.resample_poly",
+        "up": 1,
+        "down": 3
+      },
+      "normalized_channels": 1,
+      "normalized_samples": 9179221,
+      "audio_stream_start_time_seconds": 0.0,
+      "additional_time_offset_seconds": 0.0,
+      "timeline_offset_seconds": 0.0
+    },
+    "asr_smoke_interval": {
+      "start_seconds": 45.0,
+      "end_seconds": 69.0
+    }
+  },
+  "asr": {
+    "backend": "sherpa_parakeet",
+    "model_id": "nemo-parakeet-tdt-0.6b-v2-int8",
+    "revision": null,
+    "source_kind": "asr",
+    "timing_quality": "approximate_token_end",
+    "word_count": 22,
+    "preview": "This changes everything This isn't just money It's freedom Real freedom Ain't no one standing over me again Over any",
+    "metadata": {
+      "sample_rate_hz": 16000,
+      "language_hint": "en",
+      "chunk_min_seconds": 18.0,
+      "chunk_max_seconds": 28.0,
+      "token_duration_seconds": 0.16
+    }
+  },
+  "embedding": {
+    "backend": "sherpa_onnx",
+    "model_id": "3dspeaker_speech_eres2net_sv_en_voxceleb_16k",
+    "revision": null,
+    "model_path": "C:\\SupraVoice_Benchmark\\models\\sherpa\\3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx",
+    "model_size_bytes": 26485264,
+    "expected_dimension": 192,
+    "inference_status": "passed",
+    "interval_source": "asr_turn",
+    "interval_start_seconds": 62.2,
+    "interval_end_seconds": 64.28,
+    "dimension": 192,
+    "l2_norm": 1.0
+  }
+}

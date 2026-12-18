@@ -1,0 +1,89 @@
+﻿line_id,start,end,character,en,ru,budget_chars,ru_chars,over_budget,attempts,model
+scene3_L001,16.32,18.00,Cassandra,You think I forgot what you did?,"Ты думаешь, я забыла, что ты сделал?",37,36,0,1,qwen/qwen3-vl-8b
+scene3_L002,18.72,22.08,Cassandra,"You can blame Marcano all you want, but it was your men who ambushed us.","Можешь винить Маркано хоть сколько угодно, но это твои люди напали на нас.",75,74,0,1,qwen/qwen3-vl-8b
+scene3_L003,22.24,23.84,Vito,My men were following orders.,Мои люди выполняли приказы.,35,27,0,1,qwen/qwen3-vl-8b
+scene3_L004,24.55,25.83,Vito,We got rules.,У нас есть правила.,28,19,0,1,qwen/qwen3-vl-8b
+scene3_L005,26.31,28.31,Vito,It's not my fucking problem that you people don't understand that.,"Это не моя хуйня, что вы не понимаете.",44,38,0,2,qwen/qwen3-vl-8b
+scene3_L006,28.71,30.79,Cassandra,"Yeah, well, I'm about to make it your fucking problem.","Да, вот и сделаю твою хуйню проблемой.",46,38,0,2,qwen/qwen3-vl-8b
+scene3_L007,31.11,32.15,Burke,What the shit is this then?,Что вообще за хуйня?,23,20,0,2,qwen/qwen3-vl-8b
+scene3_L008,32.71,33.35,Vito,God damn.,Чёрт возьми.,14,12,0,1,qwen/qwen3-vl-8b
+scene3_L009,33.67,36.55,Vito,If it isn't the city's favorite pot-licking donkey Thomas Burke.,"Если не городской любимец, облизывающийся на мешки, Томас Бёрк.",64,63,0,1,qwen/qwen3-vl-8b
+scene3_L010,36.55,38.07,Burke,What the fuck did you just say to me?,"Что ты сказал, сука?",34,20,0,2,qwen/qwen3-vl-8b
+scene3_L011,38.23,39.43,Lincoln,"Put the gun down, Burke.","Отдай оружие, Бёрк.",26,19,0,1,qwen/qwen3-vl-8b
+scene3_L012,45.52,49.92,Lincoln,"It's gonna take all four of us to bring down Marcano, so I don't want to hear any more of this stupid bullshit.","Чтобы свалить Маркано, нам нужны все четверо, и я не хочу слышать больше этой дряни.",98,84,0,1,qwen/qwen3-vl-8b
+scene3_L013,50.08,51.28,Cassandra,Bring down Marcano?,Свалить Маркано?..,26,18,0,1,qwen/qwen3-vl-8b
+scene3_L014,51.44,53.60,Cassandra,These two used to work for Marcano!,Эти двое раньше работали для Маркано!,48,37,0,1,qwen/qwen3-vl-8b
+scene3_L015,54.00,54.56,Cassandra,And this one?,А этот?..,12,9,0,1,qwen/qwen3-vl-8b
+scene3_L016,55.28,59.60,Cassandra,Do you know how many of my men this Canard killed because Marcano told him to?,"Ты знаешь, сколько моих бойцов этот Канард убил по приказу Маркано?",96,67,0,1,qwen/qwen3-vl-8b
+scene3_L017,60.40,60.88,Cassandra,"Fuck him,",Ему нахуй.,10,10,0,2,qwen/qwen3-vl-8b
+scene3_L018,61.20,63.20,Cassandra,and fuck you if you think I'd ever trust these two.,"И ты, если думаешь, что я им доверю.",44,36,0,2,qwen/qwen3-vl-8b
+scene3_L019,63.28,64.40,Vito,"Then, get the fuck out then.",Тогда убирайся с меня.,25,22,0,1,qwen/qwen3-vl-8b
+scene3_L020,64.48,65.52,Vito,It's no sweat off my ass.,Мне плевать.,23,12,0,1,qwen/qwen3-vl-8b
+scene3_L021,65.76,66.48,Lincoln,You don't trust him?,Ты не веришь ему?,16,17,1,3,qwen/qwen3-vl-8b
+scene3_L022,67.47,67.79,Lincoln,Good.,Отлично.,7,8,1,3,qwen/qwen3-vl-8b
+scene3_L023,68.27,69.79,Lincoln,Cause I don't trust any of you.,Я на вас не верю.,34,17,0,2,qwen/qwen3-vl-8b
+scene3_L024,70.35,77.71,Lincoln,"But that doesn't change the fact that I destroyed Barbieri's operations, killed Doucet and those other redneck motherfuckers, and saved your ass from Greco's men.","Я уничтожил операции Барбиери, убил Дусе и этих других козлов, спас твою жопу от Греко.",165,87,0,1,qwen/qwen3-vl-8b
+scene3_L025,78.03,80.43,Lincoln,So here's what you need to decide right fucking here and now.,"Итак, выбирай прямо сейчас.",53,27,0,1,qwen/qwen3-vl-8b
+scene3_L026,80.75,82.67,Lincoln,Either fall in line or you get the fuck out.,Войди в строй или убирайся с меня.,43,34,0,1,qwen/qwen3-vl-8b
+scene3_L027,82.91,83.39,Lincoln,Just know.,Запомни.,10,8,0,1,qwen/qwen3-vl-8b
+scene3_L028,84.11,89.31,Lincoln,"Second you step out that door, your name's getting added to my list right beneath Marcano's.","Как только ты выйдешь из этой двери, твое имя добавится в мой список под Маркано.",116,81,0,1,qwen/qwen3-vl-8b
+scene3_L029,96.08,99.68,Lincoln,"Now if we're all done acting like goddamn children, let's go over the plan","Теперь, если мы все закончили играть в дебилов, давайте обсудим план.",80,69,0,1,qwen/qwen3-vl-8b
+scene3_L030,106.24,112.64,Lincoln,In order to bring down an organization the size of Marcano's we need to eliminate the people at the base and work our way up.,"Чтобы свалить организацию такого масштаба, как Маркано, нужно убрать сначала тех, кто внизу, и двигаться вверх.",143,111,0,1,qwen/qwen3-vl-8b
+scene3_L031,112.88,114.48,Lincoln,It's the same thing I did in 'Nam,"То же, что я делал в 'Нам",35,25,0,2,qwen/qwen3-vl-8b
+scene3_L032,115.36,121.05,Burke,I know the military filled your noggin with all manner of tactics and schemes But let's not overthink this shit.,"Я знаю, армия наполнила твою мозговую тарелку всякими тактиками и схемами, но давай не будем этим мозгом мучиться.",127,114,0,1,qwen/qwen3-vl-8b
+scene3_L033,121.61,123.53,Burke,I say we go out to his house and shoot him.,Я говорю — выходим к нему и стреляем.,43,37,0,2,qwen/qwen3-vl-8b
+scene3_L034,124.01,125.77,Burke,Shouldn't take more than an hour or so.,Не должно занять больше часа или двух.,39,38,0,1,qwen/qwen3-vl-8b
+scene3_L035,126.09,127.13,Burke,Depending on traffic.,В зависимости от пробок.,23,24,1,3,qwen/qwen3-vl-8b
+scene3_L036,127.21,128.65,Cassandra,And what do you think will happen after?,"А что потом, по-твоему?",32,23,0,2,qwen/qwen3-vl-8b
+scene3_L037,129.13,132.49,Cassandra,"Everybody else just gonna lay down and die, you stupid ass motherfucker?","Все остальные просто лягут и умрут, ты тупой сука?",75,50,0,1,qwen/qwen3-vl-8b
+scene3_L038,133.21,134.01,Lincoln,Cassandra's right,Кассандра права.,17,16,0,1,qwen/qwen3-vl-8b
+scene3_L039,134.73,137.05,Lincoln,Just killing Marcano doesn't get us anywhere.,Просто убить Маркано нас нигде не донесёт.,52,42,0,1,qwen/qwen3-vl-8b
+scene3_L040,137.37,139.93,Lincoln,"One of his brothers will take over, and we'd right back where we started.",Один из его братьев возьмётся — и снова в старом месте.,57,55,0,3,qwen/qwen3-vl-8b
+scene3_L041,142.50,144.26,Lincoln,"So, first we go after his lieutenants.",Сначала идём за его лейтенантами.,39,33,0,1,qwen/qwen3-vl-8b
+scene3_L042,144.66,148.66,Lincoln,"Then, as they're killed, we seize their territory and move on to the capos.","Пока убиваем, захватываем их территории и двигаемся к капо.",89,59,0,1,qwen/qwen3-vl-8b
+scene3_L043,149.06,151.22,Lincoln,"Once the lieutenants and the capo are killed,","Когда лейтенантов и капо убьют,",48,31,0,1,qwen/qwen3-vl-8b
+scene3_L044,151.54,154.10,Lincoln,Marcano will be isolated and alone.,Маркано окажется один на один.,57,30,0,1,qwen/qwen3-vl-8b
+scene3_L045,154.66,155.94,Lincoln,And that's when we go after him.,И тогда мы его и бьём.,28,22,0,1,qwen/qwen3-vl-8b
+scene3_L046,157.94,160.90,Vito,Hold on. What happens to those territories we get from Marcano's guys?,"Подожди. Что с территориями, что мы заберём у его парней?",66,57,0,2,qwen/qwen3-vl-8b
+scene3_L047,162.69,164.13,Lincoln,"Once it's in our hands,","Как только они в наших руках,",32,29,0,1,qwen/qwen3-vl-8b
+scene3_L048,164.61,166.85,Lincoln,I'll decide who gets to run the day-to-day.,"я решу, кто будет вести повседневную работу.",50,44,0,1,qwen/qwen3-vl-8b
+scene3_L049,168.29,171.09,Lincoln,"I give you a district, you get the rackets, and everything else.",Тебе район — ты берёшь притоны и всё остальное.,62,47,0,1,qwen/qwen3-vl-8b
+scene3_L050,171.49,173.17,Lincoln,But I'm also counting on you to hold it.,"Но я на тебя тоже полагаюсь, держи.",37,35,0,2,qwen/qwen3-vl-8b
+scene3_L051,173.65,175.33,Lincoln,Keep that bastard from reclaiming it.,Держи этого мерзавца оттуда.,37,28,0,1,qwen/qwen3-vl-8b
+scene3_L052,175.65,176.21,Lincoln,One last thing,Ещё одно дело,12,13,1,3,qwen/qwen3-vl-8b
+scene3_L053,177.73,179.97,Lincoln,Y'all know that building that's going up across the lake?,"Вы знаете, какое здание строят напротив озера?",50,46,0,1,qwen/qwen3-vl-8b
+scene3_L054,180.21,180.61,Lincoln,Hmm?,Хм?,8,3,0,1,qwen/qwen3-vl-8b
+scene3_L055,181.41,182.93,Lincoln,He's building a casino.,Он строит казино.,34,17,0,1,qwen/qwen3-vl-8b
+scene3_L056,185.12,187.52,Lincoln,Marcano's constructing it so he can go legit.,"Маркано строит его, чтобы легализоваться.",53,41,0,1,qwen/qwen3-vl-8b
+scene3_L057,189.12,190.88,Lincoln,"All his money's tied up into that thing,","Всё его состояние вложено в это здание,",39,39,0,1,qwen/qwen3-vl-8b
+scene3_L058,191.20,194.00,Lincoln,"so when he figures out what we're up to, it'll limit his options.","Когда он узнает, что мы тут шевелимся, вариантов у него мало.",62,61,0,2,qwen/qwen3-vl-8b
+scene3_L059,194.24,196.72,Lincoln,"More importantly, it's an emotional attachment.","Более того, это эмоциональная привязанность.",55,44,0,1,qwen/qwen3-vl-8b
+scene3_L060,197.28,199.04,Lincoln,"Emotions make people irrational,","Эмоции делают людей неразумными,",39,32,0,1,qwen/qwen3-vl-8b
+scene3_L061,199.76,200.64,Lincoln,greedy.,Жадные.,19,7,0,1,qwen/qwen3-vl-8b
+scene3_L062,201.44,203.20,Lincoln,So that's where we hit him:,Именно туда мы и бьём:,39,22,0,1,qwen/qwen3-vl-8b
+scene3_L063,203.68,205.28,Lincoln,right in the goddamn heart.,прямо в его чертову грудь.,35,26,0,1,qwen/qwen3-vl-8b
+scene3_L064,218.73,219.21,Donovan,"Hey,","Эй,",10,3,0,1,qwen/qwen3-vl-8b
+scene3_L065,219.93,220.81,Donovan,nice speech.,хорошая речь.,19,13,0,1,qwen/qwen3-vl-8b
+scene3_L066,221.13,221.93,Donovan,Think they bought it?,"Думаете, они поверили?",17,22,1,3,qwen/qwen3-vl-8b
+scene3_L067,222.25,222.73,Lincoln,Don't care.,Не важно.,10,9,0,1,qwen/qwen3-vl-8b
+scene3_L068,223.29,226.41,Lincoln,They're all too greedy or pissed off at Marcano to back out now.,"Все слишком жадны или злятся на Маркано, чтобы сдаваться теперь.",69,64,0,1,qwen/qwen3-vl-8b
+scene3_L069,226.65,229.13,Donovan,At least until one of them decides to try the crown on for size.,Пока один из них не решится надеть корону на голову.,55,52,0,1,qwen/qwen3-vl-8b
+scene3_L070,229.45,231.13,Lincoln,"Well, if it comes to that, I'll handle it.","Если до этого дело дойдёт, я разберусь.",37,39,1,3,qwen/qwen3-vl-8b
+scene3_L071,231.61,236.01,Lincoln,"The photos were a nice start and all, but I'm going to need some actionable intel on those lieutenants.","Фотки — хороший старт, но мне нужны конкретные данные про этих лейтенантов.",98,75,0,1,qwen/qwen3-vl-8b
+scene3_L072,236.09,238.57,Lincoln,"Place of business, where I can find them, you name it.","Где они работают, где их найти — всё, что нужно.",55,48,0,1,qwen/qwen3-vl-8b
+scene3_L073,238.60,240.20,Donovan,The dossiers are nearly complete.,Досье почти готовы.,35,19,0,1,qwen/qwen3-vl-8b
+scene3_L074,240.44,241.96,Donovan,I'll be ready to move when you are.,"Готов к действию, как только ты.",34,32,0,1,qwen/qwen3-vl-8b
+scene3_L075,242.76,249.64,Donovan,"I was also able to recruit some ""concerned citizens"" who are more than happy to share what they know about Sal's coalition of wop assholes.","Я также успел нанять «заботливых граждан», которые с радостью поделятся, что знают про союз Сала с итальянскими ублюдками.",154,122,0,1,qwen/qwen3-vl-8b
+scene3_L076,249.88,253.08,Donovan,Information on how to contact them will be included with the other intel.,"Информация, как с ними связаться, будет включена в другие данные.",71,65,0,1,qwen/qwen3-vl-8b
+scene3_L077,253.48,254.20,Lincoln,Appreciate it.,Спасибо.,16,8,0,1,qwen/qwen3-vl-8b
+scene3_L078,254.68,255.80,Donovan,"Sure, you don't need a ride?",Ты не хочешь поездки?,25,21,0,2,qwen/qwen3-vl-8b
+scene3_L079,256.12,257.56,Lincoln,"Oh, I do my own driving.","О, я сам езжу.",32,14,0,1,qwen/qwen3-vl-8b
+scene3_L080,260.20,260.60,Senator Blake,And the,И Сал,8,5,0,1,qwen/qwen3-vl-8b
+scene3_L081,261.00,262.44,Senator Blake,systematic killing,Систематическое убийство,32,24,0,1,qwen/qwen3-vl-8b
+scene3_L082,262.76,264.12,Senator Blake,of Marcano's.,Маркано.,30,8,0,1,qwen/qwen3-vl-8b
+scene3_L083,264.53,267.17,Senator Blake,"capo and lieutenants, that was part of the plan.",Капо и лейтенантов — это был план.,59,34,0,1,qwen/qwen3-vl-8b
+scene3_L084,267.65,270.45,Donovan,"We weren't playing fucking paddy-cake, Christ.","Мы не играли в падди-кейк, черт возьми.",62,39,0,1,qwen/qwen3-vl-8b
+scene3_L085,272.05,272.45,Donovan,"Look,","Слушай,",8,7,0,1,qwen/qwen3-vl-8b
+scene3_L086,273.65,274.93,Donovan,"you want to bring somebody down,","Хочешь свалить кого-то,",28,23,0,1,qwen/qwen3-vl-8b
+scene3_L087,275.41,277.49,Donovan,you destroy the foundation they're standing on.,"разрушай фундамент, на котором он стоит.",46,40,0,1,qwen/qwen3-vl-8b
+scene3_L088,277.89,280.21,Donovan,It's the same basic OP we ran over 'Nam.,"То же самое ОП, что мы брали в Вьетнаме.",52,40,0,1,qwen/qwen3-vl-8b
