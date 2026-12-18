@@ -221,6 +221,7 @@ class UniversalDubWorkflowTests(unittest.TestCase):
             self.assertEqual(enrollment["source_group_id"], "speaker_1+speaker_2")
             self.assertEqual(enrollment["duration_seconds"], 4.0)
 
+            args.min_group_seconds = 1.0
             args.name = ["speaker_2=Alice"]
             with self.assertRaisesRegex(SystemExit, "already enrolled"):
                 enroll_v2(args)
