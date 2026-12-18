@@ -8,6 +8,9 @@ Python standard library.
         --glossary results\\translation\\glossary_scene3.json --speakers results\\translation\\speakers_scene3.json ^
         --notes results\\translation\\scene3_notes.txt --base-url http://127.0.0.1:8080 --model qwen --output out.csv
 
+With --sentences, lines that are pieces of one English sentence (same speaker, no sentence-ending punctuation,
+short pause) are translated together as one sentence and the Russian is split back into the same number of parts.
+
 Each line gets a character budget (original seconds x chars per second x allowed speed-up). Lines over the
 budget are sent back for shortening. Default 19.5 chars per second of speech was measured on one Piper voice; recalibrate for your own Russian voice.
 """
@@ -19,6 +22,9 @@ Rules:
 - Natural spoken Russian that an actor can say, not literary text. Keep each character's register.
 - Keep the intensity of profanity and slang. Do not soften, do not add anything, do not explain.
 - A line may be a fragment of one sentence. Translate it so that the fragments read as one sentence in order.
+- An item with "parts" is ONE sentence spoken in pieces. Translate the whole sentence naturally, then split the
+  Russian into exactly as many parts as given, keeping the order and the meaning of each piece close to the
+  English piece it belongs to. Answer such an item with {"id": "...", "ru_parts": ["...", "..."]}.
 - Use the glossary spelling for names and terms exactly.
 - Never exceed max_chars for a line. If the meaning does not fit, compress the wording, never drop key content.
 - Address people with ты or вы according to the relationship in the scene and keep it consistent.
@@ -37,7 +43,31 @@ def parse_list(text):
     m = re.search(r"\[.*\]", text, flags=re.S)
     if not m:
         raise ValueError("no JSON list in reply")
-    return {str(x["id"]): str(x["ru"]).strip() for x in json.loads(m.group(0))}
+    out = {}
+    for x in json.loads(m.group(0)):
+        if "ru_parts" in x:
+            out[str(x["id"])] = [str(p).strip() for p in x["ru_parts"]]
+        else:
+            out[str(x["id"])] = str(x["ru"]).strip()
+    return out
+
+
+SENTENCE_END = re.compile(r"[.?!\u2026][\"'\u201d)]*$")
+
+
+def make_units(lines, sentences, max_gap):
+    """Group lines into translation units. Without --sentences every line is its own unit."""
+    units = []
+    for ln in lines:
+        prev = units[-1][-1] if units else None
+        joins = (sentences and prev is not None and prev["character"] == ln["character"]
+                 and not SENTENCE_END.search(prev["en"].strip())
+                 and float(ln["start"]) - float(prev["end"]) <= max_gap)
+        if joins:
+            units[-1].append(ln)
+        else:
+            units.append([ln])
+    return units
 
 
 def fix_asr_names(text, glossary):
@@ -62,6 +92,8 @@ def main():
     ap.add_argument("--max-speedup", type=float, default=1.15)
     ap.add_argument("--shorten-tries", type=int, default=2)
     ap.add_argument("--temperature", type=float, default=0.3)
+    ap.add_argument("--sentences", action="store_true", help="translate sentence pieces together")
+    ap.add_argument("--max-gap", type=float, default=1.5, help="seconds of silence that end a sentence group")
     args = ap.parse_args()
 
     glossary = json.loads(Path(args.glossary).read_text(encoding="utf-8")) if args.glossary else {}
@@ -81,39 +113,78 @@ def main():
         head.append("Characters: " + "; ".join(f"{k} ({v.get('gender', '?')}, {v.get('note', '')})" for k, v in speakers.items()))
     context_header = "\n".join(head)
 
-    def ask(batch, done, extra=""):
-        payload = [{"id": b["line_id"], "speaker": b["character"], "en": b["en"], "max_chars": b["budget"]} for b in batch]
+    def payload_of(unit, uid):
+        if len(unit) == 1:
+            b = unit[0]
+            return {"id": uid, "speaker": b["character"], "en": b["en"], "max_chars": b["budget"]}
+        return {"id": uid, "speaker": unit[0]["character"],
+                "parts": [{"en": b["en"], "max_chars": b["budget"]} for b in unit]}
+
+    def ask(units, done, extra=""):
+        payload = [payload_of(u, f"U{i}") for i, u in units]
         recent = [{"speaker": d["character"], "en": d["en"], "ru": d["ru"]} for d in done[-args.context:]]
         user = (context_header + "\n\n" + (f"Already translated (context only): {json.dumps(recent, ensure_ascii=False)}\n\n" if recent else "")
-                + extra + "Translate these lines:\n" + json.dumps(payload, ensure_ascii=False))
+                + extra + "Translate these items:\n" + json.dumps(payload, ensure_ascii=False))
         return parse_list(call(args.base_url, args.model, [{"role": "system", "content": SYSTEM},
                                                            {"role": "user", "content": user}], args.temperature))
 
+    def apply(unit, value):
+        """Put a model answer onto the lines of a unit. Returns False if the shape is wrong."""
+        if len(unit) == 1:
+            unit[0]["ru"] = value if isinstance(value, str) else ""
+            return bool(unit[0]["ru"])
+        if isinstance(value, list) and len(value) == len(unit):
+            for b, ru in zip(unit, value):
+                b["ru"] = ru
+            return True
+        return False
+
+    def over(unit):
+        return [b for b in unit if b["ru"] and len(b["ru"]) > b["budget"]]
+
+    units = make_units(lines, args.sentences, args.max_gap)
+    multi = sum(len(u) > 1 for u in units)
+    print(f"{len(lines)} lines -> {len(units)} translation units ({multi} multi-line sentences)")
     done = []
-    for i in range(0, len(lines), args.window):
-        batch = lines[i:i + args.window]
+    for i in range(0, len(units), args.window):
+        batch = list(enumerate(units[i:i + args.window]))
         try:
             got = ask(batch, done)
         except Exception as e:          # one retry for a malformed reply
             print("retry:", e)
             got = ask(batch, done)
-        for b in batch:
-            b["ru"], b["attempts"] = got.get(b["line_id"], ""), 1
-        for b in batch:                 # shorten lines that do not fit the time
+        for k, unit in batch:
+            for b in unit:
+                b["ru"], b["attempts"] = "", 1
+            if not apply(unit, got.get(f"U{k}")) and len(unit) > 1:
+                for b in unit:          # wrong number of parts: fall back to one line at a time
+                    try:
+                        apply([b], ask([(0, [b])], done).get("U0"))
+                    except Exception:
+                        pass
+                    b["attempts"] += 1
+        for k, unit in batch:           # shorten lines that do not fit the time
             tries = 0
-            while b["ru"] and len(b["ru"]) > b["budget"] and tries < args.shorten_tries:
+            while over(unit) and tries < args.shorten_tries:
                 tries += 1
-                note = (f"The translation of {b['line_id']} was too long ({len(b['ru'])} chars, limit {b['budget']}): "
-                        f"{b['ru']!r}. Rewrite it shorter, same meaning and tone.\n\n")
+                too_long = "; ".join(f"{b['ru']!r} is {len(b['ru'])} chars, limit {b['budget']}" for b in over(unit))
+                note = (f"The translation of the item below was too long: {too_long}. "
+                        "Rewrite it shorter, same meaning and tone.\n\n")
+                old = [b["ru"] for b in unit]
                 try:
-                    shorter = ask([b], done, note).get(b["line_id"], "")
+                    got = ask([(0, unit)], done, note).get("U0")
                 except Exception:
                     break
-                b["attempts"] += 1
-                if shorter and len(shorter) < len(b["ru"]):
-                    b["ru"] = shorter
-        done.extend(batch)
-        print(f"{min(i + args.window, len(lines))}/{len(lines)}", flush=True)
+                for b in unit:
+                    b["attempts"] += 1
+                if not apply(unit, got) or sum(len(b["ru"]) - b["budget"] > 0 for b in unit) > len(
+                        [1 for b, o in zip(unit, old) if len(o) > b["budget"]]):
+                    for b, o in zip(unit, old):    # the retry did not help: keep the previous wording
+                        b["ru"] = o
+                    break
+        for _, unit in batch:
+            done.extend(unit)
+        print(f"{len(done)}/{len(lines)}", flush=True)
 
     with open(args.output, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
