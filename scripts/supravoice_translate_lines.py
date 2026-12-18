@@ -14,7 +14,7 @@ short pause) are translated together as one sentence and the Russian is split ba
 Each line gets a character budget (original seconds x chars per second x allowed speed-up). Lines over the
 budget are sent back for shortening. Default 19.5 chars per second of speech was measured on one Piper voice; recalibrate for your own Russian voice.
 """
-import argparse, csv, json, re, urllib.request
+import argparse, csv, json, re, time, urllib.request
 from pathlib import Path
 
 SYSTEM = """You are a professional dubbing translator for video games, translating English dialogue into Russian.
@@ -31,20 +31,35 @@ Rules:
 Reply with JSON only: a list of objects {"id": "...", "ru": "..."} for every id you were given."""
 
 
-def call(base, model, messages, temperature, timeout=600):
-    body = json.dumps({"model": model, "messages": messages, "temperature": temperature}).encode("utf-8")
+def call(base, model, messages, temperature, timeout=600, seed=None):
+    payload = {"model": model, "messages": messages, "temperature": temperature}
+    if seed is not None:
+        payload["seed"] = seed
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(base.rstrip("/") + "/v1/chat/completions", body, {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))["choices"][0]["message"]["content"]
 
 
 def parse_list(text):
+    """Find the first JSON value in a model reply. Accepts a list, a single object, or an object wrapping a list."""
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
-    m = re.search(r"\[.*\]", text, flags=re.S)
-    if not m:
-        raise ValueError("no JSON list in reply")
+    decoder, value = json.JSONDecoder(), None
+    for m in re.finditer(r"[\[{]", text):
+        try:
+            candidate, _ = decoder.raw_decode(text[m.start():])
+        except ValueError:
+            continue
+        if isinstance(candidate, dict) or (isinstance(candidate, list) and candidate and all(isinstance(c, dict) for c in candidate)):
+            value = candidate
+            break
+    if isinstance(value, dict):
+        lists = [v for v in value.values() if isinstance(v, list) and v and isinstance(v[0], dict)]
+        value = lists[0] if lists else [value]
+    if not isinstance(value, list):
+        raise ValueError("no JSON in reply")
     out = {}
-    for x in json.loads(m.group(0)):
+    for x in value:
         if "ru_parts" in x:
             out[str(x["id"])] = [str(p).strip() for p in x["ru_parts"]]
         else:
@@ -92,6 +107,7 @@ def main():
     ap.add_argument("--max-speedup", type=float, default=1.15)
     ap.add_argument("--shorten-tries", type=int, default=2)
     ap.add_argument("--temperature", type=float, default=0.3)
+    ap.add_argument("--seed", type=int, help="fixed seed, so two runs can be compared fairly")
     ap.add_argument("--sentences", action="store_true", help="translate sentence pieces together")
     ap.add_argument("--max-gap", type=float, default=1.5, help="seconds of silence that end a sentence group")
     args = ap.parse_args()
@@ -126,7 +142,7 @@ def main():
         user = (context_header + "\n\n" + (f"Already translated (context only): {json.dumps(recent, ensure_ascii=False)}\n\n" if recent else "")
                 + extra + "Translate these items:\n" + json.dumps(payload, ensure_ascii=False))
         return parse_list(call(args.base_url, args.model, [{"role": "system", "content": SYSTEM},
-                                                           {"role": "user", "content": user}], args.temperature))
+                                                           {"role": "user", "content": user}], args.temperature, seed=args.seed))
 
     def apply(unit, value):
         """Put a model answer onto the lines of a unit. Returns False if the shape is wrong."""
@@ -142,6 +158,7 @@ def main():
     def over(unit):
         return [b for b in unit if b["ru"] and len(b["ru"]) > b["budget"]]
 
+    started = time.time()
     units = make_units(lines, args.sentences, args.max_gap)
     multi = sum(len(u) > 1 for u in units)
     print(f"{len(lines)} lines -> {len(units)} translation units ({multi} multi-line sentences)")
@@ -173,7 +190,8 @@ def main():
                 old = [b["ru"] for b in unit]
                 try:
                     got = ask([(0, unit)], done, note).get("U0")
-                except Exception:
+                except Exception as e:
+                    print(f"shorten request failed for {unit[0]['line_id']}: {e}")
                     break
                 for b in unit:
                     b["attempts"] += 1
@@ -194,7 +212,7 @@ def main():
                         int(len(d["ru"]) > d["budget"]), d["attempts"], args.model])
     over = sum(len(d["ru"]) > d["budget"] for d in done)
     missing = sum(not d["ru"] for d in done)
-    print(f"done: {len(done)} lines, {over} over budget, {missing} missing -> {args.output}")
+    print(f"done in {time.time() - started:.0f} s: {len(done)} lines, {over} over budget, {missing} missing -> {args.output}")
 
 
 if __name__ == "__main__":
