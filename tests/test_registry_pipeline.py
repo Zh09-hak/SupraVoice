@@ -4,6 +4,7 @@ import numpy as np
 
 from supravoice.registry import SpeakerRegistryError, create_speaker_registry, enroll_embedding
 from supravoice.registry_pipeline import (
+    combine_group_embeddings,
     enroll_group_embedding,
     match_group_embedding,
 )
@@ -95,6 +96,47 @@ class RegistryPipelineTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "ambiguous")
         self.assertIsNone(result["speaker_id"])
+
+    def test_combines_group_embeddings_weighted_by_speech_duration(self):
+        combined = combine_group_embeddings([
+            {"group_id": "speaker_1", "embedding": [1.0, 0.0, 0.0], "duration_seconds": 1.0},
+            {"group_id": "speaker_4", "embedding": [0.0, 1.0, 0.0], "duration_seconds": 3.0},
+        ])
+        self.assertEqual(combined["group_id"], "speaker_1+speaker_4")
+        self.assertEqual(combined["duration_seconds"], 4.0)
+        self.assertTrue(np.allclose(
+            combined["embedding"],
+            np.asarray([1.0, 3.0, 0.0]) / np.sqrt(10.0),
+        ))
+
+    def test_combined_group_enrollment_prevents_reusing_any_component(self):
+        combined = combine_group_embeddings([
+            {"group_id": "speaker_1", "embedding": [1.0, 0.0, 0.0], "duration_seconds": 2.0},
+            {"group_id": "speaker_2", "embedding": [0.9, 0.1, 0.0], "duration_seconds": 2.0},
+        ])
+        registry = enroll_group_embedding(
+            self.empty,
+            speaker_id="speaker_a",
+            display_name="Speaker A",
+            embedding=combined["embedding"],
+            duration_seconds=combined["duration_seconds"],
+            model_profile=self.model,
+            scene_id="scene_x",
+            asset_id="asset_x",
+            group_id=combined["group_id"],
+        )
+        with self.assertRaisesRegex(SpeakerRegistryError, "already enrolled"):
+            enroll_group_embedding(
+                registry,
+                speaker_id="speaker_a",
+                display_name="Speaker A",
+                embedding=[1.0, 0.0, 0.0],
+                duration_seconds=2.0,
+                model_profile=self.model,
+                scene_id="scene_x",
+                asset_id="asset_x",
+                group_id="speaker_2",
+            )
 
     def test_rejects_duplicate_source_group_enrollment(self):
         registry = enroll_group_embedding(
