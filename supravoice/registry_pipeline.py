@@ -98,6 +98,71 @@ def match_group_embedding(
     )
 
 
+def combine_group_embeddings(
+    groups: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Combine manually confirmed groups into one normalized speaker sample.
+
+    Each item needs a unique group_id, an embedding vector, and speech duration.
+    Embeddings are normalized individually and weighted by the amount of speech.
+    """
+    if not groups:
+        raise SpeakerRegistryError("At least one diarization group is required")
+
+    group_ids: list[str] = []
+    weighted_sum: np.ndarray | None = None
+    total_duration = 0.0
+    dimension: int | None = None
+
+    for index, group in enumerate(groups, start=1):
+        group_id = group.get("group_id")
+        if not isinstance(group_id, str) or not group_id.strip() or "+" in group_id:
+            raise SpeakerRegistryError(
+                f"Invalid group_id in combined sample #{index}; IDs must be non-empty and cannot contain '+'"
+            )
+        group_id = group_id.strip()
+        if group_id in group_ids:
+            raise SpeakerRegistryError(f"Duplicate group_id in combined sample: {group_id}")
+
+        try:
+            duration = float(group.get("duration_seconds"))
+        except (TypeError, ValueError) as exc:
+            raise SpeakerRegistryError(f"Invalid duration for group '{group_id}'") from exc
+        if not math.isfinite(duration) or duration <= 0:
+            raise SpeakerRegistryError(f"Duration for group '{group_id}' must be finite and positive")
+
+        try:
+            vector = np.asarray(group.get("embedding"), dtype=np.float64)
+        except (TypeError, ValueError) as exc:
+            raise SpeakerRegistryError(f"Invalid embedding for group '{group_id}'") from exc
+        if vector.ndim != 1 or vector.size == 0 or not np.isfinite(vector).all():
+            raise SpeakerRegistryError(f"Embedding for group '{group_id}' must be a finite non-empty vector")
+        if dimension is None:
+            dimension = int(vector.size)
+        elif vector.size != dimension:
+            raise SpeakerRegistryError("Cannot combine speaker groups with different embedding dimensions")
+
+        norm = float(np.linalg.norm(vector))
+        if not math.isfinite(norm) or norm <= 1e-12:
+            raise SpeakerRegistryError(f"Embedding for group '{group_id}' has a zero or invalid norm")
+        normalized = vector / norm
+        weighted_sum = normalized * duration if weighted_sum is None else weighted_sum + normalized * duration
+        total_duration += duration
+        group_ids.append(group_id)
+
+    if weighted_sum is None or not math.isfinite(total_duration) or total_duration <= 0:
+        raise SpeakerRegistryError("Combined group sample has invalid total duration")
+    combined_norm = float(np.linalg.norm(weighted_sum))
+    if not math.isfinite(combined_norm) or combined_norm <= 1e-12:
+        raise SpeakerRegistryError("Combined group embeddings cancel to a zero vector")
+
+    return {
+        "group_id": "+".join(group_ids),
+        "duration_seconds": total_duration,
+        "embedding": (weighted_sum / combined_norm).tolist(),
+    }
+
+
 def enroll_group_embedding(
     registry: Mapping[str, Any],
     *,
@@ -111,21 +176,33 @@ def enroll_group_embedding(
     group_id: str,
     aliases: Sequence[str] | None = None,
 ) -> dict[str, Any]:
-    """Enroll a human-approved diarization group and retain its provenance."""
+    """Enroll a human-approved group combination and retain its provenance."""
     if not scene_id.strip() or not asset_id.strip() or not group_id.strip():
         raise SpeakerRegistryError("scene_id, asset_id, and group_id must be non-empty")
+
+    requested_groups = [part.strip() for part in group_id.split("+")]
+    if any(not part for part in requested_groups) or len(set(requested_groups)) != len(requested_groups):
+        raise SpeakerRegistryError("group_id contains blank or duplicate component IDs")
+    requested_set = set(requested_groups)
+
     for existing_id, record in registry.get("speakers", {}).items():
         for enrollment in record.get("enrollments", []):
             same_source = (
                 enrollment.get("scene_id") == scene_id
                 and enrollment.get("asset_id") == asset_id
-                and enrollment.get("source_group_id") == group_id
             )
-            if same_source:
+            if not same_source:
+                continue
+            existing_source_id = str(enrollment.get("source_group_id") or "")
+            existing_groups = {part.strip() for part in existing_source_id.split("+") if part.strip()}
+            overlap = requested_set.intersection(existing_groups)
+            if overlap:
+                overlap_list = ", ".join(sorted(overlap))
                 raise SpeakerRegistryError(
-                    f"Group '{group_id}' from scene '{scene_id}' is already enrolled "
-                    f"as '{existing_id}'. Do not enroll the same group twice."
+                    f"Group component(s) {overlap_list} from scene '{scene_id}' are already enrolled "
+                    f"as '{existing_id}'. Do not enroll a source group twice."
                 )
+
     return enroll_embedding(
         registry,
         speaker_id=speaker_id,
@@ -143,6 +220,7 @@ def enroll_group_embedding(
 __all__ = [
     "load_or_create_registry",
     "match_group_embedding",
+    "combine_group_embeddings",
     "enroll_group_embedding",
     "save_speaker_registry",
 ]
