@@ -177,5 +177,54 @@ class UniversalDubWorkflowTests(unittest.TestCase):
             self.assertEqual(matched_rows[1]["speaker_id"], "")
 
 
+    def test_enroll_v2_combines_reviewed_groups_and_prevents_reuse(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "output"
+            output.mkdir()
+            catalog = root / "speakers.json"
+            catalog.write_text(json.dumps({
+                "schema_version": 1,
+                "speakers": [{
+                    "speaker_id": "speaker_0001",
+                    "display_name": "Alice",
+                    "aliases": ["Alice"],
+                }],
+            }), encoding="utf-8")
+            centroids = {
+                "model_profile": model_profile(),
+                "source_asset": "media/game_scene.wav",
+                "groups": {
+                    "speaker_1": {"centroid": [1.0, 0.0, 0.0], "seconds": 2.0},
+                    "speaker_2": {"centroid": [0.9, 0.1, 0.0], "seconds": 2.0},
+                },
+            }
+            (output / "demo_scene_centroids.json").write_text(
+                json.dumps(centroids), encoding="utf-8"
+            )
+            registry_path = root / "speaker_registry.v2.json"
+            args = SimpleNamespace(
+                out=str(output),
+                scene="demo_scene",
+                model_profile=model_profile(),
+                speaker_catalog=str(catalog),
+                speaker_registry=str(registry_path),
+                min_group_seconds=4.0,
+                name=["speaker_1+speaker_2=Alice"],
+            )
+
+            enroll_v2(args)
+            registry = load_speaker_registry(registry_path)
+            record = registry["speakers"]["speaker_0001"]
+            self.assertEqual(record["sample_count"], 1)
+            enrollment = record["enrollments"][0]
+            self.assertEqual(enrollment["source_group_id"], "speaker_1+speaker_2")
+            self.assertEqual(enrollment["duration_seconds"], 4.0)
+
+            args.name = ["speaker_2=Alice"]
+            with self.assertRaisesRegex(SystemExit, "already enrolled"):
+                enroll_v2(args)
+
+
 if __name__ == "__main__":
     unittest.main()
