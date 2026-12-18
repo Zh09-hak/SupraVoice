@@ -3,13 +3,11 @@
 
 scan   : transcribe a scene, cut it into turns, group turns by voice, name groups that match
          the registry, and write <scene>_dub_script.csv and <scene>_groups.csv.
-enroll : after you check <scene>_groups.csv, tell the registry which group is which character.
+enroll : after you check the review clips/groups, assign one or more groups to a character.
 
-    python scripts/supravoice_dub_script.py scan --wav path\\to\\scene.wav --scene scene_001 ^
-        --asr-dir path\\to\\parakeet_model --model path\\to\\speaker_model.onnx --out output\\dialogue ^
-        --channel 2 --speaker-catalog reference\\speaker_catalog.json
-    python scripts/supravoice_dub_script.py enroll --scene scene_001 --out output\\dialogue ^
-        --name "speaker_3=donovan" --speaker-catalog reference\\speaker_catalog.json
+    python scripts/supravoice_dub_script.py scan --config project.json --scene scene_001
+    python scripts/supravoice_dub_script.py enroll --config project.json --scene scene_001 \
+        --name "speaker_3+speaker_8=donovan"
 
 For multi-channel media, select a zero-based channel with --channel or explicitly use --downmix mean.
 Registry matching is disabled unless a project-calibrated --match-score is supplied.
@@ -38,6 +36,7 @@ from supravoice.registry import (
     save_speaker_registry,
 )
 from supravoice.registry_pipeline import (
+    combine_group_embeddings,
     enroll_group_embedding,
     load_or_create_registry,
     match_group_embedding,
@@ -463,16 +462,50 @@ def enroll_v2(args):
     except (TranscriptError, SpeakerRegistryError, OSError) as exc:
         raise SystemExit(str(exc)) from exc
 
+    used_group_ids: set[str] = set()
     for pair in args.name:
         if "=" not in pair:
-            raise SystemExit(f"Invalid enrollment mapping {pair!r}; expected GROUP=DISPLAY_NAME.")
-        group, requested_label = (value.strip() for value in pair.split("=", 1))
-        group_data = scene["groups"].get(group)
-        if group_data is None:
-            raise SystemExit(f"{group} is not in {args.scene}")
-        if float(group_data["seconds"]) < args.min_group_seconds:
-            print(f"skipped {group}: only {group_data['seconds']:.1f} s of speech")
+            raise SystemExit(
+                f"Invalid enrollment mapping {pair!r}; expected GROUP[+GROUP...]=DISPLAY_NAME."
+            )
+        group_expression, requested_label = (value.strip() for value in pair.split("=", 1))
+        group_ids = [value.strip() for value in group_expression.split("+")]
+        if (
+            not group_ids
+            or any(not value for value in group_ids)
+            or len(set(group_ids)) != len(group_ids)
+        ):
+            raise SystemExit(f"Invalid group expression {group_expression!r}; use unique group IDs separated by '+'.")
+        overlap = used_group_ids.intersection(group_ids)
+        if overlap:
+            raise SystemExit(
+                "A group appears in more than one --name mapping: " + ", ".join(sorted(overlap))
+            )
+        used_group_ids.update(group_ids)
+
+        source_groups = []
+        for group in group_ids:
+            group_data = scene["groups"].get(group)
+            if group_data is None:
+                raise SystemExit(f"{group} is not in {args.scene}")
+            source_groups.append({
+                "group_id": group,
+                "embedding": group_data["centroid"],
+                "duration_seconds": group_data["seconds"],
+            })
+
+        try:
+            combined = combine_group_embeddings(source_groups)
+        except SpeakerRegistryError as exc:
+            raise SystemExit(str(exc)) from exc
+
+        if combined["duration_seconds"] < args.min_group_seconds:
+            print(
+                f"skipped {combined['group_id']}: only "
+                f"{combined['duration_seconds']:.1f} s of combined speech"
+            )
             continue
+
         canonical = resolve_speaker_label(requested_label, speaker_catalog)
         if canonical is None:
             raise SystemExit(
@@ -483,18 +516,18 @@ def enroll_v2(args):
                 registry,
                 speaker_id=canonical["speaker_id"],
                 display_name=canonical["display_name"],
-                embedding=group_data["centroid"],
-                duration_seconds=group_data["seconds"],
+                embedding=combined["embedding"],
+                duration_seconds=combined["duration_seconds"],
                 model_profile=model_profile,
                 scene_id=args.scene,
                 asset_id=scene.get("source_asset") or args.scene,
-                group_id=group,
+                group_id=combined["group_id"],
             )
         except SpeakerRegistryError as exc:
             raise SystemExit(str(exc)) from exc
         print(
-            f"enrolled {group} as {canonical['speaker_id']} ({canonical['display_name']}), "
-            f"{float(group_data['seconds']):.1f}s"
+            f"enrolled {combined['group_id']} as {canonical['speaker_id']} "
+            f"({canonical['display_name']}), {combined['duration_seconds']:.1f}s"
         )
 
     try:
@@ -752,7 +785,13 @@ def main():
     enroll_parser.add_argument("--scene", help="scene identifier (defaults to project_id in project.json)")
     enroll_parser.add_argument("--out", help="output directory (defaults to project output_dir)")
     enroll_parser.add_argument("--speaker-registry", help="override Registry v2 JSON path")
-    enroll_parser.add_argument("--name", action="append", required=True, metavar="GROUP=DISPLAY_NAME")
+    enroll_parser.add_argument(
+        "--name",
+        action="append",
+        required=True,
+        metavar="GROUP[+GROUP...]=DISPLAY_NAME",
+        help="human-reviewed group mapping; combine over-split groups with '+', e.g. speaker_3+speaker_8=Donovan",
+    )
     enroll_parser.add_argument("--speaker-catalog", help="project speaker catalog with canonical IDs")
     enroll_parser.add_argument("--min-group-seconds", type=float, default=None)
 
