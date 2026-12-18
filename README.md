@@ -80,6 +80,24 @@ python -m unittest discover -s tests -v
 
 GitHub Actions запускает синтетические core tests на рабочей ветке и в pull request. Они дополняются локальной проверкой реальных моделей; успешный smoke test не заменяет оценку качества на полной сцене.
 
+### Ручная проверка персонажей
+
+Автоматические группы не всегда совпадают с реальными персонажами: один голос может оказаться разделён на несколько групп. Перед добавлением в реестр прослушай репрезентативные фрагменты:
+
+```powershell
+python scripts/supravoice_export_speaker_review.py --config project.json --input output/game_scene_001_dub_script.csv
+```
+
+Клипы и лист проверки создаются в `work/speaker_review/`. Заполни `display_name`, при необходимости `merge_with_groups`, и отметь проверенные группы. Инструкция: [docs/SPEAKER_REVIEW.md](docs/SPEAKER_REVIEW.md).
+
+Для нескольких групп одного подтверждённого персонажа используй объединённую запись при enrollment:
+
+```powershell
+python scripts/supravoice_dub_script.py enroll --config project.json --scene game_scene_001 --name "speaker_3+speaker_8=Donovan"
+```
+
+Групповые embeddings объединяются с весом по длительности речи. Registry v2 сохраняет происхождение каждой операции и не позволяет повторно зачислить уже использованную группу.
+
 ## Правовые условия
 
 ### 1. Определения
@@ -179,6 +197,24 @@ python scripts/supravoice_dub_script.py scan --config path\to\project.json --sce
 ```
 
 Game-audio source path, languages, audio channel policy, ASR backend, embedding model, segmentation and clustering are loaded from the profile. CLI arguments can override profile values. The dialogue scan uses common model-adapter contracts. Runnable word sources today are Sherpa-ONNX Parakeet, a loader for completed WhisperX alignment JSON, and precomputed word timestamps; the current speaker-embedding adapter is Sherpa-ONNX. The WhisperX loader consumes alignment output; it does not launch WhisperX itself. Other backends can be added without changing downstream pipeline logic.
+
+### Manual speaker review
+
+Automatic diarization groups do not always correspond one-to-one with real characters. A single voice can be split into several groups. Listen to representative samples before enrolling identities:
+
+```powershell
+python scripts/supravoice_export_speaker_review.py --config project.json --input output/game_scene_001_dub_script.csv
+```
+
+Clips and an editable review sheet are written under `work/speaker_review/`. Fill in `display_name`, optionally record `merge_with_groups`, and mark reviewed groups. See [docs/SPEAKER_REVIEW.md](docs/SPEAKER_REVIEW.md).
+
+To enroll several confirmed groups as the same character:
+
+```powershell
+python scripts/supravoice_dub_script.py enroll --config project.json --scene game_scene_001 --name "speaker_3+speaker_8=Donovan"
+```
+
+Group embeddings are combined with speech-duration weighting. Registry v2 preserves source-group provenance and prevents a group from being enrolled twice.
 
 ## Legal terms
 
