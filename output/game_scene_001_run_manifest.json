@@ -1,7 +1,7 @@
 {
   "project_id": "sample_game_localization",
   "scene_id": "game_scene_001",
-  "config_path": ".\\project.json",
+  "config_path": "project.json",
   "source_audio": {
     "source_path": "C:\\SupraVoice_Benchmark\\samples\\fmv_0200_channel03_full.wav",
     "source_sample_rate": 48000,
