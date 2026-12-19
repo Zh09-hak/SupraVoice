@@ -63,7 +63,10 @@ def match_group_embedding(
     if not math.isfinite(minimum) or minimum < 0:
         raise SpeakerRegistryError("minimum_group_seconds must be finite and non-negative")
 
-    if duration < minimum:
+    # Durations are accumulated from floating-point audio intervals. Treat
+    # sub-microsecond differences at the configured floor as representation
+    # noise, not as real missing speech.
+    if duration < minimum and not math.isclose(duration, minimum, rel_tol=0.0, abs_tol=1e-6):
         return {
             "status": "too_little_speech",
             "speaker_id": None,
