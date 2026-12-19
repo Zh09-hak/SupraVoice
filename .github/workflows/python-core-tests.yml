@@ -1,0 +1,38 @@
+name: Python core tests
+
+on:
+  push:
+    branches:
+      - gpt/supravoice-next-phase
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install audio-core dependencies
+        run: python -m pip install -e .
+      - name: Compile reusable modules and pipeline CLIs
+        run: python -m compileall -q supravoice scripts/supravoice_apply_text_corrections.py scripts/supravoice_dub_script.py scripts/supravoice_word_turn_diarize.py scripts/supravoice_probe_media.py scripts/supravoice_runtime_check.py scripts/supravoice_export_speaker_review.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-test project profile and CLI help
+        run: |
+          python scripts/supravoice_validate_project.py --config examples/project.template.json
+          python scripts/supravoice_dub_script.py --help
+          python scripts/supravoice_word_turn_diarize.py --help
+          python scripts/supravoice_probe_media.py --help
+          python scripts/supravoice_runtime_check.py --help
+          python scripts/supravoice_export_speaker_review.py --help
+      - name: Smoke-test a project correction manifest
+        run: |
+          python scripts/supravoice_apply_text_corrections.py \
+            --input results/dub/scene3_dub_script.csv \
+            --corrections reference/transcription_corrections/scene3.json \
+            --output "$RUNNER_TEMP/scene3_corrected.csv" \
+            --scene-id scene3 \
+            --report "$RUNNER_TEMP/scene3_correction_report.json"

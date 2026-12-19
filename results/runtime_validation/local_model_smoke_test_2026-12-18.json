@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "validation_id": "local_game_audio_model_smoke_test_2026-12-18",
+  "validation_type": "owner_run_real_model_smoke_test",
+  "date": "2026-12-18",
+  "status": "passed",
+  "environment": {
+    "os": "Windows 11",
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "sherpa_onnx": "2.0.4"
+  },
+  "media": {
+    "asset_role": "local game audio",
+    "duration_seconds": 573.701,
+    "source_sample_rate_hz": 48000,
+    "source_channels": 1,
+    "target_sample_rate_hz": 16000,
+    "target_channels": 1,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "asr_interval_seconds": {
+      "start": 45,
+      "end": 69,
+      "duration": 24
+    }
+  },
+  "asr": {
+    "backend": "sherpa_parakeet",
+    "model_id": "nemo-parakeet-tdt-0.6b-v2-int8",
+    "language_hint": "en",
+    "word_count": 22,
+    "timing_quality": "approximate_token_end",
+    "status": "passed"
+  },
+  "speaker_embedding": {
+    "backend": "sherpa_onnx",
+    "model_id": "3dspeaker_speech_eres2net_sv_en_voxceleb_16k",
+    "inference_status": "passed",
+    "interval_source": "asr_turn",
+    "interval_seconds": {
+      "start": 62.2,
+      "end": 64.28,
+      "duration": 2.08
+    },
+    "dimension": 192,
+    "l2_norm": 1
+  },
+  "stages": {
+    "media": "passed",
+    "asr": "passed",
+    "speaker_embedding_model_load": "passed",
+    "speaker_embedding_inference": "passed"
+  },
+  "warnings": [],
+  "errors": [],
+  "limitations": [
+    "The smoke test does not measure transcript accuracy.",
+    "Parakeet word end timestamps are approximate and are not forced alignment.",
+    "The test does not validate full-scene diarization or speaker identity matching.",
+    "GPU execution was not measured or asserted."
+  ],
+  "privacy": {
+    "absolute_local_paths_omitted": true,
+    "recognized_dialogue_text_omitted": true
+  }
+}

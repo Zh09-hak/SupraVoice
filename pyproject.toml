@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supravoice"
+version = "0.1.0"
+description = "Configurable speech diarization and game-audio localization toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary project code; see LICENSE and third-party model/data terms." }
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+sherpa = [
+  "sherpa-onnx>=1.10.0",
+]
+test = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["supravoice*"]
+exclude = ["tests*", "results*", "reference*", "samples*"]
