@@ -8,8 +8,10 @@ Python standard library.
         --glossary results\\translation\\glossary_scene3.json --speakers results\\translation\\speakers_scene3.json ^
         --notes results\\translation\\scene3_notes.txt --base-url http://127.0.0.1:8080 --model qwen --output out.csv
 
-With --sentences, lines that are pieces of one English sentence (same speaker, no sentence-ending punctuation,
-short pause) are translated together as one sentence and the Russian is split back into the same number of parts.
+--sentences rules : lines that are pieces of one English sentence (same speaker, no sentence-ending punctuation,
+                    short pause) are translated together as one sentence and the Russian is split back into parts.
+--sentences llm   : the model first decides which consecutive lines belong to one sentence (speech recognition often
+                    puts a full stop in the middle of a sentence), then the same joint translation is used.
 
 Each line gets a character budget (original seconds x chars per second x allowed speed-up). Lines over the
 budget are sent back for shortening. Default 19.5 chars per second of speech was measured on one Piper voice; recalibrate for your own Russian voice.
@@ -70,6 +72,65 @@ def parse_list(text):
 SENTENCE_END = re.compile(r"[.?!\u2026][\"'\u201d)]*$")
 
 
+GROUPING_PROMPT = """You get consecutive spoken lines of a video game dialogue, produced by speech recognition.
+Punctuation is unreliable: a full stop may appear in the middle of a sentence. Find the places where several
+consecutive lines of the SAME speaker are pieces of ONE sentence spoken in a row (usually a short pause).
+Reply with JSON only: {"groups": [["id1", "id2"], ["id5", "id6", "id7"]]}. List only groups of 2 or more lines.
+Lines that are complete sentences on their own must not be listed. Use only ids you were given, in order."""
+
+
+def llm_groups(lines, base_url, model, seed, window=40, step=35):
+    """Ask the model which consecutive lines form one sentence. Returns a list of lists of line ids."""
+    ids = [ln["line_id"] for ln in lines]
+    found, taken = [], set()
+    for i in range(0, max(len(lines) - 5, 1), step):
+        chunk = lines[i:i + window]
+        items = []
+        for k, ln in enumerate(chunk):
+            before = float(ln["start"]) - float(chunk[k - 1]["end"]) if k else None
+            items.append({"id": ln["line_id"], "speaker": ln["character"], "en": ln["en"],
+                          "pause_before_s": None if before is None else round(before, 2)})
+        try:
+            reply = call(base_url, model, [{"role": "system", "content": GROUPING_PROMPT},
+                                            {"role": "user", "content": json.dumps(items, ensure_ascii=False)}], 0.0, seed=seed)
+            text = re.sub(r"<think>.*?</think>", "", reply, flags=re.S)
+            value = None
+            for m in re.finditer(r"[\[{]", text):
+                try:
+                    cand, _ = json.JSONDecoder().raw_decode(text[m.start():])
+                except ValueError:
+                    continue
+                if isinstance(cand, (dict, list)):
+                    value = cand
+                    break
+            groups = value.get("groups", []) if isinstance(value, dict) else value
+        except Exception as e:
+            print(f"grouping request failed for lines {i}-{i + window}: {e}")
+            continue
+        by_id = {ln["line_id"]: ln for ln in lines}
+        for g in groups or []:
+            g = [str(x) for x in g]
+            ok = (len(g) >= 2 and all(x in by_id for x in g) and not (set(g) & taken)
+                  and [ids.index(x) for x in g] == list(range(ids.index(g[0]), ids.index(g[0]) + len(g)))
+                  and len({by_id[x]["character"] for x in g}) == 1)
+            if ok:
+                found.append(g)
+                taken.update(g)
+    return found
+
+
+def units_from_groups(lines, groups):
+    start_of = {g[0]: g for g in groups}
+    member = {x for g in groups for x in g}
+    units, by_id = [], {ln["line_id"]: ln for ln in lines}
+    for ln in lines:
+        if ln["line_id"] in start_of:
+            units.append([by_id[x] for x in start_of[ln["line_id"]]])
+        elif ln["line_id"] not in member:
+            units.append([ln])
+    return units
+
+
 def make_units(lines, sentences, max_gap):
     """Group lines into translation units. Without --sentences every line is its own unit."""
     units = []
@@ -108,7 +169,8 @@ def main():
     ap.add_argument("--shorten-tries", type=int, default=2)
     ap.add_argument("--temperature", type=float, default=0.3)
     ap.add_argument("--seed", type=int, help="fixed seed, so two runs can be compared fairly")
-    ap.add_argument("--sentences", action="store_true", help="translate sentence pieces together")
+    ap.add_argument("--sentences", nargs="?", const="rules", choices=["rules", "llm"],
+                    help="translate sentence pieces together (rules: punctuation and pause; llm: the model decides)")
     ap.add_argument("--max-gap", type=float, default=1.5, help="seconds of silence that end a sentence group")
     args = ap.parse_args()
 
@@ -159,7 +221,12 @@ def main():
         return [b for b in unit if b["ru"] and len(b["ru"]) > b["budget"]]
 
     started = time.time()
-    units = make_units(lines, args.sentences, args.max_gap)
+    if args.sentences == "llm":
+        groups = llm_groups(lines, args.base_url, args.model, args.seed)
+        print(f"model grouped {len(groups)} multi-line sentences")
+        units = units_from_groups(lines, groups)
+    else:
+        units = make_units(lines, args.sentences == "rules", args.max_gap)
     multi = sum(len(u) > 1 for u in units)
     print(f"{len(lines)} lines -> {len(units)} translation units ({multi} multi-line sentences)")
     done = []
