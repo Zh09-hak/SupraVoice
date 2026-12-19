@@ -11,6 +11,7 @@ class SpeakerCatalogTests(unittest.TestCase):
             "speakers": [
                 {"speaker_id": "senator_blake", "display_name": "Senator Blake", "aliases": ["Senator Blade"]},
                 {"speaker_id": "donovan", "display_name": "Donovan", "aliases": []},
+                {"speaker_id": "danny", "display_name": "Danny", "aliases": []},
             ],
         }
 
@@ -19,6 +20,9 @@ class SpeakerCatalogTests(unittest.TestCase):
             "speaker_id": "senator_blake", "display_name": "Senator Blake"
         })
         self.assertEqual(resolve_speaker_label("DONOVAN", self.catalog)["speaker_id"], "donovan")
+        self.assertEqual(resolve_speaker_label("dAnNy", self.catalog), {
+            "speaker_id": "danny", "display_name": "Danny"
+        })
 
     def test_unknown_remains_unresolved(self):
         self.assertIsNone(resolve_speaker_label("Unknown speaker", self.catalog))
