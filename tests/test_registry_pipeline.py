@@ -36,6 +36,30 @@ class RegistryPipelineTests(unittest.TestCase):
         self.assertEqual(result["status"], "too_little_speech")
         self.assertIsNone(result["speaker_id"])
 
+    def test_duration_rounding_at_minimum_is_accepted(self):
+        registry = enroll_embedding(
+            self.empty, speaker_id="speaker_a", display_name="Speaker A",
+            embedding=[1.0, 0.0, 0.0], duration_seconds=5.0,
+            model_profile=self.model,
+        )
+        result = match_group_embedding(
+            registry, [1.0, 0.0, 0.0],
+            duration_seconds=4.0 - 1e-7,
+            minimum_group_seconds=4.0,
+            model_profile=self.model,
+        )
+        self.assertEqual(result["status"], "uncalibrated")
+        self.assertEqual(result["top_candidate_id"], "speaker_a")
+
+    def test_group_materially_below_minimum_remains_too_short(self):
+        result = match_group_embedding(
+            self.empty, [1.0, 0.0, 0.0],
+            duration_seconds=4.0 - 1e-4,
+            minimum_group_seconds=4.0,
+            model_profile=self.model,
+        )
+        self.assertEqual(result["status"], "too_little_speech")
+
     def test_empty_registry_is_not_enrolled(self):
         result = match_group_embedding(
             self.empty, [1.0, 0.0, 0.0],
