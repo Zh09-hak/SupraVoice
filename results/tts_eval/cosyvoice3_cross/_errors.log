@@ -1,0 +1,266 @@
+=== scene3_L001 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Думаешь, я забыла, что вы сделали? --voice-ref results\tts_eval\refs\Cassandra.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L001.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L002 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Можешь сколько угодно винить Маркано, но на нас напали твои люди. --voice-ref results\tts_eval\refs\Cassandra.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L002.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L003 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Мои люди выполняли приказ. --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L003.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L007 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Это ещё что за дерьмо? --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L007.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L008 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Чёрт! --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L008.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L010 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Чё ты, на хрен, сейчас сказал? --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L010.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L017 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Пошёл он, --voice-ref results\tts_eval\refs\Cassandra.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L017.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L019 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Тогда, на хрен, вали отсюда. --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L019.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L020 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Мне плевать. --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L020.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L022 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Хорошо. --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L022.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L030 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Чтобы свалить организацию размера Маркано, надо убрать людей у основания и двигаться вверх. --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L030.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L034 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Больше часа не займёт. --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L034.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L035 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Смотря какие пробки. --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L035.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L038 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Кассандра права. --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L038.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L060 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Эмоции лишают людей рассудка, --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L060.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L074 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Я буду готов, когда ты будешь. --voice-ref results\tts_eval\refs\Donovan.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L074.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L076 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Как с ними связаться, указано вместе с остальными данными. --voice-ref results\tts_eval\refs\Donovan.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L076.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L084 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Мы, чёрт возьми, не в игрушки играли. --voice-ref results\tts_eval\refs\Donovan.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L084.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L085 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Слушайте, --voice-ref results\tts_eval\refs\Donovan.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L085.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L001 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Думаешь, я забыла, что вы сделали? --voice-ref results\tts_eval\refs\Cassandra.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L001.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L002 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Можешь сколько угодно винить Маркано, но на нас напали твои люди. --voice-ref results\tts_eval\refs\Cassandra.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L002.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L003 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Мои люди выполняли приказ. --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L003.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L007 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Это ещё что за дерьмо? --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L007.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L008 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Чёрт! --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L008.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L010 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Чё ты, на хрен, сейчас сказал? --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L010.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L017 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Пошёл он, --voice-ref results\tts_eval\refs\Cassandra.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L017.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L019 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Тогда, на хрен, вали отсюда. --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L019.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L020 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Мне плевать. --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L020.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L022 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Хорошо. --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L022.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L030 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Чтобы свалить организацию размера Маркано, надо убрать людей у основания и двигаться вверх. --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L030.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L034 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Больше часа не займёт. --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L034.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L035 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Смотря какие пробки. --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L035.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L038 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Кассандра права. --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L038.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L060 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Эмоции лишают людей рассудка, --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L060.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L074 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Я буду готов, когда ты будешь. --voice-ref results\tts_eval\refs\Donovan.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L074.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L076 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Как с ними связаться, указано вместе с остальными данными. --voice-ref results\tts_eval\refs\Donovan.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L076.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L084 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Мы, чёрт возьми, не в игрушки играли. --voice-ref results\tts_eval\refs\Donovan.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L084.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
+=== scene3_L085 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family cosyvoice3 --model C:\audiocpp\models\CosyVoice3-GGUF\cosyvoice3-q8_0.gguf --backend vulkan --text Слушайте, --voice-ref results\tts_eval\refs\Donovan.wav --language ru --out results\tts_eval\cosyvoice3_cross\scene3_L085.wav --request-option template_name=cross_lingual
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown CosyVoice3 request option: language. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/cosyvoice3.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
