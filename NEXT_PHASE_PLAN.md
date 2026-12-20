@@ -88,19 +88,38 @@ The project owner ran `scripts/supravoice_runtime_check.py` against local game a
 
 This proves that the configured local media decoder, real Parakeet ASR inference, real ERes2Net model loading, and one embedding inference work together on the owner's machine. It does **not** establish transcript accuracy, accurate word boundaries, full-scene speaker diarization quality, calibrated identity matching, or GPU acceleration. Parakeet timing remains explicitly marked `approximate_token_end`.
 
-## 5. Next implementation sequence
+## 5. Implementation status and next sequence
 
-1. Generate project-configured review clips for every diarization group and manually identify each voice.
-2. Merge over-split groups only when the audio confirms they belong to the same character; enroll the combined, duration-weighted embedding in Registry v2.
-3. Correct ASR text and inspect utterance boundaries against the source audio. Record unresolved words and low-confidence lines.
-4. Add a real forced-alignment adapter so approximate Parakeet token ends can be replaced by reliable word boundaries.
-5. Validate Registry v2 across more scenes and projects, calibrate unknown rejection on held-out data, and add review history/versioned registry migrations.
-6. Integrate a translation adapter using sentence-level context, project glossaries, character voice/register guidance, and per-line timing budgets. Keep translation separate from ASR correction and speaker identity.
-7. Implement TTS/voice cloning, timing-fit, and mixing as independent replaceable stages.
-8. Add richer container/codec/bit-depth metadata, then validate generalization on separate games/scenes before calling the system universal.
+The first-scene manual speaker review and Registry v2 enrollment are complete for the current development dataset. Nine characters have reviewed enrollment records; the mixed speaker_11 group was correctly excluded. Do not repeat the review/enrollment step unless new audio evidence requires a correction.
 
-Claude's separate branch contains an experimental local-LLM translation runner, sentence grouping, glossary, and Scene 3 candidate comparisons. These are useful research inputs for the future translation adapter, but are not copied into this branch. They were tested on a Scene 3 script with known character labels; the current full-scene export still needs human speaker review before sentence-context translation can be applied safely.
+The real local model smoke test also passed on 2026-12-18: Parakeet produced word records and ERes2Net produced a finite 192-dimensional embedding. This is an integration check, not an identity-quality benchmark.
 
-## 6. Immediate next milestone
+### Current active milestone — ERes2Net cross-scene validation
 
-The next deliverable is a human-reviewed speaker map for the current full-scene export. Use the generated review clips to confirm which groups are the same character, then enroll those group combinations into Registry v2. Do not calibrate automatic identity thresholds from the current development scenes alone.
+The validation runner is scripts/supravoice_eres2net_cross_scene_validation.py. It reuses the existing manually reviewed scenes:
+
+- Scene 1 supplies the reference gallery from manually reviewed single-speaker utterances.
+- Scene 2 supplies seven owner-confirmed Donovan/Lincoln query crops from the existing listening review.
+- Scene 3 supplies the manually reviewed full-scene reference labels, including known and open-set characters.
+
+The experiment extracts embeddings without speaker labels, then uses the manual labels only for post-hoc evaluation. It reports pairwise similarity distributions, scene-1 gallery retrieval accuracy, open-set query scores, and an exploratory threshold sweep. It does not modify Registry v2 or set a production threshold. See docs/ERES2NET_CROSS_SCENE_VALIDATION.md for the run procedure.
+
+### After the validation run
+
+1. Inspect the held-out known-speaker retrieval results and open-set unknown scores. Decide whether ERes2Net is adequate for the current task or whether preprocessing/anchor quality needs further investigation.
+2. Add a genuine forced-alignment adapter so approximate Parakeet token ends can be replaced by reliable word boundaries.
+3. Expand unknown-rejection evaluation only when the existing annotations provide independent evidence; do not tune and report a threshold on the same held-out rows.
+4. Integrate translation as a replaceable sentence-aware adapter, preserving the separate ASR-correction and identity stages.
+5. Add TTS/voice cloning, timing-fit, and mixing as independent replaceable stages.
+6. Add richer container/codec/bit-depth metadata and validate generalization on separate games before calling the system universal.
+
+Claude's separate branch contains local-LLM translation and TTS experiments. Treat those as research inputs; do not merge the branch history wholesale. Reuse individual pieces only after reviewing their code, licenses, and local benchmark results.
+
+## 6. Immediate next action
+
+Run the ERes2Net validation in two stages from the repository root:
+
+1. python scripts/supravoice_eres2net_cross_scene_validation.py --validate-only
+2. python scripts/supravoice_eres2net_cross_scene_validation.py --threads 4
+
+Use the existing Sherpa-ONNX environment and existing ERes2Net ONNX file. No new game scene, manual speaker re-review, enrollment, ASR run, or model download is needed for this experiment. Do not change project.json thresholds or the speaker Registry after the run.
