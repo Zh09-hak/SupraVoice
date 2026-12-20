@@ -60,6 +60,9 @@ def main():
     ap.add_argument("--embedding", required=True, help="ERes2Net speaker model .onnx")
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--blind-lines", type=int, default=8,
+                    help="how many of the test lines go into the blind listening sheet (0 = all)")
+    ap.add_argument("--only", nargs="+", help="score only these model folders")
     args = ap.parse_args()
     base = Path(args.eval_dir)
 
@@ -82,6 +85,8 @@ def main():
     ref_emb = {c: embed(load(base / r["ref_wav"])) for c, r in refs.items()}
     names = sorted(ref_emb)
     models = sorted(p.name for p in base.iterdir() if p.is_dir() and p.name not in ("refs", "blind"))
+    if args.only:
+        models = [m for m in models if m in args.only]
     rows, summary = [], {}
     for model in models:
         errs_c = errs_w = n_c = n_w = hits = made = 0
@@ -128,7 +133,10 @@ def main():
 
     # blind listening sheet: shuffled copies with neutral names
     if len(summary) >= 2:
-        random.Random(args.seed).shuffle(rows := [(m, ln) for m in summary for ln in lines if (base / m / f"{ln['line_id']}.wav").exists()])
+        chosen = lines
+        if args.blind_lines and args.blind_lines < len(lines):     # evenly spread lines, same for every model
+            chosen = [lines[round(i * (len(lines) - 1) / (args.blind_lines - 1))] for i in range(args.blind_lines)]
+        random.Random(args.seed).shuffle(rows := [(m, ln) for m in summary for ln in chosen if (base / m / f"{ln['line_id']}.wav").exists()])
         (base / "blind").mkdir(exist_ok=True)
         key, sheet = {}, []
         for i, (m, ln) in enumerate(rows, 1):

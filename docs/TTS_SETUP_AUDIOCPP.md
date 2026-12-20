@@ -77,3 +77,12 @@ python scripts\supravoice_tts_benchmark.py --asr-dir models\sherpa-onnx-nemo-tra
 Для Confucius4-TTS запусти с `--limit 1` и пришли этот файл.
 
 В слепом листе новый столбец `russian_accent_1to5` (5 = звучит как носитель русского языка).
+
+
+## Прогон без текста образца (одна команда)
+```powershell
+python scripts\supravoice_tts_matrix.py --cli C:\audiocpp\audiocpp_cli.exe --models-root C:\audiocpp\models
+```
+Прогоняет пять вариантов: `voxcpm2_noref`, `qwen3_noref`, `higgs_noref`, `cosyvoice3_cross`, `confucius4_noref` (файлы моделей ищет
+по именам из твоих прошлых команд, отсутствующие пропускает). Быстрая проверка: добавь `--limit 2`. Потом `supravoice_tts_benchmark.py`
+(слепой лист теперь из 8 реплик на модель) и оценки на слух, включая столбец про акцент.
