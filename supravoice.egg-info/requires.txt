@@ -1,0 +1,13 @@
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+
+[alignment]
+
+[alignment:python_version < "3.14"]
+whisperx<4,>=3.8.4
+
+[sherpa]
+sherpa-onnx>=1.10.0
+
+[test]
