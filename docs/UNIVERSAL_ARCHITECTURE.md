@@ -235,6 +235,10 @@ Output: anonymous local cluster IDs, similarity/assignment metadata, confidence,
 
 Translation keeps source text and translated text as separate fields, with review status. TTS outputs are assets linked to a line ID and speaker ID, with model/voice profile, duration, and generation parameters. Audio fitting is a later stage; never overwrite the source recording.
 
+## Word-boundary evaluation
+
+The reusable word-boundary evaluator is in supravoice/evaluation/word_timing.py. It compares aligned word intervals with independently annotated reference boundaries, matches by stable line ID and word index, verifies token text, and reports boundary error and coverage. The Scene 3 annotation sheet is a project-specific development fixture, not a universal default. See docs/WORD_TIMING_BENCHMARK.md.
+
 ## Evaluation strategy
 
 - Separate development data from held-out scenes/projects.
