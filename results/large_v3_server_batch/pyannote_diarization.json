@@ -1,0 +1,1303 @@
+{
+  "engine": "pyannote.audio Community-1",
+  "device": "cpu",
+  "source_audio": "C:\\SupraVoice_Benchmark\\samples\\fmv_0200_channel03_full.wav",
+  "audio_duration_seconds": 573.701,
+  "audio_decode": {
+    "backend": "FFmpeg to in-memory float32 PCM",
+    "sample_rate": 16000,
+    "channels": 1,
+    "torchcodec_used_for_audio_decode": false
+  },
+  "processing_mode": "local_inference",
+  "important": "Use speaker_diarization for overlap-preserving turns. exclusive_speaker_diarization intentionally removes overlap.",
+  "summary": {
+    "speaker_count": 6,
+    "speaker_labels": [
+      "SPEAKER_00",
+      "SPEAKER_01",
+      "SPEAKER_02",
+      "SPEAKER_03",
+      "SPEAKER_04",
+      "SPEAKER_05"
+    ],
+    "speaker_turns": 120,
+    "exclusive_turns": 116,
+    "overlap_regions": 10,
+    "total_overlap_seconds": 9.688,
+    "max_simultaneous_speakers_detected": 2
+  },
+  "speaker_diarization": [
+    {
+      "start": 2.9,
+      "end": 3.727,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 4.958,
+      "end": 6.629,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 6.629,
+      "end": 6.781,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 7.625,
+      "end": 8.468,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 9.97,
+      "end": 12.282,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 11.742,
+      "end": 18.965,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 17.395,
+      "end": 18.661,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 18.965,
+      "end": 19.606,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 19.606,
+      "end": 21.985,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 22.39,
+      "end": 22.492,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 22.492,
+      "end": 24.027,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 22.559,
+      "end": 22.964,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 24.398,
+      "end": 27.908,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 26.761,
+      "end": 30.271,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 31.334,
+      "end": 31.84,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 32.245,
+      "end": 33.241,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 33.697,
+      "end": 34.608,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 34.827,
+      "end": 36.262,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 38.253,
+      "end": 38.675,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 42.067,
+      "end": 43.349,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 46.319,
+      "end": 46.943,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 48.209,
+      "end": 49.171,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 52.546,
+      "end": 53.508,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 55.668,
+      "end": 56.377,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 58.992,
+      "end": 59.785,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 62.317,
+      "end": 64.257,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 66.991,
+      "end": 73.184,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 71.682,
+      "end": 73.066,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 73.184,
+      "end": 73.218,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 73.235,
+      "end": 73.69,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 75.445,
+      "end": 75.783,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 75.935,
+      "end": 81.166,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 78.263,
+      "end": 78.28,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 78.28,
+      "end": 80.272,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 81.487,
+      "end": 83.073,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 83.714,
+      "end": 85.52,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 85.958,
+      "end": 87.629,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 87.713,
+      "end": 89.013,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 89.992,
+      "end": 93.232,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 93.569,
+      "end": 97.973,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 97.973,
+      "end": 98.024,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 98.648,
+      "end": 99.61,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 100.235,
+      "end": 100.252,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 100.252,
+      "end": 103.154,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 104.15,
+      "end": 104.42,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 105.415,
+      "end": 110.174,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 110.174,
+      "end": 115.0,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 114.123,
+      "end": 114.528,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 115.355,
+      "end": 115.372,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 115.372,
+      "end": 116.654,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 116.857,
+      "end": 118.105,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 118.493,
+      "end": 119.118,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 119.911,
+      "end": 120.029,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 120.029,
+      "end": 120.62,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 121.717,
+      "end": 123.742,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 124.147,
+      "end": 127.69,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 128.416,
+      "end": 128.753,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 130.998,
+      "end": 133.597,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 133.816,
+      "end": 137.073,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 134.018,
+      "end": 136.162,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 137.073,
+      "end": 137.9,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 137.9,
+      "end": 142.034,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 137.967,
+      "end": 138.355,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 143.08,
+      "end": 144.11,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 153.779,
+      "end": 154.083,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 158.268,
+      "end": 159.787,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 165.17,
+      "end": 166.317,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 166.638,
+      "end": 167.853,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 173.978,
+      "end": 175.396,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 176.442,
+      "end": 178.147,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 180.813,
+      "end": 183.26,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 184.964,
+      "end": 185.082,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 185.082,
+      "end": 185.251,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 186.5,
+      "end": 187.715,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 187.715,
+      "end": 187.765,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 190.111,
+      "end": 191.208,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 206.682,
+      "end": 208.842,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 228.839,
+      "end": 234.138,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 236.332,
+      "end": 237.53,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 239.538,
+      "end": 242.137,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 243.352,
+      "end": 243.959,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 245.41,
+      "end": 246.76,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 247.722,
+      "end": 248.11,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 249.19,
+      "end": 250.135,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 250.27,
+      "end": 250.49,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 251.063,
+      "end": 251.519,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 251.519,
+      "end": 254.978,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 255.687,
+      "end": 256.092,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 257.881,
+      "end": 259.552,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 260.665,
+      "end": 261.695,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 264.783,
+      "end": 269.491,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 271.077,
+      "end": 272.41,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 331.979,
+      "end": 334.055,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 335.101,
+      "end": 335.168,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 335.168,
+      "end": 335.185,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 335.185,
+      "end": 336.299,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 336.299,
+      "end": 336.316,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 338.408,
+      "end": 340.602,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 341.632,
+      "end": 346.036,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 346.357,
+      "end": 346.778,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 348.263,
+      "end": 350.018,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 350.018,
+      "end": 352.027,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 352.027,
+      "end": 353.528,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 363.89,
+      "end": 365.881,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 366.978,
+      "end": 368.8,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 369.323,
+      "end": 371.078,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 374.639,
+      "end": 376.09,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 377.795,
+      "end": 379.634,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 381.777,
+      "end": 385.304,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 386.924,
+      "end": 389.455,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 394.349,
+      "end": 395.918,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 397.792,
+      "end": 399.142,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 401.352,
+      "end": 402.483,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 406.735,
+      "end": 408.423,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 410.752,
+      "end": 411.072,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 412.726,
+      "end": 413.84,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 422.024,
+      "end": 423.88,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 425.028,
+      "end": 425.787,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 430.512,
+      "end": 431.542,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 433.145,
+      "end": 434.039,
+      "speaker": "SPEAKER_04"
+    }
+  ],
+  "exclusive_speaker_diarization": [
+    {
+      "start": 2.9,
+      "end": 3.727,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 4.958,
+      "end": 6.629,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 6.629,
+      "end": 6.781,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 7.625,
+      "end": 8.468,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 9.97,
+      "end": 12.265,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 12.265,
+      "end": 18.965,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 18.965,
+      "end": 19.606,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 19.606,
+      "end": 21.985,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 22.39,
+      "end": 22.492,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 22.492,
+      "end": 22.559,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 22.559,
+      "end": 22.964,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 22.964,
+      "end": 24.027,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 24.398,
+      "end": 26.778,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 26.778,
+      "end": 26.963,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 26.963,
+      "end": 27.031,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 27.031,
+      "end": 30.271,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 31.334,
+      "end": 31.84,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 32.245,
+      "end": 33.241,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 33.697,
+      "end": 34.608,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 34.827,
+      "end": 36.262,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 38.253,
+      "end": 38.675,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 42.067,
+      "end": 43.349,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 46.319,
+      "end": 46.943,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 48.209,
+      "end": 49.171,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 52.546,
+      "end": 53.508,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 55.668,
+      "end": 56.377,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 58.992,
+      "end": 59.785,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 62.317,
+      "end": 64.257,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 66.991,
+      "end": 73.184,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 73.184,
+      "end": 73.218,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 73.235,
+      "end": 73.69,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 75.445,
+      "end": 75.783,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 75.935,
+      "end": 81.166,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 81.487,
+      "end": 83.073,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 83.714,
+      "end": 85.52,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 85.958,
+      "end": 87.629,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 87.713,
+      "end": 89.013,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 89.992,
+      "end": 93.232,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 93.569,
+      "end": 97.973,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 97.973,
+      "end": 98.024,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 98.648,
+      "end": 99.61,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 100.235,
+      "end": 100.252,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 100.252,
+      "end": 103.154,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 104.15,
+      "end": 104.42,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 105.415,
+      "end": 110.174,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 110.174,
+      "end": 115.0,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 115.355,
+      "end": 115.372,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 115.372,
+      "end": 116.654,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 116.857,
+      "end": 118.105,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 118.493,
+      "end": 119.118,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 119.911,
+      "end": 120.029,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 120.029,
+      "end": 120.62,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 121.717,
+      "end": 123.742,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 124.147,
+      "end": 127.69,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 128.416,
+      "end": 128.753,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 130.998,
+      "end": 133.597,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 133.816,
+      "end": 137.073,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 137.073,
+      "end": 137.9,
+      "speaker": "SPEAKER_03"
+    },
+    {
+      "start": 137.9,
+      "end": 142.034,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 143.08,
+      "end": 144.11,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 153.779,
+      "end": 154.083,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 158.268,
+      "end": 159.787,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 165.17,
+      "end": 166.317,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 166.638,
+      "end": 167.853,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 173.978,
+      "end": 175.396,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 176.442,
+      "end": 178.147,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 180.813,
+      "end": 183.26,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 184.964,
+      "end": 185.082,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 185.082,
+      "end": 185.251,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 186.5,
+      "end": 187.715,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 187.715,
+      "end": 187.765,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 190.111,
+      "end": 191.208,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 206.682,
+      "end": 208.842,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 228.839,
+      "end": 234.138,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 236.332,
+      "end": 237.53,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 239.538,
+      "end": 242.137,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 243.352,
+      "end": 243.959,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 245.41,
+      "end": 246.76,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 247.722,
+      "end": 248.11,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 249.19,
+      "end": 250.135,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 250.27,
+      "end": 250.49,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 251.063,
+      "end": 251.519,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 251.519,
+      "end": 254.978,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 255.687,
+      "end": 256.092,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 257.881,
+      "end": 259.552,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 260.665,
+      "end": 261.695,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 264.783,
+      "end": 269.491,
+      "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 271.077,
+      "end": 272.41,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 331.979,
+      "end": 334.055,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 335.101,
+      "end": 335.168,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 335.168,
+      "end": 335.185,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 335.185,
+      "end": 336.299,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 336.299,
+      "end": 336.316,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 338.408,
+      "end": 340.602,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 341.632,
+      "end": 346.036,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 346.357,
+      "end": 346.778,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 348.263,
+      "end": 350.018,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 350.018,
+      "end": 352.027,
+      "speaker": "SPEAKER_02"
+    },
+    {
+      "start": 352.027,
+      "end": 353.528,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 363.89,
+      "end": 365.881,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 366.978,
+      "end": 368.8,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 369.323,
+      "end": 371.078,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 374.639,
+      "end": 376.09,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 377.795,
+      "end": 379.634,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 381.777,
+      "end": 385.304,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 386.924,
+      "end": 389.455,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 394.349,
+      "end": 395.918,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 397.792,
+      "end": 399.142,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 401.352,
+      "end": 402.483,
+      "speaker": "SPEAKER_05"
+    },
+    {
+      "start": 406.735,
+      "end": 408.423,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 410.752,
+      "end": 411.072,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 412.726,
+      "end": 413.84,
+      "speaker": "SPEAKER_01"
+    },
+    {
+      "start": 422.024,
+      "end": 423.88,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 425.028,
+      "end": 425.787,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 430.512,
+      "end": 431.542,
+      "speaker": "SPEAKER_04"
+    },
+    {
+      "start": 433.145,
+      "end": 434.039,
+      "speaker": "SPEAKER_04"
+    }
+  ],
+  "overlap_regions": [
+    {
+      "start": 11.742,
+      "end": 12.282,
+      "speakers": [
+        "SPEAKER_02",
+        "SPEAKER_03"
+      ]
+    },
+    {
+      "start": 17.395,
+      "end": 18.661,
+      "speakers": [
+        "SPEAKER_02",
+        "SPEAKER_03"
+      ]
+    },
+    {
+      "start": 22.559,
+      "end": 22.964,
+      "speakers": [
+        "SPEAKER_02",
+        "SPEAKER_04"
+      ]
+    },
+    {
+      "start": 26.761,
+      "end": 27.908,
+      "speakers": [
+        "SPEAKER_03",
+        "SPEAKER_04"
+      ]
+    },
+    {
+      "start": 71.682,
+      "end": 73.066,
+      "speakers": [
+        "SPEAKER_02",
+        "SPEAKER_03"
+      ]
+    },
+    {
+      "start": 78.263,
+      "end": 78.28,
+      "speakers": [
+        "SPEAKER_02",
+        "SPEAKER_03"
+      ]
+    },
+    {
+      "start": 78.28,
+      "end": 80.272,
+      "speakers": [
+        "SPEAKER_02",
+        "SPEAKER_04"
+      ]
+    },
+    {
+      "start": 114.123,
+      "end": 114.528,
+      "speakers": [
+        "SPEAKER_03",
+        "SPEAKER_04"
+      ]
+    },
+    {
+      "start": 134.018,
+      "end": 136.162,
+      "speakers": [
+        "SPEAKER_02",
+        "SPEAKER_03"
+      ]
+    },
+    {
+      "start": 137.967,
+      "end": 138.355,
+      "speakers": [
+        "SPEAKER_02",
+        "SPEAKER_03"
+      ]
+    }
+  ],
+  "notes": [
+    "Audio was decoded by FFmpeg and passed to pyannote as an in-memory waveform mapping; TorchCodec file decoding was bypassed.",
+    "Diarization assigns speaker labels and overlapping time intervals; it does not create isolated audio stems.",
+    "Speaker labels are anonymous cluster IDs and must be mapped to character names after listening.",
+    "Three-to-four simultaneous speakers are a stress case; inspect the target scene acoustically.",
+    "The exclusive diarization is included for comparison only; do not use it as the canonical dubbing timeline when overlap matters."
+  ]
+}

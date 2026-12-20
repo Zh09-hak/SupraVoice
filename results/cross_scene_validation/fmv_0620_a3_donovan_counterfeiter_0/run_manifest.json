@@ -1,0 +1,27 @@
+﻿{
+    "experiment":  "fmv_0620_cross_scene_registry_validation",
+    "source_audio":  "C:\\SupraVoice_Benchmark\\samples\\fmv_0620_a3_donovan_counterfeiter_0.wav",
+    "source_file_bytes":  63585436,
+    "extracted_channel":  3,
+    "extracted_channel_index_zero_based":  2,
+    "extracted_mono_wav":  "C:\\SupraVoice_Benchmark\\results\\cross_scene_validation\\fmv_0620_a3_donovan_counterfeiter_0\\fmv_0620_channel03.wav",
+    "channel_stream_info":  [
+                                "codec_name=pcm_s16le",
+                                "sample_rate=48000",
+                                "channels=1"
+                            ],
+    "nemo_model":  "nemotron-3-diarization",
+    "device":  "cpu",
+    "presets":  [
+                    "v3-offline",
+                    "v3-streaming"
+                ],
+    "reference_gallery":  "C:\\SupraVoice_Benchmark\\results\\nemotron_diarization\\scene_level\\registry_probe\\scene_speaker_registry_probe.embeddings.npz",
+    "embedding_model":  "iic/speech_ecapa-tdnn_sv_en_voxceleb_16k",
+    "embedding_model_revision":  "v1.0.1",
+    "offline_rttm":  "C:\\SupraVoice_Benchmark\\results\\cross_scene_validation\\fmv_0620_a3_donovan_counterfeiter_0\\fmv_0620_channel03_v3_offline.rttm",
+    "streaming_rttm":  "C:\\SupraVoice_Benchmark\\results\\cross_scene_validation\\fmv_0620_a3_donovan_counterfeiter_0\\fmv_0620_channel03_v3_streaming.rttm",
+    "offline_probe_dir":  "C:\\SupraVoice_Benchmark\\results\\cross_scene_validation\\fmv_0620_a3_donovan_counterfeiter_0\\offline_registry_probe",
+    "streaming_probe_dir":  "C:\\SupraVoice_Benchmark\\results\\cross_scene_validation\\fmv_0620_a3_donovan_counterfeiter_0\\streaming_registry_probe",
+    "automatic_identity_merges":  false
+}

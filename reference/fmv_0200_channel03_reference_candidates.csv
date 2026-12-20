@@ -1,0 +1,64 @@
+utterance_id,source_transcript_line,character_ids,character_names,reference_type,text_manual,start,end,manual_token_count,matched_token_count,token_coverage,mean_alignment_score,alignment_status,source_segment_ids
+GT001,1,1,Danny,single_speaker_speech,"Well, how much is it?",2.902,3.684,5,5,1,0.664,manual_verified,0
+GT002,2,2,Sammy,single_speaker_speech,A little over two million dollars. Per split,4.887,8.423,8,7,0.875,0.59,manual_verified,1;3
+GT003,4,1,Danny,single_speaker_speech,Holy mother of God.,10.84,12.19,4,4,1,0.541,manual_verified,4
+GT004,5,6,Ellis,single_speaker_speech,"Once everything's settled up, I'm calling a man I know, having him bring over three hookers.",12.371,16.589,16,15,0.938,0.695,manual_verified,5;6
+GT005,6,2,Sammy,single_speaker_speech,"Boy, ain't no hooker is ever stepping foot in this house.",16.751,19.389,11,10,0.909,0.663,manual_verified,7
+GT006,7,6,Ellis,single_speaker_speech,You sure? Cause two of them are for you!,19.732,21.808,9,9,1,0.692,manual_verified,8
+GT007,9,1,Danny,single_speaker_speech,I'm gonna be fuckin' in my new Drifter,24.523,25.87,8,7,0.875,0.499,manual_verified,9
+GT008,10,3,Lincoln,single_speaker_speech,I'd appreciate that.,26.093,26.848,3,3,1,0.439,manual_verified,10
+GT009,11,2,Sammy,single_speaker_speech,"You know. my entire life there ahs always been someone standing over me, telling me where I could go, what I could do, who I could be seen with.",26.93,36.146,29,28,0.966,0.779,manual_verified,11;12;13;14
+GT010,12,2,Sammy,single_speaker_speech,"But this. What you boys did tonight, this changes everything. This isn't just money. It's freedom. Real freedom. Ain't no one standing over me again. Over any of us.",38.274,68.008,29,27,0.931,0.791,manual_verified,15;17;20;22;23;24;25;26
+GT011,13,2,Sammy,single_speaker_speech,"Voulair, c'est pauvair.",69.86,70.062,3,1,0.333,0.276,manual_verified,27
+GT012,15,6;1;3,Ellis; Danny; Lincoln,speech_overlap_multi_speaker,"Voulair, c'est pauvair.",72.175,72.416,3,1,0.333,0.362,manual_verified,28
+GT013,16,4,Giorgi,single_speaker_speech,"Well, well, well!",76.224,77.819,3,3,1,0.777,manual_verified,30
+GT014,17,6,Ellis,single_speaker_speech,Look at the man! Look at the man!,78.042,78.61,8,2,0.25,0.538,manual_verified,31
+GT015,18,3,Lincoln,single_speaker_speech,The man himself.,78.671,79.299,3,3,1,0.264,manual_verified,31
+GT016,19,6,Ellis,single_speaker_speech,There he is.,79.34,80.258,3,3,1,0.516,manual_verified,32
+GT017,20,4,Giorgi,single_speaker_speech,And look what I dug up!,81.561,82.746,6,6,1,0.651,manual_verified,34
+GT018,21,5,Marcano,single_speaker_speech,Mind pourin' one more of those?,83.931,85.438,6,6,1,0.566,manual_verified,35
+GT019,22,1,Danny,single_speaker_speech,Holy shit...,86.021,86.383,2,2,1,0.49,manual_verified,36
+GT020,23,2,Sammy,single_speaker_speech,It would be my pleasure.,88.196,88.962,5,3,0.6,0.904,manual_verified,37
+GT021,24,5,Marcano,single_speaker_speech,Giorgi told me shit went sideways during the robbery. Lincoln had to save your ass. You should be damn proud of that boy.,90.426,96.919,23,22,0.957,0.763,manual_verified,38;39;40
+GT022,25,2,Sammy,single_speaker_speech,"I am, Sal. More than you'll ever know.",97.301,99.637,8,8,1,0.509,manual_verified,41;42
+GT023,27,5,Marcano,single_speaker_speech,"Jesus Christ, that's some down-home hooch right there, isn't it.",100.444,102.93,11,10,0.909,0.426,manual_verified,43;44
+GT024,29,5,Marcano,single_speaker_speech,"Listen I got someone outside. Y'all mind if he comes in, and packs up my cut?",105.45,108.4,16,14,0.875,0.686,manual_verified,46;47
+GT025,30,2,Sammy,single_speaker_speech,Not at all.,108.991,109.399,3,3,1,0.94,manual_verified,48
+GT026,31,1,Danny,single_speaker_speech,"Hey Giorgi, let's see if you can handle this down-home hooch.",110.44,111.44,12,9,0.75,0.036,manual_verified,50
+GT027,32,4,Giorgi,single_speaker_speech,Why don'tcha gimme some of that.,111.644,112.44,6,5,0.833,0.157,manual_verified,51
+GT028,33,3,Lincoln,single_speaker_speech,"Tryin' to get some corn whiskey, make you a man.",112.481,114.44,10,10,1,0.358,manual_verified,52;53
+GT029,35,5,Marcano,single_speaker_speech,They all the same?,115.4,116.238,4,4,1,0.555,manual_verified,54
+GT030,36,2,Sammy,single_speaker_speech,"Take the one on the end. It's your cut, plus what I owe you. Even put in a little extra for your trouble.",117.228,123.729,23,23,1,0.761,manual_verified,55;56;57;59
+GT031,37,5,Marcano,single_speaker_speech,"Couldn't have pulled it off without you, Sammy. Y'all done right by me tonight.",124.174,127.253,14,13,0.929,0.645,manual_verified,60;61
+GT032,39,5,Marcano,single_speaker_speech,Why don't you get us something good off the top-shelf -- we need to celebrate.,130.907,133.548,15,14,0.933,0.57,manual_verified,64;65
+GT033,41,6,Ellis,single_speaker_speech,Ain't gotta teil me twice,134.8,135.9,5,2,0.4,0.503,manual_verified,66
+GT034,42,1,Danny,single_speaker_speech,Hey fill me up. Let's do this boys.,136.412,137.117,8,3,0.375,0.563,manual_verified,67
+GT035,43,4,Giorgi,single_speaker_speech,"You know something, Lincoln, you're possibly the baddest mother fucker I ever laid my eyes on.",137.986,142.108,16,14,0.875,0.526,manual_verified,68;69;70
+GT036,44,4,Giorgi,single_speaker_speech,But you shouldn't said no.,143.202,143.804,5,3,0.6,0.564,manual_verified,71
+GT037,45,5,Marcano,single_speaker_speech,Where the fuck you think you're goin'?,158.303,159.769,7,7,1,0.67,manual_verified,76
+GT038,47,5,Marcano,single_speaker_speech,Stupid fuckin' niggas'?,165.10,166.25,3,3,1,0.727,manual_verified,78
+GT039,48,5,Marcano,single_speaker_speech,"Go on, grab that bag. Let's go.",166.701,167.807,7,7,1,0.66,manual_verified,79
+GT040,49,7,Father James,single_speaker_speech,When I got to Sammy's the whole place was burning. I still don't know what brought me there that night. Luck? Divine providence? Something else?,173.996,191.45,25,21,0.84,0.774,manual_verified,80;81;82;83;84
+GT041,50,7,Father James,single_speaker_speech,Lincoln? Sammy? Shit... Lincoln! Lincoln!,206.734,208.765,5,3,0.6,0.755,manual_verified,88
+GT042,51,7,Father James,single_speaker_speech,"When I was pulling Lincoln out of the fire, he woke up long enough to tell me to call John Donovan. So that's what I did.",228.823,237.473,26,26,1,0.822,manual_verified,89;90;91
+GT043,52,7,Father James,single_speaker_speech,"Most days, I wish I'd never have made that call.",239.551,242.114,10,9,0.9,0.861,manual_verified,92
+GT044,53,8,Senator Blake,single_speaker_speech,Mr. Donovan do you know this individual?,243.419,246.72,7,7,1,0.786,manual_verified,93;94
+GT045,54,9,Donovan,single_speaker_speech,Sure. That's Sal Marcano.,247.807,250.103,4,3,0.75,0.881,manual_verified,95;96
+GT046,55,8,Senator Blake,single_speaker_speech,And how about this man?,251.172,252.46,5,5,1,0.891,manual_verified,97
+GT047,56,9,Donovan,single_speaker_speech,That's Sal's worthless piece of shit brother Lou.,252.48,254.918,8,8,1,0.715,manual_verified,98
+GT048,57,9,Donovan,single_speaker_speech,Look enough of this dog and pony bullshit. What's your real question?,255.726,261.629,12,10,0.833,0.788,manual_verified,99;100;101
+GT049,58,8,Senator Blake,single_speaker_speech,Did you help Lincoln Clay murder Sal Marcano and all prominent members of his crime family?,264.792,269.407,16,16,1,0.741,manual_verified,103;104
+GT050,59,9,Donovan,single_speaker_speech,You're goddamn right I did.,271.133,272.357,5,5,1,0.864,manual_verified,105
+GT051,60,7,Father James,single_speaker_speech,"So those the men you're going to kill, huh?",332.065,333.996,9,6,0.667,0.738,manual_verified,106
+GT052,61,9,Donovan,single_speaker_speech,"That's the plan, padre.",335.102,336.266,4,4,1,0.867,manual_verified,107
+GT053,62,7,Father James,single_speaker_speech,This is a dangerous course you're contemplating.,338.713,340.679,7,5,0.714,0.685,manual_verified,108
+GT054,63,9,Donovan,single_speaker_speech,And what do you think we should do?,341.683,342.87,8,8,1,0.895,manual_verified,109
+GT055,64,7,Father James,single_speaker_speech,"Sal Marcano deserves to die, I won't argue otherwise. Kill him but let that be the end of it.",342.91,349.56,19,19,1,0.849,manual_verified,110;111;112
+GT056,65,3,Lincoln,single_speaker_speech,That's not enough.,349.947,350.58,3,3,1,0.653,manual_verified,113
+GT057,66,7,Father James,single_speaker_speech,It's enough if you say it's enough.,350.7,353.387,7,7,1,0.809,manual_verified,114
+GT058,67,7,Father James,single_speaker_speech,"I know what Sal did to you, Lincoln. But nothing you do will bring any of them back.",363.961,370.946,18,18,1,0.866,manual_verified,115;116;117
+GT059,68,3,Lincoln,single_speaker_speech,"This isn't about bringin''em back, or even exactin' some street justice. It's about makin' that bastard feel what it's like to lose everythin', watch as I take it all away from him.",374.624,389.456,33,32,0.97,0.819,manual_verified,118;119;120;121;122
+GT060,69,7,Father James,single_speaker_speech,"This is one-way road, Lincoln, and once you start down it, there ain't no turning back.",394.335,402.637,17,14,0.824,0.782,manual_verified,123;124;125
+GT061,70,3,Lincoln,single_speaker_speech,I'm goin' to Sammy's to get my stuff. You ready?,406.705,411.058,10,10,1,0.839,manual_verified,126;127
+GT062,71,9,Donovan,single_speaker_speech,I'll be waiting in the car.,412.731,413.695,6,6,1,0.843,manual_verified,129
+GT063,72,3,Lincoln,single_speaker_speech,"You taught us kids to turn the other cheek, not fight back. Problem is, that don't work. Not in the real world.",422.063,433.986,22,20,0.909,0.591,manual_verified,132;133;134;135

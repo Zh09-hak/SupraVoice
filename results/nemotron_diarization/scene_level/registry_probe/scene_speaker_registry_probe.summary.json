@@ -1,0 +1,391 @@
+{
+  "experiment": "scene_level_ecapa_cross_part_speaker_registry_probe",
+  "source_audio": "C:\\SupraVoice_Benchmark\\samples\\fmv_0200_channel03_full.wav",
+  "rttm_directory": "C:\\SupraVoice_Benchmark\\results\\nemotron_diarization\\scene_level\\rttm",
+  "embedding_model": "iic/speech_ecapa-tdnn_sv_en_voxceleb_16k",
+  "embedding_model_revision": "v1.0.1",
+  "embedding_dimension": 192,
+  "device": "cpu",
+  "part_offsets_seconds": {
+    "part01": 0.0,
+    "part02": 170.0,
+    "part03": 240.0,
+    "part04": 330.0
+  },
+  "local_cluster_count": 11,
+  "clusters_with_prototypes": 10,
+  "rttm_turn_count_including_chunk_overlap_duplicates": 84,
+  "anchor_min_seconds": 1.5,
+  "context_seconds": 0.03,
+  "max_overlap_to_keep_seconds": 0.1,
+  "cluster_summaries": [
+    {
+      "cluster_key": "part01/speaker_1",
+      "part": "part01",
+      "local_speaker": "speaker_1",
+      "turn_count": 4,
+      "total_rttm_speech_seconds": 5.422,
+      "eligible_anchor_count": 2,
+      "rejected_short_count": 2,
+      "rejected_overlap_count": 0,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 0.795,
+      "within_cluster_cosine_min": 0.7591
+    },
+    {
+      "cluster_key": "part01/speaker_2",
+      "part": "part01",
+      "local_speaker": "speaker_2",
+      "turn_count": 26,
+      "total_rttm_speech_seconds": 45.028,
+      "eligible_anchor_count": 11,
+      "rejected_short_count": 13,
+      "rejected_overlap_count": 2,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 0.6797,
+      "within_cluster_cosine_min": 0.5074
+    },
+    {
+      "cluster_key": "part01/speaker_4",
+      "part": "part01",
+      "local_speaker": "speaker_4",
+      "turn_count": 12,
+      "total_rttm_speech_seconds": 30.926,
+      "eligible_anchor_count": 7,
+      "rejected_short_count": 3,
+      "rejected_overlap_count": 2,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 0.7668,
+      "within_cluster_cosine_min": 0.3686
+    },
+    {
+      "cluster_key": "part01/speaker_5",
+      "part": "part01",
+      "local_speaker": "speaker_5",
+      "turn_count": 1,
+      "total_rttm_speech_seconds": 1.538,
+      "eligible_anchor_count": 1,
+      "rejected_short_count": 0,
+      "rejected_overlap_count": 0,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 1.0,
+      "within_cluster_cosine_min": 1.0
+    },
+    {
+      "cluster_key": "part02/speaker_1",
+      "part": "part02",
+      "local_speaker": "speaker_1",
+      "turn_count": 10,
+      "total_rttm_speech_seconds": 21.32,
+      "eligible_anchor_count": 6,
+      "rejected_short_count": 4,
+      "rejected_overlap_count": 0,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 0.8126,
+      "within_cluster_cosine_min": 0.6775
+    },
+    {
+      "cluster_key": "part03/speaker_1",
+      "part": "part03",
+      "local_speaker": "speaker_1",
+      "turn_count": 1,
+      "total_rttm_speech_seconds": 2.269,
+      "eligible_anchor_count": 1,
+      "rejected_short_count": 0,
+      "rejected_overlap_count": 0,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 1.0,
+      "within_cluster_cosine_min": 1.0
+    },
+    {
+      "cluster_key": "part03/speaker_2",
+      "part": "part03",
+      "local_speaker": "speaker_2",
+      "turn_count": 5,
+      "total_rttm_speech_seconds": 10.12,
+      "eligible_anchor_count": 2,
+      "rejected_short_count": 2,
+      "rejected_overlap_count": 1,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 0.8159,
+      "within_cluster_cosine_min": 0.6818
+    },
+    {
+      "cluster_key": "part03/speaker_3",
+      "part": "part03",
+      "local_speaker": "speaker_3",
+      "turn_count": 6,
+      "total_rttm_speech_seconds": 9.708,
+      "eligible_anchor_count": 2,
+      "rejected_short_count": 3,
+      "rejected_overlap_count": 1,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 0.8851,
+      "within_cluster_cosine_min": 0.8603
+    },
+    {
+      "cluster_key": "part04/speaker_1",
+      "part": "part04",
+      "local_speaker": "speaker_1",
+      "turn_count": 11,
+      "total_rttm_speech_seconds": 27.118,
+      "eligible_anchor_count": 9,
+      "rejected_short_count": 1,
+      "rejected_overlap_count": 1,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 0.7264,
+      "within_cluster_cosine_min": 0.5798
+    },
+    {
+      "cluster_key": "part04/speaker_2",
+      "part": "part04",
+      "local_speaker": "speaker_2",
+      "turn_count": 2,
+      "total_rttm_speech_seconds": 3.066,
+      "eligible_anchor_count": 0,
+      "rejected_short_count": 1,
+      "rejected_overlap_count": 1,
+      "prototype_available": false,
+      "within_cluster_cosine_median": null,
+      "within_cluster_cosine_min": null
+    },
+    {
+      "cluster_key": "part04/speaker_3",
+      "part": "part04",
+      "local_speaker": "speaker_3",
+      "turn_count": 6,
+      "total_rttm_speech_seconds": 6.958,
+      "eligible_anchor_count": 1,
+      "rejected_short_count": 5,
+      "rejected_overlap_count": 0,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 1.0,
+      "within_cluster_cosine_min": 1.0
+    }
+  ],
+  "cross_part_similarity_pairs_sorted": [
+    {
+      "cluster_a": "part02/speaker_1",
+      "cluster_b": "part03/speaker_1",
+      "cosine_similarity": 0.8271,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part02/speaker_1",
+      "cluster_b": "part04/speaker_1",
+      "cosine_similarity": 0.7409,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part03/speaker_1",
+      "cluster_b": "part04/speaker_1",
+      "cosine_similarity": 0.6169,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part02/speaker_1",
+      "cluster_b": "part04/speaker_3",
+      "cosine_similarity": 0.4355,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part03/speaker_1",
+      "cluster_b": "part04/speaker_3",
+      "cosine_similarity": 0.3988,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_4",
+      "cluster_b": "part03/speaker_3",
+      "cosine_similarity": 0.3965,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part03/speaker_2",
+      "cluster_b": "part04/speaker_1",
+      "cosine_similarity": 0.396,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_5",
+      "cluster_b": "part04/speaker_3",
+      "cosine_similarity": 0.3919,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part03/speaker_3",
+      "cluster_b": "part04/speaker_1",
+      "cosine_similarity": 0.38,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_1",
+      "cluster_b": "part04/speaker_3",
+      "cosine_similarity": 0.3392,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part02/speaker_1",
+      "cluster_b": "part03/speaker_2",
+      "cosine_similarity": 0.3293,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_4",
+      "cluster_b": "part03/speaker_2",
+      "cosine_similarity": 0.3058,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_1",
+      "cluster_b": "part04/speaker_1",
+      "cosine_similarity": 0.2982,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_4",
+      "cluster_b": "part04/speaker_1",
+      "cosine_similarity": 0.2965,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_2",
+      "cluster_b": "part04/speaker_1",
+      "cosine_similarity": 0.2699,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_1",
+      "cluster_b": "part03/speaker_3",
+      "cosine_similarity": 0.2616,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_1",
+      "cluster_b": "part02/speaker_1",
+      "cosine_similarity": 0.2523,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part02/speaker_1",
+      "cluster_b": "part03/speaker_3",
+      "cosine_similarity": 0.2519,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part03/speaker_3",
+      "cluster_b": "part04/speaker_3",
+      "cosine_similarity": 0.2441,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_2",
+      "cluster_b": "part02/speaker_1",
+      "cosine_similarity": 0.2116,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_5",
+      "cluster_b": "part03/speaker_1",
+      "cosine_similarity": 0.1716,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_1",
+      "cluster_b": "part03/speaker_2",
+      "cosine_similarity": 0.1702,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part03/speaker_2",
+      "cluster_b": "part04/speaker_3",
+      "cosine_similarity": 0.1663,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_2",
+      "cluster_b": "part03/speaker_2",
+      "cosine_similarity": 0.1631,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_4",
+      "cluster_b": "part04/speaker_3",
+      "cosine_similarity": 0.1621,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_4",
+      "cluster_b": "part02/speaker_1",
+      "cosine_similarity": 0.1501,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_1",
+      "cluster_b": "part03/speaker_1",
+      "cosine_similarity": 0.147,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_5",
+      "cluster_b": "part02/speaker_1",
+      "cosine_similarity": 0.1398,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_2",
+      "cluster_b": "part03/speaker_1",
+      "cosine_similarity": 0.1381,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_2",
+      "cluster_b": "part04/speaker_3",
+      "cosine_similarity": 0.1339,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_5",
+      "cluster_b": "part04/speaker_1",
+      "cosine_similarity": 0.1286,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_4",
+      "cluster_b": "part03/speaker_1",
+      "cosine_similarity": 0.1225,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_5",
+      "cluster_b": "part03/speaker_2",
+      "cosine_similarity": 0.1041,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_2",
+      "cluster_b": "part03/speaker_3",
+      "cosine_similarity": 0.0999,
+      "same_part": false
+    },
+    {
+      "cluster_a": "part01/speaker_5",
+      "cluster_b": "part03/speaker_3",
+      "cosine_similarity": 0.0107,
+      "same_part": false
+    }
+  ],
+  "direct_cross_part_temporal_overlaps": [
+    {
+      "cluster_a": "part02/speaker_1",
+      "cluster_b": "part03/speaker_1",
+      "part_a": "part02",
+      "part_b": "part03",
+      "overlap_start": 240.0,
+      "overlap_end": 242.259,
+      "overlap_seconds": 2.259,
+      "interpretation": "same original audio time appears in both overlapping chunks; strong direct stitching evidence if the labels cover the same speech turn"
+    }
+  ],
+  "important": "Cosine similarity is a diagnostic ranking, not a validated identity probability. Do not automatically merge identities from a single threshold. Local speaker IDs are scoped to their RTTM part and are not globally meaningful. The direct overlap between part02/speaker_1 and part03/speaker_1 is evidence from repeated coverage of the same original audio interval."
+}

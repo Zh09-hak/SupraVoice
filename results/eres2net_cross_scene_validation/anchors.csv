@@ -1,0 +1,99 @@
+﻿anchor_id,scene_id,speaker_id_posthoc,speaker_name_posthoc,source_key,start_seconds,end_seconds,duration_seconds,acoustic_condition,annotation_source,annotation_id
+scene1_GT002,scene1,sammy,Sammy,scene1,4.887,8.423,3.536,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT002
+scene1_GT004,scene1,ellis,Ellis,scene1,12.371,16.589,4.218,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT004
+scene1_GT005,scene1,sammy,Sammy,scene1,16.751,19.389,2.638,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT005
+scene1_GT006,scene1,ellis,Ellis,scene1,19.732,21.808,2.076,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT006
+scene1_GT009,scene1,sammy,Sammy,scene1,26.93,36.146,9.216,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT009
+scene1_GT010,scene1,sammy,Sammy,scene1,38.274,68.008,29.734,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT010
+scene1_GT013,scene1,giorgi,Giorgi,scene1,76.224,77.819,1.595,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT013
+scene1_GT018,scene1,marcano,Sal Marcano,scene1,83.931,85.438,1.507,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT018
+scene1_GT021,scene1,marcano,Sal Marcano,scene1,90.426,96.919,6.493,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT021
+scene1_GT022,scene1,sammy,Sammy,scene1,97.301,99.637,2.336,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT022
+scene1_GT023,scene1,marcano,Sal Marcano,scene1,100.444,102.93,2.486,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT023
+scene1_GT024,scene1,marcano,Sal Marcano,scene1,105.45,108.4,2.95,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT024
+scene1_GT028,scene1,lincoln,Lincoln,scene1,112.481,114.44,1.959,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT028
+scene1_GT030,scene1,sammy,Sammy,scene1,117.228,123.729,6.501,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT030
+scene1_GT031,scene1,marcano,Sal Marcano,scene1,124.174,127.253,3.079,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT031
+scene1_GT032,scene1,marcano,Sal Marcano,scene1,130.907,133.548,2.641,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT032
+scene1_GT035,scene1,giorgi,Giorgi,scene1,137.986,142.108,4.122,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT035
+scene1_GT040,scene1,father_james,Father James,scene1,173.996,191.45,17.454,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT040
+scene1_GT041,scene1,father_james,Father James,scene1,206.734,208.765,2.031,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT041
+scene1_GT042,scene1,father_james,Father James,scene1,228.823,237.473,8.65,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT042
+scene1_GT043,scene1,father_james,Father James,scene1,239.551,242.114,2.563,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT043
+scene1_GT044,scene1,senator_blake,Senator Blake,scene1,243.419,246.72,3.301,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT044
+scene1_GT045,scene1,donovan,Donovan,scene1,247.807,250.103,2.296,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT045
+scene1_GT047,scene1,donovan,Donovan,scene1,252.48,254.918,2.438,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT047
+scene1_GT048,scene1,donovan,Donovan,scene1,255.726,261.629,5.903,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT048
+scene1_GT049,scene1,senator_blake,Senator Blake,scene1,264.792,269.407,4.615,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT049
+scene1_GT051,scene1,father_james,Father James,scene1,332.065,333.996,1.931,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT051
+scene1_GT053,scene1,father_james,Father James,scene1,338.713,340.679,1.966,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT053
+scene1_GT055,scene1,father_james,Father James,scene1,342.91,349.56,6.65,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT055
+scene1_GT057,scene1,father_james,Father James,scene1,350.7,353.387,2.687,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT057
+scene1_GT058,scene1,father_james,Father James,scene1,363.961,370.946,6.985,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT058
+scene1_GT059,scene1,lincoln,Lincoln,scene1,374.624,389.456,14.832,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT059
+scene1_GT060,scene1,father_james,Father James,scene1,394.335,402.637,8.302,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT060
+scene1_GT061,scene1,lincoln,Lincoln,scene1,406.705,411.058,4.353,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT061
+scene1_GT063,scene1,lincoln,Lincoln,scene1,422.063,433.986,11.923,scene1_channel03,reference/fmv_0200_channel03_reference_candidates.csv,GT063
+D_S2_01,scene2,donovan,Donovan,scene2,15.031,18.909,3.878,scene2_mix,reference/verified_cross_scene_enrollment_anchors.csv,D_S2_01
+D_S2_02,scene2,donovan,Donovan,scene2,23.151,26.339,3.188,scene2_mix,reference/verified_cross_scene_enrollment_anchors.csv,D_S2_02
+D_S2_03,scene2,donovan,Donovan,scene2,40.879,47.369,6.49,scene2_mix,reference/verified_cross_scene_enrollment_anchors.csv,D_S2_03
+D_S2_04,scene2,donovan,Donovan,scene2,56.741,70.159,13.418,scene2_mix,reference/verified_cross_scene_enrollment_anchors.csv,D_S2_04
+L_S2_01,scene2,lincoln,Lincoln,scene2,12.311,14.379,2.068,scene2_mix,reference/verified_cross_scene_enrollment_anchors.csv,L_S2_01
+L_S2_02,scene2,lincoln,Lincoln,scene2,19.281,20.819,1.538,scene2_mix,reference/verified_cross_scene_enrollment_anchors.csv,L_S2_02
+L_S2_03,scene2,lincoln,Lincoln,scene2,48.141,49.739,1.598,scene2_mix,reference/verified_cross_scene_enrollment_anchors.csv,L_S2_03
+scene3_T001,scene3,cassandra,Cassandra,scene3,16.32,18.0,1.68,scene3_channel03,results/scene3/scene3_reference.csv,T001
+scene3_T002,scene3,cassandra,Cassandra,scene3,18.72,22.08,3.36,scene3_channel03,results/scene3/scene3_reference.csv,T002
+scene3_T003,scene3,vito,Vito,scene3,22.24,23.84,1.6,scene3_channel03,results/scene3/scene3_reference.csv,T003
+scene3_T005,scene3,vito,Vito,scene3,26.31,28.31,2.0,scene3_channel03,results/scene3/scene3_reference.csv,T005
+scene3_T006,scene3,cassandra,Cassandra,scene3,28.71,30.79,2.08,scene3_channel03,results/scene3/scene3_reference.csv,T006
+scene3_T009,scene3,vito,Vito,scene3,33.67,36.55,2.88,scene3_channel03,results/scene3/scene3_reference.csv,T009
+scene3_T010,scene3,thomas_burke,Thomas Burke,scene3,36.55,38.07,1.52,scene3_channel03,results/scene3/scene3_reference.csv,T010
+scene3_T012,scene3,lincoln,Lincoln,scene3,45.52,49.92,4.4,scene3_channel03,results/scene3/scene3_reference.csv,T012
+scene3_T014,scene3,cassandra,Cassandra,scene3,51.44,53.6,2.16,scene3_channel03,results/scene3/scene3_reference.csv,T014
+scene3_T016,scene3,cassandra,Cassandra,scene3,55.28,59.6,4.32,scene3_channel03,results/scene3/scene3_reference.csv,T016
+scene3_T018,scene3,cassandra,Cassandra,scene3,61.2,63.2,2.0,scene3_channel03,results/scene3/scene3_reference.csv,T018
+scene3_T023,scene3,lincoln,Lincoln,scene3,68.27,69.79,1.52,scene3_channel03,results/scene3/scene3_reference.csv,T023
+scene3_T024,scene3,lincoln,Lincoln,scene3,70.35,77.71,7.36,scene3_channel03,results/scene3/scene3_reference.csv,T024
+scene3_T025,scene3,lincoln,Lincoln,scene3,78.03,80.43,2.4,scene3_channel03,results/scene3/scene3_reference.csv,T025
+scene3_T026,scene3,lincoln,Lincoln,scene3,80.75,82.67,1.92,scene3_channel03,results/scene3/scene3_reference.csv,T026
+scene3_T028,scene3,lincoln,Lincoln,scene3,84.11,89.31,5.2,scene3_channel03,results/scene3/scene3_reference.csv,T028
+scene3_T029,scene3,lincoln,Lincoln,scene3,96.08,99.68,3.6,scene3_channel03,results/scene3/scene3_reference.csv,T029
+scene3_T030,scene3,lincoln,Lincoln,scene3,106.24,112.64,6.4,scene3_channel03,results/scene3/scene3_reference.csv,T030
+scene3_T031,scene3,lincoln,Lincoln,scene3,112.88,114.48,1.6,scene3_channel03,results/scene3/scene3_reference.csv,T031
+scene3_T032,scene3,thomas_burke,Thomas Burke,scene3,115.36,121.05,5.69,scene3_channel03,results/scene3/scene3_reference.csv,T032
+scene3_T033,scene3,thomas_burke,Thomas Burke,scene3,121.61,123.53,1.92,scene3_channel03,results/scene3/scene3_reference.csv,T033
+scene3_T034,scene3,thomas_burke,Thomas Burke,scene3,124.01,125.77,1.76,scene3_channel03,results/scene3/scene3_reference.csv,T034
+scene3_T037,scene3,cassandra,Cassandra,scene3,129.13,132.49,3.36,scene3_channel03,results/scene3/scene3_reference.csv,T037
+scene3_T039,scene3,lincoln,Lincoln,scene3,134.73,137.05,2.32,scene3_channel03,results/scene3/scene3_reference.csv,T039
+scene3_T040,scene3,lincoln,Lincoln,scene3,137.37,139.93,2.56,scene3_channel03,results/scene3/scene3_reference.csv,T040
+scene3_T041,scene3,lincoln,Lincoln,scene3,142.5,144.26,1.76,scene3_channel03,results/scene3/scene3_reference.csv,T041
+scene3_T042,scene3,lincoln,Lincoln,scene3,144.66,148.66,4.0,scene3_channel03,results/scene3/scene3_reference.csv,T042
+scene3_T043,scene3,lincoln,Lincoln,scene3,149.06,151.22,2.16,scene3_channel03,results/scene3/scene3_reference.csv,T043
+scene3_T044,scene3,lincoln,Lincoln,scene3,151.54,154.1,2.56,scene3_channel03,results/scene3/scene3_reference.csv,T044
+scene3_T046,scene3,vito,Vito,scene3,157.94,160.9,2.96,scene3_channel03,results/scene3/scene3_reference.csv,T046
+scene3_T048,scene3,lincoln,Lincoln,scene3,164.61,166.85,2.24,scene3_channel03,results/scene3/scene3_reference.csv,T048
+scene3_T049,scene3,lincoln,Lincoln,scene3,168.29,171.09,2.8,scene3_channel03,results/scene3/scene3_reference.csv,T049
+scene3_T050,scene3,lincoln,Lincoln,scene3,171.49,173.17,1.68,scene3_channel03,results/scene3/scene3_reference.csv,T050
+scene3_T051,scene3,lincoln,Lincoln,scene3,173.65,175.33,1.68,scene3_channel03,results/scene3/scene3_reference.csv,T051
+scene3_T053,scene3,lincoln,Lincoln,scene3,177.73,179.97,2.24,scene3_channel03,results/scene3/scene3_reference.csv,T053
+scene3_T055,scene3,lincoln,Lincoln,scene3,181.41,182.93,1.52,scene3_channel03,results/scene3/scene3_reference.csv,T055
+scene3_T056,scene3,lincoln,Lincoln,scene3,185.12,187.52,2.4,scene3_channel03,results/scene3/scene3_reference.csv,T056
+scene3_T057,scene3,lincoln,Lincoln,scene3,189.12,190.88,1.76,scene3_channel03,results/scene3/scene3_reference.csv,T057
+scene3_T058,scene3,lincoln,Lincoln,scene3,191.2,194.0,2.8,scene3_channel03,results/scene3/scene3_reference.csv,T058
+scene3_T059,scene3,lincoln,Lincoln,scene3,194.24,196.72,2.48,scene3_channel03,results/scene3/scene3_reference.csv,T059
+scene3_T060,scene3,lincoln,Lincoln,scene3,197.28,199.04,1.76,scene3_channel03,results/scene3/scene3_reference.csv,T060
+scene3_T062,scene3,lincoln,Lincoln,scene3,201.44,203.2,1.76,scene3_channel03,results/scene3/scene3_reference.csv,T062
+scene3_T063,scene3,lincoln,Lincoln,scene3,203.68,205.28,1.6,scene3_channel03,results/scene3/scene3_reference.csv,T063
+scene3_T068,scene3,lincoln,Lincoln,scene3,223.29,226.41,3.12,scene3_channel03,results/scene3/scene3_reference.csv,T068
+scene3_T069,scene3,donovan,Donovan,scene3,226.65,229.13,2.48,scene3_channel03,results/scene3/scene3_reference.csv,T069
+scene3_T070,scene3,lincoln,Lincoln,scene3,229.45,231.13,1.68,scene3_channel03,results/scene3/scene3_reference.csv,T070
+scene3_T071,scene3,lincoln,Lincoln,scene3,231.61,236.01,4.4,scene3_channel03,results/scene3/scene3_reference.csv,T071
+scene3_T072,scene3,lincoln,Lincoln,scene3,236.09,238.57,2.48,scene3_channel03,results/scene3/scene3_reference.csv,T072
+scene3_T073,scene3,donovan,Donovan,scene3,238.6,240.2,1.6,scene3_channel03,results/scene3/scene3_reference.csv,T073
+scene3_T074,scene3,donovan,Donovan,scene3,240.44,241.96,1.52,scene3_channel03,results/scene3/scene3_reference.csv,T074
+scene3_T075,scene3,donovan,Donovan,scene3,242.76,249.64,6.88,scene3_channel03,results/scene3/scene3_reference.csv,T075
+scene3_T076,scene3,donovan,Donovan,scene3,249.88,253.08,3.2,scene3_channel03,results/scene3/scene3_reference.csv,T076
+scene3_T083,scene3,senator_blake,Senator Blake,scene3,264.53,267.17,2.64,scene3_channel03,results/scene3/scene3_reference.csv,T083
+scene3_T084,scene3,donovan,Donovan,scene3,267.65,270.45,2.8,scene3_channel03,results/scene3/scene3_reference.csv,T084
+scene3_T087,scene3,donovan,Donovan,scene3,275.41,277.49,2.08,scene3_channel03,results/scene3/scene3_reference.csv,T087
+scene3_T088,scene3,donovan,Donovan,scene3,277.89,280.21,2.32,scene3_channel03,results/scene3/scene3_reference.csv,T088

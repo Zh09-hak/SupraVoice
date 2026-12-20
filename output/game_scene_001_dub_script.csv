@@ -1,0 +1,112 @@
+﻿line_id,start,end,group,character,speaker_id,speaker_identity_status,speaker_candidate_id,speaker_candidate_name,speaker_similarity,speaker_margin,source_language,timestamp_source,timing_quality,asr_backend,asr_model_id,low_confidence,text
+game_scene_001_L001,2.72,3.92,speaker_4,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Well, how much is it?"
+game_scene_001_L002,4.72,6.48,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,A little over two million dollars.
+game_scene_001_L003,7.60,8.40,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Per split.
+game_scene_001_L004,10.96,12.16,speaker_4,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Holy mother god.
+game_scene_001_L005,12.32,12.80,speaker_8,,,uncalibrated,ellis,Ellis,0.9873,0.5275,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Once everything
+game_scene_001_L006,13.12,16.72,speaker_8,,,uncalibrated,ellis,Ellis,0.9873,0.5275,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"settled up, I'm calling the man I know, having him bring over three hookers."
+game_scene_001_L007,16.88,19.44,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Boy, ain't no hooker ever stepping foot in this house."
+game_scene_001_L008,19.76,20.08,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,You sure?
+game_scene_001_L009,20.48,21.84,speaker_8,,,uncalibrated,ellis,Ellis,0.9873,0.5275,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Cause two of them are for you?
+game_scene_001_L010,24.31,25.91,speaker_4,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,I'm gonna be fucking in my new drifter.
+game_scene_001_L011,26.07,26.71,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,I'd appreciate that.
+game_scene_001_L012,26.95,30.47,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"You know, my entire life there has always been someone standing over me,"
+game_scene_001_L013,31.27,31.91,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,telling me
+game_scene_001_L014,32.23,33.27,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"where I could go,"
+game_scene_001_L015,33.75,34.47,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,"what I could do,"
+game_scene_001_L016,34.79,36.31,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,who I could be seeing with.
+game_scene_001_L017,41.99,43.59,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,What you boys did tonight.
+game_scene_001_L018,48.14,48.78,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Changes
+game_scene_001_L019,52.38,53.74,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,This isn't just money.
+game_scene_001_L020,55.50,56.62,speaker_13,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,It's freedom.
+game_scene_001_L021,58.94,60.06,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Real freedom.
+game_scene_001_L022,62.22,64.22,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Ain't no one standing over me again.
+game_scene_001_L023,66.89,68.09,speaker_14,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Over any of us.
+game_scene_001_L024,69.21,70.65,speaker_11,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Boulois c'est pouvoir,"
+game_scene_001_L025,78.97,80.09,speaker_1,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Look at that here, guys."
+game_scene_001_L026,81.61,82.97,speaker_9,,,uncalibrated,giorgi,Giorgi,1.0000,0.5308,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Look at what I dug up.
+game_scene_001_L027,83.61,85.45,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Give my pawn one more row.
+game_scene_001_L028,86.09,87.05,speaker_15,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Holy shit.
+game_scene_001_L029,87.86,89.30,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,It'll be my pleasure.
+game_scene_001_L030,89.78,93.22,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Georgie told me shit went sideways during the robbery.
+game_scene_001_L031,93.54,95.06,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Lincoln had to save your ass.
+game_scene_001_L032,95.46,96.98,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"You should be damn proud of that, boy."
+game_scene_001_L033,97.22,97.94,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,I am sad.
+game_scene_001_L034,98.58,99.62,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,More than you'll ever know.
+game_scene_001_L035,100.10,103.22,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Oh, Jesus Christ, that is some down-home hooch right there, isn't it?"
+game_scene_001_L036,103.94,104.26,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,All right.
+game_scene_001_L037,105.30,106.58,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Listen, I got a guy outside."
+game_scene_001_L038,106.66,108.58,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,You don't mind if he comes in and packs up my cut?
+game_scene_001_L039,109.06,109.46,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Not at all.
+game_scene_001_L040,109.54,109.94,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Look at that.
+game_scene_001_L041,110.02,111.54,speaker_8,,,uncalibrated,ellis,Ellis,0.9873,0.5275,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Let's see if you can handle this down-home hoot.
+game_scene_001_L042,111.94,112.42,speaker_9,,,uncalibrated,giorgi,Giorgi,1.0000,0.5308,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Give me some of that.
+game_scene_001_L043,112.50,112.90,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Trying to get some.
+game_scene_001_L044,113.11,114.55,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Pouring whiskey, make you mad."
+game_scene_001_L045,115.51,116.23,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,They're all the same.
+game_scene_001_L046,116.79,118.15,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Hey, take the one on the end."
+game_scene_001_L047,118.39,119.19,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,It's your cut.
+game_scene_001_L048,119.75,120.87,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Plus what I owe you.
+game_scene_001_L049,121.75,123.83,speaker_12,,,uncalibrated,sammy,Sammy,0.9986,0.5342,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Even put in a little extra for your trouble.
+game_scene_001_L050,124.07,125.83,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Couldn't have pulled it off without you, Sammy. Y'all"
+game_scene_001_L051,125.83,127.27,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Y'all done right by me tonight.
+game_scene_001_L052,130.79,131.83,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Why don't you get us some off?
+game_scene_001_L053,132.06,132.62,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,The top shelf.
+game_scene_001_L054,132.70,133.58,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,We need to celebrate.
+game_scene_001_L055,139.26,142.14,speaker_9,,,uncalibrated,giorgi,Giorgi,1.0000,0.5308,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,You'll possibly the baddest motherfucker I ever laid my eyes on.
+game_scene_001_L056,142.94,144.06,speaker_9,,,uncalibrated,giorgi,Giorgi,1.0000,0.5308,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,She shouldn't have said no.
+game_scene_001_L057,158.13,159.81,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Where the fuck do you think you're going?
+game_scene_001_L058,165.01,166.37,speaker_10,,,uncalibrated,marcano,Sal Marcano,1.0000,0.5054,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Stupid fucking niggas.
+game_scene_001_L059,166.53,168.13,speaker_11,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Come on, grab that bag and let's go."
+game_scene_001_L060,173.80,175.64,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,When I got to Sammy's
+game_scene_001_L061,176.36,178.20,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,the whole place was burning.
+game_scene_001_L062,180.76,183.80,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,I still don't know what brought me there that night
+game_scene_001_L063,184.92,185.48,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,luck?
+game_scene_001_L064,186.36,187.88,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Divine providence
+game_scene_001_L065,190.04,190.52,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,or something
+game_scene_001_L066,190.92,191.32,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,else.
+game_scene_001_L067,206.67,207.79,speaker_2,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Shit, Liken,"
+game_scene_001_L068,208.19,208.67,speaker_2,,,too_little_speech,,,,,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Leacon!
+game_scene_001_L069,228.58,234.34,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"When I was pulling Lincoln out of the fire, he woke up long enough to tell me to call John Donovan."
+game_scene_001_L070,236.26,237.70,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,So that's what I did.
+game_scene_001_L071,239.61,242.09,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Most days I wish I'd never made that call.
+game_scene_001_L072,243.21,243.53,speaker_5,,,uncalibrated,senator_blake,Senator Blake,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,"Mr. Donovan,"
+game_scene_001_L073,243.53,244.25,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,"Donovan,"
+game_scene_001_L074,245.29,246.97,speaker_5,,,uncalibrated,senator_blake,Senator Blake,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,do you know this individual?
+game_scene_001_L075,247.69,248.09,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Sure.
+game_scene_001_L076,249.13,250.25,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Sal Marcano.
+game_scene_001_L077,251.13,252.25,speaker_5,,,uncalibrated,senator_blake,Senator Blake,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,And how about this man?
+game_scene_001_L078,252.49,254.97,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"That Sal's worthless piece of shit, Brother Lou."
+game_scene_001_L079,255.69,256.09,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Look.
+game_scene_001_L080,257.77,259.77,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Enough of the dog and pony bullshit.
+game_scene_001_L081,260.56,261.68,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,What's your real question?
+game_scene_001_L082,264.64,269.92,speaker_5,,,uncalibrated,senator_blake,Senator Blake,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Did you help Lincoln Clay murder Sal Marcano and all prominent members of his crime family?
+game_scene_001_L083,271.04,272.56,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"You're goddamn right, I did."
+game_scene_001_L084,331.89,334.45,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"So those are the men you're gonna kill, huh?"
+game_scene_001_L085,334.93,336.37,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"That's the plan, Padre."
+game_scene_001_L086,338.29,340.69,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,It's a dangerous course you're contemplating.
+game_scene_001_L087,341.49,342.69,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,And what do you think we should do?
+game_scene_001_L088,342.85,345.97,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"If Sal Marcano deserves to die, I won't argue otherwise."
+game_scene_001_L089,346.37,346.93,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Kill him.
+game_scene_001_L090,348.13,349.57,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,But let that be the end of it.
+game_scene_001_L091,349.97,350.53,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,That's not enough.
+game_scene_001_L092,350.77,353.57,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,It's enough if you say it's enough.
+game_scene_001_L093,363.68,366.24,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"I know what Sal did to you, Lincoln."
+game_scene_001_L094,366.96,367.76,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,But nothing
+game_scene_001_L095,368.24,368.72,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,you do
+game_scene_001_L096,369.20,370.72,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,will bring any of them
+game_scene_001_L097,374.48,376.24,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,This isn't about bringing them back
+game_scene_001_L098,377.68,379.68,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,or even exacting some street justice.
+game_scene_001_L099,381.57,384.85,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,It's about making that bastard feel what it's like to lose
+game_scene_001_L100,386.93,387.33,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,Watch
+game_scene_001_L101,387.65,389.57,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,as I take it all away from him.
+game_scene_001_L102,394.21,396.29,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"This is a one-way road, Lincoln."
+game_scene_001_L103,397.73,399.33,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"And once you start down it,"
+game_scene_001_L104,401.25,402.77,speaker_6,,,uncalibrated,father_james,Father James,0.9993,0.6469,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,there ain't no turning back.
+game_scene_001_L105,406.38,408.54,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,I'm going to Sammy's to get my stuff.
+game_scene_001_L106,410.54,411.34,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,1,You ready?
+game_scene_001_L107,412.46,413.98,speaker_7,,,uncalibrated,donovan,Donovan,1.0000,0.6201,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,I'll be waiting in the car.
+game_scene_001_L108,421.90,423.98,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Taught us kids to turn the other cheek.
+game_scene_001_L109,424.94,426.06,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Not fight back.
+game_scene_001_L110,430.38,431.74,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,"Problem is, that doesn't work."
+game_scene_001_L111,433.17,434.05,speaker_3,,,uncalibrated,lincoln,Lincoln,1.0000,0.6391,en,asr,approximate_token_end,sherpa_parakeet,nemo-parakeet-tdt-0.6b-v2-int8,0,Not in the real world.

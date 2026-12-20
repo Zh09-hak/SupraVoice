@@ -1,0 +1,427 @@
+{
+  "fmv_0200_channel03_full_2.900_3.727_000": {
+    "start": 2.9,
+    "stop": 3.727,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_4.958_6.629_001": {
+    "start": 4.958,
+    "stop": 6.629,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_7.625_8.468_002": {
+    "start": 7.625,
+    "stop": 8.468,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_9.970_12.265_003": {
+    "start": 9.97,
+    "stop": 12.265,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_12.265_17.265_004": {
+    "start": 12.265,
+    "stop": 17.265,
+    "speaker": 5
+  },
+  "fmv_0200_channel03_full_16.265_18.965_005": {
+    "start": 16.265,
+    "stop": 18.965,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_19.606_21.985_006": {
+    "start": 19.606,
+    "stop": 21.985,
+    "speaker": 5
+  },
+  "fmv_0200_channel03_full_22.964_24.027_007": {
+    "start": 22.964,
+    "stop": 24.027,
+    "speaker": 5
+  },
+  "fmv_0200_channel03_full_24.398_26.778_008": {
+    "start": 24.398,
+    "stop": 26.778,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_27.031_30.271_009": {
+    "start": 27.031,
+    "stop": 30.271,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_32.245_33.241_010": {
+    "start": 32.245,
+    "stop": 33.241,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_33.697_34.608_011": {
+    "start": 33.697,
+    "stop": 34.608,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_34.827_36.262_012": {
+    "start": 34.827,
+    "stop": 36.262,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_42.067_43.349_013": {
+    "start": 42.067,
+    "stop": 43.349,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_48.209_49.171_014": {
+    "start": 48.209,
+    "stop": 49.171,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_52.546_53.508_015": {
+    "start": 52.546,
+    "stop": 53.508,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_55.668_56.377_016": {
+    "start": 55.668,
+    "stop": 56.377,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_58.992_59.785_017": {
+    "start": 58.992,
+    "stop": 59.785,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_62.317_64.257_018": {
+    "start": 62.317,
+    "stop": 64.257,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_66.991_71.991_019": {
+    "start": 66.991,
+    "stop": 71.991,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_70.991_73.184_020": {
+    "start": 70.991,
+    "stop": 73.184,
+    "speaker": 5
+  },
+  "fmv_0200_channel03_full_75.935_80.935_021": {
+    "start": 75.935,
+    "stop": 80.935,
+    "speaker": 5
+  },
+  "fmv_0200_channel03_full_79.935_81.166_022": {
+    "start": 79.935,
+    "stop": 81.166,
+    "speaker": 5
+  },
+  "fmv_0200_channel03_full_81.487_83.073_023": {
+    "start": 81.487,
+    "stop": 83.073,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_83.714_85.520_024": {
+    "start": 83.714,
+    "stop": 85.52,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_85.958_87.629_025": {
+    "start": 85.958,
+    "stop": 87.629,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_87.713_89.013_026": {
+    "start": 87.713,
+    "stop": 89.013,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_89.992_93.232_027": {
+    "start": 89.992,
+    "stop": 93.232,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_93.569_97.973_028": {
+    "start": 93.569,
+    "stop": 97.973,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_98.648_99.610_029": {
+    "start": 98.648,
+    "stop": 99.61,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_100.252_103.154_030": {
+    "start": 100.252,
+    "stop": 103.154,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_105.415_110.174_031": {
+    "start": 105.415,
+    "stop": 110.174,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_110.174_115.000_032": {
+    "start": 110.174,
+    "stop": 115.0,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_115.372_116.654_033": {
+    "start": 115.372,
+    "stop": 116.654,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_116.857_118.105_034": {
+    "start": 116.857,
+    "stop": 118.105,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_121.717_123.742_035": {
+    "start": 121.717,
+    "stop": 123.742,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_124.147_127.690_036": {
+    "start": 124.147,
+    "stop": 127.69,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_130.998_133.597_037": {
+    "start": 130.998,
+    "stop": 133.597,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_133.816_137.073_038": {
+    "start": 133.816,
+    "stop": 137.073,
+    "speaker": 5
+  },
+  "fmv_0200_channel03_full_137.073_137.900_039": {
+    "start": 137.073,
+    "stop": 137.9,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_137.900_142.034_040": {
+    "start": 137.9,
+    "stop": 142.034,
+    "speaker": 2
+  },
+  "fmv_0200_channel03_full_143.080_144.110_041": {
+    "start": 143.08,
+    "stop": 144.11,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_158.268_159.787_042": {
+    "start": 158.268,
+    "stop": 159.787,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_165.170_166.317_043": {
+    "start": 165.17,
+    "stop": 166.317,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_166.638_167.853_044": {
+    "start": 166.638,
+    "stop": 167.853,
+    "speaker": 3
+  },
+  "fmv_0200_channel03_full_173.978_175.396_045": {
+    "start": 173.978,
+    "stop": 175.396,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_176.442_178.147_046": {
+    "start": 176.442,
+    "stop": 178.147,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_180.813_183.260_047": {
+    "start": 180.813,
+    "stop": 183.26,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_186.500_187.715_048": {
+    "start": 186.5,
+    "stop": 187.715,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_190.111_191.208_049": {
+    "start": 190.111,
+    "stop": 191.208,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_206.682_208.842_050": {
+    "start": 206.682,
+    "stop": 208.842,
+    "speaker": 5
+  },
+  "fmv_0200_channel03_full_228.839_233.839_051": {
+    "start": 228.839,
+    "stop": 233.839,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_232.839_234.138_052": {
+    "start": 232.839,
+    "stop": 234.138,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_236.332_237.530_053": {
+    "start": 236.332,
+    "stop": 237.53,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_239.538_242.137_054": {
+    "start": 239.538,
+    "stop": 242.137,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_245.410_246.760_055": {
+    "start": 245.41,
+    "stop": 246.76,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_249.190_250.135_056": {
+    "start": 249.19,
+    "stop": 250.135,
+    "speaker": 4
+  },
+  "fmv_0200_channel03_full_251.519_254.978_057": {
+    "start": 251.519,
+    "stop": 254.978,
+    "speaker": 4
+  },
+  "fmv_0200_channel03_full_257.881_259.552_058": {
+    "start": 257.881,
+    "stop": 259.552,
+    "speaker": 4
+  },
+  "fmv_0200_channel03_full_260.665_261.695_059": {
+    "start": 260.665,
+    "stop": 261.695,
+    "speaker": 4
+  },
+  "fmv_0200_channel03_full_264.783_269.491_060": {
+    "start": 264.783,
+    "stop": 269.491,
+    "speaker": 4
+  },
+  "fmv_0200_channel03_full_271.077_272.410_061": {
+    "start": 271.077,
+    "stop": 272.41,
+    "speaker": 4
+  },
+  "fmv_0200_channel03_full_331.979_334.055_062": {
+    "start": 331.979,
+    "stop": 334.055,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_335.185_336.299_063": {
+    "start": 335.185,
+    "stop": 336.299,
+    "speaker": 4
+  },
+  "fmv_0200_channel03_full_338.408_340.602_064": {
+    "start": 338.408,
+    "stop": 340.602,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_341.632_346.036_065": {
+    "start": 341.632,
+    "stop": 346.036,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_348.263_350.018_066": {
+    "start": 348.263,
+    "stop": 350.018,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_350.018_352.027_067": {
+    "start": 350.018,
+    "stop": 352.027,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_352.027_353.528_068": {
+    "start": 352.027,
+    "stop": 353.528,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_363.890_365.881_069": {
+    "start": 363.89,
+    "stop": 365.881,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_366.978_368.800_070": {
+    "start": 366.978,
+    "stop": 368.8,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_369.323_371.078_071": {
+    "start": 369.323,
+    "stop": 371.078,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_374.639_376.090_072": {
+    "start": 374.639,
+    "stop": 376.09,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_377.795_379.634_073": {
+    "start": 377.795,
+    "stop": 379.634,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_381.777_385.304_074": {
+    "start": 381.777,
+    "stop": 385.304,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_386.924_389.455_075": {
+    "start": 386.924,
+    "stop": 389.455,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_394.349_395.918_076": {
+    "start": 394.349,
+    "stop": 395.918,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_397.792_399.142_077": {
+    "start": 397.792,
+    "stop": 399.142,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_401.352_402.483_078": {
+    "start": 401.352,
+    "stop": 402.483,
+    "speaker": 1
+  },
+  "fmv_0200_channel03_full_406.735_408.423_079": {
+    "start": 406.735,
+    "stop": 408.423,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_412.726_413.840_080": {
+    "start": 412.726,
+    "stop": 413.84,
+    "speaker": 4
+  },
+  "fmv_0200_channel03_full_422.024_423.880_081": {
+    "start": 422.024,
+    "stop": 423.88,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_425.028_425.787_082": {
+    "start": 425.028,
+    "stop": 425.787,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_430.512_431.542_083": {
+    "start": 430.512,
+    "stop": 431.542,
+    "speaker": 0
+  },
+  "fmv_0200_channel03_full_433.145_434.039_084": {
+    "start": 433.145,
+    "stop": 434.039,
+    "speaker": 0
+  }
+}

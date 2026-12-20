@@ -1,0 +1,74 @@
+{
+  "experiment": "cross_scene_ecapa_registry_candidate_probe",
+  "scene2_source_audio": "C:\\SupraVoice_Benchmark\\results\\cross_scene_validation\\fmv_0620_a3_donovan_counterfeiter_0\\fmv_0620_channel03.wav",
+  "scene2_rttm": "C:\\SupraVoice_Benchmark\\results\\cross_scene_validation\\fmv_0620_a3_donovan_counterfeiter_0\\fmv_0620_channel03_v3_streaming.rttm",
+  "reference_gallery_npz": "C:\\SupraVoice_Benchmark\\results\\nemotron_diarization\\scene_level\\registry_probe\\scene_speaker_registry_probe.embeddings.npz",
+  "embedding_model": "iic/speech_ecapa-tdnn_sv_en_voxceleb_16k",
+  "embedding_model_revision": "v1.0.1",
+  "embedding_dimension": 192,
+  "device": "cpu",
+  "scene2_audio_channels_required": 1,
+  "scene2_rttm_turn_count": 16,
+  "scene2_local_cluster_count": 3,
+  "scene2_clusters_with_prototypes": 2,
+  "scene1_reference_prototype_count": 10,
+  "anchor_min_seconds": 1.5,
+  "context_seconds": 0.03,
+  "max_other_speaker_overlap_seconds": 0.1,
+  "scene2_cluster_summaries": [
+    {
+      "cluster_key": "scene2/speaker_1",
+      "turn_count": 6,
+      "total_rttm_speech_seconds": 12.298,
+      "eligible_anchor_count": 3,
+      "too_short_count": 1,
+      "overlap_rejected_count": 2,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 0.8439,
+      "within_cluster_cosine_min": 0.7996
+    },
+    {
+      "cluster_key": "scene2/speaker_2",
+      "turn_count": 9,
+      "total_rttm_speech_seconds": 40.262,
+      "eligible_anchor_count": 6,
+      "too_short_count": 1,
+      "overlap_rejected_count": 2,
+      "prototype_available": true,
+      "within_cluster_cosine_median": 0.8594,
+      "within_cluster_cosine_min": 0.6317
+    },
+    {
+      "cluster_key": "scene2/speaker_3",
+      "turn_count": 1,
+      "total_rttm_speech_seconds": 8.868,
+      "eligible_anchor_count": 0,
+      "too_short_count": 0,
+      "overlap_rejected_count": 1,
+      "prototype_available": false,
+      "within_cluster_cosine_median": null,
+      "within_cluster_cosine_min": null
+    }
+  ],
+  "ranked_candidates": [
+    {
+      "scene2_cluster": "scene2/speaker_1",
+      "top_reference_cluster": "part01/speaker_5",
+      "top_cosine_similarity": 0.592,
+      "second_reference_cluster": "part04/speaker_3",
+      "second_cosine_similarity": 0.48963,
+      "top_minus_second_margin": 0.10237,
+      "decision": "ranked_candidate_only_manual_confirmation_required"
+    },
+    {
+      "scene2_cluster": "scene2/speaker_2",
+      "top_reference_cluster": "part03/speaker_3",
+      "top_cosine_similarity": 0.59095,
+      "second_reference_cluster": "part03/speaker_2",
+      "second_cosine_similarity": 0.3977,
+      "top_minus_second_margin": 0.19325,
+      "decision": "ranked_candidate_only_manual_confirmation_required"
+    }
+  ],
+  "important": "Cosine similarity is a ranking diagnostic, not a calibrated identity probability. The first-scene gallery contains anonymous cluster prototypes. The manually verified character labels are not loaded by this inference path and remain reserved for post-hoc evaluation. No speaker identities are merged automatically. A cross-scene link remains provisional until the candidate voices are independently confirmed by listening or a held-out same/different-speaker evaluation."
+}

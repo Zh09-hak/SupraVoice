@@ -1,0 +1,73 @@
+transcript_line,record_type,character_ids,character_names,text_manual
+1,speech,1,Danny,"Well, how much is it?"
+2,speech,2,Sammy,A little over two million dollars. Per split
+3,event,6;3,Ellis; Lincoln,Laughing
+4,speech,1,Danny,Holy mother of God.
+5,speech,6,Ellis,"Once everything's settled up, I'm calling a man I know, having him bring over three hookers."
+6,speech,2,Sammy,"Boy, ain't no hooker is ever stepping foot in this house."
+7,speech,6,Ellis,You sure? Cause two of them are for you!
+8,event,2;6,Sammy; Ellis,Laughing
+9,speech,1,Danny,I'm gonna be fuckin' in my new Drifter
+10,speech,3,Lincoln,I'd appreciate that.
+11,speech,2,Sammy,"You know. my entire life there ahs always been someone standing over me, telling me where I could go, what I could do, who I could be seen with."
+12,speech,2,Sammy,"But this. What you boys did tonight, this changes everything. This isn't just money. It's freedom. Real freedom. Ain't no one standing over me again. Over any of us."
+13,speech,2,Sammy,"Voulair, c'est pauvair."
+14,event,2,Sammy,Laughing
+15,multi_speaker_speech,6;1;3,Ellis; Danny; Lincoln,"Voulair, c'est pauvair."
+16,speech,4,Giorgi,"Well, well, well!"
+17,speech,6,Ellis,Look at the man! Look at the man!
+18,speech,3,Lincoln,The man himself.
+19,speech,6,Ellis,There he is.
+20,speech,4,Giorgi,And look what I dug up!
+21,speech,5,Marcano,Mind pourin' one more of those?
+22,speech,1,Danny,Holy shit...
+23,speech,2,Sammy,It would be my pleasure.
+24,speech,5,Marcano,Giorgi told me shit went sideways during the robbery. Lincoln had to save your ass. You should be damn proud of that boy.
+25,speech,2,Sammy,"I am, Sal. More than you'll ever know."
+26,event,5,Marcano,Sneezing
+27,speech,5,Marcano,"Jesus Christ, that's some down-home hooch right there, isn't it."
+28,event,1;2;3;4;5;6,Danny; Sammy; Lincoln; Giorgi; Marcano; Ellis,Laughing
+29,speech,5,Marcano,"Listen I got someone outside. Y'all mind if he comes in, and packs up my cut?"
+30,speech,2,Sammy,Not at all.
+31,speech,1,Danny,"Hey Giorgi, let's see if you can handle this down-home hooch."
+32,speech,4,Giorgi,Why don'tcha gimme some of that.
+33,speech,3,Lincoln,"Tryin' to get some corn whiskey, make you a man."
+34,event,1;3;4;6,Danny; Lincoln; Giorgi; Ellis,Laughing
+35,speech,5,Marcano,They all the same?
+36,speech,2,Sammy,"Take the one on the end. It's your cut, plus what I owe you. Even put in a little extra for your trouble."
+37,speech,5,Marcano,"Couldn't have pulled it off without you, Sammy. Y'all done right by me tonight."
+38,event,5,Marcano,Kissing
+39,speech,5,Marcano,Why don't you get us something good off the top-shelf -- we need to celebrate.
+40,event,1;2;3;4;6,Danny; Sammy; Lincoln; Giorgi; Ellis,Laughing
+41,speech,6,Ellis,Ain't gotta teil me twice
+42,speech,1,Danny,Hey fill me up. Let's do this boys.
+43,speech,4,Giorgi,"You know something, Lincoln, you're possibly the baddest mother fucker I ever laid my eyes on."
+44,speech,4,Giorgi,But you shouldn't said no.
+45,speech,5,Marcano,Where the fuck you think you're goin'?
+46,event,5,Marcano,Shooting
+47,speech,5,Marcano,Stupid fuckin' niggas'?
+48,speech,5,Marcano,"Go on, grab that bag. Let's go."
+49,speech,7,Father James,When I got to Sammy's the whole place was burning. I still don't know what brought me there that night. Luck? Divine providence? Something else?
+50,speech,7,Father James,Lincoln? Sammy? Shit... Lincoln! Lincoln!
+51,speech,7,Father James,"When I was pulling Lincoln out of the fire, he woke up long enough to tell me to call John Donovan. So that's what I did."
+52,speech,7,Father James,"Most days, I wish I'd never have made that call."
+53,speech,8,Senator Blake,Mr. Donovan do you know this individual?
+54,speech,9,Donovan,Sure. That's Sal Marcano.
+55,speech,8,Senator Blake,And how about this man?
+56,speech,9,Donovan,That's Sal's worthless piece of shit brother Lou.
+57,speech,9,Donovan,Look enough of this dog and pony bullshit. What's your real question?
+58,speech,8,Senator Blake,Did you help Lincoln Clay murder Sal Marcano and all prominent members of his crime family?
+59,speech,9,Donovan,You're goddamn right I did.
+60,speech,7,Father James,"So those the men you're going to kill, huh?"
+61,speech,9,Donovan,"That's the plan, padre."
+62,speech,7,Father James,This is a dangerous course you're contemplating.
+63,speech,9,Donovan,And what do you think we should do?
+64,speech,7,Father James,"Sal Marcano deserves to die, I won't argue otherwise. Kill him but let that be the end of it."
+65,speech,3,Lincoln,That's not enough.
+66,speech,7,Father James,It's enough if you say it's enough.
+67,speech,7,Father James,"I know what Sal did to you, Lincoln. But nothing you do will bring any of them back."
+68,speech,3,Lincoln,"This isn't about bringin''em back, or even exactin' some street justice. It's about makin' that bastard feel what it's like to lose everythin', watch as I take it all away from him."
+69,speech,7,Father James,"This is one-way road, Lincoln, and once you start down it, there ain't no turning back."
+70,speech,3,Lincoln,I'm goin' to Sammy's to get my stuff. You ready?
+71,speech,9,Donovan,I'll be waiting in the car.
+72,speech,3,Lincoln,"You taught us kids to turn the other cheek, not fight back. Problem is, that don't work. Not in the real world."
