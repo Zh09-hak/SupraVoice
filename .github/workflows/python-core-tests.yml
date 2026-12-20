@@ -17,7 +17,7 @@ jobs:
       - name: Install audio-core dependencies
         run: python -m pip install -e .
       - name: Compile reusable modules and pipeline CLIs
-        run: python -m compileall -q supravoice scripts/supravoice_apply_text_corrections.py scripts/supravoice_dub_script.py scripts/supravoice_word_turn_diarize.py scripts/supravoice_probe_media.py scripts/supravoice_runtime_check.py scripts/supravoice_export_speaker_review.py
+        run: python -m compileall -q supravoice scripts/supravoice_apply_text_corrections.py scripts/supravoice_dub_script.py scripts/supravoice_word_turn_diarize.py scripts/supravoice_probe_media.py scripts/supravoice_runtime_check.py scripts/supravoice_export_speaker_review.py scripts/supravoice_eres2net_cross_scene_validation.py
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Smoke-test project profile and CLI help
@@ -28,6 +28,7 @@ jobs:
           python scripts/supravoice_probe_media.py --help
           python scripts/supravoice_runtime_check.py --help
           python scripts/supravoice_export_speaker_review.py --help
+          python scripts/supravoice_eres2net_cross_scene_validation.py --help
       - name: Smoke-test a project correction manifest
         run: |
           python scripts/supravoice_apply_text_corrections.py \
