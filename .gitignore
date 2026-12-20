@@ -9,3 +9,4 @@ __pycache__/
 .ruff_cache/
 results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/review_clips/*.wav
 results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/verified_enrollment_validation/*.npz
+results/eres2net_cross_scene_validation/embeddings.npz
