@@ -48,3 +48,19 @@ Then run ERes2Net locally:
     python scripts/supravoice_eres2net_cross_scene_validation.py --threads 4
 
 Outputs are written under results/eres2net_cross_scene_validation/. The embeddings.npz file contains voice-derived biometric vectors and is deliberately Git-ignored; only the aggregate report and CSV analysis artifacts should be committed.
+
+
+## Input validation result — GitHub Actions
+
+The new validate-only smoke check passed against the actual committed audio and annotation files. It confirmed:
+
+| Scene | Audio duration | Eligible anchors |
+|---|---:|---:|
+| Scene 1 | 573.70 s | 35 |
+| Scene 2 | 82.79 s | 7 |
+| Scene 3 | 284.62 s | 56 |
+| **Total** | — | **98** |
+
+Excluded by the configured 1.5-second minimum: 27 short Scene-1 rows and 32 short Scene-3 rows. One Scene-1 multi-speaker row was also excluded. Seven Scene-1 control crops in the Scene-2 anchor manifest were intentionally skipped because Scene 1 already has the larger reviewed reference set.
+
+The input validation passed timestamp bounds and the expected mono 48 kHz source layout for all three WAV files. This confirms the experiment inputs are structurally ready; it does not yet measure ERes2Net similarity or recognition quality. The owner still needs to run the real ONNX embedding extraction locally.
