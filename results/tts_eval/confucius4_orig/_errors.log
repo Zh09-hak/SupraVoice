@@ -1,0 +1,7 @@
+=== scene3_L001 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task clon --family confucius4_tts --model C:\audiocpp\models\Confucius4-TTS-GGUF\confucius4-tts-orig.gguf --backend vulkan --text Думаешь, я забыла, что вы сделали? --voice-ref results\tts_eval\refs\Cassandra.wav --reference-text Do you know how many of my men this Canard killed because Markana told him to? Everybody else just gonna lay down and die, you stupid ass motherfucker? --language ru --out results\tts_eval\confucius4_orig\scene3_L001.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+audiocpp_cli failed: unknown Confucius4-TTS request option: reference_text. The option may be misspelled or require a newer audio.cpp runtime. Supported options: https://github.com/0xShug0/audio.cpp/blob/main/model_specs/confucius4_tts.json. Update audio.cpp: https://github.com/0xShug0/audio.cpp/releases
+
