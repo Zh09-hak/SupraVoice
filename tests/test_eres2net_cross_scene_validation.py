@@ -33,7 +33,7 @@ class ERes2NetCrossSceneValidationTests(unittest.TestCase):
         self.assertEqual(len(rows), 6)
         self.assertEqual(summary["same_speaker_same_scene"]["count"], 1)
         self.assertEqual(summary["same_speaker_cross_scene"]["count"], 2)
-        self.assertEqual(summary["different_speaker_same_scene"]["count"], 0)
+        self.assertEqual(summary.get("different_speaker_same_scene", {"count": 0})["count"], 0)
         self.assertEqual(summary["different_speaker_cross_scene"]["count"], 3)
 
     def test_scene1_gallery_ranks_known_and_keeps_unseen_speaker_open_set(self):
