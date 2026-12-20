@@ -8,8 +8,11 @@ results/tts_eval/<name>/<line_id>.wav, ready for supravoice_tts_benchmark.py. Li
         --family higgs_audio_tts --model C:\\audiocpp\\models\\Higgs-Audio-v3-TTS-4B-GGUF\\higgs-audio-v3-tts-4b-q8_0.gguf ^
         --name higgs_v3_q8
 
-Use --extra to pass options that only some models take (for example a language option; run
-`audiocpp_cli --help` to see the names). Everything after --extra goes to audiocpp_cli unchanged.
+The language is passed as --language ru by default (without it several models read Russian text with English
+pronunciation). Use --language "" to leave it out. --no-reference-text sends only the reference audio, without its
+transcript, which can reduce the foreign accent carried over from an English reference (not every model supports it).
+Use --extra for options that only some models take; everything after --extra goes to audiocpp_cli unchanged.
+Full error text of failed lines is written to <model folder>/_errors.log.
 The command line follows the example in audio.cpp's docs/models/higgs_audio_tts.md.
 """
 import argparse, csv, subprocess, sys, time
@@ -26,6 +29,8 @@ def main():
     ap.add_argument("--eval-dir", default="results/tts_eval")
     ap.add_argument("--limit", type=int, help="only the first N lines (quick check)")
     ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--language", default="ru", help='language code for audiocpp_cli (default ru, "" = do not pass)')
+    ap.add_argument("--no-reference-text", action="store_true", help="send the reference audio without its transcript")
     ap.add_argument("--extra", nargs=argparse.REMAINDER, default=[], help="extra options for audiocpp_cli")
     args = ap.parse_args()
 
@@ -41,8 +46,12 @@ def main():
             continue
         ref = refs[ln["character"]]
         cmd = [args.cli, "--task", "clon", "--family", args.family, "--model", args.model, "--backend", args.backend,
-               "--text", ln["text_ru"], "--voice-ref", str(base / ref["ref_wav"]),
-               "--reference-text", ref["ref_text_en"], "--out", str(out), *args.extra]
+               "--text", ln["text_ru"], "--voice-ref", str(base / ref["ref_wav"])]
+        if not args.no_reference_text:
+            cmd += ["--reference-text", ref["ref_text_en"]]
+        if args.language:
+            cmd += ["--language", args.language]
+        cmd += ["--out", str(out), *args.extra]
         started = time.time()
         try:
             p = subprocess.run(cmd, capture_output=True, text=True, timeout=args.timeout)
@@ -51,6 +60,8 @@ def main():
             continue
         took = time.time() - started
         if p.returncode != 0 or not out.exists():
+            with open(out_dir / "_errors.log", "a", encoding="utf-8") as log:
+                log.write(f"=== {ln['line_id']} exit {p.returncode}\ncommand: {' '.join(cmd)}\n{p.stdout}\n{p.stderr}\n")
             failed.append((ln["line_id"], (p.stderr or p.stdout).strip()[-300:]))
             print(f"[{i}/{len(lines)}] {ln['line_id']} FAILED")
             continue

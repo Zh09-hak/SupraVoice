@@ -13,7 +13,8 @@ Automatic scores, per model:
   speaker ID  does the result sound closest to the right character among the references (voice kept)
   duration    generated speech time / original line time (does it fit)
 They do not judge naturalness or emotion. For that the script also writes a blind listening sheet with shuffled,
-renamed copies of the audio, so you rate files without knowing the model.
+renamed copies of the audio, so you rate files without knowing the model. russian_accent_1to5: 5 = sounds like a
+native Russian speaker, 1 = strong foreign accent.
 """
 import argparse, csv, json, random, re, shutil
 from pathlib import Path
@@ -134,11 +135,11 @@ def main():
             code = f"clip_{i:03d}"
             shutil.copy(base / m / f"{ln['line_id']}.wav", base / "blind" / f"{code}.wav")
             key[code] = {"model": m, "line_id": ln["line_id"]}
-            sheet.append([code, ln["line_id"], ln["character"], ln["text_ru"], "", "", "", ""])
+            sheet.append([code, ln["line_id"], ln["character"], ln["text_ru"], "", "", "", "", ""])
         sheet.sort(key=lambda r: (r[1], r[0]))      # same line next to each other, models unlabeled
         with open(base / "listening_sheet.csv", "w", encoding="utf-8-sig", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["clip", "line_id", "character", "text_ru", "natural_1to5", "voice_match_1to5", "emotion_fit_1to5", "notes"])
+            w.writerow(["clip", "line_id", "character", "text_ru", "russian_accent_1to5", "natural_1to5", "voice_match_1to5", "emotion_fit_1to5", "notes"])
             w.writerows(sheet)
         (base / "blind_key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
         print(f"\nblind sheet: {base / 'listening_sheet.csv'} ({len(rows)} clips in {base / 'blind'}). Do not open blind_key.json before rating.")

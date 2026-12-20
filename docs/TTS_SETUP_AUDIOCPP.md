@@ -61,3 +61,19 @@ python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cl
 python scripts\supravoice_tts_benchmark.py --asr-dir models\sherpa-onnx-nemo-transducer-giga-am-v3-russian-2025-12-16 --embedding models\sherpa\3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx
 ```
 Дальше слушай файлы в `results\tts_eval\blind`, ставь оценки в `listening_sheet.csv`, пуш в репозиторий.
+
+
+## Первый прогон 20.12.2026: что вышло и что исправлено
+Первый прогон без параметра языка дал английский акцент и мусор на коротких репликах. У `audiocpp_cli` есть `--language`,
+генератор теперь передаёт `--language ru` сам. Перезапусти все модели под новыми именами (старые файлы пропускаются),
+например `--name higgs_v3_q8_ru`.
+
+Дополнительные варианты для двух лучших моделей:
+- `--no-reference-text`: образец голоса без английского текста, акцент от английского образца может уменьшиться.
+- Если акцент остаётся, план Б: сначала озвучить русский текст нативным русским голосом без клонирования, затем перенести
+  тембр персонажа моделью конверсии голоса (в audio.cpp есть seed_vc и vevo2). Не проверено.
+
+Если модель пишет `failed`, ошибка теперь сохраняется в `results\tts_eval\<имя>\_errors.log` (команда и полный текст).
+Для Confucius4-TTS запусти с `--limit 1` и пришли этот файл.
+
+В слепом листе новый столбец `russian_accent_1to5` (5 = звучит как носитель русского языка).
