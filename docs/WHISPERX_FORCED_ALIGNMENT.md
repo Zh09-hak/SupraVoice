@@ -94,7 +94,7 @@ Status meanings:
 - skipped_empty — the transcript text is empty;
 - error — alignment raised an error for that row.
 
-The timestamps use the same extracted-audio timebase as the input manifest. The CLI does not silently add media/container timeline offsets. Keep the original dub-script CSV and the alignment JSON as separate artifacts.
+The timestamps use the same timebase as the input manifest. When media decoding reports a non-zero timeline_offset_seconds (for example, an FFmpeg stream start time plus a configured manual offset), the CLI subtracts that offset before slicing the zero-based waveform and adds it back to aligned word/window timestamps. Keep the original dub-script CSV and the alignment JSON as separate artifacts.
 
 The JSON can be loaded by the existing scan pipeline using its current alignment input:
 

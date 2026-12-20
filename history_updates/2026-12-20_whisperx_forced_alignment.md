@@ -26,3 +26,8 @@ WhisperX 3.8.x requires Python <3.14. The local project smoke-test environment u
 ## Validation status
 
 The adapter and CLI are covered by synthetic/mocked tests and GitHub Actions compile/help checks. CI does not install WhisperX or download acoustic weights. A real WhisperX model run has **not** yet been performed in the owner's environment. The next action is the ten-row Scene 3 pilot described in docs/WHISPERX_FORCED_ALIGNMENT.md, followed by local listening review before full-scene alignment.
+
+
+## Source timeline offset handling
+
+A final review identified that source CSV intervals can be expressed on the original media timeline while the decoded waveform is zero-based. The CLI now subtracts audio_metadata.timeline_offset_seconds before slicing each utterance and adds the offset back to aligned word and window timestamps. Unit tests cover positive and negative offsets and reject non-finite offsets. This keeps alignment compatible with the timeline mapping already used by the dub-script exporter.
