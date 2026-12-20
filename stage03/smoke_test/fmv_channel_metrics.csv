@@ -1,9 +1,0 @@
-﻿relative_path,duration_seconds,sample_rate,channels,channel_number,rms_dbfs,peak_dbfs,fraction_samples_above_threshold,threshold_dbfs,frames_read
-fmv_0200_a1_cele_at_sammys_3.wav,573.701271,48000,8,1,-32.314,-2.823,0.327943,-40.0,27537661
-fmv_0200_a1_cele_at_sammys_3.wav,573.701271,48000,8,2,-32.089,-0.88,0.355095,-40.0,27537661
-fmv_0200_a1_cele_at_sammys_3.wav,573.701271,48000,8,3,-28.117,-0.373,0.253195,-40.0,27537661
-fmv_0200_a1_cele_at_sammys_3.wav,573.701271,48000,8,4,-34.216,-3.969,0.01349,-40.0,27537661
-fmv_0200_a1_cele_at_sammys_3.wav,573.701271,48000,8,5,-43.969,-8.853,0.091315,-40.0,27537661
-fmv_0200_a1_cele_at_sammys_3.wav,573.701271,48000,8,6,-43.716,-7.424,0.10195,-40.0,27537661
-fmv_0200_a1_cele_at_sammys_3.wav,573.701271,48000,8,7,-37.54,-8.152,0.253084,-40.0,27537661
-fmv_0200_a1_cele_at_sammys_3.wav,573.701271,48000,8,8,-37.353,-6.387,0.27903,-40.0,27537661

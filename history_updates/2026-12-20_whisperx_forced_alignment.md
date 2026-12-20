@@ -76,3 +76,25 @@ The original overlap_detected field only represents overlap between input uttera
 ### Next local run
 
 Apply the existing correction manifest to create results/dub/scene3_dub_script_corrected.csv, then run full alignment into results/alignment/scene3_whisperx_alignment_reviewed.json. Keep the original CSV and raw alignment JSON unchanged. Review all newly reported overlap candidates, preserving the confirmed L002 “us” / L003 “My” overlap.
+
+
+## Manual review of corrected Scene 3 alignment overlaps — 2026-12-20
+
+The owner listened to all six cross-utterance word-overlap candidates in `results/alignment/scene3_whisperx_alignment_reviewed.json` and supplied the following decisions:
+
+- L002 `us.` / L003 `My`: confirmed genuine overlap (39 ms).
+- L009 `Burke.` / L010 `What`: no overlap. The single `What` starts at approximately 36.70 s. WhisperX placed it at 36.420–36.501 s with score 0; that timestamp is rejected. Only an approximate onset is known, not an exact end.
+- L018 `two.` / L019 `Then,`: confirmed genuine overlap (98 ms).
+- L019 `then.` / L020 `It's`: no overlap; the owner hears one person speaking.
+- L035 `traffic.` / L036 `And`: confirmed brief genuine overlap (81 ms).
+- L035 `traffic.` / L036 `what`: confirmed brief genuine overlap (58 ms). These two pairwise intersections are one short L035/L036 overlap passage.
+
+This yields four confirmed pairwise overlapping word intervals (three utterance-pair passages) and two confirmed non-overlap candidates. All decisions and the approximate L010 timing note are recorded in `results/alignment/scene3_word_overlap_review.json`. The review file references both source artifact blob SHAs and is separate from the WhisperX JSON: no model-generated timestamps or source transcripts were overwritten.
+
+A consistency note was also recorded: L019 and L020 currently have different anonymous speaker-group labels (`speaker_3` and `speaker_2`), although the owner reports one person speaking in that passage. This requires separate diarization/segmentation review; no speaker identities were changed.
+
+### Current next actions
+
+1. Re-align only L010 in isolation with zero padding to investigate the `What` boundary, then listen again. The owner's 36.70 s observation is approximate and must not be treated as a complete gold word interval.
+2. Resolve the L019/L020 speaker-group discrepancy in a separate diarization review.
+3. Start a manually annotated timing reference set and measure word-boundary error and coverage independently of alignment scores.
