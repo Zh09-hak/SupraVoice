@@ -81,6 +81,13 @@ def resolve(label: str, catalog: Mapping[str, Any], row_id: str) -> tuple[str, s
     return match["speaker_id"], match["display_name"]
 
 
+def display_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.name
+
+
 def collect_anchors(
     scene1_csv: Path, scene2_csv: Path, scene3_csv: Path,
     catalog_path: Path, minimum_seconds: float,
@@ -111,7 +118,7 @@ def collect_anchors(
             continue
         anchors.append(Anchor(
             f"scene1_{rid}", "scene1", sid, name, "scene1", start, end,
-            "scene1_channel03", scene1_csv.as_posix(), rid,
+            "scene1_channel03", display_path(scene1_csv), rid,
         ))
         counts["scene1"] += 1
 
@@ -137,7 +144,7 @@ def collect_anchors(
         anchors.append(Anchor(
             rid, "scene2", sid, name, "scene2", start, end,
             (row.get("acoustic_condition") or "scene2_reviewed").strip(),
-            scene2_csv.as_posix(), rid,
+            display_path(scene2_csv), rid,
         ))
         counts["scene2"] += 1
 
@@ -162,7 +169,7 @@ def collect_anchors(
             continue
         anchors.append(Anchor(
             f"scene3_{rid}", "scene3", sid, name, "scene3", start, end,
-            "scene3_channel03", scene3_csv.as_posix(), rid,
+            "scene3_channel03", display_path(scene3_csv), rid,
         ))
         counts["scene3"] += 1
 
@@ -471,7 +478,7 @@ def run(args):
         "status": "completed_with_embedding_failures" if failures else "completed",
         "model": {
             "backend": "sherpa_onnx", "model_id": "3dspeaker_speech_eres2net_sv_en_voxceleb_16k",
-            "model_path": str(args.model), "embedding_dimension": int(matrix.shape[1]),
+            "model_file": args.model.name, "embedding_dimension": int(matrix.shape[1]),
             "sample_rate_hz": TARGET_SAMPLE_RATE, "normalization": "l2",
         },
         "inventory": inventory,
