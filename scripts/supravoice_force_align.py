@@ -112,6 +112,18 @@ def load_utterances(
     return utterances
 
 
+def _source_to_audio_time(seconds: float, timeline_offset_seconds: float) -> float:
+    """Convert a source-media timestamp to the zero-based decoded waveform timeline."""
+    try:
+        value = float(seconds)
+        offset = float(timeline_offset_seconds)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("timestamps and timeline offset must be numeric") from exc
+    if not math.isfinite(value) or not math.isfinite(offset):
+        raise ValueError("timestamps and timeline offset must be finite")
+    return value - offset
+
+
 def _mark_overlaps(utterances: list[dict[str, Any]]) -> None:
     """Mark all overlapping source windows without changing their timestamps."""
     ordered = sorted(range(len(utterances)), key=lambda i: (utterances[i]["start"], utterances[i]["end"]))
@@ -176,12 +188,19 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         **{key: value for key, value in audio_kwargs.items() if key != "target_sample_rate"},
     )
     duration = len(audio) / float(SAMPLE_RATE)
+    timeline_offset = float(audio_metadata.get("timeline_offset_seconds", 0.0))
     for utterance in utterances:
-        if utterance["end"] > duration + 0.02:
+        utterance["audio_start"] = _source_to_audio_time(utterance["start"], timeline_offset)
+        utterance["audio_end"] = _source_to_audio_time(utterance["end"], timeline_offset)
+        if utterance["audio_start"] < -0.02 or utterance["audio_end"] > duration + 0.02:
             raise ValueError(
-                f"{utterance['line_id']}: end time {utterance['end']:.3f}s exceeds "
-                f"decoded audio duration {duration:.3f}s"
+                f"{utterance['line_id']}: source interval "
+                f"{utterance['start']:.3f}-{utterance['end']:.3f}s maps to decoded-audio "
+                f"interval {utterance['audio_start']:.3f}-{utterance['audio_end']:.3f}s, "
+                f"outside 0.000-{duration:.3f}s (timeline offset {timeline_offset:.3f}s)"
             )
+        utterance["audio_start"] = max(0.0, utterance["audio_start"])
+        utterance["audio_end"] = min(duration, utterance["audio_end"])
     _mark_overlaps(utterances)
 
     adapter = create_alignment_adapter(
@@ -221,8 +240,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             aligned_records.append(record)
             continue
 
-        window_start = max(0.0, utterance["start"] - args.padding_seconds)
-        window_end = min(duration, utterance["end"] + args.padding_seconds)
+        window_start = max(0.0, utterance["audio_start"] - args.padding_seconds)
+        window_end = min(duration, utterance["audio_end"] + args.padding_seconds)
         first = max(0, int(math.floor(window_start * SAMPLE_RATE)))
         last = min(len(audio), int(math.ceil(window_end * SAMPLE_RATE)))
         clip = audio[first:last]
@@ -233,8 +252,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             for word in transcript.words:
                 words.append({
                     "word": word.text,
-                    "start": round(clip_start + word.start, 4),
-                    "end": round(clip_start + word.end, 4),
+                    "start": round(clip_start + word.start + timeline_offset, 4),
+                    "end": round(clip_start + word.end + timeline_offset, 4),
                     **({"alignment_score": word.attributes["alignment_score"]}
                        if "alignment_score" in word.attributes else {}),
                 })
@@ -242,8 +261,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             record["words"] = words
             record["unaligned_words"] = unaligned_words
             record["alignment_window"] = {
-                "start": round(window_start, 4),
-                "end": round(window_end, 4),
+                "start": round(window_start + timeline_offset, 4),
+                "end": round(window_end + timeline_offset, 4),
             }
             record["status"] = (
                 "unaligned" if not words
@@ -278,6 +297,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "resampling": audio_metadata.get("resampling"),
             "audio_stream": audio_metadata.get("audio_stream"),
             "timeline_offset_seconds": audio_metadata.get("timeline_offset_seconds", 0.0),
+            "timeline_offset_seconds": timeline_offset,
             "timestamps_follow_input_manifest_timebase": True,
         },
         "input": {

@@ -63,6 +63,16 @@ class ForceAlignManifestTests(unittest.TestCase):
             rows = load_utterances(path, limit=1)
         self.assertEqual([row["line_id"] for row in rows], ["a"])
 
+    def test_source_timestamps_are_mapped_to_zero_based_audio_timeline(self):
+        from scripts.supravoice_force_align import _source_to_audio_time
+        self.assertAlmostEqual(_source_to_audio_time(12.5, 10.0), 2.5)
+        self.assertAlmostEqual(_source_to_audio_time(2.5, -1.0), 3.5)
+
+    def test_rejects_non_finite_timeline_offset(self):
+        from scripts.supravoice_force_align import _source_to_audio_time
+        with self.assertRaisesRegex(ValueError, "finite"):
+            _source_to_audio_time(2.0, float("inf"))
+
     def test_marks_all_overlapping_windows(self):
         rows = [
             {"start": 0.0, "end": 2.0},
