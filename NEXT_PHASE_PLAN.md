@@ -128,9 +128,9 @@ The owner listened to and confirmed two transcript findings: L009's trailing “
 
 Important provenance detail: the committed full-scene JSON above was aligned against the original, uncorrected CSV. Keep it as a baseline artifact. The next run must first apply the reviewed correction manifest into a separate corrected CSV, then align that corrected CSV into a new JSON artifact. The original CSV and baseline JSON must remain unchanged.
 
-The alignment CLI now distinguishes source-window overlap from aligned cross-utterance word overlap. The existing overlap_detected flag remains the flag for overlapping input row windows; word_overlap_detected and top-level word_overlap_regions report intersecting word intervals after alignment. These regions are candidates for listening review, not automatic proof or repair of simultaneous speech. Next, listen to the flagged boundaries and review the low/zero-score words. Only after the L009/L010 transcript boundary is resolved should the full-scene job be run.
+The alignment CLI now distinguishes source-window overlap from aligned cross-utterance word overlap. The existing overlap_detected flag remains the flag for overlapping input row windows; word_overlap_detected and top-level word_overlap_regions report intersecting word intervals after alignment. These regions are candidates for listening review, not automatic proof or repair of simultaneous speech. The owner-confirmed boundary decisions and corrected-transcript rerun are described below in the immediate next action.
 
-The adapter aligns supplied text; it does not transcribe, correct, translate, diarize, or assign speaker identities. It keeps unalignable words explicit and records alignment scores as diagnostics, not probabilities. Overlap windows are flagged in the output. No production timestamp replacement occurs automatically.
+The adapter aligns supplied text; it does not transcribe, correct, translate, diarize, or assign speaker identities. It keeps unalignable words explicit and records alignment scores as diagnostics, not probabilities. Source-window overlaps and cross-utterance aligned-word overlaps are reported separately; neither is automatically repaired. No production timestamp replacement occurs automatically.
 
 ### After the full raw-transcript WhisperX run
 
@@ -153,13 +153,13 @@ The separate Python 3.13 WhisperX environment, 10-row pilot, and 88-row full run
 First create a corrected transcript export using the existing, exact-ID-validated correction manifest:
 
 ~~~powershell
-python scripts\\supravoice_apply_text_corrections.py --input results\\dub\\scene3_dub_script.csv --corrections reference\\transcription_corrections\\scene3.json --output results\\dub\\scene3_dub_script_corrected.csv --scene-id scene3 --report results\\dub\\scene3_correction_report.json
+python scripts\supravoice_apply_text_corrections.py --input results\dub\scene3_dub_script.csv --corrections reference\transcription_corrections\scene3.json --output results\dub\scene3_dub_script_corrected.csv --scene-id scene3 --report results\dub\scene3_correction_report.json
 ~~~
 
 Then run full alignment against the corrected export, preserving the original full-run JSON:
 
 ~~~powershell
-python scripts\\supravoice_force_align.py --audio samples\\fmv_0391_channel03.wav --input results\\dub\\scene3_dub_script_corrected.csv --output results\\alignment\\scene3_whisperx_alignment_reviewed.json --language en --device cpu --threads 4
+python scripts\supravoice_force_align.py --audio samples\fmv_0391_channel03.wav --input results\dub\scene3_dub_script_corrected.csv --output results\alignment\scene3_whisperx_alignment_reviewed.json --language en --device cpu --threads 4
 ~~~
 
 Review word_overlap_regions in the new output. The L002 “us” / L003 “My” intersection is confirmed by the owner as real speech overlap; preserve it. The L009 extra “What” must be absent from the corrected L009 text, while L010 retains its “What”. Review all other overlap candidates and low/zero-score words independently.
