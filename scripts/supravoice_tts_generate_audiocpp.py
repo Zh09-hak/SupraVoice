@@ -1,105 +1,78 @@
 #!/usr/bin/env python3
-"""Generate Russian dubbed lines with a local audio.cpp CLI (Vulkan on AMD, no CUDA).
+"""Generate the TTS test lines with audio.cpp (audiocpp_cli), one model at a time.
 
-Reads results/tts_eval/lines.csv and refs.csv (built by supravoice_tts_eval_set.py), calls the audio.cpp
-executable once per line in clone mode with the character's English reference clip, and writes 24 kHz mono WAVs
-to results/tts_eval/<name>/. Existing files are skipped, so an interrupted run can be repeated. The audio.cpp
-executable and GGUF models are installed separately; see docs/TTS_SETUP_AUDIOCPP.md. This script never downloads
-models and never uploads anything.
+For every line in results/tts_eval/lines.csv it clones the voice from the character's reference clip and writes
+results/tts_eval/<name>/<line_id>.wav, ready for supravoice_tts_benchmark.py. Lines that already exist are skipped.
 
-Example (Higgs Audio v3, after installing audio.cpp):
-    python scripts/supravoice_tts_generate_audiocpp.py --cli C:\\audiocpp\\audiocpp_cli.exe \\
-        --family higgs_audio_tts --model C:\\audiocpp\\models\\higgs-audio-v3-tts-4b-q8_0.gguf --name higgs_v3
+    python scripts/supravoice_tts_generate_audiocpp.py --cli C:\\audiocpp\\audiocpp_cli.exe ^
+        --family higgs_audio_tts --model C:\\audiocpp\\models\\Higgs-Audio-v3-TTS-4B-GGUF\\higgs-audio-v3-tts-4b-q8_0.gguf ^
+        --name higgs_v3_q8
 
-Other families: qwen3_tts, voxcpm2, cosyvoice3, confucius4_tts (check exact names with `audiocpp_cli --list-families`).
-Unknown per-family options can be passed through with --extra, e.g. --extra --request-option seed=1.
-The command line follows the audio.cpp documentation example for Higgs; it has not been verified against a real
-executable yet. If a family needs different flags, adjust build_command() and record the change in the report.
+The language is passed as --language ru by default (without it several models read Russian text with English
+pronunciation). Use --language "" to leave it out. --no-reference-text sends only the reference audio, without its
+transcript, which can reduce the foreign accent carried over from an English reference (not every model supports it).
+Use --extra for options that only some models take; everything after --extra goes to audiocpp_cli unchanged.
+Full error text of failed lines is written to <model folder>/_errors.log.
+The command line follows the example in audio.cpp's docs/models/higgs_audio_tts.md.
 """
-from __future__ import annotations
-
-import argparse
-import csv
-import subprocess
-import sys
+import argparse, csv, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
 
-
-def load_refs(path: Path) -> dict[str, dict]:
-    refs = {}
-    for row in csv.DictReader(path.open(encoding="utf-8-sig", newline="")):
-        refs.setdefault(row["speaker"], row)  # first clip per character
-    return refs
-
-
-def build_command(args, line: dict, ref: dict, out_path: Path) -> list[str]:
-    cmd = [args.cli, "--task", args.task, "--family", args.family, "--model", str(args.model),
-           "--text", line["ru_text"], "--reference-audio", str(ROOT / ref["clip"]), "--output", str(out_path)]
-    if args.language:
-        cmd += ["--language", args.language]
-    if not args.no_reference_text:
-        cmd += ["--reference-text", ref["ref_text"]]
-    if args.extra:
-        cmd += args.extra
-    return cmd
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--cli", required=True, help="path to audiocpp_cli executable")
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cli", required=True, help="path to audiocpp_cli(.exe)")
     ap.add_argument("--family", required=True, help="audio.cpp family, e.g. higgs_audio_tts, qwen3_tts, voxcpm2")
-    ap.add_argument("--model", required=True, type=Path, help="path to the GGUF model file")
-    ap.add_argument("--name", required=True, help="variant name; output goes to results/tts_eval/<name>/")
-    ap.add_argument("--task", default="clon", help="audio.cpp task name for cloning (default: clon; check --list-tasks)")
-    ap.add_argument("--language", default="ru", help="target language code passed to the CLI; empty string omits the flag")
-    ap.add_argument("--no-reference-text", action="store_true",
-                    help="send only the reference audio, without its English transcript (cross-lingual cloning)")
-    ap.add_argument("--lines", type=Path, default=ROOT / "results/tts_eval/lines.csv")
-    ap.add_argument("--refs", type=Path, default=ROOT / "results/tts_eval/refs.csv")
-    ap.add_argument("--limit", type=int, help="generate only the first N lines (quick check)")
-    ap.add_argument("--extra", nargs=argparse.REMAINDER, help="extra arguments passed to the CLI verbatim")
+    ap.add_argument("--model", required=True, help="path to the model .gguf")
+    ap.add_argument("--name", required=True, help="folder name for this model under results/tts_eval")
+    ap.add_argument("--backend", default="vulkan")
+    ap.add_argument("--eval-dir", default="results/tts_eval")
+    ap.add_argument("--limit", type=int, help="only the first N lines (quick check)")
+    ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--language", default="ru", help='language code for audiocpp_cli (default ru, "" = do not pass)')
+    ap.add_argument("--no-reference-text", action="store_true", help="send the reference audio without its transcript")
+    ap.add_argument("--extra", nargs=argparse.REMAINDER, default=[], help="extra options for audiocpp_cli")
     args = ap.parse_args()
 
-    if not Path(args.cli).exists():
-        print(f"audio.cpp executable not found: {args.cli}", file=sys.stderr)
-        return 2
-    if not args.model.exists():
-        print(f"model file not found: {args.model}", file=sys.stderr)
-        return 2
-    refs = load_refs(args.refs)
-    lines = list(csv.DictReader(args.lines.open(encoding="utf-8-sig", newline="")))
-    if args.limit:
-        lines = lines[: args.limit]
-    out_dir = ROOT / "results/tts_eval" / args.name
+    base = Path(args.eval_dir)
+    lines = list(csv.DictReader(open(base / "lines.csv", encoding="utf-8-sig")))[: args.limit]
+    refs = {r["character"]: r for r in csv.DictReader(open(base / "refs.csv", encoding="utf-8-sig"))}
+    out_dir = base / args.name
     out_dir.mkdir(parents=True, exist_ok=True)
-    log_path = out_dir / "_errors.log"
-
-    made = skipped = failed = 0
-    for line in lines:
-        ref = refs.get(line["speaker"])
-        if ref is None:
-            print(f"{line['line_id']}: no reference for {line['speaker']}", file=sys.stderr)
-            failed += 1
+    times, failed = [], []
+    for i, ln in enumerate(lines, 1):
+        out = out_dir / f"{ln['line_id']}.wav"
+        if out.exists():
             continue
-        out_path = out_dir / f"{line['line_id']}.wav"
-        if out_path.exists() and out_path.stat().st_size > 1000:
-            skipped += 1
+        ref = refs[ln["character"]]
+        cmd = [args.cli, "--task", "clon", "--family", args.family, "--model", args.model, "--backend", args.backend,
+               "--text", ln["text_ru"], "--voice-ref", str(base / ref["ref_wav"])]
+        if not args.no_reference_text:
+            cmd += ["--reference-text", ref["ref_text_en"]]
+        if args.language:
+            cmd += ["--language", args.language]
+        cmd += ["--out", str(out), *args.extra]
+        started = time.time()
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=args.timeout)
+        except subprocess.TimeoutExpired:
+            failed.append((ln["line_id"], "timeout"))
             continue
-        cmd = build_command(args, line, ref, out_path)
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
-        if proc.returncode != 0 or not out_path.exists():
-            failed += 1
-            with log_path.open("a", encoding="utf-8") as log:
-                log.write(f"--- {line['line_id']}\n{' '.join(cmd)}\nstdout: {proc.stdout[-2000:]}\nstderr: {proc.stderr[-2000:]}\n")
-            print(f"{line['line_id']}: FAILED (see {log_path})")
-        else:
-            made += 1
-            print(f"{line['line_id']}: ok")
-    print(f"done: {made} generated, {skipped} skipped, {failed} failed -> {out_dir}")
-    return 0 if failed == 0 else 1
+        took = time.time() - started
+        if p.returncode != 0 or not out.exists():
+            with open(out_dir / "_errors.log", "a", encoding="utf-8") as log:
+                log.write(f"=== {ln['line_id']} exit {p.returncode}\ncommand: {' '.join(cmd)}\n{p.stdout}\n{p.stderr}\n")
+            failed.append((ln["line_id"], (p.stderr or p.stdout).strip()[-300:]))
+            print(f"[{i}/{len(lines)}] {ln['line_id']} FAILED")
+            continue
+        times.append(took)
+        print(f"[{i}/{len(lines)}] {ln['line_id']} {ln['character']:14} {took:5.1f} s", flush=True)
+    done = len(list(out_dir.glob("*.wav")))
+    print(f"\n{args.name}: {done}/{len(lines)} files in {out_dir}" + (f", median {sorted(times)[len(times) // 2]:.1f} s per line" if times else ""))
+    for lid, why in failed[:5]:
+        print(f"  failed {lid}: {why}")
+    sys.exit(1 if failed and not done else 0)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
