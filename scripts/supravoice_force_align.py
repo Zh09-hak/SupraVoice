@@ -140,6 +140,78 @@ def _mark_overlaps(utterances: list[dict[str, Any]]) -> None:
         active.append(index)
 
 
+def _collect_word_overlaps(aligned_records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Report overlapping aligned word intervals across distinct utterances.
+
+    This is separate from the source-row overlap flag. Word-level overlaps are
+    candidates for review; they are not automatically classified as audible
+    simultaneous speech and their timestamps are never altered.
+    """
+    items: list[dict[str, Any]] = []
+    for record_index, record in enumerate(aligned_records):
+        record["word_overlap_detected"] = False
+        line_id = str(record.get("line_id", ""))
+        for word_index, word in enumerate(record.get("words") or []):
+            try:
+                start = float(word["start"])
+                end = float(word["end"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if not math.isfinite(start) or not math.isfinite(end) or end <= start:
+                continue
+            items.append({
+                "record_index": record_index,
+                "line_id": line_id,
+                "word_index": word_index,
+                "word": str(word.get("word", "")),
+                "start": start,
+                "end": end,
+                "alignment_score": word.get("alignment_score"),
+            })
+
+    items.sort(key=lambda item: (item["start"], item["end"], item["line_id"], item["word_index"]))
+    active: list[dict[str, Any]] = []
+    overlaps: list[dict[str, Any]] = []
+    for current in items:
+        active = [previous for previous in active if previous["end"] > current["start"]]
+        for previous in active:
+            if previous["record_index"] == current["record_index"]:
+                continue
+            overlap_start = max(previous["start"], current["start"])
+            overlap_end = min(previous["end"], current["end"])
+            if overlap_end <= overlap_start:
+                continue
+
+            aligned_records[previous["record_index"]]["word_overlap_detected"] = True
+            aligned_records[current["record_index"]]["word_overlap_detected"] = True
+
+            first = {
+                "line_id": previous["line_id"],
+                "word_index": previous["word_index"],
+                "word": previous["word"],
+            }
+            second = {
+                "line_id": current["line_id"],
+                "word_index": current["word_index"],
+                "word": current["word"],
+            }
+            if previous["alignment_score"] is not None:
+                first["alignment_score"] = previous["alignment_score"]
+            if current["alignment_score"] is not None:
+                second["alignment_score"] = current["alignment_score"]
+            overlaps.append({
+                "start": round(overlap_start, 4),
+                "end": round(overlap_end, 4),
+                "duration_seconds": round(overlap_end - overlap_start, 4),
+                "first": first,
+                "second": second,
+                "review_status": "unreviewed_candidate",
+            })
+        active.append(current)
+
+    return overlaps
+
+
 def _resolve_inputs(args: argparse.Namespace):
     profile = None
     if args.config:
@@ -227,6 +299,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "words": [],
             "unaligned_words": [],
             "overlap_detected": bool(utterance.get("overlap_detected")),
+            "word_overlap_detected": False,
         }
         if utterance["source_type"] in {"event", "non_speech"} or _EVENT_ONLY.fullmatch(source_text):
             record["type"] = "non_speech"
@@ -278,6 +351,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         if item_index % 10 == 0 or item_index == len(utterances):
             print(f"Processed {item_index}/{len(utterances)} utterances", flush=True)
 
+    word_overlap_regions = _collect_word_overlaps(aligned_records)
+
     output = {
         "schema_version": 1,
         "model": adapter.model.model_id,
@@ -306,8 +381,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "limit": args.limit,
             "padding_seconds": args.padding_seconds,
         },
-        "summary": counts,
+        "summary": {**counts, "word_overlap_region_count": len(word_overlap_regions)},
         "aligned_records": aligned_records,
+        "word_overlap_regions": word_overlap_regions,
     }
     destination = Path(args.output).expanduser()
     destination.parent.mkdir(parents=True, exist_ok=True)

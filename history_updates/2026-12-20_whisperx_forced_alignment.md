@@ -50,3 +50,29 @@ The owner ran the real WhisperX alignment model locally and committed the 10-row
 - Eleven timestamps fall outside their corresponding original line windows, although they remain within the CLI's padded crop windows. Other diagnostic scores below 0.5 should also be listened to.
 
 A row's `aligned` status means the aligner returned timestamped word records and no words were explicitly unaligned. It is not a manual quality verdict. The pilot does not yet justify a full-scene production alignment or a production timing replacement. Next step: resolve the flagged words/turn boundaries by listening, then run the full Scene 3 manifest and evaluate a manually checked subset.
+
+
+## Owner-confirmed transcript review and full-scene raw alignment — 2026-12-20
+
+The owner manually checked the two flagged audio locations:
+
+- L009's trailing “What” is extraneous. The single spoken “What” belongs to L010 and remains there.
+- L002's final word is “us”, not “me”. The owner confirmed that this final word genuinely overlaps with L003's opening “My” in the source audio. Preserve the overlap; do not shift, clip, or force the two words into a sequential timeline.
+
+Both text corrections were already present in the approved reference/transcription_corrections/scene3.json manifest. The raw source CSV is intentionally retained unchanged. The committed full-scene artifact results/alignment/scene3_whisperx_alignment.json was aligned against that raw CSV, so it is a baseline rather than the corrected-transcript alignment.
+
+### Full raw-transcript run
+
+- 88/88 utterance rows returned timestamped words; 701 word records total.
+- Status: 88 aligned, 0 partial, 0 unaligned, 0 errors.
+- Diagnostic alignment-score mean/median: 0.7513 / 0.8310; 100/701 words below 0.5 and five exactly 0.0. Scores are not calibrated probabilities or timing-accuracy measurements.
+- Fifty word intervals extend beyond their own source row boundaries. Some are cross-utterance overlaps; inspect rather than clipping them.
+- A cross-line timestamp analysis found six overlapping word pairs in this raw result. Only L002/L003 has been confirmed by the owner as true overlapping speech; the other candidates still require review. The L009/L010 duplicate “What” is a transcript artifact and should disappear when the approved corrections are applied.
+
+### Overlap reporting improvement
+
+The original overlap_detected field only represents overlap between input utterance windows; it does not inspect aligned word intervals. It therefore remained false for L002/L003 because the source CSV row windows do not overlap, despite the owner-confirmed word-level overlap. The CLI now adds per-row word_overlap_detected and top-level word_overlap_regions for cross-utterance word-timestamp intersections. These are review candidates and do not change any timestamps.
+
+### Next local run
+
+Apply the existing correction manifest to create results/dub/scene3_dub_script_corrected.csv, then run full alignment into results/alignment/scene3_whisperx_alignment_reviewed.json. Keep the original CSV and raw alignment JSON unchanged. Review all newly reported overlap candidates, preserving the confirmed L002 “us” / L003 “My” overlap.

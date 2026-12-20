@@ -80,7 +80,8 @@ The output file contains:
 
 - model and backend identity, language, device, and sample rate;
 - audio source basename, decode/channel/resampling metadata, and timebase note;
-- aligned_records with line_id, source_text, source_start/source_end, words, unaligned_words, overlap_detected, and per-row status;
+- aligned_records with line_id, source_text, source_start/source_end, words, unaligned_words, source-window overlap_detected, cross-utterance word_overlap_detected, and per-row status;
+- top-level word_overlap_regions with the intersecting word pair, overlap interval/duration, and an unreviewed_candidate status;
 - summary counts for aligned, partial, unaligned, skipped events, empty rows, and errors.
 
 Each aligned word contains word, start, end, and optional alignment_score. The score is the aligner's diagnostic value; it is not a probability and is not calibrated confidence.
@@ -109,6 +110,6 @@ Use the resulting --alignment JSON option together with the same source audio, s
 - A forced aligner assumes the supplied words are present in the selected audio window. It is not a truth detector.
 - WhisperX uses language-specific alignment models. Select the source language, not the target dubbing language.
 - Unknown spellings, names, digits, symbols, very short speech, music, and overlapping voices may remain unaligned or receive weak boundaries.
-- Overlapping source windows are flagged in output but not automatically repaired or diarized.
+- overlap_detected refers to overlapping input utterance windows. Independently, word_overlap_detected and top-level word_overlap_regions report intersections between word timestamps from different utterances, even when their input line windows do not overlap. These are review candidates, not proof of simultaneous speech; do not automatically alter or de-overlap their timestamps.
 - Alignment scores are not calibrated probabilities.
 - The current tests mock WhisperX. GitHub Actions validates imports, manifest parsing, CLI help, and adapter result conversion without downloading weights. A real model pilot must still be run and listened to locally before using the output downstream.

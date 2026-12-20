@@ -122,38 +122,46 @@ Pilot artifact: `results/alignment/scene3_whisperx_alignment_pilot.json`.
 - Several other word intervals extend slightly outside their original utterance windows but remain within the CLI's 150 ms padded audio crops. In particular, inspect the L002/L003 boundary, where the final “me.” and the following “My” overlap in the aligned timeline.
 - The output marks all ten rows as `aligned` because timestamped words were returned; this status alone does not mean every word boundary has been manually verified.
 
-The full Scene 3 alignment has not yet been run. Next, listen to the flagged boundaries and review the low/zero-score words. Only after the L009/L010 transcript boundary is resolved should the full-scene job be run.
+A full-source-text Scene 3 run was completed on 2026-12-20 and is stored at results/alignment/scene3_whisperx_alignment.json. It processed all 88 input rows and returned 701 word timestamps (88 aligned, 0 partial, 0 unaligned, 0 errors). The diagnostic score mean/median were 0.7513 / 0.8310; 100/701 words scored below 0.5 and five scored 0.0. These values are diagnostics, not calibrated confidence or timing accuracy.
+
+The owner listened to and confirmed two transcript findings: L009's trailing “What” is extraneous and the single spoken “What” belongs to L010; L002 ends with “us”, not “me.” The already-approved correction manifest reference/transcription_corrections/scene3.json contains both corrections (along with the other reviewed Scene 3 text corrections). The owner also confirmed that L002's final word and L003's initial “My” genuinely overlap in the source audio. Preserve that cross-speaker overlap; do not shift or truncate timestamps to make the words sequential.
+
+Important provenance detail: the committed full-scene JSON above was aligned against the original, uncorrected CSV. Keep it as a baseline artifact. The next run must first apply the reviewed correction manifest into a separate corrected CSV, then align that corrected CSV into a new JSON artifact. The original CSV and baseline JSON must remain unchanged.
+
+The alignment CLI now distinguishes source-window overlap from aligned cross-utterance word overlap. The existing overlap_detected flag remains the flag for overlapping input row windows; word_overlap_detected and top-level word_overlap_regions report intersecting word intervals after alignment. These regions are candidates for listening review, not automatic proof or repair of simultaneous speech. Next, listen to the flagged boundaries and review the low/zero-score words. Only after the L009/L010 transcript boundary is resolved should the full-scene job be run.
 
 The adapter aligns supplied text; it does not transcribe, correct, translate, diarize, or assign speaker identities. It keeps unalignable words explicit and records alignment scores as diagnostics, not probabilities. Overlap windows are flagged in the output. No production timestamp replacement occurs automatically.
 
-### After the 10-row WhisperX pilot
+### After the full raw-transcript WhisperX run
 
-1. Listen to the L009/L010 boundary and resolve the duplicated/zero-score “What”; also inspect the L002/L003 boundary and all low/zero-score words. Update only the reviewed transcript/segment manifest if the audio confirms a correction.
-2. Once the pilot boundaries are accepted, run the full existing Scene 3 CSV and review coverage and suspicious words.
-3. Add independent timing-quality evaluation against manually reviewed word boundaries; report boundary error and coverage, including unaligned words.
-4. Integrate forced alignment as a replaceable timing stage after ASR/transcript correction, while preserving original ASR timing and transcript provenance.
-5. Expand multilingual alignment only with language-appropriate acoustic models and separate evaluation per language.
-6. Integrate translation as a replaceable sentence-aware adapter, preserving the separate ASR-correction and identity stages.
-7. Add TTS/voice cloning, timing-fit, and mixing as independent replaceable stages.
-8. Add richer container/codec/bit-depth metadata and validate generalization on separate games before calling the system universal.
+1. Apply the existing approved Scene 3 correction manifest to a new CSV output. This preserves the raw export and incorporates the owner-confirmed L002 “us” and L009 duplicate-token removal.
+2. Run full-scene forced alignment against that corrected CSV into a new JSON filename; preserve the current raw-transcript alignment JSON as a baseline.
+3. Review the automatically reported cross-utterance word-overlap candidates. L002 “us” / L003 “My” is owner-confirmed genuine overlap and must remain overlapping; inspect other regions independently.
+4. Review low/zero alignment-score words and sample boundaries against the waveform. Scores are diagnostics, not probabilities.
+5. Add independent timing-quality evaluation against manually reviewed word boundaries; report boundary error and coverage, including unaligned words.
+6. Integrate forced alignment as a replaceable timing stage after ASR/transcript correction, while preserving original ASR timing and transcript provenance.
+7. Expand multilingual alignment only with language-appropriate acoustic models and separate evaluation per language.
+8. Integrate translation as a replaceable sentence-aware adapter, then TTS/voice cloning, timing-fit, and mixing as independent stages.
+9. Add richer container/codec/bit-depth metadata and validate generalization on separate games before calling the system universal.
 
 Claude's separate branch contains local-LLM translation and TTS experiments. Treat those as research inputs; do not merge the branch history wholesale. Reuse individual pieces only after reviewing their code, licenses, and local benchmark results.
 
 ## 6. Immediate next action
 
-The separate Python 3.13 WhisperX environment and 10-row pilot have already been run. Do not recreate the environment or rerun the pilot unnecessarily.
+The separate Python 3.13 WhisperX environment, 10-row pilot, and 88-row full run have already been completed. Do not recreate the environment or rerun the raw-text baseline.
 
-First listen to these existing Scene 3 locations and resolve any transcript/turn-boundary issue confirmed by the audio:
-
-- `scene3_L009` / `scene3_L010`, around 36.4–36.7 s: duplicated “What” with zero alignment scores.
-- `scene3_L002` / `scene3_L003`, around 22.0–22.35 s: neighboring aligned words cross the original utterance boundary.
-- Review the other diagnostic scores below 0.5 in the pilot JSON; do not treat scores as probabilities.
-
-After the source text/segmentation is accepted, run the full Scene 3 CSV:
+First create a corrected transcript export using the existing, exact-ID-validated correction manifest:
 
 ~~~powershell
-python scripts\supravoice_force_align.py --audio samples\fmv_0391_channel03.wav --input results\dub\scene3_dub_script.csv --output results\alignment\scene3_whisperx_alignment.json --language en --device cpu --threads 4
+python scripts\\supravoice_apply_text_corrections.py --input results\\dub\\scene3_dub_script.csv --corrections reference\\transcription_corrections\\scene3.json --output results\\dub\\scene3_dub_script_corrected.csv --scene-id scene3 --report results\\dub\\scene3_correction_report.json
 ~~~
 
-Keep the original dialogue CSV unchanged. Preserve the pilot and full alignment JSON as separate artifacts. Do not overwrite source/ASR timestamps or make the aligned output the production default until a manually reviewed timing sample and coverage report are available. No new scene selection, speaker re-review, enrollment, ASR rerun, or Registry v2 change is needed.
+Then run full alignment against the corrected export, preserving the original full-run JSON:
 
+~~~powershell
+python scripts\\supravoice_force_align.py --audio samples\\fmv_0391_channel03.wav --input results\\dub\\scene3_dub_script_corrected.csv --output results\\alignment\\scene3_whisperx_alignment_reviewed.json --language en --device cpu --threads 4
+~~~
+
+Review word_overlap_regions in the new output. The L002 “us” / L003 “My” intersection is confirmed by the owner as real speech overlap; preserve it. The L009 extra “What” must be absent from the corrected L009 text, while L010 retains its “What”. Review all other overlap candidates and low/zero-score words independently.
+
+Keep results/dub/scene3_dub_script.csv, results/alignment/scene3_whisperx_alignment.json, the pilot JSON, and the new corrected artifacts as separate provenance stages. Do not make alignment output the production timing default until a manually reviewed timing sample and coverage report are available. No new scene selection, speaker re-review, enrollment, ASR rerun, or Registry v2 change is needed.
