@@ -19,6 +19,9 @@ dependencies = [
 sherpa = [
   "sherpa-onnx>=1.10.0",
 ]
+alignment = [
+  "whisperx>=3.8.4,<4; python_version < '3.14'",
+]
 test = []
 
 [tool.setuptools.packages.find]

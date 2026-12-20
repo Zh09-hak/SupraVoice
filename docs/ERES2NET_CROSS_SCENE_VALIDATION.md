@@ -107,3 +107,32 @@ The main outputs are:
 4. The effect of a range of hypothetical thresholds on known-speaker recall and unknown rejection.
 
 **Do not copy any threshold from this report into project.json.** There are only three scenes, and utterance pairs from one speaker are correlated. This is a useful diagnostic and model validation step, not an independent production calibration set. No identities are assigned and reference/speaker_registry.v2.json remains unchanged.
+
+
+## Completed local run — 2026-12-20
+
+The full local extraction completed with **98 successful embeddings and zero failures**.
+
+| Metric | Result |
+|---|---:|
+| Scene 1 gallery anchors | 35 |
+| Scene 2 held-out anchors | 7 |
+| Scene 3 held-out anchors | 56 |
+| Gallery speakers | 8 |
+| Held-out queries | 63 |
+| Known-speaker queries | 48 |
+| Known-speaker Top-1 retrieval | 48/48 (100%) |
+| Open-set queries | 15 |
+
+The known-speaker query distribution is imbalanced: Donovan 12, Lincoln 35, Senator Blake 1. This result only demonstrates Top-1 retrieval on those 48 utterances; it does not establish 100% accuracy for the entire registry or for arbitrary games.
+
+The 15 open-set queries are Cassandra (7), Vito (4), and Thomas Burke (4). The highest open-set top score is 0.460079 (Thomas Burke, best candidate Sammy); the lowest known-speaker top score is 0.442735 (Lincoln). Because these ranges overlap, the sweep does not identify a single threshold that accepts every known query and rejects every unknown query.
+
+| Exploratory threshold | Known retained | Open-set rejected |
+|---:|---:|---:|
+| 0.40 | 48/48 (100%) | 14/15 (93.3%) |
+| 0.45 | 46/48 (95.8%) | 14/15 (93.3%) |
+| 0.50 | 44/48 (91.7%) | 15/15 (100%) |
+
+**Decision:** retain rank-only behavior. Do not set a production threshold, enable automatic identity assignment, or modify Registry v2 based on this experiment. The sample is limited to three scenes, Scene 2 has only seven confirmed clips, and pairwise comparisons are correlated within speakers/scenes.
+

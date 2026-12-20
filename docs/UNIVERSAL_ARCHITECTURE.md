@@ -32,7 +32,7 @@ python scripts/supravoice_dub_script.py scan --config path\to\project.json --sce
 
 The profile declares a stable project ID, source/target languages, media path, optional absolute ffprobe audio-stream index, sample-rate and explicit channel policy, ASR backend/model, speaker embedding backend/model, segmentation and clustering parameters, optional registry matching, and output paths. Relative paths resolve from the directory containing the project JSON. CLI arguments override profile values. The current Parakeet ASR adapter requires 16 kHz input. The speaker-embedding adapter uses the sample rate recorded in the project profile and refuses an interval call at a mismatched rate.
 
-The reusable validator does not assume a particular game. Runtime adapter support remains explicit: the current dialogue scan supports Sherpa-ONNX Parakeet, a loader for completed WhisperX alignment JSON, and precomputed word timestamps; speaker embeddings currently use Sherpa-ONNX. A profile may describe future adapters, but the scan CLI rejects backends that are not yet implemented instead of pretending they work.
+The reusable validator does not assume a particular game. The dialogue scan supports Sherpa-ONNX Parakeet, a loader for completed WhisperX alignment JSON, and precomputed word timestamps; speaker embeddings currently use Sherpa-ONNX. Live forced alignment is exposed separately through the optional WhisperX adapter and the supravoice_force_align.py CLI. A profile may describe future adapters, but the runtime rejects backends that are not yet implemented instead of pretending they work.
 
 ## Project layout
 
@@ -207,7 +207,9 @@ Runtime contracts are implemented in `supravoice/adapters/contracts.py`:
 | `whisperx_alignment` | Loads an existing WhisperX alignment JSON export | Forced-alignment timestamps |
 | `precomputed_words` | Loads normalized external word timestamps | Uses timing quality supplied by the source file contract |
 
-The WhisperX loader is a result loader, not a wrapper that launches WhisperX. A dedicated live WhisperX alignment adapter remains future work.
+The WhisperXAlignmentLoader remains a result loader. Live model inference is implemented separately by WhisperXForcedAlignmentAdapter in supravoice/adapters/whisperx.py. It takes owner-supplied text and a mono 16 kHz waveform, loads a language-specific WhisperX alignment model lazily, and returns normalized WordTranscript output. WhisperX is optional and is not imported by the Parakeet/ERes2Net path. The adapter does not run ASR or change text. Its CLI output preserves the stable input line_id and can be loaded by WhisperXAlignmentLoader.
+
+The CLI is scripts/supravoice_force_align.py. It reads the standard dub-script CSV columns line_id, start, end, and text (or a matching JSON manifest), keeps timestamps on the same extracted-audio timebase as the input, records unaligned words, and flags overlapping source windows. See docs/WHISPERX_FORCED_ALIGNMENT.md for installation and use. Real-model local validation is pending; CI uses mocked WhisperX responses and does not download alignment weights.
 
 ### Speaker embedding implementation
 

@@ -11,7 +11,8 @@ from .contracts import (
     WordTranscript,
     normalize_word_records,
 )
-from .factory import create_embedding_adapter, create_word_transcript
+from .factory import create_alignment_adapter, create_embedding_adapter, create_word_transcript
+from .whisperx import WhisperXForcedAlignmentAdapter
 
 __all__ = [
     "ASRAdapter",
@@ -22,7 +23,9 @@ __all__ = [
     "WordRecord",
     "WordTimestampLoader",
     "WordTranscript",
+    "WhisperXForcedAlignmentAdapter",
     "normalize_word_records",
+    "create_alignment_adapter",
     "create_embedding_adapter",
     "create_word_transcript",
 ]

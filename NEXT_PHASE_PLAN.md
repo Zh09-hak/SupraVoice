@@ -94,32 +94,67 @@ The first-scene manual speaker review and Registry v2 enrollment are complete fo
 
 The real local model smoke test also passed on 2026-12-18: Parakeet produced word records and ERes2Net produced a finite 192-dimensional embedding. This is an integration check, not an identity-quality benchmark.
 
-### Current active milestone — ERes2Net cross-scene validation
+### Completed milestone — ERes2Net cross-scene validation (2026-12-20)
 
-The validation runner is scripts/supravoice_eres2net_cross_scene_validation.py. It reuses the existing manually reviewed scenes:
+The experiment in scripts/supravoice_eres2net_cross_scene_validation.py has been run locally with the actual Sherpa-ONNX ERes2Net model. Results are committed under results/eres2net_cross_scene_validation/.
 
-- Scene 1 supplies the reference gallery from manually reviewed single-speaker utterances.
-- Scene 2 supplies seven owner-confirmed Donovan/Lincoln query crops from the existing listening review.
-- Scene 3 supplies the manually reviewed full-scene reference labels, including known and open-set characters.
+- 98/98 eligible embeddings extracted successfully; zero embedding failures.
+- Scene 1 supplied 35 gallery anchors across eight characters. Scene 2 supplied seven owner-confirmed Donovan/Lincoln query anchors. Scene 3 supplied 56 reviewed query anchors.
+- Held-out retrieval returned the correct Top-1 gallery character for 48/48 known-speaker queries. Those queries cover Donovan (12), Lincoln (35), and Senator Blake (1); this is not evidence for all gallery characters.
+- Fifteen open-set queries (Cassandra 7, Vito 4, Thomas Burke 4) were evaluated without registering them.
+- At an exploratory score threshold of 0.40, known-speaker recall was 100% and 14/15 open-set queries were rejected. At 0.50, 44/48 known queries were retained and all 15 open-set queries were rejected.
+- The lowest known top score (0.442735) is below the highest unknown top score (0.460079). The score ranges overlap, so no single threshold separates all known and unknown queries.
 
-The experiment extracts embeddings without speaker labels, then uses the manual labels only for post-hoc evaluation. It reports pairwise similarity distributions, scene-1 gallery retrieval accuracy, open-set query scores, and an exploratory threshold sweep. It does not modify Registry v2 or set a production threshold. See docs/ERES2NET_CROSS_SCENE_VALIDATION.md for the run procedure.
+This is promising retrieval evidence, not production calibration. Only three scenes are represented; utterance pairs are correlated; Scene 2 contains only seven owner-confirmed crops; and query coverage is imbalanced. Registry v2 remains unmodified, the production threshold remains null, and all decisions remain rank-only. See docs/ERES2NET_CROSS_SCENE_VALIDATION.md and results/eres2net_cross_scene_validation/report.md.
 
-### After the validation run
+### Current active milestone — forced alignment
 
-1. Inspect the held-out known-speaker retrieval results and open-set unknown scores. Decide whether ERes2Net is adequate for the current task or whether preprocessing/anchor quality needs further investigation.
-2. Add a genuine forced-alignment adapter so approximate Parakeet token ends can be replaced by reliable word boundaries.
-3. Expand unknown-rejection evaluation only when the existing annotations provide independent evidence; do not tune and report a threshold on the same held-out rows.
-4. Integrate translation as a replaceable sentence-aware adapter, preserving the separate ASR-correction and identity stages.
-5. Add TTS/voice cloning, timing-fit, and mixing as independent replaceable stages.
-6. Add richer container/codec/bit-depth metadata and validate generalization on separate games before calling the system universal.
+A live optional WhisperX adapter is now implemented in supravoice/adapters/whisperx.py and exposed through create_alignment_adapter(). The dedicated scripts/supravoice_force_align.py CLI accepts the existing dialogue CSV format (line_id, start, end, text), aligns supplied text against the source audio, and writes a WhisperX-style JSON that the existing WhisperXAlignmentLoader can consume.
+
+The implementation is covered by mocked adapter and manifest tests and CI compile/CLI smoke checks. **The real WhisperX model has not yet been run locally.** Local validation is the next action:
+
+1. Create a dedicated Python 3.13 or 3.12 environment; keep the working Python 3.14 Sherpa environment untouched.
+2. Install the optional alignment extra and run the 10-line Scene 3 pilot from docs/WHISPERX_FORCED_ALIGNMENT.md.
+3. Inspect word boundaries against the audio and verify missing/unaligned words. Only then run the full scene.
+4. Compare a small sample to manually reviewed boundaries before making forced alignment the default timing source.
+
+The adapter aligns supplied text; it does not transcribe, correct, translate, diarize, or assign speaker identities. It keeps unalignable words explicit and records alignment scores as diagnostics, not probabilities. Overlap windows are flagged in the output. No production timestamp replacement occurs automatically.
+
+### After local forced-alignment validation
+
+1. Validate English alignment on the existing reviewed Scene 3 CSV using a short pilot, then the full scene if the pilot is acceptable.
+2. Add independent timing-quality evaluation against manually reviewed word boundaries; report boundary error and coverage, including unaligned words.
+3. Integrate forced alignment as a replaceable timing stage after ASR/transcript correction, while preserving original ASR timing and transcript provenance.
+4. Expand multilingual alignment only with language-appropriate acoustic models and separate evaluation per language.
+5. Integrate translation as a replaceable sentence-aware adapter, preserving the separate ASR-correction and identity stages.
+6. Add TTS/voice cloning, timing-fit, and mixing as independent replaceable stages.
+7. Add richer container/codec/bit-depth metadata and validate generalization on separate games before calling the system universal.
 
 Claude's separate branch contains local-LLM translation and TTS experiments. Treat those as research inputs; do not merge the branch history wholesale. Reuse individual pieces only after reviewing their code, licenses, and local benchmark results.
 
 ## 6. Immediate next action
 
-Run the ERes2Net validation in two stages from the repository root:
+Use a dedicated Python 3.13 environment for WhisperX. The current WhisperX release line requires Python below 3.14; do not install it into the existing Python 3.14.6 Sherpa environment.
 
-1. python scripts/supravoice_eres2net_cross_scene_validation.py --validate-only
-2. python scripts/supravoice_eres2net_cross_scene_validation.py --threads 4
+~~~powershell
+cd C:\SupraVoice_Benchmark
+git fetch origin
+git switch gpt/supravoice-next-phase
+git pull --ff-only origin gpt/supravoice-next-phase
 
-Use the existing Sherpa-ONNX environment and existing ERes2Net ONNX file. No new game scene, manual speaker re-review, enrollment, ASR run, or model download is needed for this experiment. Do not change project.json thresholds or the speaker Registry after the run.
+py -3.13 -m venv .venv-whisperx
+.\.venv-whisperx\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[alignment]"
+~~~
+
+Run a 10-utterance pilot on the existing Scene 3 dialogue export:
+
+~~~powershell
+python scripts\supravoice_force_align.py --audio samples\fmv_0391_channel03.wav --input results\dub\scene3_dub_script.csv --output results\alignment\scene3_whisperx_alignment_pilot.json --language en --device cpu --threads 4 --limit 10
+~~~
+
+Inspect the JSON and listen to several aligned rows. If the boundaries and coverage are acceptable, run the full CSV by removing --limit 10 and writing to scene3_whisperx_alignment.json.
+
+No new scene selection, manual speaker re-review, enrollment, ASR rerun, or Registry v2 change is needed. Do not replace the original CSV or force-aligned timestamps into production until the pilot has been reviewed. The alignment output uses the same extracted-audio timebase as its input manifest.
+

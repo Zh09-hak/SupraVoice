@@ -6,11 +6,12 @@ from typing import Any, Mapping
 
 import numpy as np
 
-from .contracts import AdapterError, EmbeddingAdapter, WordTranscript
+from .contracts import AdapterError, AlignmentAdapter, EmbeddingAdapter, WordTranscript
 from .sherpa_onnx import (
     SherpaOnnxSpeakerEmbeddingAdapter,
     SherpaParakeetASRAdapter,
 )
+from .whisperx import WhisperXForcedAlignmentAdapter
 from .word_sources import (
     PrecomputedWordTimestampsLoader,
     WhisperXAlignmentLoader,
@@ -58,8 +59,35 @@ def create_word_transcript(
         )
         return adapter.transcribe(audio, sample_rate, language=language)
     raise AdapterError(
-        f"Unsupported ASR backend {backend!r}. Supported backends: "
+        f"Unsupported word source backend {backend!r}. Supported backends: "
         "sherpa_parakeet, whisperx_alignment, precomputed_words."
+    )
+
+
+def create_alignment_adapter(
+    backend: str,
+    *,
+    language: str,
+    device: str = "cpu",
+    model_name: str | None = None,
+    model_dir: str | Path | None = None,
+    num_threads: int = 4,
+    revision: str | None = None,
+) -> AlignmentAdapter:
+    """Create a live text-to-audio alignment adapter."""
+    normalized_backend = str(backend).strip().casefold()
+    if normalized_backend == "whisperx":
+        return WhisperXForcedAlignmentAdapter(
+            language,
+            device=device,
+            model_name=model_name,
+            model_dir=model_dir,
+            num_threads=num_threads,
+            revision=revision,
+        )
+    raise AdapterError(
+        f"Unsupported alignment backend {backend!r}. "
+        "Currently implemented: whisperx."
     )
 
 

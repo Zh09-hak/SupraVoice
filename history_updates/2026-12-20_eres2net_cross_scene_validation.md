@@ -64,3 +64,22 @@ The new validate-only smoke check passed against the actual committed audio and 
 Excluded by the configured 1.5-second minimum: 27 short Scene-1 rows and 32 short Scene-3 rows. One Scene-1 multi-speaker row was also excluded. Seven Scene-1 control crops in the Scene-2 anchor manifest were intentionally skipped because Scene 1 already has the larger reviewed reference set.
 
 The input validation passed timestamp bounds and the expected mono 48 kHz source layout for all three WAV files. This confirms the experiment inputs are structurally ready; it does not yet measure ERes2Net similarity or recognition quality. The owner still needs to run the real ONNX embedding extraction locally.
+
+
+## Completed local ERes2Net extraction and evaluation — 2026-12-20
+
+The owner ran the actual ERes2Net ONNX extraction locally and committed the result set. The report is stored at results/eres2net_cross_scene_validation/report.md; the aggregate metrics are in summary.json.
+
+- 98 eligible anchors processed (Scene 1: 35; Scene 2: 7; Scene 3: 56).
+- Embedding failures: 0.
+- Scene-1 gallery: eight speakers from 35 anchors.
+- Held-out queries: 63 total, consisting of 48 known-speaker utterances and 15 open-set utterances.
+- Known-speaker Top-1 retrieval: 48/48 correct (100%). The known queries are not balanced: Donovan 12, Lincoln 35, Senator Blake 1.
+- Open-set query count: Cassandra 7, Vito 4, Thomas Burke 4.
+- Pairwise cross-scene same-speaker cosine mean/median: 0.516168 / 0.528896.
+- Pairwise cross-scene different-speaker cosine mean/median: 0.091015 / 0.089282.
+- At threshold 0.40: 48/48 known retained and 14/15 unknown rejected.
+- At threshold 0.50: 44/48 known retained and 15/15 unknown rejected.
+- Minimum known top score: 0.442735; maximum unknown top score: 0.460079. Their overlap means that this experiment does not provide a threshold that perfectly separates known and unknown speakers.
+
+Interpretation: ERes2Net is promising for candidate ranking across these three reviewed scenes. The benchmark does not establish universal performance or production-calibrated unknown rejection. No Registry v2 update, automatic identity assignment, or production threshold change was made. The local embeddings.npz file remains Git-ignored because it contains voice-derived biometric vectors.
