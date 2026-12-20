@@ -111,50 +111,49 @@ This is promising retrieval evidence, not production calibration. Only three sce
 
 A live optional WhisperX adapter is now implemented in supravoice/adapters/whisperx.py and exposed through create_alignment_adapter(). The dedicated scripts/supravoice_force_align.py CLI accepts the existing dialogue CSV format (line_id, start, end, text), aligns supplied text against the source audio, and writes a WhisperX-style JSON that the existing WhisperXAlignmentLoader can consume.
 
-The implementation is covered by mocked adapter and manifest tests and CI compile/CLI smoke checks. **The real WhisperX model has not yet been run locally.** Local validation is the next action:
+The implementation is covered by mocked adapter and manifest tests and CI compile/CLI smoke checks. A real WhisperX local pilot was completed on 2026-12-20 using the English `WAV2VEC2_ASR_BASE_960H` alignment model on CPU.
 
-1. Create a dedicated Python 3.13 or 3.12 environment; keep the working Python 3.14 Sherpa environment untouched.
-2. Install the optional alignment extra and run the 10-line Scene 3 pilot from docs/WHISPERX_FORCED_ALIGNMENT.md.
-3. Inspect word boundaries against the audio and verify missing/unaligned words. Only then run the full scene.
-4. Compare a small sample to manually reviewed boundaries before making forced alignment the default timing source.
+Pilot artifact: `results/alignment/scene3_whisperx_alignment_pilot.json`.
+
+- 10/10 utterance rows received word timestamps; 77 word records were returned.
+- Status counts: 10 aligned, 0 partial, 0 unaligned, 0 errors.
+- Diagnostic alignment-score mean/median: 0.7298 / 0.7680. Thirteen of 77 word scores were below 0.5; two were exactly 0.0. These scores are not calibrated probabilities or ground-truth accuracy.
+- Important review flag: both `scene3_L009` and `scene3_L010` contain a timestamped “What” with score 0.0. The first is at 36.579–36.660 s, beyond L009's original end at 36.550 s; the second is at 36.420–36.501 s, before L010's original start at 36.550 s. This looks like a transcript/turn-boundary ambiguity or duplicated interjection and must be checked against the audio before full-scene alignment.
+- Several other word intervals extend slightly outside their original utterance windows but remain within the CLI's 150 ms padded audio crops. In particular, inspect the L002/L003 boundary, where the final “me.” and the following “My” overlap in the aligned timeline.
+- The output marks all ten rows as `aligned` because timestamped words were returned; this status alone does not mean every word boundary has been manually verified.
+
+The full Scene 3 alignment has not yet been run. Next, listen to the flagged boundaries and review the low/zero-score words. Only after the L009/L010 transcript boundary is resolved should the full-scene job be run.
 
 The adapter aligns supplied text; it does not transcribe, correct, translate, diarize, or assign speaker identities. It keeps unalignable words explicit and records alignment scores as diagnostics, not probabilities. Overlap windows are flagged in the output. No production timestamp replacement occurs automatically.
 
-### After local forced-alignment validation
+### After the 10-row WhisperX pilot
 
-1. Validate English alignment on the existing reviewed Scene 3 CSV using a short pilot, then the full scene if the pilot is acceptable.
-2. Add independent timing-quality evaluation against manually reviewed word boundaries; report boundary error and coverage, including unaligned words.
-3. Integrate forced alignment as a replaceable timing stage after ASR/transcript correction, while preserving original ASR timing and transcript provenance.
-4. Expand multilingual alignment only with language-appropriate acoustic models and separate evaluation per language.
-5. Integrate translation as a replaceable sentence-aware adapter, preserving the separate ASR-correction and identity stages.
-6. Add TTS/voice cloning, timing-fit, and mixing as independent replaceable stages.
-7. Add richer container/codec/bit-depth metadata and validate generalization on separate games before calling the system universal.
+1. Listen to the L009/L010 boundary and resolve the duplicated/zero-score “What”; also inspect the L002/L003 boundary and all low/zero-score words. Update only the reviewed transcript/segment manifest if the audio confirms a correction.
+2. Once the pilot boundaries are accepted, run the full existing Scene 3 CSV and review coverage and suspicious words.
+3. Add independent timing-quality evaluation against manually reviewed word boundaries; report boundary error and coverage, including unaligned words.
+4. Integrate forced alignment as a replaceable timing stage after ASR/transcript correction, while preserving original ASR timing and transcript provenance.
+5. Expand multilingual alignment only with language-appropriate acoustic models and separate evaluation per language.
+6. Integrate translation as a replaceable sentence-aware adapter, preserving the separate ASR-correction and identity stages.
+7. Add TTS/voice cloning, timing-fit, and mixing as independent replaceable stages.
+8. Add richer container/codec/bit-depth metadata and validate generalization on separate games before calling the system universal.
 
 Claude's separate branch contains local-LLM translation and TTS experiments. Treat those as research inputs; do not merge the branch history wholesale. Reuse individual pieces only after reviewing their code, licenses, and local benchmark results.
 
 ## 6. Immediate next action
 
-Use a dedicated Python 3.13 environment for WhisperX. The current WhisperX release line requires Python below 3.14; do not install it into the existing Python 3.14.6 Sherpa environment.
+The separate Python 3.13 WhisperX environment and 10-row pilot have already been run. Do not recreate the environment or rerun the pilot unnecessarily.
+
+First listen to these existing Scene 3 locations and resolve any transcript/turn-boundary issue confirmed by the audio:
+
+- `scene3_L009` / `scene3_L010`, around 36.4–36.7 s: duplicated “What” with zero alignment scores.
+- `scene3_L002` / `scene3_L003`, around 22.0–22.35 s: neighboring aligned words cross the original utterance boundary.
+- Review the other diagnostic scores below 0.5 in the pilot JSON; do not treat scores as probabilities.
+
+After the source text/segmentation is accepted, run the full Scene 3 CSV:
 
 ~~~powershell
-cd C:\SupraVoice_Benchmark
-git fetch origin
-git switch gpt/supravoice-next-phase
-git pull --ff-only origin gpt/supravoice-next-phase
-
-py -3.13 -m venv .venv-whisperx
-.\.venv-whisperx\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e ".[alignment]"
+python scripts\supravoice_force_align.py --audio samples\fmv_0391_channel03.wav --input results\dub\scene3_dub_script.csv --output results\alignment\scene3_whisperx_alignment.json --language en --device cpu --threads 4
 ~~~
 
-Run a 10-utterance pilot on the existing Scene 3 dialogue export:
-
-~~~powershell
-python scripts\supravoice_force_align.py --audio samples\fmv_0391_channel03.wav --input results\dub\scene3_dub_script.csv --output results\alignment\scene3_whisperx_alignment_pilot.json --language en --device cpu --threads 4 --limit 10
-~~~
-
-Inspect the JSON and listen to several aligned rows. If the boundaries and coverage are acceptable, run the full CSV by removing --limit 10 and writing to scene3_whisperx_alignment.json.
-
-No new scene selection, manual speaker re-review, enrollment, ASR rerun, or Registry v2 change is needed. Do not replace the original CSV or force-aligned timestamps into production until the pilot has been reviewed. The alignment output uses the same extracted-audio timebase as its input manifest.
+Keep the original dialogue CSV unchanged. Preserve the pilot and full alignment JSON as separate artifacts. Do not overwrite source/ASR timestamps or make the aligned output the production default until a manually reviewed timing sample and coverage report are available. No new scene selection, speaker re-review, enrollment, ASR rerun, or Registry v2 change is needed.
 

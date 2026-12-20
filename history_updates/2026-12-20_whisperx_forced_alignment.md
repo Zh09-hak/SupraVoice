@@ -31,3 +31,22 @@ The adapter and CLI are covered by synthetic/mocked tests and GitHub Actions com
 ## Source timeline offset handling
 
 A final review identified that source CSV intervals can be expressed on the original media timeline while the decoded waveform is zero-based. The CLI now subtracts audio_metadata.timeline_offset_seconds before slicing each utterance and adds the offset back to aligned word and window timestamps. Unit tests cover positive and negative offsets and reject non-finite offsets. This keeps alignment compatible with the timeline mapping already used by the dub-script exporter.
+
+
+## Real WhisperX pilot run — 2026-12-20
+
+The owner ran the real WhisperX alignment model locally and committed the 10-row Scene 3 pilot at `results/alignment/scene3_whisperx_alignment_pilot.json`.
+
+- Model: `WAV2VEC2_ASR_BASE_960H`, English, CPU, 16 kHz.
+- Input: first 10 rows of `results/dub/scene3_dub_script.csv`, using the existing Scene 3 source WAV.
+- 10/10 rows received timestamped word records; 77 word records total.
+- Summary: aligned 10, partial 0, unaligned 0, errors 0.
+- Diagnostic score mean: 0.7298; median: 0.7680; 13/77 scores below 0.5; two scores equal to 0.0. These scores are not calibrated probabilities.
+
+### Manual-review flags
+
+- L009 and L010 both contain a “What” token with a 0.0 score. L009's token is at 36.579–36.660 s, past its source end (36.550 s); L010's token is at 36.420–36.501 s, before its source start (36.550 s). Verify the actual audio and decide whether the transcript/turn segmentation duplicates an interjection.
+- L002's “me.” extends to 22.230 s while L002 ends at 22.080 s; L003's “My” begins at 22.191 s while L003 begins at 22.240 s. These words overlap in the aligned timeline; check the source before correcting either timestamp.
+- Eleven timestamps fall outside their corresponding original line windows, although they remain within the CLI's padded crop windows. Other diagnostic scores below 0.5 should also be listened to.
+
+A row's `aligned` status means the aligner returned timestamped word records and no words were explicitly unaligned. It is not a manual quality verdict. The pilot does not yet justify a full-scene production alignment or a production timing replacement. Next step: resolve the flagged words/turn boundaries by listening, then run the full Scene 3 manifest and evaluate a manually checked subset.
