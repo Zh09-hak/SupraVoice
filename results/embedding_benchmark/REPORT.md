@@ -288,3 +288,21 @@ python scripts\supravoice_word_turn_diarize.py --wav samples\fmv_0200_channel03_
 Оговорки: 19 реплик и 6 голосов это только первичный отбор, различия в несколько процентов ничего не значат.
 Модель голоса ERes2Net обучена на английской речи, на русской она может быть менее точной, но для сравнения
 моделей между собой подходит. Образцы голоса взяты из сцены 3 и содержат фоновый шум канала.
+
+
+## 13. Чем запускать озвучку: audio.cpp (19.12.2026)
+Источники: README и docs/model_licenses.md репозитория 0xShug0/audio.cpp (на момент чтения версия 0.9.x).
+- audio.cpp это один движок на C++ без Python с бэкендами CPU, Vulkan, CUDA, HIP/ROCm. Для Windows x64 есть готовые
+  сборки CPU, Vulkan и CUDA. Для карт AMD под HIP/ROCm сборки делает сообщество.
+- В нём есть Higgs Audio v3 TTS 4B (клонирование, GGUF 16/Q8), Qwen3-TTS (0.6B и 1.7B Base, русский, клонирование),
+  VoxCPM2, CosyVoice3, Confucius4-TTS (все с русским и клонированием) и вкладка Arena для сравнения моделей рядом.
+- Лицензии (по таблице проекта, сверена 21.09.2026): Qwen3-TTS, VoxCPM2, CosyVoice3, Confucius4-TTS: Apache-2.0,
+  коммерческое использование разрешено. Higgs Audio v3 TTS: исследовательская некоммерческая. OmniVoice стал
+  некоммерческим с 03.07.2026. Chatterbox (MIT) в audio.cpp без русского.
+- Поправка к моему прошлому списку кандидатов: вместо Chatterbox и OmniVoice для теста нужны VoxCPM2, CosyVoice3 и
+  Confucius4-TTS. Higgs остаётся эталоном качества.
+- Инструкция установки: `docs/TTS_SETUP_AUDIOCPP.md`. Генератор: `scripts/supravoice_tts_generate_audiocpp.py`
+  (проверен только на подставной программе, с настоящим audiocpp_cli не запускался; команда построена по примеру из
+  docs/models/higgs_audio_tts.md).
+- Неизвестное: точные имена файлов Windows Vulkan релиза, флаг языка в CLI для каждой модели, работают ли все эти
+  модели на Vulkan для RX 6900 XT (у владельца Higgs на Vulkan работал).
