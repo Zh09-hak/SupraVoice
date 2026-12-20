@@ -1,0 +1,5832 @@
+{
+  "schema_version": 1,
+  "model": "WAV2VEC2_ASR_BASE_960H",
+  "model_revision": null,
+  "backend": "whisperx_alignment",
+  "language": "en",
+  "device": "cpu",
+  "sample_rate_hz": 16000,
+  "timing_quality": "forced_alignment",
+  "audio": {
+    "source_file": "fmv_0391_channel03.wav",
+    "duration_seconds": 284.6167,
+    "source_sample_rate": 48000,
+    "source_channels": 1,
+    "selected_channel_zero_based": null,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "audio_stream": null,
+    "timeline_offset_seconds": 0.0,
+    "timestamps_follow_input_manifest_timebase": true
+  },
+  "input": {
+    "manifest_file": "scene3_dub_script.csv",
+    "rows_processed": 88,
+    "limit": null,
+    "padding_seconds": 0.15
+  },
+  "summary": {
+    "aligned": 88,
+    "partial": 0,
+    "unaligned": 0,
+    "skipped_event": 0,
+    "skipped_empty": 0,
+    "error": 0
+  },
+  "aligned_records": [
+    {
+      "line_id": "scene3_L001",
+      "source_text": "You think I forgot what you did?",
+      "start": 16.32,
+      "end": 18.0,
+      "source_start": 16.32,
+      "source_end": 18.0,
+      "type": "speech",
+      "words": [
+        {
+          "word": "You",
+          "start": 16.412,
+          "end": 16.554,
+          "alignment_score": 0.938
+        },
+        {
+          "word": "think",
+          "start": 16.594,
+          "end": 16.756,
+          "alignment_score": 0.991
+        },
+        {
+          "word": "I",
+          "start": 16.817,
+          "end": 16.938,
+          "alignment_score": 0.747
+        },
+        {
+          "word": "forgot",
+          "start": 16.958,
+          "end": 17.281,
+          "alignment_score": 0.687
+        },
+        {
+          "word": "what",
+          "start": 17.301,
+          "end": 17.463,
+          "alignment_score": 0.49
+        },
+        {
+          "word": "you",
+          "start": 17.483,
+          "end": 17.625,
+          "alignment_score": 0.751
+        },
+        {
+          "word": "did?",
+          "start": 17.685,
+          "end": 17.908,
+          "alignment_score": 0.941
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 16.17,
+        "end": 18.15
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L002",
+      "source_text": "You can blame Mark Connor all you want, but it was your men who ambushed me.",
+      "start": 18.72,
+      "end": 22.08,
+      "source_start": 18.72,
+      "source_end": 22.08,
+      "type": "speech",
+      "words": [
+        {
+          "word": "You",
+          "start": 18.811,
+          "end": 18.932,
+          "alignment_score": 0.938
+        },
+        {
+          "word": "can",
+          "start": 18.952,
+          "end": 19.093,
+          "alignment_score": 0.779
+        },
+        {
+          "word": "blame",
+          "start": 19.113,
+          "end": 19.395,
+          "alignment_score": 0.821
+        },
+        {
+          "word": "Mark",
+          "start": 19.435,
+          "end": 19.616,
+          "alignment_score": 0.511
+        },
+        {
+          "word": "Connor",
+          "start": 19.676,
+          "end": 19.978,
+          "alignment_score": 0.624
+        },
+        {
+          "word": "all",
+          "start": 20.038,
+          "end": 20.199,
+          "alignment_score": 0.819
+        },
+        {
+          "word": "you",
+          "start": 20.239,
+          "end": 20.34,
+          "alignment_score": 0.908
+        },
+        {
+          "word": "want,",
+          "start": 20.36,
+          "end": 20.581,
+          "alignment_score": 0.762
+        },
+        {
+          "word": "but",
+          "start": 20.601,
+          "end": 20.702,
+          "alignment_score": 0.881
+        },
+        {
+          "word": "it",
+          "start": 20.742,
+          "end": 20.802,
+          "alignment_score": 0.739
+        },
+        {
+          "word": "was",
+          "start": 20.822,
+          "end": 20.943,
+          "alignment_score": 0.818
+        },
+        {
+          "word": "your",
+          "start": 20.963,
+          "end": 21.164,
+          "alignment_score": 0.748
+        },
+        {
+          "word": "men",
+          "start": 21.204,
+          "end": 21.446,
+          "alignment_score": 0.843
+        },
+        {
+          "word": "who",
+          "start": 21.486,
+          "end": 21.607,
+          "alignment_score": 0.911
+        },
+        {
+          "word": "ambushed",
+          "start": 21.727,
+          "end": 22.049,
+          "alignment_score": 0.496
+        },
+        {
+          "word": "me.",
+          "start": 22.069,
+          "end": 22.23,
+          "alignment_score": 0.542
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 18.57,
+        "end": 22.23
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L003",
+      "source_text": "My men were following orders.",
+      "start": 22.24,
+      "end": 23.84,
+      "source_start": 22.24,
+      "source_end": 23.84,
+      "type": "speech",
+      "words": [
+        {
+          "word": "My",
+          "start": 22.191,
+          "end": 22.333,
+          "alignment_score": 0.626
+        },
+        {
+          "word": "men",
+          "start": 22.413,
+          "end": 22.676,
+          "alignment_score": 0.831
+        },
+        {
+          "word": "were",
+          "start": 22.717,
+          "end": 22.878,
+          "alignment_score": 0.427
+        },
+        {
+          "word": "following",
+          "start": 22.939,
+          "end": 23.384,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "orders.",
+          "start": 23.485,
+          "end": 23.788,
+          "alignment_score": 0.922
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 22.09,
+        "end": 23.99
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L004",
+      "source_text": "We got rules.",
+      "start": 24.55,
+      "end": 25.83,
+      "source_start": 24.55,
+      "source_end": 25.83,
+      "type": "speech",
+      "words": [
+        {
+          "word": "We",
+          "start": 24.704,
+          "end": 24.866,
+          "alignment_score": 0.897
+        },
+        {
+          "word": "got",
+          "start": 24.886,
+          "end": 25.089,
+          "alignment_score": 0.627
+        },
+        {
+          "word": "rules.",
+          "start": 25.149,
+          "end": 25.595,
+          "alignment_score": 0.906
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 24.4,
+        "end": 25.98
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L005",
+      "source_text": "Not my fucking problem that you people don't understand.",
+      "start": 26.31,
+      "end": 28.31,
+      "source_start": 26.31,
+      "source_end": 28.31,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Not",
+          "start": 26.422,
+          "end": 26.584,
+          "alignment_score": 0.497
+        },
+        {
+          "word": "my",
+          "start": 26.604,
+          "end": 26.745,
+          "alignment_score": 0.85
+        },
+        {
+          "word": "fucking",
+          "start": 26.806,
+          "end": 27.149,
+          "alignment_score": 0.481
+        },
+        {
+          "word": "problem",
+          "start": 27.169,
+          "end": 27.411,
+          "alignment_score": 0.668
+        },
+        {
+          "word": "that",
+          "start": 27.431,
+          "end": 27.532,
+          "alignment_score": 0.875
+        },
+        {
+          "word": "you",
+          "start": 27.552,
+          "end": 27.693,
+          "alignment_score": 0.958
+        },
+        {
+          "word": "people",
+          "start": 27.734,
+          "end": 27.935,
+          "alignment_score": 0.958
+        },
+        {
+          "word": "don't",
+          "start": 27.976,
+          "end": 28.097,
+          "alignment_score": 0.738
+        },
+        {
+          "word": "understand.",
+          "start": 28.117,
+          "end": 28.44,
+          "alignment_score": 0.357
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 26.16,
+        "end": 28.46
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L006",
+      "source_text": "Yeah, well, I'm about to make it your fucking problem.",
+      "start": 28.71,
+      "end": 30.79,
+      "source_start": 28.71,
+      "source_end": 30.79,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Yeah,",
+          "start": 28.58,
+          "end": 28.863,
+          "alignment_score": 0.646
+        },
+        {
+          "word": "well,",
+          "start": 28.883,
+          "end": 29.044,
+          "alignment_score": 0.387
+        },
+        {
+          "word": "I'm",
+          "start": 29.084,
+          "end": 29.165,
+          "alignment_score": 0.96
+        },
+        {
+          "word": "about",
+          "start": 29.185,
+          "end": 29.407,
+          "alignment_score": 0.662
+        },
+        {
+          "word": "to",
+          "start": 29.447,
+          "end": 29.528,
+          "alignment_score": 0.79
+        },
+        {
+          "word": "make",
+          "start": 29.609,
+          "end": 29.79,
+          "alignment_score": 0.986
+        },
+        {
+          "word": "it",
+          "start": 29.831,
+          "end": 29.891,
+          "alignment_score": 0.808
+        },
+        {
+          "word": "your",
+          "start": 29.932,
+          "end": 30.133,
+          "alignment_score": 0.882
+        },
+        {
+          "word": "fucking",
+          "start": 30.254,
+          "end": 30.577,
+          "alignment_score": 0.687
+        },
+        {
+          "word": "problem.",
+          "start": 30.637,
+          "end": 30.94,
+          "alignment_score": 0.473
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 28.56,
+        "end": 30.94
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L007",
+      "source_text": "This shit is this then.",
+      "start": 31.11,
+      "end": 32.15,
+      "source_start": 31.11,
+      "source_end": 32.15,
+      "type": "speech",
+      "words": [
+        {
+          "word": "This",
+          "start": 30.96,
+          "end": 31.183,
+          "alignment_score": 0.398
+        },
+        {
+          "word": "shit",
+          "start": 31.285,
+          "end": 31.528,
+          "alignment_score": 0.759
+        },
+        {
+          "word": "is",
+          "start": 31.61,
+          "end": 31.691,
+          "alignment_score": 0.673
+        },
+        {
+          "word": "this",
+          "start": 31.732,
+          "end": 31.935,
+          "alignment_score": 0.536
+        },
+        {
+          "word": "then.",
+          "start": 31.955,
+          "end": 32.198,
+          "alignment_score": 0.73
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 30.96,
+        "end": 32.3
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L008",
+      "source_text": "God damn.",
+      "start": 32.71,
+      "end": 33.35,
+      "source_start": 32.71,
+      "source_end": 33.35,
+      "type": "speech",
+      "words": [
+        {
+          "word": "God",
+          "start": 32.683,
+          "end": 32.907,
+          "alignment_score": 0.627
+        },
+        {
+          "word": "damn.",
+          "start": 32.948,
+          "end": 33.255,
+          "alignment_score": 0.603
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 32.56,
+        "end": 33.5
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L009",
+      "source_text": "If it ain't the city's favorite pot-licking donkey Thomas Burke. What",
+      "start": 33.67,
+      "end": 36.55,
+      "source_start": 33.67,
+      "source_end": 36.55,
+      "type": "speech",
+      "words": [
+        {
+          "word": "If",
+          "start": 33.862,
+          "end": 33.943,
+          "alignment_score": 0.768
+        },
+        {
+          "word": "it",
+          "start": 33.963,
+          "end": 34.003,
+          "alignment_score": 0.984
+        },
+        {
+          "word": "ain't",
+          "start": 34.023,
+          "end": 34.144,
+          "alignment_score": 0.842
+        },
+        {
+          "word": "the",
+          "start": 34.164,
+          "end": 34.245,
+          "alignment_score": 0.887
+        },
+        {
+          "word": "city's",
+          "start": 34.265,
+          "end": 34.526,
+          "alignment_score": 0.796
+        },
+        {
+          "word": "favorite",
+          "start": 34.567,
+          "end": 34.848,
+          "alignment_score": 0.904
+        },
+        {
+          "word": "pot-licking",
+          "start": 34.868,
+          "end": 35.372,
+          "alignment_score": 0.825
+        },
+        {
+          "word": "donkey",
+          "start": 35.412,
+          "end": 35.754,
+          "alignment_score": 0.865
+        },
+        {
+          "word": "Thomas",
+          "start": 35.794,
+          "end": 36.116,
+          "alignment_score": 0.908
+        },
+        {
+          "word": "Burke.",
+          "start": 36.177,
+          "end": 36.458,
+          "alignment_score": 0.755
+        },
+        {
+          "word": "What",
+          "start": 36.579,
+          "end": 36.66,
+          "alignment_score": 0.0
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 33.52,
+        "end": 36.7
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L010",
+      "source_text": "What the fuck did you just say to me?",
+      "start": 36.55,
+      "end": 38.07,
+      "source_start": 36.55,
+      "source_end": 38.07,
+      "type": "speech",
+      "words": [
+        {
+          "word": "What",
+          "start": 36.42,
+          "end": 36.501,
+          "alignment_score": 0.0
+        },
+        {
+          "word": "the",
+          "start": 36.602,
+          "end": 36.744,
+          "alignment_score": 0.869
+        },
+        {
+          "word": "fuck",
+          "start": 37.047,
+          "end": 37.29,
+          "alignment_score": 0.64
+        },
+        {
+          "word": "did",
+          "start": 37.31,
+          "end": 37.431,
+          "alignment_score": 0.864
+        },
+        {
+          "word": "you",
+          "start": 37.452,
+          "end": 37.553,
+          "alignment_score": 0.982
+        },
+        {
+          "word": "just",
+          "start": 37.593,
+          "end": 37.735,
+          "alignment_score": 0.994
+        },
+        {
+          "word": "say",
+          "start": 37.775,
+          "end": 37.917,
+          "alignment_score": 0.68
+        },
+        {
+          "word": "to",
+          "start": 37.957,
+          "end": 37.998,
+          "alignment_score": 0.414
+        },
+        {
+          "word": "me?",
+          "start": 38.018,
+          "end": 38.078,
+          "alignment_score": 0.473
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 36.4,
+        "end": 38.22
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L011",
+      "source_text": "Put the gun down, Burke.",
+      "start": 38.23,
+      "end": 39.43,
+      "source_start": 38.23,
+      "source_end": 39.43,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Put",
+          "start": 38.121,
+          "end": 38.202,
+          "alignment_score": 0.18
+        },
+        {
+          "word": "the",
+          "start": 38.222,
+          "end": 38.384,
+          "alignment_score": 0.689
+        },
+        {
+          "word": "gun",
+          "start": 38.404,
+          "end": 38.587,
+          "alignment_score": 0.868
+        },
+        {
+          "word": "down,",
+          "start": 38.648,
+          "end": 38.952,
+          "alignment_score": 0.966
+        },
+        {
+          "word": "Burke.",
+          "start": 39.033,
+          "end": 39.296,
+          "alignment_score": 0.7
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 38.08,
+        "end": 39.58
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L012",
+      "source_text": "It's gonna take all four of us to bring down Markana, so I don't want any more of this stupid bullshit.",
+      "start": 45.52,
+      "end": 49.92,
+      "source_start": 45.52,
+      "source_end": 49.92,
+      "type": "speech",
+      "words": [
+        {
+          "word": "It's",
+          "start": 45.752,
+          "end": 45.832,
+          "alignment_score": 0.912
+        },
+        {
+          "word": "gonna",
+          "start": 45.852,
+          "end": 46.033,
+          "alignment_score": 0.37
+        },
+        {
+          "word": "take",
+          "start": 46.053,
+          "end": 46.214,
+          "alignment_score": 0.693
+        },
+        {
+          "word": "all",
+          "start": 46.274,
+          "end": 46.394,
+          "alignment_score": 0.553
+        },
+        {
+          "word": "four",
+          "start": 46.414,
+          "end": 46.595,
+          "alignment_score": 0.929
+        },
+        {
+          "word": "of",
+          "start": 46.615,
+          "end": 46.655,
+          "alignment_score": 0.988
+        },
+        {
+          "word": "us",
+          "start": 46.696,
+          "end": 46.776,
+          "alignment_score": 0.772
+        },
+        {
+          "word": "to",
+          "start": 46.796,
+          "end": 46.876,
+          "alignment_score": 0.914
+        },
+        {
+          "word": "bring",
+          "start": 46.917,
+          "end": 47.077,
+          "alignment_score": 0.88
+        },
+        {
+          "word": "down",
+          "start": 47.117,
+          "end": 47.278,
+          "alignment_score": 0.883
+        },
+        {
+          "word": "Markana,",
+          "start": 47.318,
+          "end": 47.82,
+          "alignment_score": 0.872
+        },
+        {
+          "word": "so",
+          "start": 47.941,
+          "end": 48.041,
+          "alignment_score": 0.984
+        },
+        {
+          "word": "I",
+          "start": 48.082,
+          "end": 48.102,
+          "alignment_score": 0.036
+        },
+        {
+          "word": "don't",
+          "start": 48.122,
+          "end": 48.222,
+          "alignment_score": 0.131
+        },
+        {
+          "word": "want",
+          "start": 48.242,
+          "end": 48.383,
+          "alignment_score": 0.678
+        },
+        {
+          "word": "any",
+          "start": 48.423,
+          "end": 48.564,
+          "alignment_score": 0.718
+        },
+        {
+          "word": "more",
+          "start": 48.584,
+          "end": 48.704,
+          "alignment_score": 0.826
+        },
+        {
+          "word": "of",
+          "start": 48.724,
+          "end": 48.764,
+          "alignment_score": 0.012
+        },
+        {
+          "word": "this",
+          "start": 48.785,
+          "end": 48.905,
+          "alignment_score": 0.345
+        },
+        {
+          "word": "stupid",
+          "start": 48.985,
+          "end": 49.327,
+          "alignment_score": 0.955
+        },
+        {
+          "word": "bullshit.",
+          "start": 49.387,
+          "end": 49.949,
+          "alignment_score": 0.881
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 45.37,
+        "end": 50.07
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L013",
+      "source_text": "Bring down Markana?",
+      "start": 50.08,
+      "end": 51.28,
+      "source_start": 50.08,
+      "source_end": 51.28,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Bring",
+          "start": 50.011,
+          "end": 50.254,
+          "alignment_score": 0.891
+        },
+        {
+          "word": "down",
+          "start": 50.315,
+          "end": 50.538,
+          "alignment_score": 0.931
+        },
+        {
+          "word": "Markana?",
+          "start": 50.619,
+          "end": 51.308,
+          "alignment_score": 0.877
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 49.93,
+        "end": 51.43
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L014",
+      "source_text": "These two used to work for Markana.",
+      "start": 51.44,
+      "end": 53.6,
+      "source_start": 51.44,
+      "source_end": 53.6,
+      "type": "speech",
+      "words": [
+        {
+          "word": "These",
+          "start": 51.31,
+          "end": 51.572,
+          "alignment_score": 0.879
+        },
+        {
+          "word": "two",
+          "start": 51.653,
+          "end": 51.855,
+          "alignment_score": 0.874
+        },
+        {
+          "word": "used",
+          "start": 51.955,
+          "end": 52.097,
+          "alignment_score": 0.939
+        },
+        {
+          "word": "to",
+          "start": 52.157,
+          "end": 52.298,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "work",
+          "start": 52.379,
+          "end": 52.641,
+          "alignment_score": 0.917
+        },
+        {
+          "word": "for",
+          "start": 52.701,
+          "end": 52.822,
+          "alignment_score": 0.995
+        },
+        {
+          "word": "Markana.",
+          "start": 52.883,
+          "end": 53.589,
+          "alignment_score": 0.906
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 51.29,
+        "end": 53.75
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L015",
+      "source_text": "And this one?",
+      "start": 54.0,
+      "end": 54.56,
+      "source_start": 54.0,
+      "source_end": 54.56,
+      "type": "speech",
+      "words": [
+        {
+          "word": "And",
+          "start": 54.034,
+          "end": 54.116,
+          "alignment_score": 0.983
+        },
+        {
+          "word": "this",
+          "start": 54.178,
+          "end": 54.382,
+          "alignment_score": 0.906
+        },
+        {
+          "word": "one?",
+          "start": 54.505,
+          "end": 54.608,
+          "alignment_score": 0.9
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 53.85,
+        "end": 54.71
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L016",
+      "source_text": "Do you know how many of my men this Canard killed because Markana told him to?",
+      "start": 55.28,
+      "end": 59.6,
+      "source_start": 55.28,
+      "source_end": 59.6,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Do",
+          "start": 55.371,
+          "end": 55.471,
+          "alignment_score": 0.867
+        },
+        {
+          "word": "you",
+          "start": 55.492,
+          "end": 55.572,
+          "alignment_score": 0.837
+        },
+        {
+          "word": "know",
+          "start": 55.612,
+          "end": 55.713,
+          "alignment_score": 0.998
+        },
+        {
+          "word": "how",
+          "start": 55.773,
+          "end": 55.873,
+          "alignment_score": 0.988
+        },
+        {
+          "word": "many",
+          "start": 55.933,
+          "end": 56.154,
+          "alignment_score": 0.918
+        },
+        {
+          "word": "of",
+          "start": 56.195,
+          "end": 56.255,
+          "alignment_score": 0.738
+        },
+        {
+          "word": "my",
+          "start": 56.335,
+          "end": 56.516,
+          "alignment_score": 0.881
+        },
+        {
+          "word": "men",
+          "start": 56.576,
+          "end": 56.797,
+          "alignment_score": 0.832
+        },
+        {
+          "word": "this",
+          "start": 56.837,
+          "end": 57.018,
+          "alignment_score": 0.819
+        },
+        {
+          "word": "Canard",
+          "start": 57.078,
+          "end": 57.52,
+          "alignment_score": 0.855
+        },
+        {
+          "word": "killed",
+          "start": 57.581,
+          "end": 57.822,
+          "alignment_score": 0.685
+        },
+        {
+          "word": "because",
+          "start": 57.842,
+          "end": 58.143,
+          "alignment_score": 0.646
+        },
+        {
+          "word": "Markana",
+          "start": 58.203,
+          "end": 58.826,
+          "alignment_score": 0.821
+        },
+        {
+          "word": "told",
+          "start": 58.866,
+          "end": 59.127,
+          "alignment_score": 0.908
+        },
+        {
+          "word": "him",
+          "start": 59.167,
+          "end": 59.268,
+          "alignment_score": 0.448
+        },
+        {
+          "word": "to?",
+          "start": 59.328,
+          "end": 59.489,
+          "alignment_score": 0.956
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 55.13,
+        "end": 59.75
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L017",
+      "source_text": "Fuck him,",
+      "start": 60.4,
+      "end": 60.88,
+      "source_start": 60.4,
+      "source_end": 60.88,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Fuck",
+          "start": 60.455,
+          "end": 60.722,
+          "alignment_score": 0.8
+        },
+        {
+          "word": "him,",
+          "start": 60.763,
+          "end": 61.009,
+          "alignment_score": 0.746
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 60.25,
+        "end": 61.03
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L018",
+      "source_text": "and fuck you if you think I'm ever gonna trust him.",
+      "start": 61.2,
+      "end": 63.2,
+      "source_start": 61.2,
+      "source_end": 63.2,
+      "type": "speech",
+      "words": [
+        {
+          "word": "and",
+          "start": 61.252,
+          "end": 61.353,
+          "alignment_score": 0.868
+        },
+        {
+          "word": "fuck",
+          "start": 61.413,
+          "end": 61.696,
+          "alignment_score": 0.768
+        },
+        {
+          "word": "you",
+          "start": 61.716,
+          "end": 61.837,
+          "alignment_score": 0.89
+        },
+        {
+          "word": "if",
+          "start": 61.877,
+          "end": 61.938,
+          "alignment_score": 0.754
+        },
+        {
+          "word": "you",
+          "start": 61.958,
+          "end": 62.079,
+          "alignment_score": 0.985
+        },
+        {
+          "word": "think",
+          "start": 62.099,
+          "end": 62.281,
+          "alignment_score": 0.846
+        },
+        {
+          "word": "I'm",
+          "start": 62.341,
+          "end": 62.482,
+          "alignment_score": 0.816
+        },
+        {
+          "word": "ever",
+          "start": 62.624,
+          "end": 62.785,
+          "alignment_score": 0.883
+        },
+        {
+          "word": "gonna",
+          "start": 62.805,
+          "end": 63.047,
+          "alignment_score": 0.74
+        },
+        {
+          "word": "trust",
+          "start": 63.068,
+          "end": 63.229,
+          "alignment_score": 0.372
+        },
+        {
+          "word": "him.",
+          "start": 63.249,
+          "end": 63.33,
+          "alignment_score": 0.025
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 61.05,
+        "end": 63.35
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L019",
+      "source_text": "Hey, get the fuck out there.",
+      "start": 63.28,
+      "end": 64.4,
+      "source_start": 63.28,
+      "source_end": 64.4,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Hey,",
+          "start": 63.272,
+          "end": 63.414,
+          "alignment_score": 0.466
+        },
+        {
+          "word": "get",
+          "start": 63.434,
+          "end": 63.556,
+          "alignment_score": 0.38
+        },
+        {
+          "word": "the",
+          "start": 63.576,
+          "end": 63.718,
+          "alignment_score": 0.224
+        },
+        {
+          "word": "fuck",
+          "start": 63.779,
+          "end": 64.023,
+          "alignment_score": 0.642
+        },
+        {
+          "word": "out",
+          "start": 64.144,
+          "end": 64.266,
+          "alignment_score": 0.93
+        },
+        {
+          "word": "there.",
+          "start": 64.327,
+          "end": 64.53,
+          "alignment_score": 0.542
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 63.13,
+        "end": 64.55
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L020",
+      "source_text": "There's no sweat off my ass.",
+      "start": 64.48,
+      "end": 65.52,
+      "source_start": 64.48,
+      "source_end": 65.52,
+      "type": "speech",
+      "words": [
+        {
+          "word": "There's",
+          "start": 64.33,
+          "end": 64.635,
+          "alignment_score": 0.335
+        },
+        {
+          "word": "no",
+          "start": 64.655,
+          "end": 64.777,
+          "alignment_score": 0.954
+        },
+        {
+          "word": "sweat",
+          "start": 64.838,
+          "end": 65.061,
+          "alignment_score": 0.915
+        },
+        {
+          "word": "off",
+          "start": 65.081,
+          "end": 65.162,
+          "alignment_score": 0.784
+        },
+        {
+          "word": "my",
+          "start": 65.223,
+          "end": 65.426,
+          "alignment_score": 0.824
+        },
+        {
+          "word": "ass.",
+          "start": 65.508,
+          "end": 65.609,
+          "alignment_score": 0.544
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 64.33,
+        "end": 65.67
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L021",
+      "source_text": "You don't trust him?",
+      "start": 65.76,
+      "end": 66.48,
+      "source_start": 65.76,
+      "source_end": 66.48,
+      "type": "speech",
+      "words": [
+        {
+          "word": "You",
+          "start": 65.63,
+          "end": 65.712,
+          "alignment_score": 0.657
+        },
+        {
+          "word": "don't",
+          "start": 65.732,
+          "end": 65.896,
+          "alignment_score": 0.9
+        },
+        {
+          "word": "trust",
+          "start": 65.936,
+          "end": 66.222,
+          "alignment_score": 0.727
+        },
+        {
+          "word": "him?",
+          "start": 66.263,
+          "end": 66.365,
+          "alignment_score": 0.943
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 65.61,
+        "end": 66.63
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L022",
+      "source_text": "Good.",
+      "start": 67.47,
+      "end": 67.79,
+      "source_start": 67.47,
+      "source_end": 67.79,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Good.",
+          "start": 67.382,
+          "end": 67.651,
+          "alignment_score": 0.901
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 67.32,
+        "end": 67.94
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L023",
+      "source_text": "Cause I don't trust any of you.",
+      "start": 68.27,
+      "end": 69.79,
+      "source_start": 68.27,
+      "source_end": 69.79,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Cause",
+          "start": 68.4639,
+          "end": 68.6049,
+          "alignment_score": 0.909
+        },
+        {
+          "word": "I",
+          "start": 68.6459,
+          "end": 68.6859,
+          "alignment_score": 0.998
+        },
+        {
+          "word": "don't",
+          "start": 68.7269,
+          "end": 68.8679,
+          "alignment_score": 0.844
+        },
+        {
+          "word": "trust",
+          "start": 68.9289,
+          "end": 69.1719,
+          "alignment_score": 0.925
+        },
+        {
+          "word": "any",
+          "start": 69.2529,
+          "end": 69.3939,
+          "alignment_score": 0.727
+        },
+        {
+          "word": "of",
+          "start": 69.4139,
+          "end": 69.4549,
+          "alignment_score": 1.0
+        },
+        {
+          "word": "you.",
+          "start": 69.4949,
+          "end": 69.6169,
+          "alignment_score": 0.979
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 68.12,
+        "end": 69.94
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L024",
+      "source_text": "That doesn't change the fact that I destroyed Barbieri's operations, killed Dousette and those other redneck motherfuckers, and saved Joas from Greco's men.",
+      "start": 70.35,
+      "end": 77.71,
+      "source_start": 70.35,
+      "source_end": 77.71,
+      "type": "speech",
+      "words": [
+        {
+          "word": "That",
+          "start": 70.4009,
+          "end": 70.5009,
+          "alignment_score": 0.998
+        },
+        {
+          "word": "doesn't",
+          "start": 70.5409,
+          "end": 70.7409,
+          "alignment_score": 0.893
+        },
+        {
+          "word": "change",
+          "start": 70.7819,
+          "end": 71.0419,
+          "alignment_score": 0.742
+        },
+        {
+          "word": "the",
+          "start": 71.0819,
+          "end": 71.1629,
+          "alignment_score": 0.847
+        },
+        {
+          "word": "fact",
+          "start": 71.2029,
+          "end": 71.3829,
+          "alignment_score": 0.938
+        },
+        {
+          "word": "that",
+          "start": 71.4029,
+          "end": 71.5229,
+          "alignment_score": 0.768
+        },
+        {
+          "word": "I",
+          "start": 71.5639,
+          "end": 71.6239,
+          "alignment_score": 0.681
+        },
+        {
+          "word": "destroyed",
+          "start": 71.6439,
+          "end": 72.1049,
+          "alignment_score": 0.748
+        },
+        {
+          "word": "Barbieri's",
+          "start": 72.1449,
+          "end": 72.7869,
+          "alignment_score": 0.78
+        },
+        {
+          "word": "operations,",
+          "start": 72.8869,
+          "end": 73.4689,
+          "alignment_score": 0.818
+        },
+        {
+          "word": "killed",
+          "start": 73.7089,
+          "end": 73.9899,
+          "alignment_score": 0.344
+        },
+        {
+          "word": "Dousette",
+          "start": 74.0099,
+          "end": 74.4109,
+          "alignment_score": 0.823
+        },
+        {
+          "word": "and",
+          "start": 74.4309,
+          "end": 74.4909,
+          "alignment_score": 0.332
+        },
+        {
+          "word": "those",
+          "start": 74.5109,
+          "end": 74.6519,
+          "alignment_score": 0.811
+        },
+        {
+          "word": "other",
+          "start": 74.7119,
+          "end": 74.8719,
+          "alignment_score": 0.827
+        },
+        {
+          "word": "redneck",
+          "start": 74.9119,
+          "end": 75.2529,
+          "alignment_score": 0.886
+        },
+        {
+          "word": "motherfuckers,",
+          "start": 75.2929,
+          "end": 75.7749,
+          "alignment_score": 0.844
+        },
+        {
+          "word": "and",
+          "start": 75.7949,
+          "end": 75.8949,
+          "alignment_score": 0.705
+        },
+        {
+          "word": "saved",
+          "start": 75.9349,
+          "end": 76.1559,
+          "alignment_score": 0.793
+        },
+        {
+          "word": "Joas",
+          "start": 76.1959,
+          "end": 76.6769,
+          "alignment_score": 0.795
+        },
+        {
+          "word": "from",
+          "start": 76.6969,
+          "end": 76.8169,
+          "alignment_score": 0.894
+        },
+        {
+          "word": "Greco's",
+          "start": 76.8769,
+          "end": 77.2379,
+          "alignment_score": 0.838
+        },
+        {
+          "word": "men.",
+          "start": 77.2989,
+          "end": 77.4789,
+          "alignment_score": 0.963
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 70.2,
+        "end": 77.86
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L025",
+      "source_text": "So here's what you need to decide right fucking here now.",
+      "start": 78.03,
+      "end": 80.43,
+      "source_start": 78.03,
+      "source_end": 80.43,
+      "type": "speech",
+      "words": [
+        {
+          "word": "So",
+          "start": 78.122,
+          "end": 78.243,
+          "alignment_score": 0.828
+        },
+        {
+          "word": "here's",
+          "start": 78.283,
+          "end": 78.484,
+          "alignment_score": 0.917
+        },
+        {
+          "word": "what",
+          "start": 78.505,
+          "end": 78.605,
+          "alignment_score": 0.916
+        },
+        {
+          "word": "you",
+          "start": 78.626,
+          "end": 78.746,
+          "alignment_score": 0.898
+        },
+        {
+          "word": "need",
+          "start": 78.767,
+          "end": 78.867,
+          "alignment_score": 0.941
+        },
+        {
+          "word": "to",
+          "start": 78.887,
+          "end": 78.968,
+          "alignment_score": 0.363
+        },
+        {
+          "word": "decide",
+          "start": 79.008,
+          "end": 79.351,
+          "alignment_score": 0.893
+        },
+        {
+          "word": "right",
+          "start": 79.411,
+          "end": 79.552,
+          "alignment_score": 0.63
+        },
+        {
+          "word": "fucking",
+          "start": 79.613,
+          "end": 79.935,
+          "alignment_score": 0.818
+        },
+        {
+          "word": "here",
+          "start": 79.976,
+          "end": 80.157,
+          "alignment_score": 0.913
+        },
+        {
+          "word": "now.",
+          "start": 80.177,
+          "end": 80.258,
+          "alignment_score": 0.182
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 77.88,
+        "end": 80.58
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L026",
+      "source_text": "Either fall in line or get the fuck out.",
+      "start": 80.75,
+      "end": 82.67,
+      "source_start": 80.75,
+      "source_end": 82.67,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Either",
+          "start": 80.782,
+          "end": 80.963,
+          "alignment_score": 0.925
+        },
+        {
+          "word": "fall",
+          "start": 81.024,
+          "end": 81.266,
+          "alignment_score": 0.888
+        },
+        {
+          "word": "in",
+          "start": 81.306,
+          "end": 81.407,
+          "alignment_score": 0.74
+        },
+        {
+          "word": "line",
+          "start": 81.448,
+          "end": 81.75,
+          "alignment_score": 0.808
+        },
+        {
+          "word": "or",
+          "start": 81.892,
+          "end": 81.952,
+          "alignment_score": 0.985
+        },
+        {
+          "word": "get",
+          "start": 81.993,
+          "end": 82.093,
+          "alignment_score": 0.838
+        },
+        {
+          "word": "the",
+          "start": 82.134,
+          "end": 82.215,
+          "alignment_score": 0.832
+        },
+        {
+          "word": "fuck",
+          "start": 82.316,
+          "end": 82.558,
+          "alignment_score": 0.935
+        },
+        {
+          "word": "out.",
+          "start": 82.659,
+          "end": 82.76,
+          "alignment_score": 0.896
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 80.6,
+        "end": 82.82
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L027",
+      "source_text": "Just know.",
+      "start": 82.91,
+      "end": 83.39,
+      "source_start": 82.91,
+      "source_end": 83.39,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Just",
+          "start": 82.8629,
+          "end": 83.0679,
+          "alignment_score": 0.856
+        },
+        {
+          "word": "know.",
+          "start": 83.1299,
+          "end": 83.3349,
+          "alignment_score": 0.771
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 82.76,
+        "end": 83.54
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L028",
+      "source_text": "Second you step out that door, your name's getting added to my list right beneath Marcano's.",
+      "start": 84.11,
+      "end": 89.31,
+      "source_start": 84.11,
+      "source_end": 89.31,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Second",
+          "start": 84.241,
+          "end": 84.542,
+          "alignment_score": 0.904
+        },
+        {
+          "word": "you",
+          "start": 84.562,
+          "end": 84.703,
+          "alignment_score": 0.85
+        },
+        {
+          "word": "step",
+          "start": 84.743,
+          "end": 84.964,
+          "alignment_score": 0.903
+        },
+        {
+          "word": "out",
+          "start": 85.004,
+          "end": 85.124,
+          "alignment_score": 0.826
+        },
+        {
+          "word": "that",
+          "start": 85.164,
+          "end": 85.325,
+          "alignment_score": 0.792
+        },
+        {
+          "word": "door,",
+          "start": 85.385,
+          "end": 85.626,
+          "alignment_score": 0.863
+        },
+        {
+          "word": "your",
+          "start": 85.666,
+          "end": 85.847,
+          "alignment_score": 0.765
+        },
+        {
+          "word": "name's",
+          "start": 85.887,
+          "end": 86.128,
+          "alignment_score": 0.904
+        },
+        {
+          "word": "getting",
+          "start": 86.168,
+          "end": 86.349,
+          "alignment_score": 0.331
+        },
+        {
+          "word": "added",
+          "start": 86.389,
+          "end": 86.57,
+          "alignment_score": 0.829
+        },
+        {
+          "word": "to",
+          "start": 86.61,
+          "end": 86.67,
+          "alignment_score": 0.989
+        },
+        {
+          "word": "my",
+          "start": 86.71,
+          "end": 86.871,
+          "alignment_score": 0.947
+        },
+        {
+          "word": "list",
+          "start": 86.931,
+          "end": 87.152,
+          "alignment_score": 0.883
+        },
+        {
+          "word": "right",
+          "start": 87.533,
+          "end": 87.714,
+          "alignment_score": 0.933
+        },
+        {
+          "word": "beneath",
+          "start": 87.774,
+          "end": 88.055,
+          "alignment_score": 0.928
+        },
+        {
+          "word": "Marcano's.",
+          "start": 88.115,
+          "end": 88.757,
+          "alignment_score": 0.846
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 83.96,
+        "end": 89.46
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L029",
+      "source_text": "if we're all done acting like goddamn children, let's go over the plan",
+      "start": 96.08,
+      "end": 99.68,
+      "source_start": 96.08,
+      "source_end": 99.68,
+      "type": "speech",
+      "words": [
+        {
+          "word": "if",
+          "start": 96.0709,
+          "end": 96.2519,
+          "alignment_score": 0.438
+        },
+        {
+          "word": "we're",
+          "start": 96.2719,
+          "end": 96.3919,
+          "alignment_score": 0.184
+        },
+        {
+          "word": "all",
+          "start": 96.4729,
+          "end": 96.6139,
+          "alignment_score": 0.825
+        },
+        {
+          "word": "done",
+          "start": 96.6739,
+          "end": 96.9349,
+          "alignment_score": 0.84
+        },
+        {
+          "word": "acting",
+          "start": 97.0159,
+          "end": 97.2369,
+          "alignment_score": 0.865
+        },
+        {
+          "word": "like",
+          "start": 97.2569,
+          "end": 97.3979,
+          "alignment_score": 0.792
+        },
+        {
+          "word": "goddamn",
+          "start": 97.4579,
+          "end": 97.9599,
+          "alignment_score": 0.798
+        },
+        {
+          "word": "children,",
+          "start": 98.0009,
+          "end": 98.4029,
+          "alignment_score": 0.895
+        },
+        {
+          "word": "let's",
+          "start": 98.4429,
+          "end": 98.6039,
+          "alignment_score": 0.766
+        },
+        {
+          "word": "go",
+          "start": 98.6239,
+          "end": 98.8049,
+          "alignment_score": 0.9
+        },
+        {
+          "word": "over",
+          "start": 98.8649,
+          "end": 99.0059,
+          "alignment_score": 0.858
+        },
+        {
+          "word": "the",
+          "start": 99.0259,
+          "end": 99.1059,
+          "alignment_score": 0.92
+        },
+        {
+          "word": "plan",
+          "start": 99.1469,
+          "end": 99.4079,
+          "alignment_score": 0.928
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 95.93,
+        "end": 99.83
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L030",
+      "source_text": "In order to bring down an organization the size of Marcano's we need to eliminate the people at the base and work our way up.",
+      "start": 106.24,
+      "end": 112.64,
+      "source_start": 106.24,
+      "source_end": 112.64,
+      "type": "speech",
+      "words": [
+        {
+          "word": "In",
+          "start": 106.3709,
+          "end": 106.4509,
+          "alignment_score": 0.785
+        },
+        {
+          "word": "order",
+          "start": 106.5109,
+          "end": 106.6719,
+          "alignment_score": 0.966
+        },
+        {
+          "word": "to",
+          "start": 106.7119,
+          "end": 106.7719,
+          "alignment_score": 0.75
+        },
+        {
+          "word": "bring",
+          "start": 106.8119,
+          "end": 106.9929,
+          "alignment_score": 0.93
+        },
+        {
+          "word": "down",
+          "start": 107.0329,
+          "end": 107.2129,
+          "alignment_score": 0.914
+        },
+        {
+          "word": "an",
+          "start": 107.2529,
+          "end": 107.3139,
+          "alignment_score": 0.747
+        },
+        {
+          "word": "organization",
+          "start": 107.3739,
+          "end": 108.0359,
+          "alignment_score": 0.845
+        },
+        {
+          "word": "the",
+          "start": 108.0559,
+          "end": 108.1359,
+          "alignment_score": 0.795
+        },
+        {
+          "word": "size",
+          "start": 108.1959,
+          "end": 108.4769,
+          "alignment_score": 0.905
+        },
+        {
+          "word": "of",
+          "start": 108.4969,
+          "end": 108.5369,
+          "alignment_score": 0.943
+        },
+        {
+          "word": "Marcano's",
+          "start": 108.5979,
+          "end": 109.2389,
+          "alignment_score": 0.849
+        },
+        {
+          "word": "we",
+          "start": 109.5399,
+          "end": 109.6209,
+          "alignment_score": 0.805
+        },
+        {
+          "word": "need",
+          "start": 109.6409,
+          "end": 109.7809,
+          "alignment_score": 0.252
+        },
+        {
+          "word": "to",
+          "start": 109.8009,
+          "end": 109.8809,
+          "alignment_score": 0.482
+        },
+        {
+          "word": "eliminate",
+          "start": 109.9209,
+          "end": 110.3429,
+          "alignment_score": 0.897
+        },
+        {
+          "word": "the",
+          "start": 110.3629,
+          "end": 110.4429,
+          "alignment_score": 0.826
+        },
+        {
+          "word": "people",
+          "start": 110.4829,
+          "end": 110.7239,
+          "alignment_score": 0.974
+        },
+        {
+          "word": "at",
+          "start": 110.7639,
+          "end": 110.8439,
+          "alignment_score": 0.674
+        },
+        {
+          "word": "the",
+          "start": 110.8639,
+          "end": 110.9239,
+          "alignment_score": 0.99
+        },
+        {
+          "word": "base",
+          "start": 110.9849,
+          "end": 111.2859,
+          "alignment_score": 0.777
+        },
+        {
+          "word": "and",
+          "start": 111.7069,
+          "end": 111.8069,
+          "alignment_score": 0.82
+        },
+        {
+          "word": "work",
+          "start": 111.8469,
+          "end": 112.0679,
+          "alignment_score": 0.795
+        },
+        {
+          "word": "our",
+          "start": 112.1479,
+          "end": 112.2479,
+          "alignment_score": 0.978
+        },
+        {
+          "word": "way",
+          "start": 112.2889,
+          "end": 112.4889,
+          "alignment_score": 0.939
+        },
+        {
+          "word": "up.",
+          "start": 112.5489,
+          "end": 112.6299,
+          "alignment_score": 0.807
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 106.09,
+        "end": 112.79
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L031",
+      "source_text": "It's the same thing I did in Art",
+      "start": 112.88,
+      "end": 114.48,
+      "source_start": 112.88,
+      "source_end": 114.48,
+      "type": "speech",
+      "words": [
+        {
+          "word": "It's",
+          "start": 112.9319,
+          "end": 113.0329,
+          "alignment_score": 0.456
+        },
+        {
+          "word": "the",
+          "start": 113.0529,
+          "end": 113.1339,
+          "alignment_score": 0.992
+        },
+        {
+          "word": "same",
+          "start": 113.1749,
+          "end": 113.4169,
+          "alignment_score": 0.706
+        },
+        {
+          "word": "thing",
+          "start": 113.4579,
+          "end": 113.6399,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "I",
+          "start": 113.6799,
+          "end": 113.7409,
+          "alignment_score": 0.699
+        },
+        {
+          "word": "did",
+          "start": 113.7609,
+          "end": 113.9019,
+          "alignment_score": 0.935
+        },
+        {
+          "word": "in",
+          "start": 113.9229,
+          "end": 114.0239,
+          "alignment_score": 0.58
+        },
+        {
+          "word": "Art",
+          "start": 114.1249,
+          "end": 114.1849,
+          "alignment_score": 0.247
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 112.73,
+        "end": 114.63
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L032",
+      "source_text": "I know the military filled your noggin with all manner of tactics and schemes But let's overtake this shit.",
+      "start": 115.36,
+      "end": 121.05,
+      "source_start": 115.36,
+      "source_end": 121.05,
+      "type": "speech",
+      "words": [
+        {
+          "word": "I",
+          "start": 115.511,
+          "end": 115.571,
+          "alignment_score": 0.956
+        },
+        {
+          "word": "know",
+          "start": 115.591,
+          "end": 115.731,
+          "alignment_score": 0.858
+        },
+        {
+          "word": "the",
+          "start": 115.771,
+          "end": 115.851,
+          "alignment_score": 0.833
+        },
+        {
+          "word": "military",
+          "start": 115.871,
+          "end": 116.292,
+          "alignment_score": 0.904
+        },
+        {
+          "word": "filled",
+          "start": 116.352,
+          "end": 116.572,
+          "alignment_score": 0.636
+        },
+        {
+          "word": "your",
+          "start": 116.592,
+          "end": 116.753,
+          "alignment_score": 0.892
+        },
+        {
+          "word": "noggin",
+          "start": 116.833,
+          "end": 117.173,
+          "alignment_score": 0.752
+        },
+        {
+          "word": "with",
+          "start": 117.193,
+          "end": 117.293,
+          "alignment_score": 0.944
+        },
+        {
+          "word": "all",
+          "start": 117.334,
+          "end": 117.474,
+          "alignment_score": 0.776
+        },
+        {
+          "word": "manner",
+          "start": 117.534,
+          "end": 117.834,
+          "alignment_score": 0.82
+        },
+        {
+          "word": "of",
+          "start": 117.874,
+          "end": 117.935,
+          "alignment_score": 0.247
+        },
+        {
+          "word": "tactics",
+          "start": 118.055,
+          "end": 118.576,
+          "alignment_score": 0.83
+        },
+        {
+          "word": "and",
+          "start": 118.636,
+          "end": 118.736,
+          "alignment_score": 0.852
+        },
+        {
+          "word": "schemes",
+          "start": 118.796,
+          "end": 119.277,
+          "alignment_score": 0.844
+        },
+        {
+          "word": "But",
+          "start": 119.677,
+          "end": 119.738,
+          "alignment_score": 0.329
+        },
+        {
+          "word": "let's",
+          "start": 119.758,
+          "end": 119.958,
+          "alignment_score": 0.39
+        },
+        {
+          "word": "overtake",
+          "start": 119.978,
+          "end": 120.379,
+          "alignment_score": 0.659
+        },
+        {
+          "word": "this",
+          "start": 120.419,
+          "end": 120.559,
+          "alignment_score": 0.711
+        },
+        {
+          "word": "shit.",
+          "start": 120.599,
+          "end": 120.839,
+          "alignment_score": 0.982
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 115.21,
+        "end": 121.2
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L033",
+      "source_text": "Say we go out to his house and shoot him.",
+      "start": 121.61,
+      "end": 123.53,
+      "source_start": 121.61,
+      "source_end": 123.53,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Say",
+          "start": 121.763,
+          "end": 121.904,
+          "alignment_score": 0.526
+        },
+        {
+          "word": "we",
+          "start": 121.924,
+          "end": 122.005,
+          "alignment_score": 0.504
+        },
+        {
+          "word": "go",
+          "start": 122.045,
+          "end": 122.086,
+          "alignment_score": 0.501
+        },
+        {
+          "word": "out",
+          "start": 122.146,
+          "end": 122.227,
+          "alignment_score": 0.161
+        },
+        {
+          "word": "to",
+          "start": 122.247,
+          "end": 122.348,
+          "alignment_score": 0.849
+        },
+        {
+          "word": "his",
+          "start": 122.368,
+          "end": 122.469,
+          "alignment_score": 0.702
+        },
+        {
+          "word": "house",
+          "start": 122.509,
+          "end": 122.731,
+          "alignment_score": 0.953
+        },
+        {
+          "word": "and",
+          "start": 122.772,
+          "end": 122.873,
+          "alignment_score": 0.963
+        },
+        {
+          "word": "shoot",
+          "start": 122.953,
+          "end": 123.175,
+          "alignment_score": 0.63
+        },
+        {
+          "word": "him.",
+          "start": 123.216,
+          "end": 123.317,
+          "alignment_score": 0.712
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 121.46,
+        "end": 123.68
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L034",
+      "source_text": "Shouldn't take more than an hour or so.",
+      "start": 124.01,
+      "end": 125.77,
+      "source_start": 124.01,
+      "source_end": 125.77,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Shouldn't",
+          "start": 124.102,
+          "end": 124.345,
+          "alignment_score": 0.829
+        },
+        {
+          "word": "take",
+          "start": 124.365,
+          "end": 124.567,
+          "alignment_score": 0.622
+        },
+        {
+          "word": "more",
+          "start": 124.809,
+          "end": 124.93,
+          "alignment_score": 0.882
+        },
+        {
+          "word": "than",
+          "start": 124.951,
+          "end": 125.052,
+          "alignment_score": 0.515
+        },
+        {
+          "word": "an",
+          "start": 125.072,
+          "end": 125.112,
+          "alignment_score": 0.988
+        },
+        {
+          "word": "hour",
+          "start": 125.153,
+          "end": 125.355,
+          "alignment_score": 0.844
+        },
+        {
+          "word": "or",
+          "start": 125.395,
+          "end": 125.476,
+          "alignment_score": 0.758
+        },
+        {
+          "word": "so.",
+          "start": 125.516,
+          "end": 125.698,
+          "alignment_score": 0.965
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 123.86,
+        "end": 125.92
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L035",
+      "source_text": "Depending on Travis.",
+      "start": 126.09,
+      "end": 127.13,
+      "source_start": 126.09,
+      "source_end": 127.13,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Depending",
+          "start": 126.224,
+          "end": 126.732,
+          "alignment_score": 0.758
+        },
+        {
+          "word": "on",
+          "start": 126.793,
+          "end": 126.874,
+          "alignment_score": 0.746
+        },
+        {
+          "word": "Travis.",
+          "start": 126.935,
+          "end": 127.26,
+          "alignment_score": 0.55
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 125.94,
+        "end": 127.28
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L036",
+      "source_text": "And what do you think will happen after?",
+      "start": 127.21,
+      "end": 128.65,
+      "source_start": 127.21,
+      "source_end": 128.65,
+      "type": "speech",
+      "words": [
+        {
+          "word": "And",
+          "start": 127.0799,
+          "end": 127.1609,
+          "alignment_score": 0.418
+        },
+        {
+          "word": "what",
+          "start": 127.2019,
+          "end": 127.3229,
+          "alignment_score": 0.998
+        },
+        {
+          "word": "do",
+          "start": 127.3429,
+          "end": 127.3839,
+          "alignment_score": 0.0
+        },
+        {
+          "word": "you",
+          "start": 127.4039,
+          "end": 127.5459,
+          "alignment_score": 0.993
+        },
+        {
+          "word": "think",
+          "start": 127.5859,
+          "end": 127.7879,
+          "alignment_score": 0.956
+        },
+        {
+          "word": "will",
+          "start": 127.8089,
+          "end": 127.9909,
+          "alignment_score": 0.512
+        },
+        {
+          "word": "happen",
+          "start": 128.0309,
+          "end": 128.3749,
+          "alignment_score": 0.815
+        },
+        {
+          "word": "after?",
+          "start": 128.4759,
+          "end": 128.6379,
+          "alignment_score": 0.461
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 127.06,
+        "end": 128.8
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L037",
+      "source_text": "Everybody else just gonna lay down and die, you stupid ass motherfucker?",
+      "start": 129.13,
+      "end": 132.49,
+      "source_start": 129.13,
+      "source_end": 132.49,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Everybody",
+          "start": 129.2009,
+          "end": 129.5829,
+          "alignment_score": 0.969
+        },
+        {
+          "word": "else",
+          "start": 129.6439,
+          "end": 129.7639,
+          "alignment_score": 0.929
+        },
+        {
+          "word": "just",
+          "start": 129.7839,
+          "end": 129.9649,
+          "alignment_score": 0.64
+        },
+        {
+          "word": "gonna",
+          "start": 129.9859,
+          "end": 130.1869,
+          "alignment_score": 0.456
+        },
+        {
+          "word": "lay",
+          "start": 130.2269,
+          "end": 130.3679,
+          "alignment_score": 0.93
+        },
+        {
+          "word": "down",
+          "start": 130.3879,
+          "end": 130.5689,
+          "alignment_score": 0.878
+        },
+        {
+          "word": "and",
+          "start": 130.6289,
+          "end": 130.7099,
+          "alignment_score": 0.664
+        },
+        {
+          "word": "die,",
+          "start": 130.7499,
+          "end": 130.9709,
+          "alignment_score": 0.914
+        },
+        {
+          "word": "you",
+          "start": 130.9909,
+          "end": 131.1519,
+          "alignment_score": 0.958
+        },
+        {
+          "word": "stupid",
+          "start": 131.2729,
+          "end": 131.6749,
+          "alignment_score": 0.936
+        },
+        {
+          "word": "ass",
+          "start": 131.7949,
+          "end": 131.9759,
+          "alignment_score": 0.784
+        },
+        {
+          "word": "motherfucker?",
+          "start": 132.0569,
+          "end": 132.6399,
+          "alignment_score": 0.536
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 128.98,
+        "end": 132.64
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L038",
+      "source_text": "Sandra's right.",
+      "start": 133.21,
+      "end": 134.01,
+      "source_start": 133.21,
+      "source_end": 134.01,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Sandra's",
+          "start": 133.182,
+          "end": 133.691,
+          "alignment_score": 0.451
+        },
+        {
+          "word": "right.",
+          "start": 133.712,
+          "end": 133.936,
+          "alignment_score": 0.651
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 133.06,
+        "end": 134.16
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L039",
+      "source_text": "Just killing Marcano doesn't get us anywhere.",
+      "start": 134.73,
+      "end": 137.05,
+      "source_start": 134.73,
+      "source_end": 137.05,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Just",
+          "start": 134.9019,
+          "end": 135.1039,
+          "alignment_score": 0.751
+        },
+        {
+          "word": "killing",
+          "start": 135.1239,
+          "end": 135.3859,
+          "alignment_score": 0.628
+        },
+        {
+          "word": "Marcano",
+          "start": 135.4059,
+          "end": 135.9099,
+          "alignment_score": 0.763
+        },
+        {
+          "word": "doesn't",
+          "start": 135.9709,
+          "end": 136.2129,
+          "alignment_score": 0.95
+        },
+        {
+          "word": "get",
+          "start": 136.2529,
+          "end": 136.3539,
+          "alignment_score": 0.829
+        },
+        {
+          "word": "us",
+          "start": 136.4139,
+          "end": 136.4949,
+          "alignment_score": 0.824
+        },
+        {
+          "word": "anywhere.",
+          "start": 136.5749,
+          "end": 136.9379,
+          "alignment_score": 0.948
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 134.58,
+        "end": 137.2
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L040",
+      "source_text": "One of his brothers will take over, and we're right back where we started.",
+      "start": 137.37,
+      "end": 139.93,
+      "source_start": 137.37,
+      "source_end": 139.93,
+      "type": "speech",
+      "words": [
+        {
+          "word": "One",
+          "start": 137.603,
+          "end": 137.683,
+          "alignment_score": 0.833
+        },
+        {
+          "word": "of",
+          "start": 137.703,
+          "end": 137.744,
+          "alignment_score": 0.998
+        },
+        {
+          "word": "his",
+          "start": 137.764,
+          "end": 137.865,
+          "alignment_score": 0.766
+        },
+        {
+          "word": "brothers",
+          "start": 137.885,
+          "end": 138.126,
+          "alignment_score": 0.785
+        },
+        {
+          "word": "will",
+          "start": 138.146,
+          "end": 138.247,
+          "alignment_score": 0.086
+        },
+        {
+          "word": "take",
+          "start": 138.267,
+          "end": 138.428,
+          "alignment_score": 0.831
+        },
+        {
+          "word": "over,",
+          "start": 138.529,
+          "end": 138.69,
+          "alignment_score": 0.994
+        },
+        {
+          "word": "and",
+          "start": 138.71,
+          "end": 138.771,
+          "alignment_score": 0.997
+        },
+        {
+          "word": "we're",
+          "start": 138.791,
+          "end": 138.952,
+          "alignment_score": 0.331
+        },
+        {
+          "word": "right",
+          "start": 138.972,
+          "end": 139.113,
+          "alignment_score": 0.317
+        },
+        {
+          "word": "back",
+          "start": 139.154,
+          "end": 139.295,
+          "alignment_score": 0.905
+        },
+        {
+          "word": "where",
+          "start": 139.335,
+          "end": 139.476,
+          "alignment_score": 0.899
+        },
+        {
+          "word": "we",
+          "start": 139.496,
+          "end": 139.597,
+          "alignment_score": 0.832
+        },
+        {
+          "word": "started.",
+          "start": 139.637,
+          "end": 139.979,
+          "alignment_score": 0.936
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 137.22,
+        "end": 140.08
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L041",
+      "source_text": "we go after his lieutenants.",
+      "start": 142.5,
+      "end": 144.26,
+      "source_start": 142.5,
+      "source_end": 144.26,
+      "type": "speech",
+      "words": [
+        {
+          "word": "we",
+          "start": 142.673,
+          "end": 142.774,
+          "alignment_score": 0.993
+        },
+        {
+          "word": "go",
+          "start": 142.794,
+          "end": 142.936,
+          "alignment_score": 0.862
+        },
+        {
+          "word": "after",
+          "start": 143.016,
+          "end": 143.239,
+          "alignment_score": 0.945
+        },
+        {
+          "word": "his",
+          "start": 143.279,
+          "end": 143.4,
+          "alignment_score": 0.65
+        },
+        {
+          "word": "lieutenants.",
+          "start": 143.461,
+          "end": 143.966,
+          "alignment_score": 0.85
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 142.35,
+        "end": 144.41
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L042",
+      "source_text": "Then, once they're killed, we seize their territory and move on to the Capos.",
+      "start": 144.66,
+      "end": 148.66,
+      "source_start": 144.66,
+      "source_end": 148.66,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Then,",
+          "start": 144.711,
+          "end": 144.932,
+          "alignment_score": 0.936
+        },
+        {
+          "word": "once",
+          "start": 145.294,
+          "end": 145.434,
+          "alignment_score": 0.637
+        },
+        {
+          "word": "they're",
+          "start": 145.454,
+          "end": 145.655,
+          "alignment_score": 0.615
+        },
+        {
+          "word": "killed,",
+          "start": 145.675,
+          "end": 145.957,
+          "alignment_score": 0.905
+        },
+        {
+          "word": "we",
+          "start": 145.977,
+          "end": 146.097,
+          "alignment_score": 0.861
+        },
+        {
+          "word": "seize",
+          "start": 146.158,
+          "end": 146.439,
+          "alignment_score": 0.838
+        },
+        {
+          "word": "their",
+          "start": 146.479,
+          "end": 146.64,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "territory",
+          "start": 146.68,
+          "end": 147.263,
+          "alignment_score": 0.794
+        },
+        {
+          "word": "and",
+          "start": 147.524,
+          "end": 147.604,
+          "alignment_score": 0.912
+        },
+        {
+          "word": "move",
+          "start": 147.645,
+          "end": 147.846,
+          "alignment_score": 0.778
+        },
+        {
+          "word": "on",
+          "start": 147.906,
+          "end": 147.986,
+          "alignment_score": 0.75
+        },
+        {
+          "word": "to",
+          "start": 148.006,
+          "end": 148.107,
+          "alignment_score": 0.656
+        },
+        {
+          "word": "the",
+          "start": 148.127,
+          "end": 148.187,
+          "alignment_score": 0.972
+        },
+        {
+          "word": "Capos.",
+          "start": 148.227,
+          "end": 148.71,
+          "alignment_score": 0.922
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 144.51,
+        "end": 148.81
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L043",
+      "source_text": "Once the lieutenants and the Capos are killed,",
+      "start": 149.06,
+      "end": 151.22,
+      "source_start": 149.06,
+      "source_end": 151.22,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Once",
+          "start": 149.172,
+          "end": 149.273,
+          "alignment_score": 0.767
+        },
+        {
+          "word": "the",
+          "start": 149.313,
+          "end": 149.394,
+          "alignment_score": 0.825
+        },
+        {
+          "word": "lieutenants",
+          "start": 149.434,
+          "end": 149.858,
+          "alignment_score": 0.798
+        },
+        {
+          "word": "and",
+          "start": 149.898,
+          "end": 149.959,
+          "alignment_score": 0.382
+        },
+        {
+          "word": "the",
+          "start": 149.979,
+          "end": 150.039,
+          "alignment_score": 0.985
+        },
+        {
+          "word": "Capos",
+          "start": 150.08,
+          "end": 150.563,
+          "alignment_score": 0.943
+        },
+        {
+          "word": "are",
+          "start": 150.644,
+          "end": 150.725,
+          "alignment_score": 0.75
+        },
+        {
+          "word": "killed,",
+          "start": 150.745,
+          "end": 151.068,
+          "alignment_score": 0.991
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 148.91,
+        "end": 151.37
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L044",
+      "source_text": "Markano will be isolated and alone.",
+      "start": 151.54,
+      "end": 154.1,
+      "source_start": 151.54,
+      "source_end": 154.1,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Markano",
+          "start": 151.712,
+          "end": 152.196,
+          "alignment_score": 0.494
+        },
+        {
+          "word": "will",
+          "start": 152.216,
+          "end": 152.377,
+          "alignment_score": 0.941
+        },
+        {
+          "word": "be",
+          "start": 152.397,
+          "end": 152.498,
+          "alignment_score": 0.818
+        },
+        {
+          "word": "isolated",
+          "start": 152.659,
+          "end": 153.162,
+          "alignment_score": 0.87
+        },
+        {
+          "word": "and",
+          "start": 153.263,
+          "end": 153.364,
+          "alignment_score": 0.671
+        },
+        {
+          "word": "alone.",
+          "start": 153.384,
+          "end": 153.666,
+          "alignment_score": 0.648
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 151.39,
+        "end": 154.25
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L045",
+      "source_text": "And that's when we go after",
+      "start": 154.66,
+      "end": 155.94,
+      "source_start": 154.66,
+      "source_end": 155.94,
+      "type": "speech",
+      "words": [
+        {
+          "word": "And",
+          "start": 154.753,
+          "end": 154.854,
+          "alignment_score": 0.792
+        },
+        {
+          "word": "that's",
+          "start": 154.875,
+          "end": 155.077,
+          "alignment_score": 0.569
+        },
+        {
+          "word": "when",
+          "start": 155.097,
+          "end": 155.239,
+          "alignment_score": 0.932
+        },
+        {
+          "word": "we",
+          "start": 155.259,
+          "end": 155.381,
+          "alignment_score": 0.858
+        },
+        {
+          "word": "go",
+          "start": 155.401,
+          "end": 155.563,
+          "alignment_score": 0.994
+        },
+        {
+          "word": "after",
+          "start": 155.665,
+          "end": 155.867,
+          "alignment_score": 0.916
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 154.51,
+        "end": 156.09
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L046",
+      "source_text": "what happens to those territories we get from Markano's guys?",
+      "start": 157.94,
+      "end": 160.9,
+      "source_start": 157.94,
+      "source_end": 160.9,
+      "type": "speech",
+      "words": [
+        {
+          "word": "what",
+          "start": 157.931,
+          "end": 158.072,
+          "alignment_score": 0.808
+        },
+        {
+          "word": "happens",
+          "start": 158.112,
+          "end": 158.394,
+          "alignment_score": 0.998
+        },
+        {
+          "word": "to",
+          "start": 158.454,
+          "end": 158.575,
+          "alignment_score": 0.827
+        },
+        {
+          "word": "those",
+          "start": 158.615,
+          "end": 158.796,
+          "alignment_score": 0.755
+        },
+        {
+          "word": "territories",
+          "start": 159.058,
+          "end": 159.621,
+          "alignment_score": 0.919
+        },
+        {
+          "word": "we",
+          "start": 159.641,
+          "end": 159.742,
+          "alignment_score": 0.992
+        },
+        {
+          "word": "get",
+          "start": 159.782,
+          "end": 159.903,
+          "alignment_score": 0.831
+        },
+        {
+          "word": "from",
+          "start": 159.923,
+          "end": 160.064,
+          "alignment_score": 0.724
+        },
+        {
+          "word": "Markano's",
+          "start": 160.104,
+          "end": 160.527,
+          "alignment_score": 0.787
+        },
+        {
+          "word": "guys?",
+          "start": 160.567,
+          "end": 160.809,
+          "alignment_score": 0.833
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 157.79,
+        "end": 161.05
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L047",
+      "source_text": "Once it's in our hands,",
+      "start": 162.69,
+      "end": 164.13,
+      "source_start": 162.69,
+      "source_end": 164.13,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Once",
+          "start": 162.843,
+          "end": 162.985,
+          "alignment_score": 0.968
+        },
+        {
+          "word": "it's",
+          "start": 163.046,
+          "end": 163.147,
+          "alignment_score": 0.241
+        },
+        {
+          "word": "in",
+          "start": 163.208,
+          "end": 163.289,
+          "alignment_score": 0.83
+        },
+        {
+          "word": "our",
+          "start": 163.37,
+          "end": 163.491,
+          "alignment_score": 0.839
+        },
+        {
+          "word": "hands,",
+          "start": 163.531,
+          "end": 163.916,
+          "alignment_score": 0.884
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 162.54,
+        "end": 164.28
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L048",
+      "source_text": "I'll decide who gets to run the day-to-day.",
+      "start": 164.61,
+      "end": 166.85,
+      "source_start": 164.61,
+      "source_end": 166.85,
+      "type": "speech",
+      "words": [
+        {
+          "word": "I'll",
+          "start": 164.783,
+          "end": 164.944,
+          "alignment_score": 0.8
+        },
+        {
+          "word": "decide",
+          "start": 164.964,
+          "end": 165.528,
+          "alignment_score": 0.838
+        },
+        {
+          "word": "who",
+          "start": 165.569,
+          "end": 165.69,
+          "alignment_score": 0.325
+        },
+        {
+          "word": "gets",
+          "start": 165.73,
+          "end": 165.871,
+          "alignment_score": 0.585
+        },
+        {
+          "word": "to",
+          "start": 165.891,
+          "end": 165.992,
+          "alignment_score": 0.815
+        },
+        {
+          "word": "run",
+          "start": 166.053,
+          "end": 166.194,
+          "alignment_score": 0.937
+        },
+        {
+          "word": "the",
+          "start": 166.214,
+          "end": 166.294,
+          "alignment_score": 0.786
+        },
+        {
+          "word": "day-to-day.",
+          "start": 166.335,
+          "end": 166.819,
+          "alignment_score": 0.877
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 164.46,
+        "end": 167.0
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L049",
+      "source_text": "I give you a district, you get the rackets, and everything else.",
+      "start": 168.29,
+      "end": 171.09,
+      "source_start": 168.29,
+      "source_end": 171.09,
+      "type": "speech",
+      "words": [
+        {
+          "word": "I",
+          "start": 168.482,
+          "end": 168.583,
+          "alignment_score": 0.947
+        },
+        {
+          "word": "give",
+          "start": 168.603,
+          "end": 168.724,
+          "alignment_score": 0.87
+        },
+        {
+          "word": "you",
+          "start": 168.744,
+          "end": 168.845,
+          "alignment_score": 0.778
+        },
+        {
+          "word": "a",
+          "start": 168.885,
+          "end": 168.925,
+          "alignment_score": 0.503
+        },
+        {
+          "word": "district,",
+          "start": 168.965,
+          "end": 169.408,
+          "alignment_score": 0.792
+        },
+        {
+          "word": "you",
+          "start": 169.489,
+          "end": 169.609,
+          "alignment_score": 0.921
+        },
+        {
+          "word": "get",
+          "start": 169.63,
+          "end": 169.73,
+          "alignment_score": 0.827
+        },
+        {
+          "word": "the",
+          "start": 169.75,
+          "end": 169.831,
+          "alignment_score": 0.828
+        },
+        {
+          "word": "rackets,",
+          "start": 169.891,
+          "end": 170.274,
+          "alignment_score": 0.903
+        },
+        {
+          "word": "and",
+          "start": 170.354,
+          "end": 170.435,
+          "alignment_score": 0.945
+        },
+        {
+          "word": "everything",
+          "start": 170.475,
+          "end": 170.817,
+          "alignment_score": 0.894
+        },
+        {
+          "word": "else.",
+          "start": 170.878,
+          "end": 171.039,
+          "alignment_score": 0.999
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 168.14,
+        "end": 171.24
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L050",
+      "source_text": "But I'm also counting on you to hold it.",
+      "start": 171.49,
+      "end": 173.17,
+      "source_start": 171.49,
+      "source_end": 173.17,
+      "type": "speech",
+      "words": [
+        {
+          "word": "But",
+          "start": 171.582,
+          "end": 171.663,
+          "alignment_score": 0.981
+        },
+        {
+          "word": "I'm",
+          "start": 171.683,
+          "end": 171.805,
+          "alignment_score": 0.806
+        },
+        {
+          "word": "also",
+          "start": 171.825,
+          "end": 172.027,
+          "alignment_score": 0.919
+        },
+        {
+          "word": "counting",
+          "start": 172.067,
+          "end": 172.31,
+          "alignment_score": 0.52
+        },
+        {
+          "word": "on",
+          "start": 172.33,
+          "end": 172.391,
+          "alignment_score": 0.888
+        },
+        {
+          "word": "you",
+          "start": 172.411,
+          "end": 172.512,
+          "alignment_score": 0.843
+        },
+        {
+          "word": "to",
+          "start": 172.552,
+          "end": 172.613,
+          "alignment_score": 0.748
+        },
+        {
+          "word": "hold",
+          "start": 172.694,
+          "end": 172.916,
+          "alignment_score": 0.898
+        },
+        {
+          "word": "it.",
+          "start": 172.936,
+          "end": 172.997,
+          "alignment_score": 0.333
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 171.34,
+        "end": 173.32
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L051",
+      "source_text": "Keep that bastard from reclaiming it.",
+      "start": 173.65,
+      "end": 175.33,
+      "source_start": 173.65,
+      "source_end": 175.33,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Keep",
+          "start": 173.783,
+          "end": 173.945,
+          "alignment_score": 0.916
+        },
+        {
+          "word": "that",
+          "start": 173.985,
+          "end": 174.106,
+          "alignment_score": 0.776
+        },
+        {
+          "word": "bastard",
+          "start": 174.167,
+          "end": 174.51,
+          "alignment_score": 0.667
+        },
+        {
+          "word": "from",
+          "start": 174.53,
+          "end": 174.672,
+          "alignment_score": 0.795
+        },
+        {
+          "word": "reclaiming",
+          "start": 174.692,
+          "end": 175.116,
+          "alignment_score": 0.628
+        },
+        {
+          "word": "it.",
+          "start": 175.137,
+          "end": 175.197,
+          "alignment_score": 0.336
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 173.5,
+        "end": 175.48
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L052",
+      "source_text": "One last",
+      "start": 175.65,
+      "end": 176.21,
+      "source_start": 175.65,
+      "source_end": 176.21,
+      "type": "speech",
+      "words": [
+        {
+          "word": "One",
+          "start": 175.828,
+          "end": 175.91,
+          "alignment_score": 0.464
+        },
+        {
+          "word": "last",
+          "start": 175.971,
+          "end": 176.176,
+          "alignment_score": 0.684
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 175.5,
+        "end": 176.36
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L053",
+      "source_text": "Y'all know that building that's going up across the lake?",
+      "start": 177.73,
+      "end": 179.97,
+      "source_start": 177.73,
+      "source_end": 179.97,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Y'all",
+          "start": 177.9229,
+          "end": 178.0639,
+          "alignment_score": 0.15
+        },
+        {
+          "word": "know",
+          "start": 178.0839,
+          "end": 178.2049,
+          "alignment_score": 0.186
+        },
+        {
+          "word": "that",
+          "start": 178.2249,
+          "end": 178.3459,
+          "alignment_score": 0.934
+        },
+        {
+          "word": "building",
+          "start": 178.4069,
+          "end": 178.7089,
+          "alignment_score": 0.49
+        },
+        {
+          "word": "that's",
+          "start": 178.7289,
+          "end": 178.8699,
+          "alignment_score": 0.755
+        },
+        {
+          "word": "going",
+          "start": 178.8899,
+          "end": 179.0719,
+          "alignment_score": 0.923
+        },
+        {
+          "word": "up",
+          "start": 179.1119,
+          "end": 179.1729,
+          "alignment_score": 0.892
+        },
+        {
+          "word": "across",
+          "start": 179.2329,
+          "end": 179.4949,
+          "alignment_score": 0.873
+        },
+        {
+          "word": "the",
+          "start": 179.5349,
+          "end": 179.5959,
+          "alignment_score": 0.969
+        },
+        {
+          "word": "lake?",
+          "start": 179.6359,
+          "end": 179.8179,
+          "alignment_score": 0.881
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 177.58,
+        "end": 180.12
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L054",
+      "source_text": "Hmm?",
+      "start": 180.21,
+      "end": 180.61,
+      "source_start": 180.21,
+      "source_end": 180.61,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Hmm?",
+          "start": 180.266,
+          "end": 180.513,
+          "alignment_score": 0.566
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 180.06,
+        "end": 180.76
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L055",
+      "source_text": "He's building a casino.",
+      "start": 181.41,
+      "end": 182.93,
+      "source_start": 181.41,
+      "source_end": 182.93,
+      "type": "speech",
+      "words": [
+        {
+          "word": "He's",
+          "start": 181.604,
+          "end": 181.725,
+          "alignment_score": 0.247
+        },
+        {
+          "word": "building",
+          "start": 181.766,
+          "end": 182.008,
+          "alignment_score": 0.581
+        },
+        {
+          "word": "a",
+          "start": 182.028,
+          "end": 182.089,
+          "alignment_score": 0.745
+        },
+        {
+          "word": "casino.",
+          "start": 182.109,
+          "end": 182.574,
+          "alignment_score": 0.979
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 181.26,
+        "end": 183.08
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L056",
+      "source_text": "Marcano's constructing this so we can go legit.",
+      "start": 185.12,
+      "end": 187.52,
+      "source_start": 185.12,
+      "source_end": 187.52,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Marcano's",
+          "start": 185.474,
+          "end": 185.937,
+          "alignment_score": 0.62
+        },
+        {
+          "word": "constructing",
+          "start": 185.957,
+          "end": 186.401,
+          "alignment_score": 0.864
+        },
+        {
+          "word": "this",
+          "start": 186.421,
+          "end": 186.501,
+          "alignment_score": 0.637
+        },
+        {
+          "word": "so",
+          "start": 186.522,
+          "end": 186.562,
+          "alignment_score": 0.038
+        },
+        {
+          "word": "we",
+          "start": 186.582,
+          "end": 186.663,
+          "alignment_score": 0.784
+        },
+        {
+          "word": "can",
+          "start": 186.683,
+          "end": 186.824,
+          "alignment_score": 0.527
+        },
+        {
+          "word": "go",
+          "start": 186.844,
+          "end": 186.925,
+          "alignment_score": 0.88
+        },
+        {
+          "word": "legit.",
+          "start": 186.945,
+          "end": 187.368,
+          "alignment_score": 0.649
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 184.97,
+        "end": 187.67
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L057",
+      "source_text": "All his money's tied up into that thing,",
+      "start": 189.12,
+      "end": 190.88,
+      "source_start": 189.12,
+      "source_end": 190.88,
+      "type": "speech",
+      "words": [
+        {
+          "word": "All",
+          "start": 189.374,
+          "end": 189.475,
+          "alignment_score": 0.847
+        },
+        {
+          "word": "his",
+          "start": 189.515,
+          "end": 189.616,
+          "alignment_score": 0.807
+        },
+        {
+          "word": "money's",
+          "start": 189.657,
+          "end": 189.919,
+          "alignment_score": 0.803
+        },
+        {
+          "word": "tied",
+          "start": 189.939,
+          "end": 190.162,
+          "alignment_score": 0.877
+        },
+        {
+          "word": "up",
+          "start": 190.202,
+          "end": 190.283,
+          "alignment_score": 0.697
+        },
+        {
+          "word": "into",
+          "start": 190.323,
+          "end": 190.485,
+          "alignment_score": 0.776
+        },
+        {
+          "word": "that",
+          "start": 190.505,
+          "end": 190.666,
+          "alignment_score": 0.812
+        },
+        {
+          "word": "thing,",
+          "start": 190.707,
+          "end": 190.949,
+          "alignment_score": 0.958
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 188.97,
+        "end": 191.03
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L058",
+      "source_text": "so once he figures out what we're up to, it'll limit his options.",
+      "start": 191.2,
+      "end": 194.0,
+      "source_start": 191.2,
+      "source_end": 194.0,
+      "type": "speech",
+      "words": [
+        {
+          "word": "so",
+          "start": 191.0699,
+          "end": 191.2509,
+          "alignment_score": 0.858
+        },
+        {
+          "word": "once",
+          "start": 191.7949,
+          "end": 191.9159,
+          "alignment_score": 0.772
+        },
+        {
+          "word": "he",
+          "start": 191.9359,
+          "end": 192.0159,
+          "alignment_score": 0.842
+        },
+        {
+          "word": "figures",
+          "start": 192.0569,
+          "end": 192.2979,
+          "alignment_score": 0.925
+        },
+        {
+          "word": "out",
+          "start": 192.3579,
+          "end": 192.4389,
+          "alignment_score": 0.931
+        },
+        {
+          "word": "what",
+          "start": 192.4589,
+          "end": 192.5799,
+          "alignment_score": 0.453
+        },
+        {
+          "word": "we're",
+          "start": 192.5999,
+          "end": 192.7209,
+          "alignment_score": 0.263
+        },
+        {
+          "word": "up",
+          "start": 192.7609,
+          "end": 192.8619,
+          "alignment_score": 0.798
+        },
+        {
+          "word": "to,",
+          "start": 192.8819,
+          "end": 193.0029,
+          "alignment_score": 0.937
+        },
+        {
+          "word": "it'll",
+          "start": 193.0629,
+          "end": 193.2039,
+          "alignment_score": 0.22
+        },
+        {
+          "word": "limit",
+          "start": 193.2439,
+          "end": 193.4459,
+          "alignment_score": 0.878
+        },
+        {
+          "word": "his",
+          "start": 193.4659,
+          "end": 193.5659,
+          "alignment_score": 0.934
+        },
+        {
+          "word": "options.",
+          "start": 193.6869,
+          "end": 194.0289,
+          "alignment_score": 0.952
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 191.05,
+        "end": 194.15
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L059",
+      "source_text": "More importantly, it's an emotional attachment.",
+      "start": 194.24,
+      "end": 196.72,
+      "source_start": 194.24,
+      "source_end": 196.72,
+      "type": "speech",
+      "words": [
+        {
+          "word": "More",
+          "start": 194.312,
+          "end": 194.412,
+          "alignment_score": 0.88
+        },
+        {
+          "word": "importantly,",
+          "start": 194.473,
+          "end": 195.017,
+          "alignment_score": 0.833
+        },
+        {
+          "word": "it's",
+          "start": 195.178,
+          "end": 195.279,
+          "alignment_score": 0.866
+        },
+        {
+          "word": "an",
+          "start": 195.319,
+          "end": 195.379,
+          "alignment_score": 0.752
+        },
+        {
+          "word": "emotional",
+          "start": 195.42,
+          "end": 195.943,
+          "alignment_score": 0.882
+        },
+        {
+          "word": "attachment.",
+          "start": 196.024,
+          "end": 196.548,
+          "alignment_score": 0.857
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 194.09,
+        "end": 196.87
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L060",
+      "source_text": "Emotions make people irrational,",
+      "start": 197.28,
+      "end": 199.04,
+      "source_start": 197.28,
+      "source_end": 199.04,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Emotions",
+          "start": 197.453,
+          "end": 197.958,
+          "alignment_score": 0.793
+        },
+        {
+          "word": "make",
+          "start": 198.019,
+          "end": 198.2,
+          "alignment_score": 0.8
+        },
+        {
+          "word": "people",
+          "start": 198.241,
+          "end": 198.463,
+          "alignment_score": 0.962
+        },
+        {
+          "word": "irrational,",
+          "start": 198.524,
+          "end": 199.089,
+          "alignment_score": 0.893
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 197.13,
+        "end": 199.19
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L061",
+      "source_text": "greedy.",
+      "start": 199.76,
+      "end": 200.64,
+      "source_start": 199.76,
+      "source_end": 200.64,
+      "type": "speech",
+      "words": [
+        {
+          "word": "greedy.",
+          "start": 199.8949,
+          "end": 200.2609,
+          "alignment_score": 0.886
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 199.61,
+        "end": 200.79
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L062",
+      "source_text": "So that's where we hit him:",
+      "start": 201.44,
+      "end": 203.2,
+      "source_start": 201.44,
+      "source_end": 203.2,
+      "type": "speech",
+      "words": [
+        {
+          "word": "So",
+          "start": 201.573,
+          "end": 201.694,
+          "alignment_score": 0.84
+        },
+        {
+          "word": "that's",
+          "start": 201.714,
+          "end": 201.936,
+          "alignment_score": 0.929
+        },
+        {
+          "word": "where",
+          "start": 201.977,
+          "end": 202.118,
+          "alignment_score": 0.922
+        },
+        {
+          "word": "we",
+          "start": 202.138,
+          "end": 202.239,
+          "alignment_score": 0.986
+        },
+        {
+          "word": "hit",
+          "start": 202.28,
+          "end": 202.401,
+          "alignment_score": 0.936
+        },
+        {
+          "word": "him:",
+          "start": 202.441,
+          "end": 202.562,
+          "alignment_score": 0.922
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 201.29,
+        "end": 203.35
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L063",
+      "source_text": "right in the goddamn heart.",
+      "start": 203.68,
+      "end": 205.28,
+      "source_start": 203.68,
+      "source_end": 205.28,
+      "type": "speech",
+      "words": [
+        {
+          "word": "right",
+          "start": 203.874,
+          "end": 204.035,
+          "alignment_score": 0.541
+        },
+        {
+          "word": "in",
+          "start": 204.056,
+          "end": 204.116,
+          "alignment_score": 0.766
+        },
+        {
+          "word": "the",
+          "start": 204.136,
+          "end": 204.217,
+          "alignment_score": 0.131
+        },
+        {
+          "word": "goddamn",
+          "start": 204.298,
+          "end": 204.803,
+          "alignment_score": 0.562
+        },
+        {
+          "word": "heart.",
+          "start": 204.864,
+          "end": 205.107,
+          "alignment_score": 0.52
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 203.53,
+        "end": 205.43
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L064",
+      "source_text": "Hey,",
+      "start": 218.73,
+      "end": 219.21,
+      "source_start": 218.73,
+      "source_end": 219.21,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Hey,",
+          "start": 218.8059,
+          "end": 219.1139,
+          "alignment_score": 0.657
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 218.58,
+        "end": 219.36
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L065",
+      "source_text": "nice speech.",
+      "start": 219.93,
+      "end": 220.81,
+      "source_start": 219.93,
+      "source_end": 220.81,
+      "type": "speech",
+      "words": [
+        {
+          "word": "nice",
+          "start": 220.106,
+          "end": 220.329,
+          "alignment_score": 0.898
+        },
+        {
+          "word": "speech.",
+          "start": 220.35,
+          "end": 220.696,
+          "alignment_score": 0.885
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 219.78,
+        "end": 220.96
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L066",
+      "source_text": "Think they bought it?",
+      "start": 221.13,
+      "end": 221.93,
+      "source_start": 221.13,
+      "source_end": 221.93,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Think",
+          "start": 221.224,
+          "end": 221.387,
+          "alignment_score": 0.884
+        },
+        {
+          "word": "they",
+          "start": 221.408,
+          "end": 221.55,
+          "alignment_score": 0.922
+        },
+        {
+          "word": "bought",
+          "start": 221.571,
+          "end": 221.754,
+          "alignment_score": 0.932
+        },
+        {
+          "word": "it?",
+          "start": 221.795,
+          "end": 221.856,
+          "alignment_score": 0.955
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 220.98,
+        "end": 222.08
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L067",
+      "source_text": "Don't get.",
+      "start": 222.25,
+      "end": 222.73,
+      "source_start": 222.25,
+      "source_end": 222.73,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Don't",
+          "start": 222.326,
+          "end": 222.511,
+          "alignment_score": 0.328
+        },
+        {
+          "word": "get.",
+          "start": 222.552,
+          "end": 222.88,
+          "alignment_score": 0.75
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 222.1,
+        "end": 222.88
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L068",
+      "source_text": "They're all too greedy or pissed off of Marcano to back out now.",
+      "start": 223.29,
+      "end": 226.41,
+      "source_start": 223.29,
+      "source_end": 226.41,
+      "type": "speech",
+      "words": [
+        {
+          "word": "They're",
+          "start": 223.321,
+          "end": 223.462,
+          "alignment_score": 0.004
+        },
+        {
+          "word": "all",
+          "start": 223.502,
+          "end": 223.663,
+          "alignment_score": 0.912
+        },
+        {
+          "word": "too",
+          "start": 223.703,
+          "end": 223.864,
+          "alignment_score": 0.606
+        },
+        {
+          "word": "greedy",
+          "start": 223.945,
+          "end": 224.267,
+          "alignment_score": 0.678
+        },
+        {
+          "word": "or",
+          "start": 224.347,
+          "end": 224.548,
+          "alignment_score": 0.322
+        },
+        {
+          "word": "pissed",
+          "start": 224.629,
+          "end": 224.89,
+          "alignment_score": 0.68
+        },
+        {
+          "word": "off",
+          "start": 224.951,
+          "end": 225.091,
+          "alignment_score": 0.84
+        },
+        {
+          "word": "of",
+          "start": 225.112,
+          "end": 225.152,
+          "alignment_score": 0.046
+        },
+        {
+          "word": "Marcano",
+          "start": 225.212,
+          "end": 225.655,
+          "alignment_score": 0.899
+        },
+        {
+          "word": "to",
+          "start": 225.695,
+          "end": 225.755,
+          "alignment_score": 0.865
+        },
+        {
+          "word": "back",
+          "start": 225.796,
+          "end": 225.977,
+          "alignment_score": 0.876
+        },
+        {
+          "word": "out",
+          "start": 226.037,
+          "end": 226.158,
+          "alignment_score": 0.807
+        },
+        {
+          "word": "now.",
+          "start": 226.178,
+          "end": 226.399,
+          "alignment_score": 0.938
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 223.14,
+        "end": 226.56
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L069",
+      "source_text": "At least until one of them decides to try the crown on precise.",
+      "start": 226.65,
+      "end": 229.13,
+      "source_start": 226.65,
+      "source_end": 229.13,
+      "type": "speech",
+      "words": [
+        {
+          "word": "At",
+          "start": 226.802,
+          "end": 226.842,
+          "alignment_score": 0.048
+        },
+        {
+          "word": "least",
+          "start": 226.883,
+          "end": 227.064,
+          "alignment_score": 0.918
+        },
+        {
+          "word": "until",
+          "start": 227.084,
+          "end": 227.346,
+          "alignment_score": 0.842
+        },
+        {
+          "word": "one",
+          "start": 227.427,
+          "end": 227.487,
+          "alignment_score": 0.746
+        },
+        {
+          "word": "of",
+          "start": 227.507,
+          "end": 227.548,
+          "alignment_score": 0.02
+        },
+        {
+          "word": "them",
+          "start": 227.568,
+          "end": 227.648,
+          "alignment_score": 0.001
+        },
+        {
+          "word": "decides",
+          "start": 227.668,
+          "end": 227.95,
+          "alignment_score": 0.794
+        },
+        {
+          "word": "to",
+          "start": 227.971,
+          "end": 228.031,
+          "alignment_score": 0.748
+        },
+        {
+          "word": "try",
+          "start": 228.071,
+          "end": 228.232,
+          "alignment_score": 0.877
+        },
+        {
+          "word": "the",
+          "start": 228.253,
+          "end": 228.333,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "crown",
+          "start": 228.353,
+          "end": 228.575,
+          "alignment_score": 0.838
+        },
+        {
+          "word": "on",
+          "start": 228.615,
+          "end": 228.696,
+          "alignment_score": 0.841
+        },
+        {
+          "word": "precise.",
+          "start": 228.736,
+          "end": 229.159,
+          "alignment_score": 0.906
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 226.5,
+        "end": 229.28
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L070",
+      "source_text": "Well, if it comes to that, I'll handle it.",
+      "start": 229.45,
+      "end": 231.13,
+      "source_start": 229.45,
+      "source_end": 231.13,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Well,",
+          "start": 229.4819,
+          "end": 229.6229,
+          "alignment_score": 0.271
+        },
+        {
+          "word": "if",
+          "start": 229.6429,
+          "end": 229.6839,
+          "alignment_score": 0.001
+        },
+        {
+          "word": "it",
+          "start": 229.7039,
+          "end": 229.7449,
+          "alignment_score": 0.008
+        },
+        {
+          "word": "comes",
+          "start": 229.7849,
+          "end": 229.9669,
+          "alignment_score": 0.9
+        },
+        {
+          "word": "to",
+          "start": 229.9869,
+          "end": 230.0269,
+          "alignment_score": 0.4
+        },
+        {
+          "word": "that,",
+          "start": 230.0879,
+          "end": 230.2699,
+          "alignment_score": 0.822
+        },
+        {
+          "word": "I'll",
+          "start": 230.3299,
+          "end": 230.4309,
+          "alignment_score": 0.142
+        },
+        {
+          "word": "handle",
+          "start": 230.4519,
+          "end": 230.7749,
+          "alignment_score": 0.709
+        },
+        {
+          "word": "it.",
+          "start": 230.7949,
+          "end": 230.8759,
+          "alignment_score": 0.436
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 229.3,
+        "end": 231.28
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L071",
+      "source_text": "The photos were a nice start and all, but I'm gonna need some actionable intel on those lieutenants.",
+      "start": 231.61,
+      "end": 236.01,
+      "source_start": 231.61,
+      "source_end": 236.01,
+      "type": "speech",
+      "words": [
+        {
+          "word": "The",
+          "start": 231.701,
+          "end": 231.781,
+          "alignment_score": 0.894
+        },
+        {
+          "word": "photos",
+          "start": 231.822,
+          "end": 232.243,
+          "alignment_score": 0.956
+        },
+        {
+          "word": "were",
+          "start": 232.424,
+          "end": 232.545,
+          "alignment_score": 0.858
+        },
+        {
+          "word": "a",
+          "start": 232.565,
+          "end": 232.585,
+          "alignment_score": 0.277
+        },
+        {
+          "word": "nice",
+          "start": 232.625,
+          "end": 232.806,
+          "alignment_score": 0.624
+        },
+        {
+          "word": "start",
+          "start": 232.826,
+          "end": 233.087,
+          "alignment_score": 0.661
+        },
+        {
+          "word": "and",
+          "start": 233.107,
+          "end": 233.187,
+          "alignment_score": 0.473
+        },
+        {
+          "word": "all,",
+          "start": 233.228,
+          "end": 233.388,
+          "alignment_score": 0.537
+        },
+        {
+          "word": "but",
+          "start": 233.549,
+          "end": 233.669,
+          "alignment_score": 0.605
+        },
+        {
+          "word": "I'm",
+          "start": 233.77,
+          "end": 233.83,
+          "alignment_score": 0.025
+        },
+        {
+          "word": "gonna",
+          "start": 233.85,
+          "end": 233.951,
+          "alignment_score": 0.2
+        },
+        {
+          "word": "need",
+          "start": 233.971,
+          "end": 234.051,
+          "alignment_score": 0.031
+        },
+        {
+          "word": "some",
+          "start": 234.071,
+          "end": 234.192,
+          "alignment_score": 0.872
+        },
+        {
+          "word": "actionable",
+          "start": 234.272,
+          "end": 234.634,
+          "alignment_score": 0.701
+        },
+        {
+          "word": "intel",
+          "start": 234.694,
+          "end": 234.995,
+          "alignment_score": 0.796
+        },
+        {
+          "word": "on",
+          "start": 235.035,
+          "end": 235.095,
+          "alignment_score": 0.91
+        },
+        {
+          "word": "those",
+          "start": 235.116,
+          "end": 235.296,
+          "alignment_score": 0.904
+        },
+        {
+          "word": "lieutenants.",
+          "start": 235.336,
+          "end": 235.839,
+          "alignment_score": 0.859
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 231.46,
+        "end": 236.16
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L072",
+      "source_text": "A place of business, where I can find them, you name it. The",
+      "start": 236.09,
+      "end": 238.57,
+      "source_start": 236.09,
+      "source_end": 238.57,
+      "type": "speech",
+      "words": [
+        {
+          "word": "A",
+          "start": 236.141,
+          "end": 236.303,
+          "alignment_score": 0.814
+        },
+        {
+          "word": "place",
+          "start": 236.343,
+          "end": 236.544,
+          "alignment_score": 0.913
+        },
+        {
+          "word": "of",
+          "start": 236.585,
+          "end": 236.625,
+          "alignment_score": 0.842
+        },
+        {
+          "word": "business,",
+          "start": 236.665,
+          "end": 237.189,
+          "alignment_score": 0.885
+        },
+        {
+          "word": "where",
+          "start": 237.209,
+          "end": 237.33,
+          "alignment_score": 0.438
+        },
+        {
+          "word": "I",
+          "start": 237.35,
+          "end": 237.39,
+          "alignment_score": 0.479
+        },
+        {
+          "word": "can",
+          "start": 237.411,
+          "end": 237.552,
+          "alignment_score": 0.511
+        },
+        {
+          "word": "find",
+          "start": 237.572,
+          "end": 237.793,
+          "alignment_score": 0.925
+        },
+        {
+          "word": "them,",
+          "start": 237.813,
+          "end": 237.954,
+          "alignment_score": 0.456
+        },
+        {
+          "word": "you",
+          "start": 238.136,
+          "end": 238.237,
+          "alignment_score": 0.949
+        },
+        {
+          "word": "name",
+          "start": 238.277,
+          "end": 238.498,
+          "alignment_score": 0.916
+        },
+        {
+          "word": "it.",
+          "start": 238.519,
+          "end": 238.579,
+          "alignment_score": 0.623
+        },
+        {
+          "word": "The",
+          "start": 238.619,
+          "end": 238.7,
+          "alignment_score": 0.167
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 235.94,
+        "end": 238.72
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L073",
+      "source_text": "The dossiers are nearly complete.",
+      "start": 238.6,
+      "end": 240.2,
+      "source_start": 238.6,
+      "source_end": 240.2,
+      "type": "speech",
+      "words": [
+        {
+          "word": "The",
+          "start": 238.753,
+          "end": 238.834,
+          "alignment_score": 0.957
+        },
+        {
+          "word": "dossiers",
+          "start": 238.874,
+          "end": 239.339,
+          "alignment_score": 0.558
+        },
+        {
+          "word": "are",
+          "start": 239.38,
+          "end": 239.461,
+          "alignment_score": 0.827
+        },
+        {
+          "word": "nearly",
+          "start": 239.481,
+          "end": 239.723,
+          "alignment_score": 0.824
+        },
+        {
+          "word": "complete.",
+          "start": 239.764,
+          "end": 240.168,
+          "alignment_score": 0.92
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 238.45,
+        "end": 240.35
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L074",
+      "source_text": "I'll be ready to move when you are.",
+      "start": 240.44,
+      "end": 241.96,
+      "source_start": 240.44,
+      "source_end": 241.96,
+      "type": "speech",
+      "words": [
+        {
+          "word": "I'll",
+          "start": 240.573,
+          "end": 240.715,
+          "alignment_score": 0.845
+        },
+        {
+          "word": "be",
+          "start": 240.735,
+          "end": 240.796,
+          "alignment_score": 0.762
+        },
+        {
+          "word": "ready",
+          "start": 240.836,
+          "end": 241.018,
+          "alignment_score": 0.851
+        },
+        {
+          "word": "to",
+          "start": 241.058,
+          "end": 241.119,
+          "alignment_score": 0.689
+        },
+        {
+          "word": "move",
+          "start": 241.16,
+          "end": 241.281,
+          "alignment_score": 0.963
+        },
+        {
+          "word": "when",
+          "start": 241.301,
+          "end": 241.422,
+          "alignment_score": 0.303
+        },
+        {
+          "word": "you",
+          "start": 241.463,
+          "end": 241.584,
+          "alignment_score": 0.966
+        },
+        {
+          "word": "are.",
+          "start": 241.685,
+          "end": 241.786,
+          "alignment_score": 0.8
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 240.29,
+        "end": 242.11
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L075",
+      "source_text": "I was also able to recruit some concerned citizens who are more than happy to share what they know about Sal's coalition of WAP assholes.",
+      "start": 242.76,
+      "end": 249.64,
+      "source_start": 242.76,
+      "source_end": 249.64,
+      "type": "speech",
+      "words": [
+        {
+          "word": "I",
+          "start": 242.9109,
+          "end": 242.9709,
+          "alignment_score": 0.986
+        },
+        {
+          "word": "was",
+          "start": 243.0109,
+          "end": 243.1519,
+          "alignment_score": 0.904
+        },
+        {
+          "word": "also",
+          "start": 243.2519,
+          "end": 243.5329,
+          "alignment_score": 0.859
+        },
+        {
+          "word": "able",
+          "start": 243.5929,
+          "end": 243.7529,
+          "alignment_score": 0.747
+        },
+        {
+          "word": "to",
+          "start": 243.7929,
+          "end": 243.8329,
+          "alignment_score": 1.0
+        },
+        {
+          "word": "recruit",
+          "start": 243.8939,
+          "end": 244.2349,
+          "alignment_score": 0.831
+        },
+        {
+          "word": "some",
+          "start": 244.2749,
+          "end": 244.4149,
+          "alignment_score": 0.758
+        },
+        {
+          "word": "concerned",
+          "start": 244.4749,
+          "end": 245.0169,
+          "alignment_score": 0.832
+        },
+        {
+          "word": "citizens",
+          "start": 245.0969,
+          "end": 245.6179,
+          "alignment_score": 0.898
+        },
+        {
+          "word": "who",
+          "start": 245.7189,
+          "end": 245.8189,
+          "alignment_score": 0.855
+        },
+        {
+          "word": "are",
+          "start": 245.8589,
+          "end": 245.9589,
+          "alignment_score": 0.768
+        },
+        {
+          "word": "more",
+          "start": 246.0199,
+          "end": 246.1799,
+          "alignment_score": 0.981
+        },
+        {
+          "word": "than",
+          "start": 246.2199,
+          "end": 246.3599,
+          "alignment_score": 0.896
+        },
+        {
+          "word": "happy",
+          "start": 246.4009,
+          "end": 246.6409,
+          "alignment_score": 0.947
+        },
+        {
+          "word": "to",
+          "start": 246.6809,
+          "end": 246.7419,
+          "alignment_score": 0.75
+        },
+        {
+          "word": "share",
+          "start": 246.7819,
+          "end": 246.9219,
+          "alignment_score": 0.914
+        },
+        {
+          "word": "what",
+          "start": 246.9419,
+          "end": 247.0419,
+          "alignment_score": 0.93
+        },
+        {
+          "word": "they",
+          "start": 247.0619,
+          "end": 247.1629,
+          "alignment_score": 0.984
+        },
+        {
+          "word": "know",
+          "start": 247.2029,
+          "end": 247.3429,
+          "alignment_score": 0.887
+        },
+        {
+          "word": "about",
+          "start": 247.3829,
+          "end": 247.5839,
+          "alignment_score": 0.86
+        },
+        {
+          "word": "Sal's",
+          "start": 247.6439,
+          "end": 247.9649,
+          "alignment_score": 0.771
+        },
+        {
+          "word": "coalition",
+          "start": 248.0049,
+          "end": 248.4859,
+          "alignment_score": 0.85
+        },
+        {
+          "word": "of",
+          "start": 248.5059,
+          "end": 248.5469,
+          "alignment_score": 0.096
+        },
+        {
+          "word": "WAP",
+          "start": 248.5869,
+          "end": 248.8469,
+          "alignment_score": 0.971
+        },
+        {
+          "word": "assholes.",
+          "start": 248.9679,
+          "end": 249.3489,
+          "alignment_score": 0.787
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 242.61,
+        "end": 249.79
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L076",
+      "source_text": "Information on how to contact them will be included with the other intel.",
+      "start": 249.88,
+      "end": 253.08,
+      "source_start": 249.88,
+      "source_end": 253.08,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Information",
+          "start": 250.012,
+          "end": 250.514,
+          "alignment_score": 0.927
+        },
+        {
+          "word": "on",
+          "start": 250.535,
+          "end": 250.575,
+          "alignment_score": 0.0
+        },
+        {
+          "word": "how",
+          "start": 250.615,
+          "end": 250.736,
+          "alignment_score": 0.842
+        },
+        {
+          "word": "to",
+          "start": 250.756,
+          "end": 250.796,
+          "alignment_score": 0.924
+        },
+        {
+          "word": "contact",
+          "start": 250.856,
+          "end": 251.359,
+          "alignment_score": 0.917
+        },
+        {
+          "word": "them",
+          "start": 251.4,
+          "end": 251.52,
+          "alignment_score": 0.955
+        },
+        {
+          "word": "will",
+          "start": 251.56,
+          "end": 251.701,
+          "alignment_score": 0.96
+        },
+        {
+          "word": "be",
+          "start": 251.742,
+          "end": 251.802,
+          "alignment_score": 0.838
+        },
+        {
+          "word": "included",
+          "start": 251.842,
+          "end": 252.224,
+          "alignment_score": 0.859
+        },
+        {
+          "word": "with",
+          "start": 252.265,
+          "end": 252.365,
+          "alignment_score": 0.915
+        },
+        {
+          "word": "the",
+          "start": 252.405,
+          "end": 252.486,
+          "alignment_score": 0.885
+        },
+        {
+          "word": "other",
+          "start": 252.526,
+          "end": 252.687,
+          "alignment_score": 0.809
+        },
+        {
+          "word": "intel.",
+          "start": 252.747,
+          "end": 253.049,
+          "alignment_score": 0.572
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 249.73,
+        "end": 253.23
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L077",
+      "source_text": "Appreciate it.",
+      "start": 253.48,
+      "end": 254.2,
+      "source_start": 253.48,
+      "source_end": 254.2,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Appreciate",
+          "start": 253.4729,
+          "end": 253.9419,
+          "alignment_score": 0.527
+        },
+        {
+          "word": "it.",
+          "start": 253.9619,
+          "end": 254.0639,
+          "alignment_score": 0.53
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 253.33,
+        "end": 254.35
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L078",
+      "source_text": "Sure, you don't need a ride?",
+      "start": 254.68,
+      "end": 255.8,
+      "source_start": 254.68,
+      "source_end": 255.8,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Sure,",
+          "start": 254.875,
+          "end": 255.017,
+          "alignment_score": 0.9
+        },
+        {
+          "word": "you",
+          "start": 255.037,
+          "end": 255.098,
+          "alignment_score": 0.963
+        },
+        {
+          "word": "don't",
+          "start": 255.139,
+          "end": 255.24,
+          "alignment_score": 0.959
+        },
+        {
+          "word": "need",
+          "start": 255.26,
+          "end": 255.382,
+          "alignment_score": 0.875
+        },
+        {
+          "word": "a",
+          "start": 255.402,
+          "end": 255.423,
+          "alignment_score": 0.573
+        },
+        {
+          "word": "ride?",
+          "start": 255.483,
+          "end": 255.666,
+          "alignment_score": 0.811
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 254.53,
+        "end": 255.95
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L079",
+      "source_text": "Oh, I do my own driving.",
+      "start": 256.12,
+      "end": 257.56,
+      "source_start": 256.12,
+      "source_end": 257.56,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Oh,",
+          "start": 256.253,
+          "end": 256.435,
+          "alignment_score": 0.649
+        },
+        {
+          "word": "I",
+          "start": 256.456,
+          "end": 256.476,
+          "alignment_score": 0.0
+        },
+        {
+          "word": "do",
+          "start": 256.496,
+          "end": 256.617,
+          "alignment_score": 0.955
+        },
+        {
+          "word": "my",
+          "start": 256.658,
+          "end": 256.759,
+          "alignment_score": 0.399
+        },
+        {
+          "word": "own",
+          "start": 256.779,
+          "end": 257.002,
+          "alignment_score": 0.836
+        },
+        {
+          "word": "driving.",
+          "start": 257.063,
+          "end": 257.487,
+          "alignment_score": 0.635
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 255.97,
+        "end": 257.71
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L080",
+      "source_text": "And the",
+      "start": 260.2,
+      "end": 260.6,
+      "source_start": 260.2,
+      "source_end": 260.6,
+      "type": "speech",
+      "words": [
+        {
+          "word": "And",
+          "start": 260.318,
+          "end": 260.4,
+          "alignment_score": 0.465
+        },
+        {
+          "word": "the",
+          "start": 260.441,
+          "end": 260.585,
+          "alignment_score": 0.327
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 260.05,
+        "end": 260.75
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L081",
+      "source_text": "systematic killing",
+      "start": 261.0,
+      "end": 262.44,
+      "source_start": 261.0,
+      "source_end": 262.44,
+      "type": "speech",
+      "words": [
+        {
+          "word": "systematic",
+          "start": 261.113,
+          "end": 261.659,
+          "alignment_score": 0.947
+        },
+        {
+          "word": "killing",
+          "start": 261.801,
+          "end": 262.226,
+          "alignment_score": 0.896
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 260.85,
+        "end": 262.59
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L082",
+      "source_text": "of Markano's.",
+      "start": 262.76,
+      "end": 264.12,
+      "source_start": 262.76,
+      "source_end": 264.12,
+      "type": "speech",
+      "words": [
+        {
+          "word": "of",
+          "start": 262.954,
+          "end": 263.096,
+          "alignment_score": 0.512
+        },
+        {
+          "word": "Markano's.",
+          "start": 263.197,
+          "end": 263.926,
+          "alignment_score": 0.858
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 262.61,
+        "end": 264.27
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L083",
+      "source_text": "Capos and lieutenants, that was part of the plan.",
+      "start": 264.53,
+      "end": 267.17,
+      "source_start": 264.53,
+      "source_end": 267.17,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Capos",
+          "start": 264.581,
+          "end": 265.024,
+          "alignment_score": 0.974
+        },
+        {
+          "word": "and",
+          "start": 265.065,
+          "end": 265.165,
+          "alignment_score": 0.819
+        },
+        {
+          "word": "lieutenants,",
+          "start": 265.206,
+          "end": 265.689,
+          "alignment_score": 0.836
+        },
+        {
+          "word": "that",
+          "start": 265.87,
+          "end": 265.991,
+          "alignment_score": 0.93
+        },
+        {
+          "word": "was",
+          "start": 266.011,
+          "end": 266.132,
+          "alignment_score": 0.681
+        },
+        {
+          "word": "part",
+          "start": 266.192,
+          "end": 266.394,
+          "alignment_score": 0.999
+        },
+        {
+          "word": "of",
+          "start": 266.434,
+          "end": 266.494,
+          "alignment_score": 0.538
+        },
+        {
+          "word": "the",
+          "start": 266.515,
+          "end": 266.595,
+          "alignment_score": 0.819
+        },
+        {
+          "word": "plan.",
+          "start": 266.635,
+          "end": 266.877,
+          "alignment_score": 0.792
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 264.38,
+        "end": 267.32
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L084",
+      "source_text": "Well, you're playing fucking patty, K Christ.",
+      "start": 267.65,
+      "end": 270.45,
+      "source_start": 267.65,
+      "source_end": 270.45,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Well,",
+          "start": 267.842,
+          "end": 267.983,
+          "alignment_score": 0.196
+        },
+        {
+          "word": "you're",
+          "start": 268.003,
+          "end": 268.164,
+          "alignment_score": 0.445
+        },
+        {
+          "word": "playing",
+          "start": 268.205,
+          "end": 268.486,
+          "alignment_score": 0.642
+        },
+        {
+          "word": "fucking",
+          "start": 268.627,
+          "end": 268.99,
+          "alignment_score": 0.929
+        },
+        {
+          "word": "patty,",
+          "start": 269.05,
+          "end": 269.412,
+          "alignment_score": 0.788
+        },
+        {
+          "word": "K",
+          "start": 269.453,
+          "end": 269.714,
+          "alignment_score": 0.779
+        },
+        {
+          "word": "Christ.",
+          "start": 269.835,
+          "end": 270.278,
+          "alignment_score": 0.727
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 267.5,
+        "end": 270.6
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L085",
+      "source_text": "Look,",
+      "start": 272.05,
+      "end": 272.45,
+      "source_start": 272.05,
+      "source_end": 272.45,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Look,",
+          "start": 272.168,
+          "end": 272.415,
+          "alignment_score": 0.716
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 271.9,
+        "end": 272.6
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L086",
+      "source_text": "you want to bring somebody down,",
+      "start": 273.65,
+      "end": 274.93,
+      "source_start": 273.65,
+      "source_end": 274.93,
+      "type": "speech",
+      "words": [
+        {
+          "word": "you",
+          "start": 273.865,
+          "end": 273.946,
+          "alignment_score": 0.927
+        },
+        {
+          "word": "want",
+          "start": 273.966,
+          "end": 274.047,
+          "alignment_score": 0.111
+        },
+        {
+          "word": "to",
+          "start": 274.067,
+          "end": 274.108,
+          "alignment_score": 0.115
+        },
+        {
+          "word": "bring",
+          "start": 274.128,
+          "end": 274.31,
+          "alignment_score": 0.853
+        },
+        {
+          "word": "somebody",
+          "start": 274.351,
+          "end": 274.675,
+          "alignment_score": 0.886
+        },
+        {
+          "word": "down,",
+          "start": 274.736,
+          "end": 275.019,
+          "alignment_score": 0.977
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 273.5,
+        "end": 275.08
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L087",
+      "source_text": "you destroy the foundation they're standing on.",
+      "start": 275.41,
+      "end": 277.49,
+      "source_start": 275.41,
+      "source_end": 277.49,
+      "type": "speech",
+      "words": [
+        {
+          "word": "you",
+          "start": 275.502,
+          "end": 275.623,
+          "alignment_score": 0.998
+        },
+        {
+          "word": "destroy",
+          "start": 275.643,
+          "end": 275.986,
+          "alignment_score": 0.837
+        },
+        {
+          "word": "the",
+          "start": 276.006,
+          "end": 276.087,
+          "alignment_score": 0.831
+        },
+        {
+          "word": "foundation",
+          "start": 276.147,
+          "end": 276.611,
+          "alignment_score": 0.906
+        },
+        {
+          "word": "they're",
+          "start": 276.632,
+          "end": 276.773,
+          "alignment_score": 0.963
+        },
+        {
+          "word": "standing",
+          "start": 276.793,
+          "end": 277.156,
+          "alignment_score": 0.906
+        },
+        {
+          "word": "on.",
+          "start": 277.277,
+          "end": 277.337,
+          "alignment_score": 0.835
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 275.26,
+        "end": 277.64
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L088",
+      "source_text": "It's the same basic op we ran over Nom.",
+      "start": 277.89,
+      "end": 280.21,
+      "source_start": 277.89,
+      "source_end": 280.21,
+      "type": "speech",
+      "words": [
+        {
+          "word": "It's",
+          "start": 278.002,
+          "end": 278.083,
+          "alignment_score": 0.004
+        },
+        {
+          "word": "the",
+          "start": 278.103,
+          "end": 278.284,
+          "alignment_score": 0.702
+        },
+        {
+          "word": "same",
+          "start": 278.345,
+          "end": 278.586,
+          "alignment_score": 0.968
+        },
+        {
+          "word": "basic",
+          "start": 278.627,
+          "end": 278.99,
+          "alignment_score": 0.911
+        },
+        {
+          "word": "op",
+          "start": 279.131,
+          "end": 279.252,
+          "alignment_score": 0.99
+        },
+        {
+          "word": "we",
+          "start": 279.272,
+          "end": 279.352,
+          "alignment_score": 0.346
+        },
+        {
+          "word": "ran",
+          "start": 279.413,
+          "end": 279.614,
+          "alignment_score": 0.856
+        },
+        {
+          "word": "over",
+          "start": 279.695,
+          "end": 279.876,
+          "alignment_score": 0.91
+        },
+        {
+          "word": "Nom.",
+          "start": 279.957,
+          "end": 280.219,
+          "alignment_score": 0.81
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 277.74,
+        "end": 280.36
+      },
+      "status": "aligned"
+    }
+  ]
+}
