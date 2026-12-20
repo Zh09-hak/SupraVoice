@@ -29,6 +29,7 @@ jobs:
           python scripts/supravoice_runtime_check.py --help
           python scripts/supravoice_export_speaker_review.py --help
           python scripts/supravoice_eres2net_cross_scene_validation.py --help
+          python scripts/supravoice_eres2net_cross_scene_validation.py --validate-only
       - name: Smoke-test a project correction manifest
         run: |
           python scripts/supravoice_apply_text_corrections.py \
