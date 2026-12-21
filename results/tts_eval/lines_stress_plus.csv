@@ -1,0 +1,20 @@
+﻿line_id,character,text_ru,text_en,orig_seconds,ref_wav
+scene3_L001,Cassandra,"Д+умаешь, я заб+ыла, что вы сд+елали?",You think I forgot what you did?,1.68,refs/Cassandra.wav
+scene3_L002,Cassandra,"М+ожешь ск+олько уг+одно вин+ить М+аркано, но на нас нап+али тво+и л+юди.","You can blame Marcano all you want, but it was your men who ambushed us.",3.36,refs/Cassandra.wav
+scene3_L003,Vito,Мо+и л+юди выполн+яли прик+аз.,My men were following orders.,1.60,refs/Vito.wav
+scene3_L007,Burke,+Это ещё что за дерьм+о?,What the shit is this then?,1.04,refs/Burke.wav
+scene3_L008,Vito,Чёрт!,God damn.,0.64,refs/Vito.wav
+scene3_L010,Burke,"Чё ты, на хрен, сейч+ас сказ+ал?",What the fuck did you just say to me?,1.52,refs/Burke.wav
+scene3_L017,Cassandra,"Пошёл он,","Fuck him,",0.48,refs/Cassandra.wav
+scene3_L019,Vito,"Тогд+а, на хрен, вал+и отс+юда.","Then, get the fuck out then.",1.12,refs/Vito.wav
+scene3_L020,Vito,Мне плев+ать.,It's no sweat off my ass.,1.04,refs/Vito.wav
+scene3_L022,Lincoln,Хорош+о.,Good.,0.32,refs/Lincoln.wav
+scene3_L030,Lincoln,"Чт+обы свал+ить организ+ацию разм+ера М+аркано, н+адо убр+ать люд+ей у основ+ания и дв+игаться вверх.",In order to bring down an organization the size of Marcano's we need to eliminate the people at the base and work our way up.,6.40,refs/Lincoln.wav
+scene3_L034,Burke,Б+ольше ч+аса не займёт.,Shouldn't take more than an hour or so.,1.76,refs/Burke.wav
+scene3_L035,Burke,Смотр+я как+ие пр+обки.,Depending on traffic.,1.04,refs/Burke.wav
+scene3_L038,Lincoln,Касс+андра прав+а.,Cassandra's right,0.80,refs/Lincoln.wav
+scene3_L060,Lincoln,"Эм+оции лиш+ают люд+ей расс+удка,","Emotions make people irrational,",1.76,refs/Lincoln.wav
+scene3_L074,Donovan,"Я б+уду гот+ов, когд+а ты б+удешь.",I'll be ready to move when you are.,1.52,refs/Donovan.wav
+scene3_L076,Donovan,"Как с н+ими связ+аться, ук+азано вм+есте с остальн+ыми д+анными.",Information on how to contact them will be included with the other intel.,3.20,refs/Donovan.wav
+scene3_L084,Donovan,"Мы, чёрт возьм+и, не в игр+ушки игр+али.","We weren't playing fucking paddy-cake, Christ.",2.80,refs/Donovan.wav
+scene3_L085,Donovan,"Сл+ушайте,","Look,",0.40,refs/Donovan.wav

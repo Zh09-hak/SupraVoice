@@ -29,13 +29,15 @@ def main():
     ap.add_argument("--eval-dir", default="results/tts_eval")
     ap.add_argument("--limit", type=int, help="only the first N lines (quick check)")
     ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--task", default="clon", help='audiocpp_cli task: clon (default) or tts (some models, e.g. Qwen3, use only the voice here)')
+    ap.add_argument("--lines", help="lines csv to use instead of <eval-dir>/lines.csv (same columns)")
     ap.add_argument("--language", default="ru", help='language code for audiocpp_cli (default ru, "" = do not pass)')
     ap.add_argument("--no-reference-text", action="store_true", help="send the reference audio without its transcript")
     ap.add_argument("--extra", nargs=argparse.REMAINDER, default=[], help="extra options for audiocpp_cli")
     args = ap.parse_args()
 
     base = Path(args.eval_dir)
-    lines = list(csv.DictReader(open(base / "lines.csv", encoding="utf-8-sig")))[: args.limit]
+    lines = list(csv.DictReader(open(args.lines or base / "lines.csv", encoding="utf-8-sig")))[: args.limit]
     refs = {r["character"]: r for r in csv.DictReader(open(base / "refs.csv", encoding="utf-8-sig"))}
     out_dir = base / args.name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -45,7 +47,7 @@ def main():
         if out.exists():
             continue
         ref = refs[ln["character"]]
-        cmd = [args.cli, "--task", "clon", "--family", args.family, "--model", args.model, "--backend", args.backend,
+        cmd = [args.cli, "--task", args.task, "--family", args.family, "--model", args.model, "--backend", args.backend,
                "--text", ln["text_ru"], "--voice-ref", str(base / ref["ref_wav"])]
         if not args.no_reference_text:
             cmd += ["--reference-text", ref["ref_text_en"]]

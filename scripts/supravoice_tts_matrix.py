@@ -3,9 +3,9 @@
 
     python scripts\\supravoice_tts_matrix.py --cli C:\\audiocpp\\audiocpp_cli.exe --models-root C:\\audiocpp\\models
 
-Variants without the reference transcript send only the reference audio. Why: with the English transcript, VoxCPM2
-runs in "ultimate clone" mode (it continues the English recording) and CosyVoice3 in zero_shot mode, and both carry the
-English accent into Russian. CosyVoice3 also gets its cross_lingual template. Confucius4-TTS does not accept a transcript.
+Fixes after the first rounds: Qwen3-TTS must be called as task tts to use only the voice, CosyVoice3 takes no
+--language, and VoxCPM2 gets a few tuning variants (its "ultimate clone" is opt-in, off in earlier runs).
+Models that are not listed here (Higgs, Confucius4, Fish) were run in earlier rounds.
 Finished lines are skipped, so the command can be repeated after an interruption. Use --only to run some variants.
 """
 import argparse, subprocess, sys
@@ -20,11 +20,14 @@ MODELS = {
 }
 # name, model key, extra generator options
 VARIANTS = [
-    ("voxcpm2_noref", "voxcpm2", ["--no-reference-text"]),
-    ("qwen3_noref", "qwen3", ["--no-reference-text"]),
-    ("higgs_noref", "higgs", ["--no-reference-text"]),
-    ("cosyvoice3_cross", "cosyvoice3", ["--no-reference-text", "--extra", "--request-option", "template_name=cross_lingual"]),
-    ("confucius4_noref", "confucius4", ["--no-reference-text"]),
+    # Qwen3 only clones from the voice when called as task tts (task clon needs the reference transcript)
+    ("qwen3_voiceonly", "qwen3", ["--task", "tts", "--no-reference-text"]),
+    # CosyVoice3 does not accept --language; cross_lingual is its template for a reference in another language
+    ("cosyvoice3_cross", "cosyvoice3", ["--no-reference-text", "--language", "", "--extra", "--request-option", "template_name=cross_lingual"]),
+    # VoxCPM2 tuning: the default run is reference-only cloning; ultimate_clone continues the (English) reference
+    ("voxcpm2_guid3", "voxcpm2", ["--no-reference-text", "--extra", "--guidance-scale", "3.0"]),
+    ("voxcpm2_steps20", "voxcpm2", ["--no-reference-text", "--extra", "--num-inference-steps", "20"]),
+    ("voxcpm2_ultimate", "voxcpm2", ["--extra", "--request-option", "ultimate_clone=true"]),
 ]
 
 

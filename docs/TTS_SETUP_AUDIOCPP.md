@@ -86,3 +86,32 @@ python scripts\supravoice_tts_matrix.py --cli C:\audiocpp\audiocpp_cli.exe --mod
 Прогоняет пять вариантов: `voxcpm2_noref`, `qwen3_noref`, `higgs_noref`, `cosyvoice3_cross`, `confucius4_noref` (файлы моделей ищет
 по именам из твоих прошлых команд, отсутствующие пропускает). Быстрая проверка: добавь `--limit 2`. Потом `supravoice_tts_benchmark.py`
 (слепой лист теперь из 8 реплик на модель) и оценки на слух, включая столбец про акцент.
+
+
+## Раунд 3: что исправлено и что запускать дальше
+Ошибки прошлого раунда: Qwen3 без текста образца нужно запускать как `--task tts`; CosyVoice3 не принимает `--language`;
+Confucius4 не принимает текст образца; Drama3 английская модель. Матрица `supravoice_tts_matrix.py` обновлена
+(варианты `qwen3_voiceonly`, `cosyvoice3_cross`, `voxcpm2_guid3`, `voxcpm2_steps20`, `voxcpm2_ultimate`).
+
+### А. Самое перспективное: русская речь VoxCPM2 + замена голоса (Chatterbox VC)
+1. В интерфейсе audio.cpp скачай модель Chatterbox (ключ `--ui-management`), она нужна только для конверсии.
+2. Возьми готовую русскую речь `results\tts_eval\voxcpm2_noref` (19 файлов) и запусти:
+```powershell
+python scripts\supravoice_tts_vc_audiocpp.py --cli C:\audiocpp\audiocpp_cli.exe --model C:\audiocpp\models\chatterbox --source voxcpm2_noref --name voxcpm2_to_chatterbox_vc --limit 2
+```
+Путь к модели поправь под свой (папка с моделью Chatterbox). Если на двух репликах всё хорошо, убери `--limit 2`.
+
+### Б. Confucius4 с ударениями
+```powershell
+pip install stressonnx razdel
+python scripts\supravoice_add_stress.py
+python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cli.exe --family confucius4_tts --model C:\audiocpp\models\Confucius4-TTS-GGUF\confucius4-tts-orig.gguf --name confucius4_stress_acute --no-reference-text --lines results\tts_eval\lines_stress_acute.csv
+python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cli.exe --family confucius4_tts --model C:\audiocpp\models\Confucius4-TTS-GGUF\confucius4-tts-orig.gguf --name confucius4_stress_plus --no-reference-text --lines results\tts_eval\lines_stress_plus.csv
+```
+Скрипт создаёт две копии текста: со знаком ударения после гласной и с плюсом перед гласной. Какой формат модель поймёт, заранее
+неизвестно, поэтому слушаем оба. Если знак читается как отдельный звук или портит слово, этот формат не подходит.
+
+### В. Остальные варианты матрицы
+```powershell
+python scripts\supravoice_tts_matrix.py --cli C:\audiocpp\audiocpp_cli.exe --models-root C:\audiocpp\models
+```

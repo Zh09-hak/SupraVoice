@@ -1,0 +1,88 @@
+=== scene3_L001 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Думаешь, я забыла, что вы сделали? --voice-ref results\tts_eval\refs\Cassandra.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L001.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L002 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Можешь сколько угодно винить Маркано, но на нас напали твои люди. --voice-ref results\tts_eval\refs\Cassandra.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L002.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L003 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Мои люди выполняли приказ. --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L003.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L007 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Это ещё что за дерьмо? --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L007.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L008 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Чёрт! --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L008.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L010 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Чё ты, на хрен, сейчас сказал? --voice-ref results\tts_eval\refs\Burke.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L010.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L017 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Пошёл он, --voice-ref results\tts_eval\refs\Cassandra.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L017.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L019 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Тогда, на хрен, вали отсюда. --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L019.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L020 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Мне плевать. --voice-ref results\tts_eval\refs\Vito.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L020.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L022 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Хорошо. --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L022.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+
+=== scene3_L030 exit 1
+command: C:\audiocpp\audiocpp_cli.exe --task tts --family qwen3_tts --model C:\audiocpp\models\Qwen3-TTS-12Hz-1.7B-Base-GGUF\qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf --backend vulkan --text Чтобы свалить организацию размера Маркано, надо убрать людей у основания и двигаться вверх. --voice-ref results\tts_eval\refs\Lincoln.wav --language ru --out results\tts_eval\qwen3_voiceonly\scene3_L030.wav
+
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6900 XT (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+[warning][audio.resample.soxr] Qwen3 voice clone reference audio libsoxr resampling unavailable; falling back to linear resampling: library was not found
+audiocpp_cli failed: Qwen3 voice clone ICL mode requires reference text
+

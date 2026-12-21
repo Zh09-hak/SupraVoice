@@ -35,7 +35,7 @@ def load(path):
 
 
 def norm_text(s):
-    s = s.lower().replace("ё", "е")
+    s = s.replace("\u0301", "").replace("+", "").lower().replace("ё", "е")
     return re.sub(r"[^а-яa-z0-9 ]+", " ", s).split()
 
 
