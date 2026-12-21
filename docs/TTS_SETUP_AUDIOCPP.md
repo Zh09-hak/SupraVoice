@@ -115,3 +115,28 @@ python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cl
 ```powershell
 python scripts\supravoice_tts_matrix.py --cli C:\audiocpp\audiocpp_cli.exe --models-root C:\audiocpp\models
 ```
+
+
+## Раунд 4
+Не использовать: ударения в формате «плюс» (читается вслух), Qwen3 (в этой сборке нужен текст образца), Chatterbox VC (добавляет акцент).
+
+### 1. Confucius4 со знаком ударения (U+0301)
+Файл `results\tts_eval\lines_stress_acute.csv` уже есть. Запуск:
+```powershell
+python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cli.exe --family confucius4_tts --model C:\audiocpp\models\Confucius4-TTS-GGUF\confucius4-tts-orig.gguf --name confucius4_stress_acute --no-reference-text --lines results\tts_eval\lines_stress_acute.csv
+```
+Потом `supravoice_tts_benchmark.py --only confucius4_noref confucius4_stress_acute`. Признак провала: ошибка распознавания и длина резко
+выросли, как у варианта с плюсом.
+
+### 2. Подбор описания голоса VoxCPM2 под каждого персонажа
+Быстрая проверка (3 описания, 1 реплика):
+```powershell
+python scripts\supravoice_voice_design_search.py --cli C:\audiocpp\audiocpp_cli.exe --model C:\audiocpp\models\VoxCPM2-GGUF\voxcpm2-q8_0.gguf --asr-dir models\sherpa-onnx-nemo-transducer-giga-am-v3-russian-2025-12-16 --embedding models\sherpa\3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx --limit-descriptions 3 --lines-per-voice 1 --skip-final
+```
+Если работает, убери `--limit-descriptions` и `--skip-final`: на 6 персонажей около 100 генераций, финальные 19 реплик
+попадут в `results\tts_eval\voxcpm2_design_best`.
+
+### 3. Варианты VoxCPM2
+```powershell
+python scripts\supravoice_tts_matrix.py --cli C:\audiocpp\audiocpp_cli.exe --models-root C:\audiocpp\models
+```

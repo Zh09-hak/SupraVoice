@@ -3,9 +3,8 @@
 
     python scripts\\supravoice_tts_matrix.py --cli C:\\audiocpp\\audiocpp_cli.exe --models-root C:\\audiocpp\\models
 
-Fixes after the first rounds: Qwen3-TTS must be called as task tts to use only the voice, CosyVoice3 takes no
---language, and VoxCPM2 gets a few tuning variants (its "ultimate clone" is opt-in, off in earlier runs).
-Models that are not listed here (Higgs, Confucius4, Fish) were run in earlier rounds.
+Qwen3-TTS is not here: in the GGUF used so far its voice cloning always needs the reference transcript (task tts did not help).
+CosyVoice3 takes no --language. VoxCPM2 gets a few tuning variants (its "ultimate clone" is opt-in, off in earlier runs).
 Finished lines are skipped, so the command can be repeated after an interruption. Use --only to run some variants.
 """
 import argparse, subprocess, sys
@@ -20,10 +19,8 @@ MODELS = {
 }
 # name, model key, extra generator options
 VARIANTS = [
-    # Qwen3 only clones from the voice when called as task tts (task clon needs the reference transcript)
-    ("qwen3_voiceonly", "qwen3", ["--task", "tts", "--no-reference-text"]),
     # CosyVoice3 does not accept --language; cross_lingual is its template for a reference in another language
-    ("cosyvoice3_cross", "cosyvoice3", ["--no-reference-text", "--language", "", "--extra", "--request-option", "template_name=cross_lingual"]),
+    ("cosyvoice3_cross", "cosyvoice3", ["--no-reference-text", "--no-language", "--extra", "--request-option", "template_name=cross_lingual"]),
     # VoxCPM2 tuning: the default run is reference-only cloning; ultimate_clone continues the (English) reference
     ("voxcpm2_guid3", "voxcpm2", ["--no-reference-text", "--extra", "--guidance-scale", "3.0"]),
     ("voxcpm2_steps20", "voxcpm2", ["--no-reference-text", "--extra", "--num-inference-steps", "20"]),

@@ -1,0 +1,19 @@
+﻿character,description,similarity_to_reference,cer
+Burke,"A young adult man, deep warm voice",0.047,0.000
+Burke,"A young adult man, deep raspy gravelly voice",0.036,0.000
+Burke,"A young adult man, smooth calm voice",0.007,0.000
+Cassandra,"A young adult woman, warm calm voice",0.105,0.019
+Cassandra,"A young adult woman, low smoky voice",0.097,0.019
+Cassandra,"A young adult woman, sharp tense voice",0.045,0.019
+Donovan,"A young adult man, smooth calm voice",0.109,0.000
+Donovan,"A young adult man, deep warm voice",0.030,0.000
+Donovan,"A young adult man, deep raspy gravelly voice",0.006,0.000
+Lincoln,"A young adult man, smooth calm voice",0.085,0.013
+Lincoln,"A young adult man, deep raspy gravelly voice",0.073,0.026
+Lincoln,"A young adult man, deep warm voice",0.065,0.013
+Senator Blake,"A young adult man, smooth calm voice",0.110,0.013
+Senator Blake,"A young adult man, deep warm voice",0.058,0.013
+Senator Blake,"A young adult man, deep raspy gravelly voice",0.037,0.026
+Vito,"A young adult man, deep warm voice",0.140,0.000
+Vito,"A young adult man, smooth calm voice",0.121,0.000
+Vito,"A young adult man, deep raspy gravelly voice",0.080,0.000

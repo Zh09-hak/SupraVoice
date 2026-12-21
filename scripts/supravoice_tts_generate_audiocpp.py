@@ -31,6 +31,7 @@ def main():
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--task", default="clon", help='audiocpp_cli task: clon (default) or tts (some models, e.g. Qwen3, use only the voice here)')
     ap.add_argument("--lines", help="lines csv to use instead of <eval-dir>/lines.csv (same columns)")
+    ap.add_argument("--no-language", action="store_true", help="do not pass --language (CosyVoice3 does not accept it)")
     ap.add_argument("--language", default="ru", help='language code for audiocpp_cli (default ru, "" = do not pass)')
     ap.add_argument("--no-reference-text", action="store_true", help="send the reference audio without its transcript")
     ap.add_argument("--extra", nargs=argparse.REMAINDER, default=[], help="extra options for audiocpp_cli")
@@ -51,7 +52,7 @@ def main():
                "--text", ln["text_ru"], "--voice-ref", str(base / ref["ref_wav"])]
         if not args.no_reference_text:
             cmd += ["--reference-text", ref["ref_text_en"]]
-        if args.language:
+        if args.language and not args.no_language:
             cmd += ["--language", args.language]
         cmd += ["--out", str(out), *args.extra]
         started = time.time()
