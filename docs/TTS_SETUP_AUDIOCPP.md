@@ -140,3 +140,13 @@ python scripts\supravoice_voice_design_search.py --cli C:\audiocpp\audiocpp_cli.
 ```powershell
 python scripts\supravoice_tts_matrix.py --cli C:\audiocpp\audiocpp_cli.exe --models-root C:\audiocpp\models
 ```
+
+
+## Раунд 5: чистые образцы голоса
+Образцы в `results\tts_eval\refs_clean` очищены от шума (особенно Donovan). Прогон с ними (те же модели, новые имена):
+```powershell
+python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cli.exe --family voxcpm2 --model C:\audiocpp\models\VoxCPM2-GGUF\voxcpm2-q8_0.gguf --name voxcpm2_clean --no-reference-text --refs-dir refs_clean
+python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cli.exe --family confucius4_tts --model C:\audiocpp\models\Confucius4-TTS-GGUF\confucius4-tts-orig.gguf --name confucius4_clean --no-reference-text --refs-dir refs_clean
+python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cli.exe --family higgs_audio_tts --model C:\audiocpp\models\Higgs-Audio-v3-TTS-4B-GGUF\higgs-audio-v3-tts-4b-q8_0.gguf --name higgs_clean --no-reference-text --refs-dir refs_clean
+```
+Если захочешь очистить другие образцы: `supravoice_clean_refs.py --model models\sherpa\gtcrn_simple.onnx` (модель 0.5 МБ, ссылка в начале скрипта).
