@@ -164,7 +164,7 @@ The owner corrected the source entries WT089 and WT090 for `scene3_L088`: the ut
 - L088 is now included; no ambiguous or pending rows remain.
 - Updated report: `results/utterance_timing_benchmark/scene3_utterance_timing_evaluation.json`.
 
-Use the updated results to guide the next task: audit the largest residual boundary deviations in the source WAV (especially any utterances whose manual and aligned-envelope boundaries differ by more than 300 ms). Do not modify timestamps just to reduce aggregate error; make only evidence-backed corrections. After resolving this small outlier set, run the same lightweight utterance-level benchmark on one or both remaining reviewed Mafia III scenes to test whether results transfer beyond Scene 3.
+Use the targeted review sheet `reference/utterance_timing/scene3_utterance_boundary_outlier_review.csv` to audit the largest residuals (absolute boundary error >=250 ms) in the source WAV. In particular, inspect L041 and L029, whose manually noted starts precede the original source windows by over a second and whose first aligned-word scores are weak. Do not modify timestamps just to reduce aggregate error; make only evidence-backed corrections. After resolving this small outlier set, run the same lightweight utterance-level benchmark on one or both remaining reviewed Mafia III scenes to test whether results transfer beyond Scene 3.
 
 The current Scene 3 benchmark evaluates utterance spans, not individual word boundaries. It is not a word-level accuracy certificate and does not justify replacing all production timestamps automatically.
 
