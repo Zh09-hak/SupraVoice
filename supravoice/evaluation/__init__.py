@@ -1,3 +1,11 @@
-"""Reusable timing-evaluation utilities."""
-from .word_timing import evaluate_word_timing, normalize_word_token
-__all__ = ["evaluate_word_timing", "normalize_word_token"]
+"""Evaluation utilities for the SupraVoice pipeline."""
+
+from .utterance_timing import (
+    convert_word_annotations_to_utterances,
+    evaluate_utterance_timing,
+)
+
+__all__ = [
+    "convert_word_annotations_to_utterances",
+    "evaluate_utterance_timing",
+]
