@@ -7,8 +7,8 @@ The first manual timing pass was intended to capture **whole utterance start/end
 The migrated utterance reference contains one row per unique line:
 - 90 original word-sample rows collapse to 49 unique utterances.
 - The same manual start/end pair appears on every selected word from a given line.
-- 48 intervals are numeric and marked verified based on the owner's manual review marker.
-- The L088 end value is literally `280-350`; it is not auto-corrected and is marked ambiguous in the migrated file until clarified.
+- All 49 intervals are now numeric and marked verified based on the owner's manual review marker.
+- The owner corrected the L088 end value to `280.350`; it is included in the updated evaluation.
 
 This benchmark evaluates **utterance-level boundaries only**. It does not estimate individual word-start or word-end accuracy.
 
@@ -46,7 +46,7 @@ The report contains start/end MAE, median and P90 absolute error, signed bias, w
 
 The owner reviewed the utterance boundaries by listening and expects a small amount of human timing uncertainty. That is normal: a manual reference is an operational annotation, not an infinitely precise physical truth. A few milliseconds of discrepancy should not be over-interpreted. The wider tolerance bands show the practical scale of agreement.
 
-A line marked `ambiguous`, `pending`, or `not_present` remains in the coverage summary but is excluded from error metrics. The L088 value `280-350` remains ambiguous until the owner confirms its intended numeric value.
+A line marked `ambiguous`, `pending`, or `not_present` remains in the coverage summary but is excluded from error metrics. The L088 correction to `280.350` is now included; all 49 utterances are verified.
 
 The result is a single-scene engineering diagnostic. It cannot establish word-level forced-alignment accuracy or generalization to another game, language, voice, or audio mix. To benchmark word-level alignment in the future, use a forced aligner or waveform-assisted annotation interface and manually inspect only a small, carefully chosen subset where word boundaries are genuinely consequential. Do not require a human to hand-time every word in a long scene.
 
