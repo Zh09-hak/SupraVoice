@@ -87,5 +87,5 @@ scene3_WT085,representative,time_bin_10,scene3,scene3_L080,0,And,And the,samples
 scene3_WT086,representative,time_bin_10,scene3,scene3_L083,5,part,"Capos and lieutenants, that was part of the plan.",samples/fmv_0391_channel03.wav,264.530,267.170,264.180,267.520,264.550,266.900,pending,verified,
 scene3_WT087,representative,time_bin_10,scene3,scene3_L083,6,of,"Capos and lieutenants, that was part of the plan.",samples/fmv_0391_channel03.wav,264.530,267.170,264.180,267.520,264.550,266.900,pending,verified,
 scene3_WT088,representative,time_bin_10,scene3,scene3_L084,2,playing,"We weren't playing fucking paddy-cake, Christ.",samples/fmv_0391_channel03.wav,267.650,270.450,267.300,270.800,267.900,270.550,pending,verified,
-scene3_WT089,challenge,challenge_mix,scene3,scene3_L088,0,It's,It's the same basic OP we ran over 'Nam.,samples/fmv_0391_channel03.wav,277.890,280.210,277.540,280.560,278.100,280-350,pending,verified,
-scene3_WT090,representative,time_bin_10,scene3,scene3_L088,6,ran,It's the same basic OP we ran over 'Nam.,samples/fmv_0391_channel03.wav,277.890,280.210,277.540,280.560,278.100,280-350,pending,verified,
+scene3_WT089,challenge,challenge_mix,scene3,scene3_L088,0,It's,It's the same basic OP we ran over 'Nam.,samples/fmv_0391_channel03.wav,277.890,280.210,277.540,280.560,278.100,280.350,pending,verified,
+scene3_WT090,representative,time_bin_10,scene3,scene3_L088,6,ran,It's the same basic OP we ran over 'Nam.,samples/fmv_0391_channel03.wav,277.890,280.210,277.540,280.560,278.100,280.350,pending,verified,
