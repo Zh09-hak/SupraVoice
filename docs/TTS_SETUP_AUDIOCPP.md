@@ -161,3 +161,14 @@ python scripts\supravoice_compare_stress.py --gold results\tts_eval\lines_stress
 ```
 Покажет долю совпавших слов и список расхождений, создаст `lines_stress_silero.csv`. Для озвучки с ним:
 `--lines results\tts_eval\lines_stress_silero.csv`.
+
+
+## Выбранный вариант: Confucius4 + лучшие ударения
+```powershell
+conda activate stress_env
+pip install "stressonnx==0.0.3a32" silero-stress torch
+python scripts\supravoice_stress.py --gold results\tts_eval\lines_stress_acute.csv --llm-url http://127.0.0.1:1234 --llm-model gemma-4-26b-a4b-it
+python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cli.exe --family confucius4_tts --model C:\audiocpp\models\Confucius4-TTS-GGUF\confucius4-tts-orig.gguf --name confucius4_best --no-reference-text --refs-dir refs_clean --lines results\tts_eval\lines_stress_best.csv
+```
+`--llm-url` необязателен (без него спорные слова решает первый движок). Имена, которые читаются неверно, добавляй в
+`results\tts_eval\stress_dictionary.json` (знак ударения после гласной, `*` в конце покрывает окончания).
