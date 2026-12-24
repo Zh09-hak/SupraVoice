@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "experiment": "eres2net_three_scene_cross_scene_validation",
+  "status": "completed",
+  "model": {
+    "backend": "sherpa_onnx",
+    "model_id": "3dspeaker_speech_eres2net_sv_en_voxceleb_16k",
+    "model_file": "3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx",
+    "embedding_dimension": 192,
+    "sample_rate_hz": 16000,
+    "normalization": "l2"
+  },
+  "inventory": {
+    "minimum_anchor_seconds": 1.5,
+    "anchors_by_scene": {
+      "scene1": 35,
+      "scene2": 7,
+      "scene3": 56
+    },
+    "exclusions": {
+      "scene1_short": 27,
+      "scene1_overlap_or_event": 1,
+      "scene2_non_scene2_manifest_row": 7,
+      "scene3_short": 32
+    },
+    "gallery_scene": "scene1",
+    "query_scenes": [
+      "scene2",
+      "scene3"
+    ]
+  },
+  "successful_anchors_by_scene": {
+    "scene1": 35,
+    "scene2": 7,
+    "scene3": 56
+  },
+  "successful_anchor_count": 98,
+  "embedding_failures": 0,
+  "audio_sources": {
+    "scene1": {
+      "duration_seconds": 573.701271,
+      "source_sample_rate": 48000,
+      "source_channels": 1,
+      "resampling": {
+        "method": "scipy.signal.resample_poly",
+        "up": 1,
+        "down": 3
+      }
+    },
+    "scene2": {
+      "duration_seconds": 82.793479,
+      "source_sample_rate": 48000,
+      "source_channels": 1,
+      "resampling": {
+        "method": "scipy.signal.resample_poly",
+        "up": 1,
+        "down": 3
+      }
+    },
+    "scene3": {
+      "duration_seconds": 284.616667,
+      "source_sample_rate": 48000,
+      "source_channels": 1,
+      "resampling": {
+        "method": "scipy.signal.resample_poly",
+        "up": 1,
+        "down": 3
+      }
+    }
+  },
+  "pairwise_cosine": {
+    "different_speaker_cross_scene": {
+      "count": 2291,
+      "mean": 0.091015,
+      "median": 0.089282,
+      "std": 0.103714,
+      "min": -0.24039,
+      "max": 0.508069
+    },
+    "different_speaker_same_scene": {
+      "count": 1503,
+      "mean": 0.092932,
+      "median": 0.086772,
+      "std": 0.09871,
+      "min": -0.179762,
+      "max": 0.491477
+    },
+    "same_speaker_cross_scene": {
+      "count": 306,
+      "mean": 0.516168,
+      "median": 0.528896,
+      "std": 0.103853,
+      "min": 0.205124,
+      "max": 0.753022
+    },
+    "same_speaker_same_scene": {
+      "count": 653,
+      "mean": 0.583305,
+      "median": 0.595073,
+      "std": 0.128895,
+      "min": 0.079719,
+      "max": 0.863552
+    }
+  },
+  "scene1_gallery_evaluation": {
+    "gallery_scene": "scene1",
+    "gallery_speaker_count": 8,
+    "gallery_anchor_count": 35,
+    "gallery_members": {
+      "donovan": {
+        "display_name": "Donovan",
+        "anchor_count": 3,
+        "speech_seconds": 10.637
+      },
+      "ellis": {
+        "display_name": "Ellis",
+        "anchor_count": 2,
+        "speech_seconds": 6.294
+      },
+      "father_james": {
+        "display_name": "Father James",
+        "anchor_count": 10,
+        "speech_seconds": 59.219
+      },
+      "giorgi": {
+        "display_name": "Giorgi",
+        "anchor_count": 2,
+        "speech_seconds": 5.717
+      },
+      "lincoln": {
+        "display_name": "Lincoln",
+        "anchor_count": 4,
+        "speech_seconds": 33.067
+      },
+      "marcano": {
+        "display_name": "Sal Marcano",
+        "anchor_count": 6,
+        "speech_seconds": 19.156
+      },
+      "sammy": {
+        "display_name": "Sammy",
+        "anchor_count": 6,
+        "speech_seconds": 53.961
+      },
+      "senator_blake": {
+        "display_name": "Senator Blake",
+        "anchor_count": 2,
+        "speech_seconds": 7.916
+      }
+    },
+    "query_count": 63,
+    "known_speaker_query_count": 48,
+    "known_speaker_top1_accuracy": 1.0,
+    "open_set_unknown_query_count": 15,
+    "known_top_score_stats": {
+      "count": 48,
+      "mean": 0.631814,
+      "median": 0.655077,
+      "std": 0.078564,
+      "min": 0.442735,
+      "max": 0.768626
+    },
+    "unknown_top_score_stats": {
+      "count": 15,
+      "mean": 0.228294,
+      "median": 0.206398,
+      "std": 0.092532,
+      "min": 0.099398,
+      "max": 0.460079
+    },
+    "known_margin_stats": {
+      "count": 48,
+      "mean": 0.372609,
+      "median": 0.372805,
+      "std": 0.121697,
+      "min": 0.066915,
+      "max": 0.571374
+    }
+  },
+  "exploratory_threshold_sweep": [
+    {
+      "threshold": 0.35,
+      "true_positive_known": 48,
+      "false_positive_total": 2,
+      "false_negative_known": 0,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 2,
+      "known_recall": 1.0,
+      "unknown_reject_rate": 0.866667,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.4,
+      "true_positive_known": 48,
+      "false_positive_total": 1,
+      "false_negative_known": 0,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 1,
+      "known_recall": 1.0,
+      "unknown_reject_rate": 0.933333,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.45,
+      "true_positive_known": 46,
+      "false_positive_total": 1,
+      "false_negative_known": 2,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 1,
+      "known_recall": 0.958333,
+      "unknown_reject_rate": 0.933333,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.5,
+      "true_positive_known": 44,
+      "false_positive_total": 0,
+      "false_negative_known": 4,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.916667,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.55,
+      "true_positive_known": 39,
+      "false_positive_total": 0,
+      "false_negative_known": 9,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.8125,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.6,
+      "true_positive_known": 33,
+      "false_positive_total": 0,
+      "false_negative_known": 15,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.6875,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.65,
+      "true_positive_known": 25,
+      "false_positive_total": 0,
+      "false_negative_known": 23,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.520833,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.7,
+      "true_positive_known": 9,
+      "false_positive_total": 0,
+      "false_negative_known": 39,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.1875,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.75,
+      "true_positive_known": 1,
+      "false_positive_total": 0,
+      "false_negative_known": 47,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.020833,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.8,
+      "true_positive_known": 0,
+      "false_positive_total": 0,
+      "false_negative_known": 48,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.0,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.85,
+      "true_positive_known": 0,
+      "false_positive_total": 0,
+      "false_negative_known": 48,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.0,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.9,
+      "true_positive_known": 0,
+      "false_positive_total": 0,
+      "false_negative_known": 48,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.0,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    },
+    {
+      "threshold": 0.95,
+      "true_positive_known": 0,
+      "false_positive_total": 0,
+      "false_negative_known": 48,
+      "known_query_count": 48,
+      "unknown_query_count": 15,
+      "unknown_false_accepts": 0,
+      "known_recall": 0.0,
+      "unknown_reject_rate": 1.0,
+      "purpose": "exploratory_only_not_a_calibrated_threshold"
+    }
+  ],
+  "limitations": [
+    "Cosine similarity is not a probability.",
+    "Pairwise scores are correlated within scenes and speakers.",
+    "Only three Mafia III scenes are included; no external game is represented.",
+    "Threshold sweep is descriptive and is not production calibration.",
+    "Scene 2 contributes only manually confirmed Donovan and Lincoln crops.",
+    "No automatic identity assignment or registry update was performed."
+  ],
+  "registry_modified": false,
+  "identity_assignment_performed": false
+}

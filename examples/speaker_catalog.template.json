@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "description": "Project-owned canonical speaker identifiers. Keep game-specific names in the project copy, not in SupraVoice core.",
+  "speakers": []
+}

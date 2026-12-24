@@ -1,0 +1,175 @@
+# SupraVoice — Universal Next Phase Plan
+
+**Working branch:** `gpt/supravoice-next-phase`  
+**Architecture objective:** a reusable dubbing pipeline for different games, video files, and audio sources.  
+**Current datasets:** the three reviewed Mafia III scenes are development fixtures and regression tests only. No core module may assume their file names, character list, duration, channel layout, language, or recording conditions.
+
+## 1. Universal design rules
+
+1. Keep reusable code separate from project-specific media, annotations, speaker names, and correction manifests.
+2. Put source-specific settings in a project profile: media paths, channel selection, language, ASR/embedding model, thresholds, speaker catalog, and output locations.
+3. Use replaceable adapters for ASR, alignment, embeddings, diarization, translation, TTS, and mixing.
+4. Use stable IDs for projects, scenes, utterances, speakers, and generated assets. Do not use display names or source filenames as identity keys.
+5. Preserve source text, reviewed text, timestamps, model/version, preprocessing, and confidence/provenance.
+6. Unknown, overlap, and low-confidence outputs are valid states. Never force an uncertain speaker into the registry.
+7. Keep evaluation labels out of inference. Evaluate with held-out scenes/projects and report abstentions and coverage.
+
+See `docs/UNIVERSAL_ARCHITECTURE.md` for the data contracts and project layout.
+
+## 2. Reusable core now added
+
+### Transcript correction engine
+
+`supravoice/transcripts.py` supports arbitrary dialogue CSVs and version-1 JSON correction manifests. It requires a stable line ID and the exact source text expected by each approved correction. It is idempotent, preserves original text, records correction status, rejects duplicate/missing IDs, and fails closed on source-text drift.
+
+CLI: `scripts/supravoice_apply_text_corrections.py`.
+
+### Canonical speaker IDs
+
+`supravoice/speakers.py` maps project-defined display labels and aliases to stable canonical IDs. It uses exact normalized alias matching, detects collisions, preserves original labels, and leaves unknown/unmapped labels unresolved.
+
+### Model-aware speaker registry v2
+
+`supravoice/registry.py` now supplies a versioned registry keyed by canonical speaker IDs. It stores exact embedding-model and preprocessing metadata, duration-weighted embedding sums/centroids, enrollment samples and provenance. Matching requires an explicit threshold; with no calibrated threshold it only ranks candidates and returns `uncalibrated`, never a guessed identity. Unit tests cover compatibility, enrollment, unknown/ambiguous decisions and persistence.
+
+The existing research `results/dub/registry.json` remains a legacy development fixture. Registry v2 is now wired into the universal dubbing-script runtime through project-profile `scan` and human-approved `enroll` commands. Existing research outputs are not silently migrated.
+
+### Project profiles
+
+`supravoice/project.py` validates versioned JSON project configuration. `examples/project.template.json` shows source media, languages, audio-stream/channel policies, ASR, speaker embedding, segmentation, clustering, registry and output paths. Generic speaker and correction manifest templates live beside it. `scripts/supravoice_validate_project.py` validates a profile; `scripts/supravoice_dub_script.py scan --config project.json` can load it directly. Runtime adapter support is explicit: Parakeet, WhisperX alignment and precomputed word timestamps are currently wired in. Unknown future backends are rejected by the scan CLI.
+
+### Audio ingestion
+
+`supravoice/audio.py` loads libsndfile-supported sources, resamples to a declared sample rate, and returns provenance metadata. `supravoice/media.py` adds FFmpeg/ffprobe demux for audio/video containers. Multi-channel input now requires an explicit zero-based `--channel` selection or explicit `--downmix mean`; no hidden averaging is performed. Multi-audio-stream media requires explicit stream selection with `--audio-stream-index` or `media.audio_stream_index` in the project profile. The scan and word-turn diarization CLIs now accept explicit source/ASR inputs or a validated `project.json` profile, and save per-run manifests.
+
+### Reusable model primitives
+
+`supravoice/embeddings.py`, `supravoice/segmentation.py`, and `supravoice/clustering.py` isolate speaker embedding extraction, word-to-utterance segmentation, and cosine/two-stage clustering from dataset-specific benchmark scripts. The existing scripts preserve backward-compatible function aliases for historical experiment code.
+
+Generic starter templates: `examples/speaker_catalog.template.json` and `examples/transcript_corrections.template.json`. The existing `reference/speaker_catalog.json` is a development fixture, not a global default.
+
+### Generator integration
+
+`scripts/supravoice_dub_script.py` now accepts optional `--corrections` and `--speaker-catalog` arguments. These settings are optional inputs; the code does not assume a particular game or character catalog.
+
+## 3. Current dataset migration example
+
+The 35 reviewed Scene 3 text corrections are stored at `reference/transcription_corrections/scene3.json`. This manifest demonstrates the generic correction format; it is not embedded as a hardcoded correction rule in the engine.
+
+Apply it to an existing dialogue export:
+
+```powershell
+python scripts/supravoice_apply_text_corrections.py --input results/dub/scene3_dub_script.csv --corrections reference/transcription_corrections/scene3.json --output results/dub/scene3_dub_script_corrected.csv --scene-id scene3 --report results/dub/scene3_correction_report.json
+```
+
+One owner note differs slightly from the actual ASR text in the existing CSV (the line ending uses "ain't" rather than "isn't"). The manifest records the exact CSV source as `expected_text` and retains the owner's wording separately in `owner_note_original`; the replacement itself is tied to the stable line ID.
+
+## 4. Validation
+
+The transcript and speaker-catalog utilities use the Python standard library. Audio ingestion additionally requires NumPy, SciPy, and SoundFile. The current tests use synthetic dialogue, synthetic embeddings and generated tiny WAV fixtures; they do not require Mafia III source audio, downloaded ASR/embedding models, or a GPU.
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions compiles the reusable package/CLI and runs these tests on the working branch and on pull requests.
+
+Audio ingestion and normalization now require explicit sample-rate and channel policies. FFmpeg stream start times and configured manual offsets are preserved in the source timeline and applied to exported timestamps. Tests cover both direct WAV offsets and FFmpeg audio-stream start-time plus manual-offset composition. The remaining generalization work is to add richer media metadata (codec/bit depth), additional decoder/ASR adapters, and language-specific punctuation/tokenization profiles. Never assume channel 3 is the dialogue channel.
+
+### Real local model smoke test — 2026-12-18
+
+The project owner ran `scripts/supravoice_runtime_check.py` against local game audio and the actual ONNX models. The sanitized machine-readable result is stored at `results/runtime_validation/local_model_smoke_test_2026-12-18.json`.
+
+- Media decoding and resampling: passed; mono audio at 48 kHz was converted to 16 kHz.
+- Parakeet ASR: passed; Sherpa-ONNX 2.0.4 / Parakeet TDT 0.6B v2 INT8 returned 22 word records over the selected 24-second interval.
+- Speaker embedding: passed; ERes2Net returned a finite 192-dimensional L2-normalized vector (norm 1.0) for a 2.08-second detected utterance.
+- Python 3.14.6 and NumPy 2.4.6 were used on Windows 11.
+- No runtime warnings or errors were reported.
+
+This proves that the configured local media decoder, real Parakeet ASR inference, real ERes2Net model loading, and one embedding inference work together on the owner's machine. It does **not** establish transcript accuracy, accurate word boundaries, full-scene speaker diarization quality, calibrated identity matching, or GPU acceleration. Parakeet timing remains explicitly marked `approximate_token_end`.
+
+## 5. Implementation status and next sequence
+
+The first-scene manual speaker review and Registry v2 enrollment are complete for the current development dataset. Nine characters have reviewed enrollment records; the mixed speaker_11 group was correctly excluded. Do not repeat the review/enrollment step unless new audio evidence requires a correction.
+
+The real local model smoke test also passed on 2026-12-18: Parakeet produced word records and ERes2Net produced a finite 192-dimensional embedding. This is an integration check, not an identity-quality benchmark.
+
+### Completed milestone — ERes2Net cross-scene validation (2026-12-20)
+
+The experiment in scripts/supravoice_eres2net_cross_scene_validation.py has been run locally with the actual Sherpa-ONNX ERes2Net model. Results are committed under results/eres2net_cross_scene_validation/.
+
+- 98/98 eligible embeddings extracted successfully; zero embedding failures.
+- Scene 1 supplied 35 gallery anchors across eight characters. Scene 2 supplied seven owner-confirmed Donovan/Lincoln query anchors. Scene 3 supplied 56 reviewed query anchors.
+- Held-out retrieval returned the correct Top-1 gallery character for 48/48 known-speaker queries. Those queries cover Donovan (12), Lincoln (35), and Senator Blake (1); this is not evidence for all gallery characters.
+- Fifteen open-set queries (Cassandra 7, Vito 4, Thomas Burke 4) were evaluated without registering them.
+- At an exploratory score threshold of 0.40, known-speaker recall was 100% and 14/15 open-set queries were rejected. At 0.50, 44/48 known queries were retained and all 15 open-set queries were rejected.
+- The lowest known top score (0.442735) is below the highest unknown top score (0.460079). The score ranges overlap, so no single threshold separates all known and unknown queries.
+
+This is promising retrieval evidence, not production calibration. Only three scenes are represented; utterance pairs are correlated; Scene 2 contains only seven owner-confirmed crops; and query coverage is imbalanced. Registry v2 remains unmodified, the production threshold remains null, and all decisions remain rank-only. See docs/ERES2NET_CROSS_SCENE_VALIDATION.md and results/eres2net_cross_scene_validation/report.md.
+
+### Completed milestone — forced alignment and manual overlap review
+
+A live optional WhisperX adapter is now implemented in supravoice/adapters/whisperx.py and exposed through create_alignment_adapter(). The dedicated scripts/supravoice_force_align.py CLI accepts the existing dialogue CSV format (line_id, start, end, text), aligns supplied text against the source audio, and writes a WhisperX-style JSON that the existing WhisperXAlignmentLoader can consume.
+
+The implementation is covered by mocked adapter and manifest tests and CI compile/CLI smoke checks. A real WhisperX local pilot was completed on 2026-12-20 using the English `WAV2VEC2_ASR_BASE_960H` alignment model on CPU.
+
+Pilot artifact: `results/alignment/scene3_whisperx_alignment_pilot.json`.
+
+- 10/10 utterance rows received word timestamps; 77 word records were returned.
+- Status counts: 10 aligned, 0 partial, 0 unaligned, 0 errors.
+- Diagnostic alignment-score mean/median: 0.7298 / 0.7680. Thirteen of 77 word scores were below 0.5; two were exactly 0.0. These scores are not calibrated probabilities or ground-truth accuracy.
+- Important review flag: both `scene3_L009` and `scene3_L010` contain a timestamped “What” with score 0.0. The first is at 36.579–36.660 s, beyond L009's original end at 36.550 s; the second is at 36.420–36.501 s, before L010's original start at 36.550 s. This looks like a transcript/turn-boundary ambiguity or duplicated interjection and must be checked against the audio before full-scene alignment.
+- Several other word intervals extend slightly outside their original utterance windows but remain within the CLI's 150 ms padded audio crops. In particular, inspect the L002/L003 boundary, where the final “me.” and the following “My” overlap in the aligned timeline.
+- The output marks all ten rows as `aligned` because timestamped words were returned; this status alone does not mean every word boundary has been manually verified.
+
+A full-source-text Scene 3 run was completed on 2026-12-20 and is stored at results/alignment/scene3_whisperx_alignment.json. It processed all 88 input rows and returned 701 word timestamps (88 aligned, 0 partial, 0 unaligned, 0 errors). The diagnostic score mean/median were 0.7513 / 0.8310; 100/701 words scored below 0.5 and five scored 0.0. These values are diagnostics, not calibrated confidence or timing accuracy.
+
+The owner listened to and confirmed two transcript findings: L009's trailing “What” is extraneous and the single spoken “What” belongs to L010; L002 ends with “us”, not “me.” The already-approved correction manifest reference/transcription_corrections/scene3.json contains both corrections (along with the other reviewed Scene 3 text corrections). The owner also confirmed that L002's final word and L003's initial “My” genuinely overlap in the source audio. Preserve that cross-speaker overlap; do not shift or truncate timestamps to make the words sequential.
+
+Important provenance detail: the committed full-scene JSON above was aligned against the original, uncorrected CSV. Keep it as a baseline artifact. The next run must first apply the reviewed correction manifest into a separate corrected CSV, then align that corrected CSV into a new JSON artifact. The original CSV and baseline JSON must remain unchanged.
+
+The alignment CLI now distinguishes source-window overlap from aligned cross-utterance word overlap. The existing overlap_detected flag remains the flag for overlapping input row windows; word_overlap_detected and top-level word_overlap_regions report intersecting word intervals after alignment. These regions are candidates for listening review, not automatic proof or repair of simultaneous speech. The owner-confirmed boundary decisions and corrected-transcript rerun are described below in the immediate next action.
+
+The adapter aligns supplied text; it does not transcribe, correct, translate, diarize, or assign speaker identities. It keeps unalignable words explicit and records alignment scores as diagnostics, not probabilities. Source-window overlaps and cross-utterance aligned-word overlaps are reported separately; neither is automatically repaired. No production timestamp replacement occurs automatically.
+
+### Completed milestone — full Scene 3 corrected-transcript alignment and manual overlap review (2026-12-20)
+
+The owner applied the approved 35-row correction manifest and aligned all 88 corrected transcript rows. Artifacts:
+
+- Corrected transcript: `results/dub/scene3_dub_script_corrected.csv`.
+- Correction report: `results/dub/scene3_correction_report.json` (35 applied, 0 rejected, 0 issues).
+- Corrected-text alignment: `results/alignment/scene3_whisperx_alignment_reviewed.json`.
+- Manual overlap review: `results/alignment/scene3_word_overlap_review.json`.
+
+The corrected alignment returned 716 word records: 88 aligned, 0 partial, 0 unaligned, 0 errors. Diagnostic alignment-score mean/median were 0.7328 / 0.8285; 125/716 scores were below 0.5 and six were exactly 0. These scores are not calibrated probabilities or timing-error estimates.
+
+The owner listened to all six cross-utterance word-overlap candidates and recorded:
+
+- Confirmed real overlap: L002 `us.` / L003 `My` (39 ms), L018 `two.` / L019 `Then,` (98 ms), and L035 `traffic.` overlapping L036 `And` (81 ms) and `what` (58 ms). Preserve these four pairwise intervals; the two L035/L036 pairs represent one short overlap passage.
+- Confirmed no overlap: L009 `Burke.` / L010 `What`; and L019 `then.` / L020 `It's`. Do not classify these model timestamp intersections as simultaneous speech.
+- L010's single `What` begins at approximately 36.70 s according to the owner. WhisperX's output at 36.420–36.501 s (score 0) is rejected for timing use. Only an approximate start observation is available; no manually reviewed end boundary has been supplied.
+
+One separate metadata note: L019 and L020 currently have different source speaker-group labels (`speaker_3` and `speaker_2`), while the owner reports one person speaking through this passage. This is a potential diarization/segmentation consistency issue, not a reason to mark a word overlap or automatically reassign speakers.
+
+The overlap review is stored separately from WhisperX output. It does not rewrite alignment timestamps or source CSVs. See `results/alignment/scene3_word_overlap_review.json` for the pair-level decisions and provenance.
+
+Claude's separate branch contains local-LLM translation and TTS experiments. Treat those as research inputs; do not merge the branch history wholesale. Reuse individual pieces only after reviewing their code, licenses, and local benchmark results.
+
+### Completed milestone — utterance timing reference corrected and evaluation refreshed (2026-12-24)
+
+The owner corrected the source entries WT089 and WT090 for `scene3_L088`: the utterance end is `280.350` seconds. The deduplicated reference and evaluation report were regenerated from the current source annotation CSV.
+
+- Original 90-row word-sample sheet remains preserved.
+- Deduplicated utterance reference: 49/49 verified, one row per unique line.
+- L088 is now included; no ambiguous or pending rows remain.
+- Updated report: `results/utterance_timing_benchmark/scene3_utterance_timing_evaluation.json`.
+
+The seven-line crop-padding diagnostic was completed on 2026-12-24 and is stored at `results/alignment/scene3_outlier_padding_2s.json` (7 aligned, 0 errors). Two-second padding recovered the leading words in L029 and L041 near their verified manual starts: L029 `Now` at 94.962 s versus 94.950 s, and L041 `So,` at 140.741 s versus 140.750 s. However, the same wide crops pulled neighboring speech into L018, L020, and L084; L080 did not materially improve. L037's final boundary moved close to its manual reference. Therefore, do not increase the global/default padding and do not copy any 2-second diagnostic timestamps into production. The result indicates that the corrected transcript starts for L029 and L041 remained stale after their leading words were added (96.080 vs. 94.950 s and 142.500 vs. 140.750 s respectively). The next controlled action is documented in `docs/SCENE3_MANUAL_WINDOW_RECHECK.md`: rerun only L029 and L041 using their verified manual intervals as the crop windows and the normal 0.15 s padding, writing a separate artifact. This is a crop/alignment diagnostic anchored to the manual intervals, not an independent boundary-accuracy measurement. After reviewing that output, decide whether to close the Scene 3 outlier review or collect a new utterance-level reference on another reviewed Mafia III scene. Preserve the existing full-scene alignment and all original annotations.
+
+The current Scene 3 benchmark evaluates utterance spans, not individual word boundaries. It is not a word-level accuracy certificate and does not justify replacing all production timestamps automatically.
+
+### Separate speaker-group follow-up
+
+The owner reports L019 and L020 are spoken by one person, but the corrected transcript retains anonymous labels speaker_3 and speaker_2. Keep this as a separate diarization/segmentation consistency review. Do not change canonical speaker identities or Registry enrollment as part of timing annotation.
+
+No additional ASR run, speaker enrollment, Registry v2 threshold change, or full-scene alignment rerun is needed.

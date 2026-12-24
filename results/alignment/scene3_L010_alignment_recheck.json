@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "model": "WAV2VEC2_ASR_BASE_960H",
+  "model_revision": null,
+  "backend": "whisperx_alignment",
+  "language": "en",
+  "device": "cpu",
+  "sample_rate_hz": 16000,
+  "timing_quality": "forced_alignment",
+  "audio": {
+    "source_file": "fmv_0391_channel03.wav",
+    "duration_seconds": 284.6167,
+    "source_sample_rate": 48000,
+    "source_channels": 1,
+    "selected_channel_zero_based": null,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "audio_stream": null,
+    "timeline_offset_seconds": 0.0,
+    "timestamps_follow_input_manifest_timebase": true
+  },
+  "input": {
+    "manifest_file": "scene3_L010_review_input.json",
+    "rows_processed": 1,
+    "limit": null,
+    "padding_seconds": 0.0
+  },
+  "summary": {
+    "aligned": 1,
+    "partial": 0,
+    "unaligned": 0,
+    "skipped_event": 0,
+    "skipped_empty": 0,
+    "error": 0,
+    "word_overlap_region_count": 0
+  },
+  "aligned_records": [
+    {
+      "line_id": "scene3_L010",
+      "source_text": "What the fuck did you just say to me?",
+      "start": 36.55,
+      "end": 38.07,
+      "source_start": 36.55,
+      "source_end": 38.07,
+      "type": "speech",
+      "words": [
+        {
+          "word": "What",
+          "start": 36.611,
+          "end": 36.732,
+          "alignment_score": 0.264
+        },
+        {
+          "word": "the",
+          "start": 36.813,
+          "end": 36.955,
+          "alignment_score": 0.417
+        },
+        {
+          "word": "fuck",
+          "start": 37.057,
+          "end": 37.28,
+          "alignment_score": 0.604
+        },
+        {
+          "word": "did",
+          "start": 37.3,
+          "end": 37.421,
+          "alignment_score": 0.988
+        },
+        {
+          "word": "you",
+          "start": 37.442,
+          "end": 37.563,
+          "alignment_score": 0.886
+        },
+        {
+          "word": "just",
+          "start": 37.584,
+          "end": 37.746,
+          "alignment_score": 0.895
+        },
+        {
+          "word": "say",
+          "start": 37.786,
+          "end": 37.928,
+          "alignment_score": 0.591
+        },
+        {
+          "word": "to",
+          "start": 37.948,
+          "end": 37.989,
+          "alignment_score": 0.497
+        },
+        {
+          "word": "me?",
+          "start": 38.009,
+          "end": 38.07,
+          "alignment_score": 0.656
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 36.55,
+        "end": 38.07
+      },
+      "status": "aligned"
+    }
+  ],
+  "word_overlap_regions": []
+}
