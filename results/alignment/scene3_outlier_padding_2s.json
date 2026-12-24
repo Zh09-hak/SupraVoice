@@ -30,13 +30,13 @@
     "padding_seconds": 2.0
   },
   "summary": {
-    "aligned": 0,
+    "aligned": 7,
     "partial": 0,
     "unaligned": 0,
     "skipped_event": 0,
     "skipped_empty": 0,
-    "error": 7,
-    "word_overlap_region_count": 0
+    "error": 0,
+    "word_overlap_region_count": 4
   },
   "aligned_records": [
     {
@@ -47,12 +47,58 @@
       "source_start": 142.5,
       "source_end": 144.26,
       "type": "speech",
-      "words": [],
+      "words": [
+        {
+          "word": "So,",
+          "start": 140.741,
+          "end": 140.942,
+          "alignment_score": 0.922
+        },
+        {
+          "word": "first",
+          "start": 141.925,
+          "end": 142.246,
+          "alignment_score": 0.853
+        },
+        {
+          "word": "we",
+          "start": 142.668,
+          "end": 142.788,
+          "alignment_score": 0.976
+        },
+        {
+          "word": "go",
+          "start": 142.828,
+          "end": 142.928,
+          "alignment_score": 0.998
+        },
+        {
+          "word": "after",
+          "start": 143.029,
+          "end": 143.25,
+          "alignment_score": 0.839
+        },
+        {
+          "word": "his",
+          "start": 143.29,
+          "end": 143.41,
+          "alignment_score": 0.764
+        },
+        {
+          "word": "lieutenants.",
+          "start": 143.43,
+          "end": 143.972,
+          "alignment_score": 0.784
+        }
+      ],
       "unaligned_words": [],
       "overlap_detected": false,
       "word_overlap_detected": false,
-      "status": "error",
-      "error": "The current WhisperX release requires Python <3.14. Create a dedicated Python 3.13 (or 3.12) environment; do not replace the existing Sherpa-ONNX environment."
+      "alignment_window": {
+        "start": 140.5,
+        "end": 146.26
+      },
+      "status": "aligned"
     },
     {
       "line_id": "scene3_L029",
@@ -62,12 +108,100 @@
       "source_start": 96.08,
       "source_end": 99.68,
       "type": "speech",
-      "words": [],
+      "words": [
+        {
+          "word": "Now",
+          "start": 94.962,
+          "end": 95.183,
+          "alignment_score": 0.906
+        },
+        {
+          "word": "if",
+          "start": 96.226,
+          "end": 96.286,
+          "alignment_score": 0.739
+        },
+        {
+          "word": "we're",
+          "start": 96.306,
+          "end": 96.406,
+          "alignment_score": 0.074
+        },
+        {
+          "word": "all",
+          "start": 96.486,
+          "end": 96.627,
+          "alignment_score": 0.773
+        },
+        {
+          "word": "done",
+          "start": 96.667,
+          "end": 96.948,
+          "alignment_score": 0.763
+        },
+        {
+          "word": "acting",
+          "start": 97.028,
+          "end": 97.248,
+          "alignment_score": 0.875
+        },
+        {
+          "word": "like",
+          "start": 97.268,
+          "end": 97.409,
+          "alignment_score": 0.898
+        },
+        {
+          "word": "goddamn",
+          "start": 97.449,
+          "end": 97.95,
+          "alignment_score": 0.787
+        },
+        {
+          "word": "children,",
+          "start": 97.99,
+          "end": 98.411,
+          "alignment_score": 0.832
+        },
+        {
+          "word": "let's",
+          "start": 98.452,
+          "end": 98.592,
+          "alignment_score": 0.608
+        },
+        {
+          "word": "go",
+          "start": 98.612,
+          "end": 98.812,
+          "alignment_score": 0.954
+        },
+        {
+          "word": "over",
+          "start": 98.873,
+          "end": 98.993,
+          "alignment_score": 0.606
+        },
+        {
+          "word": "the",
+          "start": 99.033,
+          "end": 99.113,
+          "alignment_score": 0.831
+        },
+        {
+          "word": "plan",
+          "start": 99.133,
+          "end": 99.414,
+          "alignment_score": 0.939
+        }
+      ],
       "unaligned_words": [],
       "overlap_detected": false,
       "word_overlap_detected": false,
-      "status": "error",
-      "error": "The current WhisperX release requires Python <3.14. Create a dedicated Python 3.13 (or 3.12) environment; do not replace the existing Sherpa-ONNX environment."
+      "alignment_window": {
+        "start": 94.08,
+        "end": 101.68
+      },
+      "status": "aligned"
     },
     {
       "line_id": "scene3_L018",
@@ -77,12 +211,82 @@
       "source_start": 61.2,
       "source_end": 63.2,
       "type": "speech",
-      "words": [],
+      "words": [
+        {
+          "word": "and",
+          "start": 60.565,
+          "end": 61.026,
+          "alignment_score": 0.375
+        },
+        {
+          "word": "fuck",
+          "start": 61.427,
+          "end": 61.688,
+          "alignment_score": 0.627
+        },
+        {
+          "word": "you",
+          "start": 61.708,
+          "end": 61.829,
+          "alignment_score": 0.966
+        },
+        {
+          "word": "if",
+          "start": 61.869,
+          "end": 61.929,
+          "alignment_score": 0.762
+        },
+        {
+          "word": "you",
+          "start": 61.969,
+          "end": 62.07,
+          "alignment_score": 0.996
+        },
+        {
+          "word": "think",
+          "start": 62.11,
+          "end": 62.27,
+          "alignment_score": 0.987
+        },
+        {
+          "word": "I'd",
+          "start": 62.33,
+          "end": 62.471,
+          "alignment_score": 0.701
+        },
+        {
+          "word": "ever",
+          "start": 62.611,
+          "end": 62.772,
+          "alignment_score": 0.984
+        },
+        {
+          "word": "trust",
+          "start": 62.812,
+          "end": 63.033,
+          "alignment_score": 0.289
+        },
+        {
+          "word": "these",
+          "start": 63.073,
+          "end": 63.254,
+          "alignment_score": 0.404
+        },
+        {
+          "word": "two.",
+          "start": 63.274,
+          "end": 63.354,
+          "alignment_score": 0.096
+        }
+      ],
       "unaligned_words": [],
       "overlap_detected": false,
-      "word_overlap_detected": false,
-      "status": "error",
-      "error": "The current WhisperX release requires Python <3.14. Create a dedicated Python 3.13 (or 3.12) environment; do not replace the existing Sherpa-ONNX environment."
+      "word_overlap_detected": true,
+      "alignment_window": {
+        "start": 59.2,
+        "end": 65.2
+      },
+      "status": "aligned"
     },
     {
       "line_id": "scene3_L020",
@@ -92,12 +296,52 @@
       "source_start": 64.48,
       "source_end": 65.52,
       "type": "speech",
-      "words": [],
+      "words": [
+        {
+          "word": "It's",
+          "start": 62.6,
+          "end": 62.781,
+          "alignment_score": 0.414
+        },
+        {
+          "word": "no",
+          "start": 62.801,
+          "end": 62.942,
+          "alignment_score": 0.594
+        },
+        {
+          "word": "sweat",
+          "start": 63.062,
+          "end": 63.263,
+          "alignment_score": 0.441
+        },
+        {
+          "word": "off",
+          "start": 63.303,
+          "end": 63.384,
+          "alignment_score": 0.157
+        },
+        {
+          "word": "my",
+          "start": 63.404,
+          "end": 63.444,
+          "alignment_score": 0.001
+        },
+        {
+          "word": "ass.",
+          "start": 63.484,
+          "end": 63.584,
+          "alignment_score": 0.644
+        }
+      ],
       "unaligned_words": [],
       "overlap_detected": false,
-      "word_overlap_detected": false,
-      "status": "error",
-      "error": "The current WhisperX release requires Python <3.14. Create a dedicated Python 3.13 (or 3.12) environment; do not replace the existing Sherpa-ONNX environment."
+      "word_overlap_detected": true,
+      "alignment_window": {
+        "start": 62.48,
+        "end": 67.52
+      },
+      "status": "aligned"
     },
     {
       "line_id": "scene3_L080",
@@ -107,12 +351,28 @@
       "source_start": 260.2,
       "source_end": 260.6,
       "type": "speech",
-      "words": [],
+      "words": [
+        {
+          "word": "And",
+          "start": 260.31,
+          "end": 260.41,
+          "alignment_score": 0.891
+        },
+        {
+          "word": "the",
+          "start": 260.45,
+          "end": 260.571,
+          "alignment_score": 0.961
+        }
+      ],
       "unaligned_words": [],
       "overlap_detected": false,
       "word_overlap_detected": false,
-      "status": "error",
-      "error": "The current WhisperX release requires Python <3.14. Create a dedicated Python 3.13 (or 3.12) environment; do not replace the existing Sherpa-ONNX environment."
+      "alignment_window": {
+        "start": 258.2,
+        "end": 262.6
+      },
+      "status": "aligned"
     },
     {
       "line_id": "scene3_L084",
@@ -122,12 +382,52 @@
       "source_start": 267.65,
       "source_end": 270.45,
       "type": "speech",
-      "words": [],
+      "words": [
+        {
+          "word": "We",
+          "start": 266.011,
+          "end": 266.111,
+          "alignment_score": 0.505
+        },
+        {
+          "word": "weren't",
+          "start": 266.131,
+          "end": 266.573,
+          "alignment_score": 0.263
+        },
+        {
+          "word": "playing",
+          "start": 266.613,
+          "end": 268.478,
+          "alignment_score": 0.812
+        },
+        {
+          "word": "fucking",
+          "start": 268.619,
+          "end": 269.0,
+          "alignment_score": 0.933
+        },
+        {
+          "word": "paddy-cake,",
+          "start": 269.06,
+          "end": 269.722,
+          "alignment_score": 0.718
+        },
+        {
+          "word": "Christ.",
+          "start": 269.862,
+          "end": 270.284,
+          "alignment_score": 0.843
+        }
+      ],
       "unaligned_words": [],
       "overlap_detected": false,
       "word_overlap_detected": false,
-      "status": "error",
-      "error": "The current WhisperX release requires Python <3.14. Create a dedicated Python 3.13 (or 3.12) environment; do not replace the existing Sherpa-ONNX environment."
+      "alignment_window": {
+        "start": 265.65,
+        "end": 272.45
+      },
+      "status": "aligned"
     },
     {
       "line_id": "scene3_L037",
@@ -137,13 +437,162 @@
       "source_start": 129.13,
       "source_end": 132.49,
       "type": "speech",
-      "words": [],
+      "words": [
+        {
+          "word": "Everybody",
+          "start": 129.216,
+          "end": 129.577,
+          "alignment_score": 0.934
+        },
+        {
+          "word": "else",
+          "start": 129.657,
+          "end": 129.777,
+          "alignment_score": 0.876
+        },
+        {
+          "word": "just",
+          "start": 129.797,
+          "end": 129.958,
+          "alignment_score": 0.786
+        },
+        {
+          "word": "gonna",
+          "start": 129.998,
+          "end": 130.198,
+          "alignment_score": 0.46
+        },
+        {
+          "word": "lay",
+          "start": 130.218,
+          "end": 130.359,
+          "alignment_score": 0.992
+        },
+        {
+          "word": "down",
+          "start": 130.399,
+          "end": 130.559,
+          "alignment_score": 0.996
+        },
+        {
+          "word": "and",
+          "start": 130.64,
+          "end": 130.72,
+          "alignment_score": 0.754
+        },
+        {
+          "word": "die,",
+          "start": 130.76,
+          "end": 130.98,
+          "alignment_score": 0.956
+        },
+        {
+          "word": "you",
+          "start": 131.001,
+          "end": 131.161,
+          "alignment_score": 0.904
+        },
+        {
+          "word": "stupid",
+          "start": 131.261,
+          "end": 131.682,
+          "alignment_score": 0.889
+        },
+        {
+          "word": "ass",
+          "start": 131.783,
+          "end": 131.983,
+          "alignment_score": 0.842
+        },
+        {
+          "word": "motherfucker?",
+          "start": 132.063,
+          "end": 132.906,
+          "alignment_score": 0.704
+        }
+      ],
       "unaligned_words": [],
       "overlap_detected": false,
       "word_overlap_detected": false,
-      "status": "error",
-      "error": "The current WhisperX release requires Python <3.14. Create a dedicated Python 3.13 (or 3.12) environment; do not replace the existing Sherpa-ONNX environment."
+      "alignment_window": {
+        "start": 127.13,
+        "end": 134.49
+      },
+      "status": "aligned"
     }
   ],
-  "word_overlap_regions": []
+  "word_overlap_regions": [
+    {
+      "start": 62.611,
+      "end": 62.772,
+      "duration_seconds": 0.161,
+      "first": {
+        "line_id": "scene3_L020",
+        "word_index": 0,
+        "word": "It's",
+        "alignment_score": 0.414
+      },
+      "second": {
+        "line_id": "scene3_L018",
+        "word_index": 7,
+        "word": "ever",
+        "alignment_score": 0.984
+      },
+      "review_status": "unreviewed_candidate"
+    },
+    {
+      "start": 62.812,
+      "end": 62.942,
+      "duration_seconds": 0.13,
+      "first": {
+        "line_id": "scene3_L020",
+        "word_index": 1,
+        "word": "no",
+        "alignment_score": 0.594
+      },
+      "second": {
+        "line_id": "scene3_L018",
+        "word_index": 8,
+        "word": "trust",
+        "alignment_score": 0.289
+      },
+      "review_status": "unreviewed_candidate"
+    },
+    {
+      "start": 63.073,
+      "end": 63.254,
+      "duration_seconds": 0.181,
+      "first": {
+        "line_id": "scene3_L020",
+        "word_index": 2,
+        "word": "sweat",
+        "alignment_score": 0.441
+      },
+      "second": {
+        "line_id": "scene3_L018",
+        "word_index": 9,
+        "word": "these",
+        "alignment_score": 0.404
+      },
+      "review_status": "unreviewed_candidate"
+    },
+    {
+      "start": 63.303,
+      "end": 63.354,
+      "duration_seconds": 0.051,
+      "first": {
+        "line_id": "scene3_L018",
+        "word_index": 10,
+        "word": "two.",
+        "alignment_score": 0.096
+      },
+      "second": {
+        "line_id": "scene3_L020",
+        "word_index": 3,
+        "word": "off",
+        "alignment_score": 0.157
+      },
+      "review_status": "unreviewed_candidate"
+    }
+  ]
 }
