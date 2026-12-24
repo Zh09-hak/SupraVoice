@@ -155,29 +155,21 @@ The overlap review is stored separately from WhisperX output. It does not rewrit
 
 Claude's separate branch contains local-LLM translation and TTS experiments. Treat those as research inputs; do not merge the branch history wholesale. Reuse individual pieces only after reviewing their code, licenses, and local benchmark results.
 
-### Corrected milestone — owner manual timing is utterance-level, not word-level (2026-12-24)
+### Completed milestone — utterance timing reference corrected and evaluation refreshed (2026-12-24)
 
-The owner clarified that the 90-row manual sheet records whole-utterance start/end intervals. It does not contain per-word phonetic boundaries; those are not realistically hand-timed from listening alone across this sample. Do not run the word-level evaluator against the sheet.
+The owner corrected the source entries WT089 and WT090 for `scene3_L088`: the utterance end is `280.350` seconds. The deduplicated reference and evaluation report were regenerated from the current source annotation CSV.
 
-The original file `reference/word_timing/scene3_word_timing_annotations.csv` is preserved unchanged. A separate deduplicated reference contains 49 unique utterance intervals at `reference/utterance_timing/scene3_utterance_timing_annotations.csv`. It retains original source row IDs. Forty-eight numeric intervals are marked verified based on the owner's review marker; L088 remains ambiguous because its end value is literally `280-350`, and no numeric correction is assumed.
+- Original 90-row word-sample sheet remains preserved.
+- Deduplicated utterance reference: 49/49 verified, one row per unique line.
+- L088 is now included; no ambiguous or pending rows remain.
+- Updated report: `results/utterance_timing_benchmark/scene3_utterance_timing_evaluation.json`.
 
-New reusable tools:
-- `supravoice/evaluation/utterance_timing.py`
-- `scripts/supravoice_prepare_utterance_timing_sample.py`
-- `scripts/supravoice_evaluate_utterance_timing.py`
-- `docs/UTTERANCE_TIMING_BENCHMARK.md`
+Use the updated results to guide the next task: audit the largest residual boundary deviations in the source WAV (especially any utterances whose manual and aligned-envelope boundaries differ by more than 300 ms). Do not modify timestamps just to reduce aggregate error; make only evidence-backed corrections. After resolving this small outlier set, run the same lightweight utterance-level benchmark on one or both remaining reviewed Mafia III scenes to test whether results transfer beyond Scene 3.
 
-The evaluator compares the original source window with the earliest aligned word start/latest aligned word end. This separates input segmentation error from the utterance envelope implied by forced alignment. It reports separate start/end MAE, median/P90, signed bias, within-50/100/200/300/500-ms rates, duration MAE, coverage, and unmatched lines. It does not produce word-level accuracy claims.
-
-Run:
-~~~powershell
-python scripts\supravoice_evaluate_utterance_timing.py --reference reference\utterance_timing\scene3_utterance_timing_annotations.csv --alignment results\alignment\scene3_whisperx_alignment_reviewed.json --output results\utterance_timing_benchmark\scene3_utterance_timing_evaluation.json
-~~~
-
-The one unresolved item is L088's malformed end string. Ask the owner to confirm the intended numeric value before including it. A few milliseconds of manual uncertainty are expected and must be interpreted through tolerance bands, not treated as perfect ground truth.
+The current Scene 3 benchmark evaluates utterance spans, not individual word boundaries. It is not a word-level accuracy certificate and does not justify replacing all production timestamps automatically.
 
 ### Separate speaker-group follow-up
 
 The owner reports L019 and L020 are spoken by one person, but the corrected transcript retains anonymous labels speaker_3 and speaker_2. Keep this as a separate diarization/segmentation consistency review. Do not change canonical speaker identities or Registry enrollment as part of timing annotation.
 
-No additional ASR run, speaker enrollment, Registry v2 threshold change, or full-scene alignment rerun is needed. Word-level TTS timing fit still requires a separate word-boundary validation strategy; this utterance-level benchmark alone cannot certify per-word timing accuracy.
+No additional ASR run, speaker enrollment, Registry v2 threshold change, or full-scene alignment rerun is needed.
