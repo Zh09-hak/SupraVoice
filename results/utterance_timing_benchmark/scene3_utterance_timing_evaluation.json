@@ -1,123 +1,123 @@
 {
   "schema_version": 1,
   "artifact_type": "utterance_timing_evaluation",
-  "evaluation_status": "reference_has_exclusions",
-  "reference_complete": false,
+  "evaluation_status": "complete_reference",
+  "reference_complete": true,
   "summary": {
     "reference_utterances_total": 49,
-    "verified_reference_utterances": 48,
+    "verified_reference_utterances": 49,
     "pending_utterances": 0,
-    "ambiguous_utterances": 1,
+    "ambiguous_utterances": 0,
     "not_present_utterances": 0,
     "status_counts": {
       "pending": 0,
-      "verified": 48,
-      "ambiguous": 1,
+      "verified": 49,
+      "ambiguous": 0,
       "not_present": 0
     }
   },
   "predictors": {
     "source_window": {
       "summary": {
-        "verified_reference_utterances": 48,
-        "matched_utterances": 48,
+        "verified_reference_utterances": 49,
+        "matched_utterances": 49,
         "unmatched_utterances": 0,
         "coverage_percent": 100
       },
       "metrics": {
         "all": {
-          "utterance_count": 48,
+          "utterance_count": 49,
           "start_boundary": {
-            "count": 48,
-            "mae_ms": 203.542,
+            "count": 49,
+            "mae_ms": 203.673,
             "median_absolute_error_ms": 140,
-            "p90_absolute_error_ms": 273,
+            "p90_absolute_error_ms": 272,
             "max_absolute_error_ms": 1750,
-            "signed_bias_ms": -58.125,
+            "signed_bias_ms": -61.224,
             "within_tolerance": {
               "50_ms": {
                 "count": 8,
-                "percent": 16.667
+                "percent": 16.327
               },
               "100_ms": {
                 "count": 16,
-                "percent": 33.333
+                "percent": 32.653
               },
               "200_ms": {
                 "count": 32,
-                "percent": 66.667
+                "percent": 65.306
               },
               "300_ms": {
-                "count": 44,
-                "percent": 91.667
+                "count": 45,
+                "percent": 91.837
               },
               "500_ms": {
-                "count": 46,
-                "percent": 95.833
+                "count": 47,
+                "percent": 95.918
               }
             }
           },
           "end_boundary": {
-            "count": 48,
-            "mae_ms": 153.75,
+            "count": 49,
+            "mae_ms": 153.469,
             "median_absolute_error_ms": 110,
-            "p90_absolute_error_ms": 376,
+            "p90_absolute_error_ms": 374,
             "max_absolute_error_ms": 700,
-            "signed_bias_ms": -69.583,
+            "signed_bias_ms": -71.02,
             "within_tolerance": {
               "50_ms": {
                 "count": 14,
-                "percent": 29.167
+                "percent": 28.571
               },
               "100_ms": {
                 "count": 23,
-                "percent": 47.917
+                "percent": 46.939
               },
               "200_ms": {
-                "count": 35,
-                "percent": 72.917
+                "count": 36,
+                "percent": 73.469
               },
               "300_ms": {
-                "count": 41,
-                "percent": 85.417
+                "count": 42,
+                "percent": 85.714
               },
               "500_ms": {
-                "count": 47,
-                "percent": 97.917
+                "count": 48,
+                "percent": 97.959
               }
             }
           },
           "all_boundaries": {
-            "count": 96,
-            "mae_ms": 178.646,
-            "median_absolute_error_ms": 130,
-            "p90_absolute_error_ms": 365,
+            "count": 98,
+            "mae_ms": 178.571,
+            "median_absolute_error_ms": 135,
+            "p90_absolute_error_ms": 363,
             "max_absolute_error_ms": 1750,
-            "signed_bias_ms": -63.854,
+            "signed_bias_ms": -66.122,
             "within_tolerance": {
               "50_ms": {
                 "count": 22,
-                "percent": 22.917
+                "percent": 22.449
               },
               "100_ms": {
                 "count": 39,
-                "percent": 40.625
+                "percent": 39.796
               },
               "200_ms": {
-                "count": 67,
-                "percent": 69.792
+                "count": 68,
+                "percent": 69.388
               },
               "300_ms": {
-                "count": 85,
-                "percent": 88.542
+                "count": 87,
+                "percent": 88.776
               },
               "500_ms": {
-                "count": 93,
-                "percent": 96.875
+                "count": 95,
+                "percent": 96.939
               }
             }
           },
-          "duration_mae_ms": 255.208
+          "duration_mae_ms": 251.429
         },
         "by_sample_origin": {
           "challenge_only": {
@@ -215,98 +215,98 @@
             "duration_mae_ms": 220
           },
           "mixed": {
-            "utterance_count": 10,
+            "utterance_count": 11,
             "start_boundary": {
-              "count": 10,
-              "mae_ms": 307,
-              "median_absolute_error_ms": 145,
-              "p90_absolute_error_ms": 400,
+              "count": 11,
+              "mae_ms": 298.182,
+              "median_absolute_error_ms": 160,
+              "p90_absolute_error_ms": 250,
               "max_absolute_error_ms": 1750,
-              "signed_bias_ms": 63,
+              "signed_bias_ms": 38.182,
               "within_tolerance": {
                 "50_ms": {
                   "count": 1,
-                  "percent": 10
+                  "percent": 9.091
                 },
                 "100_ms": {
                   "count": 3,
-                  "percent": 30
+                  "percent": 27.273
                 },
                 "200_ms": {
                   "count": 6,
-                  "percent": 60
+                  "percent": 54.545
                 },
                 "300_ms": {
-                  "count": 9,
-                  "percent": 90
+                  "count": 10,
+                  "percent": 90.909
                 },
                 "500_ms": {
-                  "count": 9,
-                  "percent": 90
+                  "count": 10,
+                  "percent": 90.909
                 }
               }
             },
             "end_boundary": {
-              "count": 10,
-              "mae_ms": 141,
-              "median_absolute_error_ms": 105,
-              "p90_absolute_error_ms": 372,
+              "count": 11,
+              "mae_ms": 140.909,
+              "median_absolute_error_ms": 110,
+              "p90_absolute_error_ms": 370,
               "max_absolute_error_ms": 390,
-              "signed_bias_ms": -75,
+              "signed_bias_ms": -80.909,
               "within_tolerance": {
                 "50_ms": {
                   "count": 3,
-                  "percent": 30
+                  "percent": 27.273
                 },
                 "100_ms": {
                   "count": 5,
-                  "percent": 50
+                  "percent": 45.455
                 },
                 "200_ms": {
-                  "count": 8,
-                  "percent": 80
+                  "count": 9,
+                  "percent": 81.818
                 },
                 "300_ms": {
-                  "count": 8,
-                  "percent": 80
+                  "count": 9,
+                  "percent": 81.818
                 },
                 "500_ms": {
-                  "count": 10,
+                  "count": 11,
                   "percent": 100
                 }
               }
             },
             "all_boundaries": {
-              "count": 20,
-              "mae_ms": 224,
-              "median_absolute_error_ms": 120,
-              "p90_absolute_error_ms": 372,
+              "count": 22,
+              "mae_ms": 219.545,
+              "median_absolute_error_ms": 130,
+              "p90_absolute_error_ms": 358,
               "max_absolute_error_ms": 1750,
-              "signed_bias_ms": -6,
+              "signed_bias_ms": -21.364,
               "within_tolerance": {
                 "50_ms": {
                   "count": 4,
-                  "percent": 20
+                  "percent": 18.182
                 },
                 "100_ms": {
                   "count": 8,
-                  "percent": 40
+                  "percent": 36.364
                 },
                 "200_ms": {
-                  "count": 14,
-                  "percent": 70
+                  "count": 15,
+                  "percent": 68.182
                 },
                 "300_ms": {
-                  "count": 17,
-                  "percent": 85
+                  "count": 19,
+                  "percent": 86.364
                 },
                 "500_ms": {
-                  "count": 19,
-                  "percent": 95
+                  "count": 21,
+                  "percent": 95.455
                 }
               }
             },
-            "duration_mae_ms": 330
+            "duration_mae_ms": 306.364
           },
           "representative_only": {
             "utterance_count": 28,
@@ -1077,110 +1077,124 @@
           "predicted_duration_ms": 2800,
           "reference_duration_ms": 2650,
           "aligned_word_count": 6
+        },
+        {
+          "annotation_id": "scene3_UTT049",
+          "line_id": "scene3_L088",
+          "sample_origin": "mixed",
+          "reference_start_seconds": 278.1,
+          "reference_end_seconds": 280.35,
+          "predicted_start_seconds": 277.89,
+          "predicted_end_seconds": 280.21,
+          "start_error_ms": -210,
+          "end_error_ms": -140,
+          "predicted_duration_ms": 2320,
+          "reference_duration_ms": 2250,
+          "aligned_word_count": 9
         }
       ]
     },
     "aligned_word_envelope": {
       "summary": {
-        "verified_reference_utterances": 48,
-        "matched_utterances": 48,
+        "verified_reference_utterances": 49,
+        "matched_utterances": 49,
         "unmatched_utterances": 0,
         "coverage_percent": 100
       },
       "metrics": {
         "all": {
-          "utterance_count": 48,
+          "utterance_count": 49,
           "start_boundary": {
-            "count": 48,
-            "mae_ms": 133.694,
-            "median_absolute_error_ms": 56.5,
-            "p90_absolute_error_ms": 232.7,
+            "count": 49,
+            "mae_ms": 132.965,
+            "median_absolute_error_ms": 58,
+            "p90_absolute_error_ms": 231.8,
             "max_absolute_error_ms": 1661,
-            "signed_bias_ms": 14.798,
+            "signed_bias_ms": 12.496,
             "within_tolerance": {
               "50_ms": {
                 "count": 23,
-                "percent": 47.917
+                "percent": 46.939
               },
               "100_ms": {
-                "count": 32,
-                "percent": 66.667
+                "count": 33,
+                "percent": 67.347
               },
               "200_ms": {
-                "count": 42,
-                "percent": 87.5
+                "count": 43,
+                "percent": 87.755
               },
               "300_ms": {
-                "count": 46,
-                "percent": 95.833
+                "count": 47,
+                "percent": 95.918
               },
               "500_ms": {
-                "count": 46,
-                "percent": 95.833
+                "count": 47,
+                "percent": 95.918
               }
             }
           },
           "end_boundary": {
-            "count": 48,
-            "mae_ms": 134.385,
-            "median_absolute_error_ms": 102.5,
-            "p90_absolute_error_ms": 247.5,
+            "count": 49,
+            "mae_ms": 134.316,
+            "median_absolute_error_ms": 103,
+            "p90_absolute_error_ms": 245.7,
             "max_absolute_error_ms": 550,
-            "signed_bias_ms": -130.473,
+            "signed_bias_ms": -130.484,
             "within_tolerance": {
               "50_ms": {
                 "count": 15,
-                "percent": 31.25
+                "percent": 30.612
               },
               "100_ms": {
                 "count": 22,
-                "percent": 45.833
+                "percent": 44.898
               },
               "200_ms": {
-                "count": 34,
-                "percent": 70.833
+                "count": 35,
+                "percent": 71.429
               },
               "300_ms": {
-                "count": 45,
-                "percent": 93.75
+                "count": 46,
+                "percent": 93.878
               },
               "500_ms": {
-                "count": 47,
-                "percent": 97.917
+                "count": 48,
+                "percent": 97.959
               }
             }
           },
           "all_boundaries": {
-            "count": 96,
-            "mae_ms": 134.04,
-            "median_absolute_error_ms": 81.5,
-            "p90_absolute_error_ms": 241,
+            "count": 98,
+            "mae_ms": 133.641,
+            "median_absolute_error_ms": 82,
+            "p90_absolute_error_ms": 240.6,
             "max_absolute_error_ms": 1661,
-            "signed_bias_ms": -57.837,
+            "signed_bias_ms": -58.994,
             "within_tolerance": {
               "50_ms": {
                 "count": 38,
-                "percent": 39.583
+                "percent": 38.776
               },
               "100_ms": {
-                "count": 54,
-                "percent": 56.25
+                "count": 55,
+                "percent": 56.122
               },
               "200_ms": {
-                "count": 76,
-                "percent": 79.167
+                "count": 78,
+                "percent": 79.592
               },
               "300_ms": {
-                "count": 91,
-                "percent": 94.792
+                "count": 93,
+                "percent": 94.898
               },
               "500_ms": {
-                "count": 93,
-                "percent": 96.875
+                "count": 95,
+                "percent": 96.939
               }
             }
           },
-          "duration_mae_ms": 191.813
+          "duration_mae_ms": 188.571
         },
         "by_sample_origin": {
           "challenge_only": {
@@ -1278,98 +1292,98 @@
             "duration_mae_ms": 148.3
           },
           "mixed": {
-            "utterance_count": 10,
+            "utterance_count": 11,
             "start_boundary": {
-              "count": 10,
-              "mae_ms": 228.5,
-              "median_absolute_error_ms": 69.5,
-              "p90_absolute_error_ms": 299.3,
+              "count": 11,
+              "mae_ms": 216.636,
+              "median_absolute_error_ms": 98,
+              "p90_absolute_error_ms": 148,
               "max_absolute_error_ms": 1661,
-              "signed_bias_ms": 112.7,
+              "signed_bias_ms": 93.545,
               "within_tolerance": {
                 "50_ms": {
                   "count": 5,
-                  "percent": 50
+                  "percent": 45.455
                 },
                 "100_ms": {
-                  "count": 6,
-                  "percent": 60
+                  "count": 7,
+                  "percent": 63.636
                 },
                 "200_ms": {
-                  "count": 9,
-                  "percent": 90
+                  "count": 10,
+                  "percent": 90.909
                 },
                 "300_ms": {
-                  "count": 9,
-                  "percent": 90
+                  "count": 10,
+                  "percent": 90.909
                 },
                 "500_ms": {
-                  "count": 9,
-                  "percent": 90
+                  "count": 10,
+                  "percent": 90.909
                 }
               }
             },
             "end_boundary": {
-              "count": 10,
-              "mae_ms": 118.2,
-              "median_absolute_error_ms": 112.5,
-              "p90_absolute_error_ms": 222,
+              "count": 11,
+              "mae_ms": 119.364,
+              "median_absolute_error_ms": 131,
+              "p90_absolute_error_ms": 220,
               "max_absolute_error_ms": 240,
-              "signed_bias_ms": -110.8,
+              "signed_bias_ms": -112.636,
               "within_tolerance": {
                 "50_ms": {
                   "count": 5,
-                  "percent": 50
+                  "percent": 45.455
                 },
                 "100_ms": {
                   "count": 5,
-                  "percent": 50
+                  "percent": 45.455
                 },
                 "200_ms": {
-                  "count": 6,
-                  "percent": 60
+                  "count": 7,
+                  "percent": 63.636
                 },
                 "300_ms": {
-                  "count": 10,
+                  "count": 11,
                   "percent": 100
                 },
                 "500_ms": {
-                  "count": 10,
+                  "count": 11,
                   "percent": 100
                 }
               }
             },
             "all_boundaries": {
-              "count": 20,
-              "mae_ms": 173.35,
-              "median_absolute_error_ms": 69.5,
-              "p90_absolute_error_ms": 222,
+              "count": 22,
+              "mae_ms": 168,
+              "median_absolute_error_ms": 98,
+              "p90_absolute_error_ms": 219.2,
               "max_absolute_error_ms": 1661,
-              "signed_bias_ms": 0.95,
+              "signed_bias_ms": -9.545,
               "within_tolerance": {
                 "50_ms": {
                   "count": 10,
-                  "percent": 50
+                  "percent": 45.455
                 },
                 "100_ms": {
-                  "count": 11,
-                  "percent": 55
+                  "count": 12,
+                  "percent": 54.545
                 },
                 "200_ms": {
-                  "count": 15,
-                  "percent": 75
+                  "count": 17,
+                  "percent": 77.273
                 },
                 "300_ms": {
-                  "count": 19,
-                  "percent": 95
+                  "count": 21,
+                  "percent": 95.455
                 },
                 "500_ms": {
-                  "count": 19,
-                  "percent": 95
+                  "count": 21,
+                  "percent": 95.455
                 }
               }
             },
-            "duration_mae_ms": 294.9
+            "duration_mae_ms": 271.091
           },
           "representative_only": {
             "utterance_count": 28,
@@ -2140,6 +2154,20 @@
           "predicted_duration_ms": 2436,
           "reference_duration_ms": 2650,
           "aligned_word_count": 6
+        },
+        {
+          "annotation_id": "scene3_UTT049",
+          "line_id": "scene3_L088",
+          "sample_origin": "mixed",
+          "reference_start_seconds": 278.1,
+          "reference_end_seconds": 280.35,
+          "predicted_start_seconds": 278.002,
+          "predicted_end_seconds": 280.219,
+          "start_error_ms": -98,
+          "end_error_ms": -131,
+          "predicted_duration_ms": 2217,
+          "reference_duration_ms": 2250,
+          "aligned_word_count": 9
         }
       ]
     }
