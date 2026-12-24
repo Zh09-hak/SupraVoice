@@ -150,3 +150,14 @@ python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cl
 python scripts\supravoice_tts_generate_audiocpp.py --cli C:\audiocpp\audiocpp_cli.exe --family higgs_audio_tts --model C:\audiocpp\models\Higgs-Audio-v3-TTS-4B-GGUF\higgs-audio-v3-tts-4b-q8_0.gguf --name higgs_clean --no-reference-text --refs-dir refs_clean
 ```
 Если захочешь очистить другие образцы: `supravoice_clean_refs.py --model models\sherpa\gtcrn_simple.onnx` (модель 0.5 МБ, ссылка в начале скрипта).
+
+
+## Ударения: проверка расстановщика по твоему эталону
+В окружении `stress_env` (нужны `torch` и `silero-stress`, CPU достаточно):
+```powershell
+conda activate stress_env
+pip install torch silero-stress
+python scripts\supravoice_compare_stress.py --gold results\tts_eval\lines_stress_acute.csv
+```
+Покажет долю совпавших слов и список расхождений, создаст `lines_stress_silero.csv`. Для озвучки с ним:
+`--lines results\tts_eval\lines_stress_silero.csv`.
