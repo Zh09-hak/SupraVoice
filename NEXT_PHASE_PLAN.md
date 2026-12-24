@@ -155,41 +155,29 @@ The overlap review is stored separately from WhisperX output. It does not rewrit
 
 Claude's separate branch contains local-LLM translation and TTS experiments. Treat those as research inputs; do not merge the branch history wholesale. Reuse individual pieces only after reviewing their code, licenses, and local benchmark results.
 
-## 6. Immediate next action
+### Corrected milestone — owner manual timing is utterance-level, not word-level (2026-12-24)
 
-The corrected Scene 3 alignment, six-pair owner overlap review, and isolated L010 recheck are complete. Do not rerun the full Scene 3 alignment.
+The owner clarified that the 90-row manual sheet records whole-utterance start/end intervals. It does not contain per-word phonetic boundaries; those are not realistically hand-timed from listening alone across this sample. Do not run the word-level evaluator against the sheet.
 
-### Completed L010 isolated recheck — 2026-12-20
+The original file `reference/word_timing/scene3_word_timing_annotations.csv` is preserved unchanged. A separate deduplicated reference contains 49 unique utterance intervals at `reference/utterance_timing/scene3_utterance_timing_annotations.csv`. It retains original source row IDs. Forty-eight numeric intervals are marked verified based on the owner's review marker; L088 remains ambiguous because its end value is literally `280-350`, and no numeric correction is assumed.
 
-The owner ran the single-row manifest with zero padding and committed:
-- Input: results/alignment/scene3_L010_review_input.json.
-- Output: results/alignment/scene3_L010_alignment_recheck.json.
-- Model: WAV2VEC2_ASR_BASE_960H, English, CPU.
-- One row aligned; nine word records; zero errors; padding 0.0 seconds.
-- WhisperX places What at 36.611–36.732 s, score 0.264. The owner's earlier onset observation was approximately 36.70 s; difference about 89 ms.
-- This improves on the rejected 36.420–36.501 s result, but score 0.264 is weak. It is not manually verified ground truth and must not be promoted automatically.
+New reusable tools:
+- `supravoice/evaluation/utterance_timing.py`
+- `scripts/supravoice_prepare_utterance_timing_sample.py`
+- `scripts/supravoice_evaluate_utterance_timing.py`
+- `docs/UTTERANCE_TIMING_BENCHMARK.md`
 
-### Active milestone — independent word-timing benchmark
+The evaluator compares the original source window with the earliest aligned word start/latest aligned word end. This separates input segmentation error from the utterance envelope implied by forced alignment. It reports separate start/end MAE, median/P90, signed bias, within-50/100/200/300/500-ms rates, duration MAE, coverage, and unmatched lines. It does not produce word-level accuracy claims.
 
-A blinded initial annotation batch is prepared:
-- reference/word_timing/scene3_word_timing_annotations.csv: 60 representative words (six per each of ten equal-duration time bins) plus 30 challenge words.
-- reference/word_timing/scene3_word_timing_sampling_manifest.json: deterministic seed, sampling provenance, and challenge strata.
-- The annotation sheet omits predicted word timestamps and alignment scores. Annotate against the original source audio without opening the alignment JSON or challenge tags.
-- Challenge cases include low-score tokens, all unique owner-confirmed overlap tokens, very short predicted durations, and lexical stress examples. Report representative and challenge metrics separately.
-- Reusable evaluator: supravoice/evaluation/word_timing.py; sample builder: scripts/supravoice_prepare_word_timing_sample.py; evaluator CLI: scripts/supravoice_evaluate_word_timing.py.
-
-Manual annotation procedure and boundary conventions are in docs/WORD_TIMING_BENCHMARK.md. Fill reference_start_seconds and reference_end_seconds; set reference_status=verified only when both boundaries are defensible, otherwise use ambiguous or not_present. Genuine overlapping intervals are valid.
-
-After annotation, run:
-
+Run:
 ~~~powershell
-python scripts\supravoice_evaluate_word_timing.py --reference reference\word_timing\scene3_word_timing_annotations.csv --alignment results\alignment\scene3_whisperx_alignment_reviewed.json --output results\word_timing_benchmark\scene3_word_timing_evaluation.json
+python scripts\supravoice_evaluate_utterance_timing.py --reference reference\utterance_timing\scene3_utterance_timing_annotations.csv --alignment results\alignment\scene3_whisperx_alignment_reviewed.json --output results\utterance_timing_benchmark\scene3_utterance_timing_evaluation.json
 ~~~
 
-The evaluator reports start/end MAE, median and P90 absolute error, signed bias, within-50/100/200-ms boundary rates, coverage, and separate representative/challenge results. Pending, ambiguous, and not-present rows remain counted but excluded from timing metrics. Predictions are matched by stable (line_id, word_index), then token text.
+The one unresolved item is L088's malformed end string. Ask the owner to confirm the intended numeric value before including it. A few milliseconds of manual uncertainty are expected and must be interpreted through tolerance bands, not treated as perfect ground truth.
 
 ### Separate speaker-group follow-up
 
 The owner reports L019 and L020 are spoken by one person, but the corrected transcript retains anonymous labels speaker_3 and speaker_2. Keep this as a separate diarization/segmentation consistency review. Do not change canonical speaker identities or Registry enrollment as part of timing annotation.
 
-No additional ASR run, speaker enrollment, Registry v2 threshold change, or full-scene alignment rerun is needed. TTS timing-fit should wait until the representative timing benchmark has been annotated and evaluated.
+No additional ASR run, speaker enrollment, Registry v2 threshold change, or full-scene alignment rerun is needed. Word-level TTS timing fit still requires a separate word-boundary validation strategy; this utterance-level benchmark alone cannot certify per-word timing accuracy.
