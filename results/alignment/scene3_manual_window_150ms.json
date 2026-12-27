@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "model": "WAV2VEC2_ASR_BASE_960H",
+  "model_revision": null,
+  "backend": "whisperx_alignment",
+  "language": "en",
+  "device": "cpu",
+  "sample_rate_hz": 16000,
+  "timing_quality": "forced_alignment",
+  "audio": {
+    "source_file": "fmv_0391_channel03.wav",
+    "duration_seconds": 284.6167,
+    "source_sample_rate": 48000,
+    "source_channels": 1,
+    "selected_channel_zero_based": null,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "audio_stream": null,
+    "timeline_offset_seconds": 0.0,
+    "timestamps_follow_input_manifest_timebase": true
+  },
+  "input": {
+    "manifest_file": "scene3_manual_window_recheck_input.csv",
+    "rows_processed": 2,
+    "limit": null,
+    "padding_seconds": 0.15
+  },
+  "summary": {
+    "aligned": 2,
+    "partial": 0,
+    "unaligned": 0,
+    "skipped_event": 0,
+    "skipped_empty": 0,
+    "error": 0,
+    "word_overlap_region_count": 0
+  },
+  "aligned_records": [
+    {
+      "line_id": "scene3_L029",
+      "source_text": "Now if we're all done acting like goddamn children, let's go over the plan",
+      "start": 94.95,
+      "end": 99.65,
+      "source_start": 94.95,
+      "source_end": 99.65,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Now",
+          "start": 94.961,
+          "end": 95.182,
+          "alignment_score": 0.902
+        },
+        {
+          "word": "if",
+          "start": 96.226,
+          "end": 96.286,
+          "alignment_score": 0.741
+        },
+        {
+          "word": "we're",
+          "start": 96.306,
+          "end": 96.406,
+          "alignment_score": 0.042
+        },
+        {
+          "word": "all",
+          "start": 96.487,
+          "end": 96.627,
+          "alignment_score": 0.828
+        },
+        {
+          "word": "done",
+          "start": 96.667,
+          "end": 96.949,
+          "alignment_score": 0.762
+        },
+        {
+          "word": "acting",
+          "start": 97.029,
+          "end": 97.25,
+          "alignment_score": 0.879
+        },
+        {
+          "word": "like",
+          "start": 97.27,
+          "end": 97.41,
+          "alignment_score": 0.924
+        },
+        {
+          "word": "goddamn",
+          "start": 97.451,
+          "end": 97.953,
+          "alignment_score": 0.779
+        },
+        {
+          "word": "children,",
+          "start": 97.993,
+          "end": 98.415,
+          "alignment_score": 0.838
+        },
+        {
+          "word": "let's",
+          "start": 98.455,
+          "end": 98.595,
+          "alignment_score": 0.856
+        },
+        {
+          "word": "go",
+          "start": 98.635,
+          "end": 98.816,
+          "alignment_score": 0.902
+        },
+        {
+          "word": "over",
+          "start": 98.876,
+          "end": 98.997,
+          "alignment_score": 0.806
+        },
+        {
+          "word": "the",
+          "start": 99.037,
+          "end": 99.117,
+          "alignment_score": 0.832
+        },
+        {
+          "word": "plan",
+          "start": 99.157,
+          "end": 99.419,
+          "alignment_score": 0.94
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 94.8,
+        "end": 99.8
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L041",
+      "source_text": "So, first we go after his lieutenants.",
+      "start": 140.75,
+      "end": 144.15,
+      "source_start": 140.75,
+      "source_end": 144.15,
+      "type": "speech",
+      "words": [
+        {
+          "word": "So,",
+          "start": 140.741,
+          "end": 140.942,
+          "alignment_score": 0.919
+        },
+        {
+          "word": "first",
+          "start": 141.947,
+          "end": 142.249,
+          "alignment_score": 0.806
+        },
+        {
+          "word": "we",
+          "start": 142.671,
+          "end": 142.792,
+          "alignment_score": 0.869
+        },
+        {
+          "word": "go",
+          "start": 142.832,
+          "end": 142.933,
+          "alignment_score": 0.992
+        },
+        {
+          "word": "after",
+          "start": 143.013,
+          "end": 143.234,
+          "alignment_score": 0.92
+        },
+        {
+          "word": "his",
+          "start": 143.295,
+          "end": 143.395,
+          "alignment_score": 0.769
+        },
+        {
+          "word": "lieutenants.",
+          "start": 143.415,
+          "end": 143.998,
+          "alignment_score": 0.732
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 140.6,
+        "end": 144.3
+      },
+      "status": "aligned"
+    }
+  ],
+  "word_overlap_regions": []
+}
