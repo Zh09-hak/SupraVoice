@@ -4,7 +4,7 @@
 
 The owner ran the two-line Scene 3 diagnostic using manually verified utterance intervals and the standard 0.15 s padding. Artifact: `results/alignment/scene3_manual_window_150ms.json`.
 
-- L029: 2.902? No — the relevant manual interval begins at 94.950 s; aligned `Now` begins at 94.961 s (+11 ms). The aligned-word envelope ends at 99.419 s versus the manual end at 99.650 s (-231 ms).
+- L029: manual interval 94.950–99.650 s; aligned `Now` begins at 94.961 s (+11 ms), and the aligned-word envelope ends at 99.419 s (-231 ms relative to the manual end).
 - L041: manual start 140.750 s; aligned `So,` begins at 140.741 s (-9 ms). The aligned-word envelope ends at 143.998 s versus the manual end at 144.150 s (-152 ms).
 - Summary: 2 aligned, 0 partial, 0 unaligned, 0 errors, 0 cross-utterance word-overlap regions.
 - L029 token `we're` has a diagnostic alignment score of 0.042. This score is not a calibrated probability; retain it as a focused low-score review flag rather than treating every word timestamp as verified.
