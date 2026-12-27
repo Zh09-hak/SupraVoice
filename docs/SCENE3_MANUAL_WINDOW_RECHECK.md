@@ -35,3 +35,12 @@ Check:
 Important: the crop windows in this diagnostic are taken from the verified manual utterance intervals. Therefore this is a controlled crop/alignment check, not an independent evaluation of utterance-boundary prediction accuracy. Keep its output separate from the canonical full-scene alignment and benchmark.
 
 Do not edit production timestamps or rerun the full scene based only on this diagnostic.
+
+## Result — 2026-12-27
+
+The owner completed the diagnostic. `results/alignment/scene3_manual_window_150ms.json` reports 2 aligned, 0 partial, 0 unaligned, 0 errors, and 0 cross-utterance word-overlap regions.
+
+- L029: manual interval 94.950–99.650 s; `Now` aligned at 94.961 s (+11 ms); final aligned word ends at 99.419 s (-231 ms relative to the manual end). The token `we're` has a low diagnostic score (0.042), so inspect that token separately if word-level timing becomes important.
+- L041: manual interval 140.750–144.150 s; `So,` aligned at 140.741 s (-9 ms); final aligned word ends at 143.998 s (-152 ms relative to the manual end).
+
+This supports the stale source-window explanation for the earlier onset outliers. It does not establish word-level boundary accuracy, and the test is anchored to manually supplied utterance intervals rather than an independent prediction of those intervals. No production alignment was replaced.
