@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Put Russian word stress on lines.csv as well as possible, combining several engines.
 
-For every word with two or more vowels: the project dictionary wins (names); otherwise the engines vote; when they
-disagree without a majority and --llm-url is given, a local LLM picks the reading that fits the sentence; else the
-first engine wins. With --gold (your hand-checked file) the accuracy of each engine and of the result is printed.
+For every word with two or more vowels: the project dictionary wins (names); otherwise, when the engines disagree and
+--llm-url is given, a local LLM picks the reading that fits the sentence; without it the majority (or the first engine)
+wins. With --gold (your hand-checked file) the accuracy of each engine and of the result is printed.
 
     pip install "stressonnx==0.0.3a32" silero-stress torch        (plain `pip install stressonnx` gives an old version)
     python scripts\\supravoice_stress.py --gold results\\tts_eval\\lines_stress_acute.csv ^
@@ -138,10 +138,8 @@ def main():
                 (top, n), *rest = count.most_common()
                 if rest:
                     disagreements += 1
-                if not rest or n > rest[0][1]:
-                    mark = next(v for v in votes.values() if v[0] == top)
-                else:
-                    mark = first
+                mark = next(v for v in votes.values() if v[0] == top) if not rest or n > rest[0][1] else first
+                if rest:                                    # any disagreement: homographs, let the LLM read the sentence
                     if args.llm_url:
                         options = list(dict.fromkeys(votes.values()))
                         try:
