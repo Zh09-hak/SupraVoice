@@ -1,0 +1,1571 @@
+{
+  "schema_version": 1,
+  "model": "WAV2VEC2_ASR_BASE_960H",
+  "model_revision": null,
+  "backend": "whisperx_alignment",
+  "language": "en",
+  "device": "cpu",
+  "sample_rate_hz": 16000,
+  "timing_quality": "forced_alignment",
+  "audio": {
+    "source_file": "fmv_0200_channel03_full.wav",
+    "duration_seconds": 573.7013,
+    "source_sample_rate": 48000,
+    "source_channels": 1,
+    "selected_channel_zero_based": null,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "audio_stream": null,
+    "timeline_offset_seconds": 0.0,
+    "timestamps_follow_input_manifest_timebase": true
+  },
+  "input": {
+    "manifest_file": "fmv_0200_timing_pilot_input.csv",
+    "rows_processed": 15,
+    "limit": null,
+    "padding_seconds": 0.15
+  },
+  "summary": {
+    "aligned": 15,
+    "partial": 0,
+    "unaligned": 0,
+    "skipped_event": 0,
+    "skipped_empty": 0,
+    "error": 0,
+    "word_overlap_region_count": 0
+  },
+  "aligned_records": [
+    {
+      "line_id": "GT001",
+      "source_text": "Well, how much is it?",
+      "start": 2.69,
+      "end": 4.03,
+      "source_start": 2.69,
+      "source_end": 4.03,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Well,",
+          "start": 2.884,
+          "end": 3.006,
+          "alignment_score": 0.1
+        },
+        {
+          "word": "how",
+          "start": 3.026,
+          "end": 3.147,
+          "alignment_score": 0.982
+        },
+        {
+          "word": "much",
+          "start": 3.208,
+          "end": 3.411,
+          "alignment_score": 0.833
+        },
+        {
+          "word": "is",
+          "start": 3.471,
+          "end": 3.573,
+          "alignment_score": 0.828
+        },
+        {
+          "word": "it?",
+          "start": 3.654,
+          "end": 3.714,
+          "alignment_score": 0.48
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 2.54,
+        "end": 4.18
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT004",
+      "source_text": "Once everything's settled up, I'm calling a man I know, having him bring over three hookers.",
+      "start": 12.21,
+      "end": 16.67,
+      "source_start": 12.21,
+      "source_end": 16.67,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Once",
+          "start": 12.361,
+          "end": 12.522,
+          "alignment_score": 0.504
+        },
+        {
+          "word": "everything's",
+          "start": 12.582,
+          "end": 13.124,
+          "alignment_score": 0.738
+        },
+        {
+          "word": "settled",
+          "start": 13.145,
+          "end": 13.446,
+          "alignment_score": 0.644
+        },
+        {
+          "word": "up,",
+          "start": 13.526,
+          "end": 13.627,
+          "alignment_score": 0.787
+        },
+        {
+          "word": "I'm",
+          "start": 13.727,
+          "end": 13.848,
+          "alignment_score": 0.902
+        },
+        {
+          "word": "calling",
+          "start": 13.888,
+          "end": 14.209,
+          "alignment_score": 0.794
+        },
+        {
+          "word": "a",
+          "start": 14.269,
+          "end": 14.309,
+          "alignment_score": 0.718
+        },
+        {
+          "word": "man",
+          "start": 14.35,
+          "end": 14.611,
+          "alignment_score": 0.828
+        },
+        {
+          "word": "I",
+          "start": 14.691,
+          "end": 14.751,
+          "alignment_score": 0.98
+        },
+        {
+          "word": "know,",
+          "start": 14.791,
+          "end": 14.972,
+          "alignment_score": 0.855
+        },
+        {
+          "word": "having",
+          "start": 15.193,
+          "end": 15.454,
+          "alignment_score": 0.704
+        },
+        {
+          "word": "him",
+          "start": 15.494,
+          "end": 15.595,
+          "alignment_score": 0.583
+        },
+        {
+          "word": "bring",
+          "start": 15.615,
+          "end": 15.816,
+          "alignment_score": 0.67
+        },
+        {
+          "word": "over",
+          "start": 15.876,
+          "end": 16.037,
+          "alignment_score": 0.95
+        },
+        {
+          "word": "three",
+          "start": 16.097,
+          "end": 16.318,
+          "alignment_score": 0.867
+        },
+        {
+          "word": "hookers.",
+          "start": 16.358,
+          "end": 16.599,
+          "alignment_score": 0.657
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 12.06,
+        "end": 16.82
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT005",
+      "source_text": "Boy, ain't no hooker is ever stepping foot in this house.",
+      "start": 16.67,
+      "end": 19.51,
+      "source_start": 16.67,
+      "source_end": 19.51,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Boy,",
+          "start": 16.741,
+          "end": 17.023,
+          "alignment_score": 0.695
+        },
+        {
+          "word": "ain't",
+          "start": 17.043,
+          "end": 17.426,
+          "alignment_score": 0.369
+        },
+        {
+          "word": "no",
+          "start": 17.466,
+          "end": 17.647,
+          "alignment_score": 0.837
+        },
+        {
+          "word": "hooker",
+          "start": 17.728,
+          "end": 17.909,
+          "alignment_score": 0.4
+        },
+        {
+          "word": "is",
+          "start": 17.929,
+          "end": 17.989,
+          "alignment_score": 0.191
+        },
+        {
+          "word": "ever",
+          "start": 18.03,
+          "end": 18.211,
+          "alignment_score": 0.594
+        },
+        {
+          "word": "stepping",
+          "start": 18.231,
+          "end": 18.573,
+          "alignment_score": 0.463
+        },
+        {
+          "word": "foot",
+          "start": 18.613,
+          "end": 18.794,
+          "alignment_score": 0.707
+        },
+        {
+          "word": "in",
+          "start": 18.835,
+          "end": 18.895,
+          "alignment_score": 0.931
+        },
+        {
+          "word": "this",
+          "start": 18.935,
+          "end": 19.056,
+          "alignment_score": 0.797
+        },
+        {
+          "word": "house.",
+          "start": 19.096,
+          "end": 19.398,
+          "alignment_score": 0.866
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 16.52,
+        "end": 19.66
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT013",
+      "source_text": "Well, well, well!",
+      "start": 75.8,
+      "end": 77.88,
+      "source_start": 75.8,
+      "source_end": 77.88,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Well,",
+          "start": 76.2149,
+          "end": 76.7389,
+          "alignment_score": 0.909
+        },
+        {
+          "word": "well,",
+          "start": 76.8799,
+          "end": 77.3439,
+          "alignment_score": 0.845
+        },
+        {
+          "word": "well!",
+          "start": 77.5859,
+          "end": 77.9289,
+          "alignment_score": 0.987
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 75.65,
+        "end": 78.03
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT018",
+      "source_text": "Mind pourin' one more of those?",
+      "start": 83.63,
+      "end": 85.86,
+      "source_start": 83.63,
+      "source_end": 85.86,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Mind",
+          "start": 83.9219,
+          "end": 84.1429,
+          "alignment_score": 0.506
+        },
+        {
+          "word": "pourin'",
+          "start": 84.1829,
+          "end": 84.5639,
+          "alignment_score": 0.431
+        },
+        {
+          "word": "one",
+          "start": 84.6649,
+          "end": 84.8249,
+          "alignment_score": 0.82
+        },
+        {
+          "word": "more",
+          "start": 84.8659,
+          "end": 85.0459,
+          "alignment_score": 0.997
+        },
+        {
+          "word": "of",
+          "start": 85.0659,
+          "end": 85.1059,
+          "alignment_score": 0.002
+        },
+        {
+          "word": "those?",
+          "start": 85.1269,
+          "end": 85.4279,
+          "alignment_score": 0.552
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 83.48,
+        "end": 86.01
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT021",
+      "source_text": "Giorgi told me shit went sideways during the robbery. Lincoln had to save your ass. You should be damn proud of that boy.",
+      "start": 89.77,
+      "end": 96.93,
+      "source_start": 89.77,
+      "source_end": 96.93,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Giorgi",
+          "start": 89.9609,
+          "end": 90.3819,
+          "alignment_score": 0.596
+        },
+        {
+          "word": "told",
+          "start": 90.4419,
+          "end": 90.7029,
+          "alignment_score": 0.806
+        },
+        {
+          "word": "me",
+          "start": 90.7829,
+          "end": 91.0039,
+          "alignment_score": 0.902
+        },
+        {
+          "word": "shit",
+          "start": 91.1839,
+          "end": 91.4249,
+          "alignment_score": 0.775
+        },
+        {
+          "word": "went",
+          "start": 91.4649,
+          "end": 91.6659,
+          "alignment_score": 0.968
+        },
+        {
+          "word": "sideways",
+          "start": 91.7259,
+          "end": 92.2669,
+          "alignment_score": 0.83
+        },
+        {
+          "word": "during",
+          "start": 92.3069,
+          "end": 92.5679,
+          "alignment_score": 0.647
+        },
+        {
+          "word": "the",
+          "start": 92.5879,
+          "end": 92.6879,
+          "alignment_score": 0.127
+        },
+        {
+          "word": "robbery.",
+          "start": 92.7479,
+          "end": 93.1499,
+          "alignment_score": 0.89
+        },
+        {
+          "word": "Lincoln",
+          "start": 93.6709,
+          "end": 93.9319,
+          "alignment_score": 0.723
+        },
+        {
+          "word": "had",
+          "start": 93.9519,
+          "end": 94.0919,
+          "alignment_score": 0.888
+        },
+        {
+          "word": "to",
+          "start": 94.1319,
+          "end": 94.2119,
+          "alignment_score": 0.867
+        },
+        {
+          "word": "save",
+          "start": 94.2729,
+          "end": 94.5529,
+          "alignment_score": 0.764
+        },
+        {
+          "word": "your",
+          "start": 94.5729,
+          "end": 94.7539,
+          "alignment_score": 0.651
+        },
+        {
+          "word": "ass.",
+          "start": 94.9339,
+          "end": 95.1549,
+          "alignment_score": 0.904
+        },
+        {
+          "word": "You",
+          "start": 95.4759,
+          "end": 95.5959,
+          "alignment_score": 0.53
+        },
+        {
+          "word": "should",
+          "start": 95.6159,
+          "end": 95.7569,
+          "alignment_score": 0.867
+        },
+        {
+          "word": "be",
+          "start": 95.7969,
+          "end": 95.8569,
+          "alignment_score": 0.988
+        },
+        {
+          "word": "damn",
+          "start": 95.9169,
+          "end": 96.1779,
+          "alignment_score": 0.804
+        },
+        {
+          "word": "proud",
+          "start": 96.1979,
+          "end": 96.4379,
+          "alignment_score": 0.886
+        },
+        {
+          "word": "of",
+          "start": 96.4789,
+          "end": 96.5389,
+          "alignment_score": 0.666
+        },
+        {
+          "word": "that",
+          "start": 96.5589,
+          "end": 96.7189,
+          "alignment_score": 0.756
+        },
+        {
+          "word": "boy.",
+          "start": 96.7589,
+          "end": 96.9599,
+          "alignment_score": 0.94
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 89.62,
+        "end": 97.08
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT029",
+      "source_text": "They all the same?",
+      "start": 114.44,
+      "end": 116.44,
+      "source_start": 114.44,
+      "source_end": 116.44,
+      "type": "speech",
+      "words": [
+        {
+          "word": "They",
+          "start": 114.2899,
+          "end": 114.4509,
+          "alignment_score": 0.124
+        },
+        {
+          "word": "all",
+          "start": 114.4719,
+          "end": 114.5319,
+          "alignment_score": 0.088
+        },
+        {
+          "word": "the",
+          "start": 114.6129,
+          "end": 114.6939,
+          "alignment_score": 0.612
+        },
+        {
+          "word": "same?",
+          "start": 114.7339,
+          "end": 114.9359,
+          "alignment_score": 0.467
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 114.29,
+        "end": 116.59
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT035",
+      "source_text": "You know something, Lincoln, you're possibly the baddest mother fucker I ever laid my eyes on.",
+      "start": 137.98,
+      "end": 142.54,
+      "source_start": 137.98,
+      "source_end": 142.54,
+      "type": "speech",
+      "words": [
+        {
+          "word": "You",
+          "start": 137.9709,
+          "end": 138.0909,
+          "alignment_score": 0.444
+        },
+        {
+          "word": "know",
+          "start": 138.1109,
+          "end": 138.2119,
+          "alignment_score": 0.065
+        },
+        {
+          "word": "something,",
+          "start": 138.2319,
+          "end": 138.7739,
+          "alignment_score": 0.504
+        },
+        {
+          "word": "Lincoln,",
+          "start": 138.8139,
+          "end": 139.2359,
+          "alignment_score": 0.498
+        },
+        {
+          "word": "you're",
+          "start": 139.2959,
+          "end": 139.4569,
+          "alignment_score": 0.141
+        },
+        {
+          "word": "possibly",
+          "start": 139.4769,
+          "end": 139.8579,
+          "alignment_score": 0.836
+        },
+        {
+          "word": "the",
+          "start": 139.8989,
+          "end": 139.9789,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "baddest",
+          "start": 140.0189,
+          "end": 140.3599,
+          "alignment_score": 0.86
+        },
+        {
+          "word": "mother",
+          "start": 140.3809,
+          "end": 140.6219,
+          "alignment_score": 0.786
+        },
+        {
+          "word": "fucker",
+          "start": 140.6619,
+          "end": 140.9229,
+          "alignment_score": 0.545
+        },
+        {
+          "word": "I",
+          "start": 140.9629,
+          "end": 141.0229,
+          "alignment_score": 0.61
+        },
+        {
+          "word": "ever",
+          "start": 141.0429,
+          "end": 141.1639,
+          "alignment_score": 0.46
+        },
+        {
+          "word": "laid",
+          "start": 141.2039,
+          "end": 141.3649,
+          "alignment_score": 0.541
+        },
+        {
+          "word": "my",
+          "start": 141.4049,
+          "end": 141.5249,
+          "alignment_score": 0.822
+        },
+        {
+          "word": "eyes",
+          "start": 141.5449,
+          "end": 141.7859,
+          "alignment_score": 0.526
+        },
+        {
+          "word": "on.",
+          "start": 141.8669,
+          "end": 142.0069,
+          "alignment_score": 0.797
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 137.83,
+        "end": 142.69
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT043",
+      "source_text": "Most days, I wish I'd never have made that call.",
+      "start": 239.3,
+      "end": 242.46,
+      "source_start": 239.3,
+      "source_end": 242.46,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Most",
+          "start": 239.552,
+          "end": 239.794,
+          "alignment_score": 0.963
+        },
+        {
+          "word": "days,",
+          "start": 239.854,
+          "end": 240.176,
+          "alignment_score": 0.921
+        },
+        {
+          "word": "I",
+          "start": 240.277,
+          "end": 240.397,
+          "alignment_score": 0.754
+        },
+        {
+          "word": "wish",
+          "start": 240.478,
+          "end": 240.739,
+          "alignment_score": 0.883
+        },
+        {
+          "word": "I'd",
+          "start": 240.86,
+          "end": 241.001,
+          "alignment_score": 0.87
+        },
+        {
+          "word": "never",
+          "start": 241.041,
+          "end": 241.242,
+          "alignment_score": 0.999
+        },
+        {
+          "word": "have",
+          "start": 241.262,
+          "end": 241.363,
+          "alignment_score": 0.084
+        },
+        {
+          "word": "made",
+          "start": 241.383,
+          "end": 241.524,
+          "alignment_score": 0.47
+        },
+        {
+          "word": "that",
+          "start": 241.564,
+          "end": 241.745,
+          "alignment_score": 0.831
+        },
+        {
+          "word": "call.",
+          "start": 241.825,
+          "end": 242.127,
+          "alignment_score": 0.978
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 239.15,
+        "end": 242.61
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT048",
+      "source_text": "Look enough of this dog and pony bullshit. What's your real question?",
+      "start": 255.49,
+      "end": 262.01,
+      "source_start": 255.49,
+      "source_end": 262.01,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Look",
+          "start": 255.741,
+          "end": 255.982,
+          "alignment_score": 0.873
+        },
+        {
+          "word": "enough",
+          "start": 257.968,
+          "end": 258.188,
+          "alignment_score": 0.868
+        },
+        {
+          "word": "of",
+          "start": 258.249,
+          "end": 258.309,
+          "alignment_score": 0.514
+        },
+        {
+          "word": "this",
+          "start": 258.329,
+          "end": 258.409,
+          "alignment_score": 0.494
+        },
+        {
+          "word": "dog",
+          "start": 258.449,
+          "end": 258.63,
+          "alignment_score": 0.981
+        },
+        {
+          "word": "and",
+          "start": 258.67,
+          "end": 258.73,
+          "alignment_score": 0.871
+        },
+        {
+          "word": "pony",
+          "start": 258.77,
+          "end": 259.051,
+          "alignment_score": 0.918
+        },
+        {
+          "word": "bullshit.",
+          "start": 259.091,
+          "end": 259.572,
+          "alignment_score": 0.675
+        },
+        {
+          "word": "What's",
+          "start": 260.716,
+          "end": 260.876,
+          "alignment_score": 0.502
+        },
+        {
+          "word": "your",
+          "start": 260.896,
+          "end": 261.017,
+          "alignment_score": 0.308
+        },
+        {
+          "word": "real",
+          "start": 261.037,
+          "end": 261.237,
+          "alignment_score": 0.804
+        },
+        {
+          "word": "question?",
+          "start": 261.277,
+          "end": 261.638,
+          "alignment_score": 0.883
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 255.34,
+        "end": 262.16
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT055",
+      "source_text": "Sal Marcano deserves to die, I won't argue otherwise. Kill him but let that be the end of it.",
+      "start": 342.93,
+      "end": 349.58,
+      "source_start": 342.93,
+      "source_end": 349.58,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Sal",
+          "start": 342.94,
+          "end": 343.201,
+          "alignment_score": 0.829
+        },
+        {
+          "word": "Marcano",
+          "start": 343.221,
+          "end": 343.801,
+          "alignment_score": 0.814
+        },
+        {
+          "word": "deserves",
+          "start": 343.821,
+          "end": 344.202,
+          "alignment_score": 0.948
+        },
+        {
+          "word": "to",
+          "start": 344.242,
+          "end": 344.322,
+          "alignment_score": 0.756
+        },
+        {
+          "word": "die,",
+          "start": 344.382,
+          "end": 344.663,
+          "alignment_score": 0.897
+        },
+        {
+          "word": "I",
+          "start": 344.723,
+          "end": 344.763,
+          "alignment_score": 0.523
+        },
+        {
+          "word": "won't",
+          "start": 344.803,
+          "end": 345.023,
+          "alignment_score": 0.775
+        },
+        {
+          "word": "argue",
+          "start": 345.083,
+          "end": 345.324,
+          "alignment_score": 0.806
+        },
+        {
+          "word": "otherwise.",
+          "start": 345.384,
+          "end": 345.864,
+          "alignment_score": 0.906
+        },
+        {
+          "word": "Kill",
+          "start": 346.425,
+          "end": 346.606,
+          "alignment_score": 0.88
+        },
+        {
+          "word": "him",
+          "start": 346.646,
+          "end": 346.746,
+          "alignment_score": 0.572
+        },
+        {
+          "word": "but",
+          "start": 348.288,
+          "end": 348.408,
+          "alignment_score": 0.824
+        },
+        {
+          "word": "let",
+          "start": 348.468,
+          "end": 348.628,
+          "alignment_score": 0.971
+        },
+        {
+          "word": "that",
+          "start": 348.689,
+          "end": 348.869,
+          "alignment_score": 0.917
+        },
+        {
+          "word": "be",
+          "start": 348.949,
+          "end": 349.049,
+          "alignment_score": 0.95
+        },
+        {
+          "word": "the",
+          "start": 349.089,
+          "end": 349.189,
+          "alignment_score": 0.721
+        },
+        {
+          "word": "end",
+          "start": 349.249,
+          "end": 349.39,
+          "alignment_score": 0.723
+        },
+        {
+          "word": "of",
+          "start": 349.43,
+          "end": 349.49,
+          "alignment_score": 0.744
+        },
+        {
+          "word": "it.",
+          "start": 349.53,
+          "end": 349.59,
+          "alignment_score": 0.986
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 342.78,
+        "end": 349.73
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT058",
+      "source_text": "I know what Sal did to you, Lincoln. But nothing you do will bring any of them back.",
+      "start": 363.75,
+      "end": 371.42,
+      "source_start": 363.75,
+      "source_end": 371.42,
+      "type": "speech",
+      "words": [
+        {
+          "word": "I",
+          "start": 363.96,
+          "end": 364.021,
+          "alignment_score": 0.811
+        },
+        {
+          "word": "know",
+          "start": 364.061,
+          "end": 364.201,
+          "alignment_score": 0.761
+        },
+        {
+          "word": "what",
+          "start": 364.241,
+          "end": 364.421,
+          "alignment_score": 0.848
+        },
+        {
+          "word": "Sal",
+          "start": 364.461,
+          "end": 364.802,
+          "alignment_score": 0.74
+        },
+        {
+          "word": "did",
+          "start": 364.862,
+          "end": 365.102,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "to",
+          "start": 365.142,
+          "end": 365.222,
+          "alignment_score": 0.982
+        },
+        {
+          "word": "you,",
+          "start": 365.262,
+          "end": 365.402,
+          "alignment_score": 0.874
+        },
+        {
+          "word": "Lincoln.",
+          "start": 365.442,
+          "end": 365.803,
+          "alignment_score": 0.879
+        },
+        {
+          "word": "But",
+          "start": 367.004,
+          "end": 367.124,
+          "alignment_score": 0.95
+        },
+        {
+          "word": "nothing",
+          "start": 367.285,
+          "end": 367.785,
+          "alignment_score": 0.808
+        },
+        {
+          "word": "you",
+          "start": 368.066,
+          "end": 368.306,
+          "alignment_score": 0.861
+        },
+        {
+          "word": "do",
+          "start": 368.366,
+          "end": 368.666,
+          "alignment_score": 0.814
+        },
+        {
+          "word": "will",
+          "start": 369.347,
+          "end": 369.547,
+          "alignment_score": 0.931
+        },
+        {
+          "word": "bring",
+          "start": 369.628,
+          "end": 369.908,
+          "alignment_score": 0.697
+        },
+        {
+          "word": "any",
+          "start": 370.248,
+          "end": 370.409,
+          "alignment_score": 0.662
+        },
+        {
+          "word": "of",
+          "start": 370.449,
+          "end": 370.509,
+          "alignment_score": 0.872
+        },
+        {
+          "word": "them",
+          "start": 370.529,
+          "end": 370.669,
+          "alignment_score": 0.731
+        },
+        {
+          "word": "back.",
+          "start": 370.729,
+          "end": 370.989,
+          "alignment_score": 0.986
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 363.6,
+        "end": 371.57
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT059",
+      "source_text": "This isn't about bringin''em back, or even exactin' some street justice. It's about makin' that bastard feel what it's like to lose everythin', watch as I take it all away from him.",
+      "start": 374.41,
+      "end": 389.75,
+      "source_start": 374.41,
+      "source_end": 389.75,
+      "type": "speech",
+      "words": [
+        {
+          "word": "This",
+          "start": 374.62,
+          "end": 374.801,
+          "alignment_score": 0.815
+        },
+        {
+          "word": "isn't",
+          "start": 374.861,
+          "end": 375.001,
+          "alignment_score": 0.376
+        },
+        {
+          "word": "about",
+          "start": 375.061,
+          "end": 375.321,
+          "alignment_score": 0.909
+        },
+        {
+          "word": "bringin''em",
+          "start": 375.381,
+          "end": 375.782,
+          "alignment_score": 0.75
+        },
+        {
+          "word": "back,",
+          "start": 375.822,
+          "end": 376.102,
+          "alignment_score": 0.957
+        },
+        {
+          "word": "or",
+          "start": 377.845,
+          "end": 377.925,
+          "alignment_score": 0.684
+        },
+        {
+          "word": "even",
+          "start": 377.965,
+          "end": 378.125,
+          "alignment_score": 0.764
+        },
+        {
+          "word": "exactin'",
+          "start": 378.165,
+          "end": 378.586,
+          "alignment_score": 0.641
+        },
+        {
+          "word": "some",
+          "start": 378.606,
+          "end": 378.746,
+          "alignment_score": 0.844
+        },
+        {
+          "word": "street",
+          "start": 378.806,
+          "end": 379.086,
+          "alignment_score": 0.815
+        },
+        {
+          "word": "justice.",
+          "start": 379.126,
+          "end": 379.567,
+          "alignment_score": 0.876
+        },
+        {
+          "word": "It's",
+          "start": 381.79,
+          "end": 381.93,
+          "alignment_score": 0.616
+        },
+        {
+          "word": "about",
+          "start": 381.97,
+          "end": 382.19,
+          "alignment_score": 0.973
+        },
+        {
+          "word": "makin'",
+          "start": 382.23,
+          "end": 382.511,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "that",
+          "start": 382.551,
+          "end": 382.731,
+          "alignment_score": 0.795
+        },
+        {
+          "word": "bastard",
+          "start": 382.771,
+          "end": 383.231,
+          "alignment_score": 0.373
+        },
+        {
+          "word": "feel",
+          "start": 383.332,
+          "end": 383.672,
+          "alignment_score": 0.785
+        },
+        {
+          "word": "what",
+          "start": 383.732,
+          "end": 383.852,
+          "alignment_score": 0.982
+        },
+        {
+          "word": "it's",
+          "start": 383.912,
+          "end": 384.032,
+          "alignment_score": 0.594
+        },
+        {
+          "word": "like",
+          "start": 384.053,
+          "end": 384.273,
+          "alignment_score": 0.898
+        },
+        {
+          "word": "to",
+          "start": 384.313,
+          "end": 384.413,
+          "alignment_score": 0.84
+        },
+        {
+          "word": "lose",
+          "start": 384.473,
+          "end": 384.753,
+          "alignment_score": 0.792
+        },
+        {
+          "word": "everythin',",
+          "start": 384.834,
+          "end": 385.294,
+          "alignment_score": 0.896
+        },
+        {
+          "word": "watch",
+          "start": 387.016,
+          "end": 387.417,
+          "alignment_score": 0.965
+        },
+        {
+          "word": "as",
+          "start": 387.897,
+          "end": 387.998,
+          "alignment_score": 0.865
+        },
+        {
+          "word": "I",
+          "start": 388.078,
+          "end": 388.198,
+          "alignment_score": 0.666
+        },
+        {
+          "word": "take",
+          "start": 388.258,
+          "end": 388.498,
+          "alignment_score": 0.84
+        },
+        {
+          "word": "it",
+          "start": 388.518,
+          "end": 388.578,
+          "alignment_score": 0.737
+        },
+        {
+          "word": "all",
+          "start": 388.638,
+          "end": 388.759,
+          "alignment_score": 0.994
+        },
+        {
+          "word": "away",
+          "start": 388.839,
+          "end": 389.059,
+          "alignment_score": 0.911
+        },
+        {
+          "word": "from",
+          "start": 389.119,
+          "end": 389.299,
+          "alignment_score": 0.907
+        },
+        {
+          "word": "him.",
+          "start": 389.339,
+          "end": 389.459,
+          "alignment_score": 0.848
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 374.26,
+        "end": 389.9
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT061",
+      "source_text": "I'm goin' to Sammy's to get my stuff. You ready?",
+      "start": 406.47,
+      "end": 411.42,
+      "source_start": 406.47,
+      "source_end": 411.42,
+      "type": "speech",
+      "words": [
+        {
+          "word": "I'm",
+          "start": 406.701,
+          "end": 406.841,
+          "alignment_score": 0.803
+        },
+        {
+          "word": "goin'",
+          "start": 406.861,
+          "end": 407.061,
+          "alignment_score": 0.713
+        },
+        {
+          "word": "to",
+          "start": 407.101,
+          "end": 407.182,
+          "alignment_score": 0.814
+        },
+        {
+          "word": "Sammy's",
+          "start": 407.222,
+          "end": 407.582,
+          "alignment_score": 0.645
+        },
+        {
+          "word": "to",
+          "start": 407.602,
+          "end": 407.683,
+          "alignment_score": 0.427
+        },
+        {
+          "word": "get",
+          "start": 407.703,
+          "end": 407.843,
+          "alignment_score": 0.93
+        },
+        {
+          "word": "my",
+          "start": 407.883,
+          "end": 408.023,
+          "alignment_score": 0.917
+        },
+        {
+          "word": "stuff.",
+          "start": 408.063,
+          "end": 408.404,
+          "alignment_score": 0.925
+        },
+        {
+          "word": "You",
+          "start": 410.668,
+          "end": 410.849,
+          "alignment_score": 0.771
+        },
+        {
+          "word": "ready?",
+          "start": 410.869,
+          "end": 411.069,
+          "alignment_score": 0.888
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 406.32,
+        "end": 411.57
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "GT063",
+      "source_text": "You taught us kids to turn the other cheek, not fight back. Problem is, that don't work. Not in the real world.",
+      "start": 421.83,
+      "end": 434.36,
+      "source_start": 421.83,
+      "source_end": 434.36,
+      "type": "speech",
+      "words": [
+        {
+          "word": "You",
+          "start": 422.06,
+          "end": 422.12,
+          "alignment_score": 0.0
+        },
+        {
+          "word": "taught",
+          "start": 422.14,
+          "end": 422.28,
+          "alignment_score": 0.299
+        },
+        {
+          "word": "us",
+          "start": 422.341,
+          "end": 422.441,
+          "alignment_score": 0.61
+        },
+        {
+          "word": "kids",
+          "start": 422.501,
+          "end": 422.781,
+          "alignment_score": 0.715
+        },
+        {
+          "word": "to",
+          "start": 422.801,
+          "end": 422.881,
+          "alignment_score": 0.744
+        },
+        {
+          "word": "turn",
+          "start": 422.921,
+          "end": 423.141,
+          "alignment_score": 0.833
+        },
+        {
+          "word": "the",
+          "start": 423.161,
+          "end": 423.241,
+          "alignment_score": 0.876
+        },
+        {
+          "word": "other",
+          "start": 423.281,
+          "end": 423.441,
+          "alignment_score": 0.909
+        },
+        {
+          "word": "cheek,",
+          "start": 423.481,
+          "end": 423.762,
+          "alignment_score": 0.89
+        },
+        {
+          "word": "not",
+          "start": 425.083,
+          "end": 425.283,
+          "alignment_score": 0.823
+        },
+        {
+          "word": "fight",
+          "start": 425.303,
+          "end": 425.503,
+          "alignment_score": 0.489
+        },
+        {
+          "word": "back.",
+          "start": 425.543,
+          "end": 425.823,
+          "alignment_score": 0.693
+        },
+        {
+          "word": "Problem",
+          "start": 430.547,
+          "end": 430.807,
+          "alignment_score": 0.425
+        },
+        {
+          "word": "is,",
+          "start": 430.827,
+          "end": 430.947,
+          "alignment_score": 0.722
+        },
+        {
+          "word": "that",
+          "start": 430.987,
+          "end": 431.107,
+          "alignment_score": 0.49
+        },
+        {
+          "word": "don't",
+          "start": 431.147,
+          "end": 431.308,
+          "alignment_score": 0.449
+        },
+        {
+          "word": "work.",
+          "start": 431.328,
+          "end": 431.568,
+          "alignment_score": 0.888
+        },
+        {
+          "word": "Not",
+          "start": 433.229,
+          "end": 433.369,
+          "alignment_score": 0.66
+        },
+        {
+          "word": "in",
+          "start": 433.389,
+          "end": 433.429,
+          "alignment_score": 0.001
+        },
+        {
+          "word": "the",
+          "start": 433.449,
+          "end": 433.509,
+          "alignment_score": 0.459
+        },
+        {
+          "word": "real",
+          "start": 433.589,
+          "end": 433.789,
+          "alignment_score": 0.487
+        },
+        {
+          "word": "world.",
+          "start": 433.809,
+          "end": 434.01,
+          "alignment_score": 0.42
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 421.68,
+        "end": 434.51
+      },
+      "status": "aligned"
+    }
+  ],
+  "word_overlap_regions": []
+}
