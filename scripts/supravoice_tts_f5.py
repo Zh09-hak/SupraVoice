@@ -45,6 +45,42 @@ def to_plus(text):
     return "".join(out)
 
 
+def speech_seconds(text, original, cps):
+    """How long the Russian line should be. F5 guesses it from the UTF-8 byte count of the reference and new text, which
+    doubles the length when the reference is English (1 byte per letter) and the line is Russian (2 bytes)."""
+    letters = len(text.replace("+", "").replace(ACUTE, ""))
+    seconds = letters / cps + 0.25
+    if original > seconds:                       # a slow original line: follow it, but not too far
+        seconds = min(original, seconds * 1.2)
+    return max(seconds, 0.7)
+
+
+def prepare_reference(src, folder, tail=0.7):
+    """Fade the clip out and add silence. Without it a reference that ends mid-word leaks into the new line."""
+    import numpy as np
+    import soundfile as sf
+    x, sr = sf.read(src, dtype="float32")
+    x = x.mean(axis=1) if x.ndim > 1 else x
+    n = int(0.03 * sr)
+    x[-n:] *= np.linspace(1, 0, n, dtype="float32")
+    folder.mkdir(exist_ok=True)
+    path = folder / Path(src).name
+    y = np.concatenate([x, np.zeros(int(tail * sr), dtype="float32")])
+    sf.write(path, y, sr)
+    return str(path), len(y) / sr
+
+
+def trim_silence(wave, sr):
+    """Cut leading and trailing quiet parts, keeping a short margin."""
+    import numpy as np
+    n = int(0.02 * sr)
+    level = np.array([np.sqrt(np.mean(wave[i:i + n] ** 2)) for i in range(0, max(len(wave) - n, 1), n)])
+    loud = np.where(level > max(0.04 * level.max(), 1e-4))[0]
+    if len(loud) == 0:
+        return wave
+    return wave[max(loud[0] * n - int(0.05 * sr), 0): (loud[-1] + 1) * n + int(0.12 * sr)]
+
+
 def model_files(variant):
     from huggingface_hub import hf_hub_download, list_repo_files
     files = list_repo_files(REPO)
@@ -92,6 +128,7 @@ def main():
     ap.add_argument("--takes", type=int, default=1)
     ap.add_argument("--asr-dir", help="needed to choose among several takes")
     ap.add_argument("--speed", type=float, default=1.0)
+    ap.add_argument("--cps", type=float, default=14.0, help="Russian letters per second used to set the line length")
     ap.add_argument("--nfe", type=int, default=32, help="generation steps; 16 is about twice as fast")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--device", help="cpu or cuda (ROCm builds also call themselves cuda); default: automatic")
@@ -109,6 +146,8 @@ def main():
 
     ckpt, vocab = model_files(args.variant)
     from f5_tts.api import F5TTS
+    from f5_tts.infer.utils_infer import infer_process
+    from f5_tts.model.utils import seed_everything
     
     def _soundfile_load(filepath, *args, **kwargs):
         data, sr = sf.read(filepath, dtype="float32", always_2d=True)
@@ -122,14 +161,21 @@ def main():
         if out.exists():
             continue
         ref = refs[ln["character"]]
-        ref_wav = str(base / args.refs_dir / Path(ref["ref_wav"]).name)
+        ref_wav, ref_seconds = prepare_reference(base / args.refs_dir / Path(ref["ref_wav"]).name, out_dir / "_refs")
+        ref_text = ref["ref_text_en"].rstrip(". ") + ". "
         text = to_plus(ln["text_ru"])
+        length = speech_seconds(text, float(ln["orig_seconds"]), args.cps) / args.speed
         started, takes = time.time(), []
         for k in range(args.takes):
             wav = out if args.takes == 1 else out_dir / "takes" / f"{ln['line_id']}_{k}.wav"
             wav.parent.mkdir(exist_ok=True)
-            tts.infer(ref_file=ref_wav, ref_text=ref["ref_text_en"], gen_text=text, file_wave=str(wav),
-                      seed=args.seed + k, speed=args.speed, nfe_step=args.nfe, show_info=lambda *a, **kw: None)
+            seed_everything(args.seed + k)
+            # infer_process directly: F5's own preprocessing would cut the added silence, and fix_duration replaces
+            # its byte-count length guess
+            wave, sr, _ = infer_process(ref_wav, ref_text, text, tts.ema_model, tts.vocoder,
+                                        mel_spec_type=tts.mel_spec_type, nfe_step=args.nfe,
+                                        fix_duration=ref_seconds + length, device=tts.device, show_info=lambda *a, **kw: None)
+            sf.write(wav, trim_silence(wave, sr), sr)
             takes.append((scorer(wav, ln["text_ru"]) if scorer else 0.0, k, wav))
         best = min(takes)
         if args.takes > 1:
