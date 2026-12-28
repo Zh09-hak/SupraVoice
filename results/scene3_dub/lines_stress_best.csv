@@ -1,0 +1,89 @@
+﻿line_id,start,end,character,en,text_ru,orig_seconds,ref_wav,text_source
+scene3_L001,16.32,18.00,Cassandra,You think I forgot what you did?,"Ду́маешь, я забы́ла, что ты натвори́л?",1.68,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L002,18.72,22.08,Cassandra,"You can blame Marcano all you want, but it was your men who ambushed us.","Вини́ Марка́но ско́лько вле́зет, но на нас напа́ли твои́ лю́ди.",3.36,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L003,22.24,23.84,Vito,My men were following orders.,Мои́ лю́ди исполня́ли прика́зы.,1.60,refs/Vito.wav,gemma-4-26b-a4b-it
+scene3_L004,24.55,25.83,Vito,We got rules.,У нас есть пра́вила.,1.28,refs/Vito.wav,gemma-4-26b-a4b-it
+scene3_L005,26.31,28.31,Vito,It's not my fucking problem that you people don't understand that.,"Не моя́ блядь пробле́ма, что вы не догоня́ете.",2.00,refs/Vito.wav,gemma-4-26b-a4b-it
+scene3_L006,28.71,30.79,Cassandra,"Yeah, well, I'm about to make it your fucking problem.",Ну так я сейча́с сде́лаю э́то твое́й пробле́мой.,2.08,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L007,31.11,32.15,Burke,What the shit is this then?,Что э́то за херня́?,1.04,refs/Burke.wav,gemma-4-26b-a4b-it
+scene3_L008,32.71,33.35,Vito,God damn.,Твою́ мать.,0.64,refs/Vito.wav,gemma-4-26b-a4b-it
+scene3_L009,33.67,36.55,Vito,If it isn't the city's favorite pot-licking donkey Thomas Burke.,"Гляди́те-ка, люби́мый осёл всего́ го́рода, То́мас Бёрк.",2.88,refs/Vito.wav,manual_gold_fix
+scene3_L010,36.55,38.07,Burke,What the fuck did you just say to me?,"Ты что, блядь, мне сейча́с сказа́л?",1.52,refs/Burke.wav,gemma-4-26b-a4b-it
+scene3_L011,38.23,39.43,Lincoln,"Put the gun down, Burke.","Убери́ пу́шку, Бёрк.",1.20,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L012,45.52,49.92,Lincoln,"It's gonna take all four of us to bring down Marcano, so I don't want to hear any more of this stupid bullshit.","Что́бы свали́ть Марка́но, нам всем четверы́м придётся вписа́ться, так что конча́йте нести́ э́ту херню́.",4.40,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L013,50.08,51.28,Cassandra,Bring down Marcano?,Свали́ть Марка́но?,1.20,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L014,51.44,53.60,Cassandra,These two used to work for Marcano!,Э́ти дво́е ра́ньше рабо́тали на Марка́но!,2.16,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L015,54.00,54.56,Cassandra,And this one?,А э́тот?,0.56,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L016,55.28,59.60,Cassandra,Do you know how many of my men this Canard killed because Marcano told him to?,"Зна́ешь, ско́лько мои́х люде́й уби́л э́тот ублю́док по прика́зу Марка́но?",4.32,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L017,60.40,60.88,Cassandra,"Fuck him,","К чёрту его́,",0.48,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L018,61.20,63.20,Cassandra,and fuck you if you think I'd ever trust these two.,"и пошёл ты, е́сли ду́маешь, что я пове́рю э́тим двои́м.",2.00,refs/Cassandra.wav,manual_gold_fix
+scene3_L019,63.28,64.40,Vito,"Then, get the fuck out then.",Так вали́ на́хер тогда́.,1.12,refs/Vito.wav,gemma-4-26b-a4b-it
+scene3_L020,64.48,65.52,Vito,It's no sweat off my ass.,Мне поеба́ть.,1.04,refs/Vito.wav,gemma-4-26b-a4b-it
+scene3_L021,65.76,66.48,Lincoln,You don't trust him?,Не ве́ришь ему́?,0.72,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L022,67.47,67.79,Lincoln,Good.,Хорошо́.,0.32,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L023,68.27,69.79,Lincoln,Cause I don't trust any of you.,Потому́ что я вам то́же не ве́рю.,1.52,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L024,70.35,77.71,Lincoln,"But that doesn't change the fact that I destroyed Barbieri's operations, killed Doucet and those other redneck motherfuckers, and saved your ass from Greco's men.","Но э́то не отменя́ет того́, что я развали́л дела́ Барбье́ри, прико́нчил Дусе́ и про́чих дереве́нских ублю́дков, а ещё спас ва́ши за́дницы от люде́й Гре́ко.",7.36,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L025,78.03,80.43,Lincoln,So here's what you need to decide right fucking here and now.,Так что реша́йте всё пря́мо здесь и сейча́с.,2.40,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L026,80.75,82.67,Lincoln,Either fall in line or you get the fuck out.,"Ли́бо вы в де́ле, ли́бо ка́тите на́хер.",1.92,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L027,82.91,83.39,Lincoln,Just know.,Про́сто зна́йте:,0.48,refs/Lincoln.wav,manual_gold_fix
+scene3_L028,84.11,89.31,Lincoln,"Second you step out that door, your name's getting added to my list right beneath Marcano's.","Как то́лько вы вы́йдете за э́ту дверь, ва́ше и́мя ока́жется в моём спи́ске сра́зу под Марка́но.",5.20,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L029,96.08,99.68,Lincoln,"Now if we're all done acting like goddamn children, let's go over the plan","А тепе́рь, е́сли мы зако́нчили вести́ себя́ как гре́баные де́ти, перейдём к пла́ну.",3.60,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L030,106.24,112.64,Lincoln,In order to bring down an organization the size of Marcano's we need to eliminate the people at the base and work our way up.,"Что́бы обру́шить организа́цию масшта́ба Марка́но, нам ну́жно вы́косить низы́ и дви́гаться вверх.",6.40,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L031,112.88,114.48,Lincoln,It's the same thing I did in 'Nam,Как и во Вьетна́ме.,1.60,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L032,115.36,121.05,Burke,I know the military filled your noggin with all manner of tactics and schemes But let's not overthink this shit.,"Зна́ю, а́рмия наби́ла тебе́ в башку́ вся́ких та́ктик и схем, но дава́й не бу́дем сли́шком усложня́ть э́ту херню́.",5.69,refs/Burke.wav,gemma-4-26b-a4b-it
+scene3_L033,121.61,123.53,Burke,I say we go out to his house and shoot him.,"Я за то, что́бы прийти́ к нему́ и пристрели́ть.",1.92,refs/Burke.wav,gemma-4-26b-a4b-it
+scene3_L034,124.01,125.77,Burke,Shouldn't take more than an hour or so.,Э́то не займёт бо́льше ча́са.,1.76,refs/Burke.wav,gemma-4-26b-a4b-it
+scene3_L035,126.09,127.13,Burke,Depending on traffic.,Смотря́ каки́е про́бки.,1.04,refs/Burke.wav,manual_gold_fix
+scene3_L036,127.21,128.65,Cassandra,And what do you think will happen after?,"И что, по-твоему́, бу́дет пото́м?",1.44,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L037,129.13,132.49,Cassandra,"Everybody else just gonna lay down and die, you stupid ass motherfucker?","Все остальны́е про́сто ля́гут и сдо́хнут, ты, тупоголо́вый ублю́док?",3.36,refs/Cassandra.wav,gemma-4-26b-a4b-it
+scene3_L038,133.21,134.01,Lincoln,Cassandra's right,Касса́ндра права́.,0.80,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L039,134.73,137.05,Lincoln,Just killing Marcano doesn't get us anywhere.,Про́сто уби́ть Марка́но — э́то ни к чему́ не приведёт.,2.32,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L040,137.37,139.93,Lincoln,"One of his brothers will take over, and we'd right back where we started.","Его́ ме́сто займёт оди́н из бра́тьев, и мы вернёмся к тому́, с чего́ на́чали.",2.56,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L041,142.50,144.26,Lincoln,"So, first we go after his lieutenants.",Так что снача́ла уберём лейтена́нтов.,1.76,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L042,144.66,148.66,Lincoln,"Then, as they're killed, we seize their territory and move on to the capos.","Зате́м, когда́ они́ бу́дут мертвы́, мы захва́тим их террито́рии и перейдём к капо́.",4.00,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L043,149.06,151.22,Lincoln,"Once the lieutenants and the capo are killed,","Когда́ лейтена́нты и капо́ бу́дут мертвы́,",2.16,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L044,151.54,154.10,Lincoln,Marcano will be isolated and alone.,Марка́но оста́нется оди́н в изоля́ции.,2.56,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L045,154.66,155.94,Lincoln,And that's when we go after him.,И тогда́ мы на него́ нападём.,1.28,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L046,157.94,160.90,Vito,Hold on. What happens to those territories we get from Marcano's guys?,"Погоди́. А что бу́дет с террито́риями, кото́рые мы отберём у люде́й Марка́но?",2.96,refs/Vito.wav,gemma-4-26b-a4b-it
+scene3_L047,162.69,164.13,Lincoln,"Once it's in our hands,","Как то́лько они́ бу́дут у нас,",1.44,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L048,164.61,166.85,Lincoln,I'll decide who gets to run the day-to-day.,"я сам решу́, кто бу́дет и́ми рули́ть.",2.24,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L049,168.29,171.09,Lincoln,"I give you a district, you get the rackets, and everything else.","Я даю́ тебе́ райо́н, а ты забира́ешь то́чки и всё остально́е.",2.80,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L050,171.49,173.17,Lincoln,But I'm also counting on you to hold it.,"Но я жду, что ты его́ уде́ржишь.",1.68,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L051,173.65,175.33,Lincoln,Keep that bastard from reclaiming it.,Не дай э́тому ублю́дку всё верну́ть.,1.68,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L052,175.65,176.21,Lincoln,One last thing,И после́днее.,0.56,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L053,177.73,179.97,Lincoln,Y'all know that building that's going up across the lake?,"Зна́ете то зда́ние, кото́рое стро́ят за о́зером?",2.24,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L054,180.21,180.61,Lincoln,Hmm?,А?,0.40,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L055,181.41,182.93,Lincoln,He's building a casino.,Он стро́ит казино́.,1.52,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L056,185.12,187.52,Lincoln,Marcano's constructing it so he can go legit.,Марка́но хо́чет легализова́ться че́рез него́.,2.40,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L057,189.12,190.88,Lincoln,"All his money's tied up into that thing,","Все его́ ба́бки вбу́ханы в э́то де́ло,",1.76,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L058,191.20,194.00,Lincoln,"so when he figures out what we're up to, it'll limit his options.","так что, когда́ он поймёт наш план, вы́бора у него́ почти́ не оста́нется.",2.80,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L059,194.24,196.72,Lincoln,"More importantly, it's an emotional attachment.",А гла́вное — э́то его́ привя́занность.,2.48,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L060,197.28,199.04,Lincoln,"Emotions make people irrational,","Эмо́ции де́лают люде́й иррациона́льными,",1.76,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L061,199.76,200.64,Lincoln,greedy.,жа́дными.,0.88,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L062,201.44,203.20,Lincoln,So that's where we hit him:,Так что мы уда́рим туда́:,1.76,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L063,203.68,205.28,Lincoln,right in the goddamn heart.,пря́мо в его́ гре́баное се́рдце.,1.60,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L064,218.73,219.21,Donovan,"Hey,","Эй,",0.48,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L065,219.93,220.81,Donovan,nice speech.,краси́вая речь.,0.88,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L066,221.13,221.93,Donovan,Think they bought it?,Пове́рили?,0.80,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L067,222.25,222.73,Lincoln,Don't care.,Плева́ть.,0.48,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L068,223.29,226.41,Lincoln,They're all too greedy or pissed off at Marcano to back out now.,"Они́ ли́бо сли́шком жа́дные, ли́бо взбешены́ Марка́но, что́бы соскочи́ть.",3.12,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L069,226.65,229.13,Donovan,At least until one of them decides to try the crown on for size.,Пока́ кто-нибу́дь не реши́т приме́рить коро́ну.,2.48,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L070,229.45,231.13,Lincoln,"Well, if it comes to that, I'll handle it.","Е́сли до э́того дойдёт, я разберу́сь.",1.68,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L071,231.61,236.01,Lincoln,"The photos were a nice start and all, but I'm going to need some actionable intel on those lieutenants.","Фо́то — э́то хорошо́, но мне нужны́ реа́льные све́дения об э́тих лейтена́нтах.",4.40,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L072,236.09,238.57,Lincoln,"Place of business, where I can find them, you name it.","А́дреса, где их найти́, всё в тако́м ду́хе.",2.48,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L073,238.60,240.20,Donovan,The dossiers are nearly complete.,Досье́ почти́ гото́вы.,1.60,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L074,240.44,241.96,Donovan,I'll be ready to move when you are.,"Я бу́ду гото́в, когда́ и ты.",1.52,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L075,242.76,249.64,Donovan,"I was also able to recruit some ""concerned citizens"" who are more than happy to share what they know about Sal's coalition of wop assholes.","Я ещё завербова́л не́сколько «неравноду́шных гра́ждан», кото́рые с ра́достью расска́жут всё, что зна́ют о ша́йке макаро́нников-ублю́дков Са́ла.",6.88,refs/Donovan.wav,manual_gold_fix
+scene3_L076,249.88,253.08,Donovan,Information on how to contact them will be included with the other intel.,Конта́кты для свя́зи бу́дут в о́бщем паке́те да́нных.,3.20,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L077,253.48,254.20,Lincoln,Appreciate it.,Благодарю́.,0.72,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L078,254.68,255.80,Donovan,"Sure, you don't need a ride?","Уве́рен, не подбро́сить?",1.12,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L079,256.12,257.56,Lincoln,"Oh, I do my own driving.",Я сам за рулём.,1.44,refs/Lincoln.wav,gemma-4-26b-a4b-it
+scene3_L080,260.20,260.60,Senator Blake,And the,А,0.40,refs/Senator_Blake.wav,manual_gold_fix
+scene3_L081,261.00,262.44,Senator Blake,systematic killing,системати́ческое уби́йство,1.44,refs/Senator_Blake.wav,gemma-4-26b-a4b-it
+scene3_L082,262.76,264.12,Senator Blake,of Marcano's.,"люде́й Марка́но,",1.36,refs/Senator_Blake.wav,manual_gold_fix
+scene3_L083,264.53,267.17,Senator Blake,"capo and lieutenants, that was part of the plan.","капо́ и лейтена́нтов, э́то бы́ло ча́стью пла́на.",2.64,refs/Senator_Blake.wav,manual_gold_fix
+scene3_L084,267.65,270.45,Donovan,"We weren't playing fucking paddy-cake, Christ.","Мы там, блядь, в бирю́льки не игра́ли, Го́споди!",2.80,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L085,272.05,272.45,Donovan,"Look,","Слу́шай,",0.40,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L086,273.65,274.93,Donovan,"you want to bring somebody down,",хо́чешь кого́-то свали́ть —,1.28,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L087,275.41,277.49,Donovan,you destroy the foundation they're standing on.,"разру́шь фунда́мент, на кото́ром они́ стоя́т.",2.08,refs/Donovan.wav,gemma-4-26b-a4b-it
+scene3_L088,277.89,280.21,Donovan,It's the same basic OP we ran over 'Nam.,"Э́то та же опера́ция, что мы проводи́ли во Вьетна́ме.",2.32,refs/Donovan.wav,gemma-4-26b-a4b-it
