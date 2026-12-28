@@ -1,0 +1,166 @@
+{
+ "clip_001": {
+  "model": "f5_winter_v2",
+  "line_id": "scene3_L085"
+ },
+ "clip_002": {
+  "model": "confucius4_clean",
+  "line_id": "scene3_L010"
+ },
+ "clip_003": {
+  "model": "f5_accent_v2",
+  "line_id": "scene3_L010"
+ },
+ "clip_004": {
+  "model": "confucius4_clean",
+  "line_id": "scene3_L007"
+ },
+ "clip_005": {
+  "model": "higgs_clean",
+  "line_id": "scene3_L038"
+ },
+ "clip_006": {
+  "model": "f5_winter_v2",
+  "line_id": "scene3_L010"
+ },
+ "clip_007": {
+  "model": "confucius4_clean",
+  "line_id": "scene3_L038"
+ },
+ "clip_008": {
+  "model": "f5_accent_v2",
+  "line_id": "scene3_L001"
+ },
+ "clip_009": {
+  "model": "f5_winter",
+  "line_id": "scene3_L001"
+ },
+ "clip_010": {
+  "model": "confucius4_clean",
+  "line_id": "scene3_L074"
+ },
+ "clip_011": {
+  "model": "f5_winter_v2",
+  "line_id": "scene3_L001"
+ },
+ "clip_012": {
+  "model": "f5_winter",
+  "line_id": "scene3_L020"
+ },
+ "clip_013": {
+  "model": "higgs_clean",
+  "line_id": "scene3_L030"
+ },
+ "clip_014": {
+  "model": "f5_winter",
+  "line_id": "scene3_L030"
+ },
+ "clip_015": {
+  "model": "f5_winter_v2",
+  "line_id": "scene3_L030"
+ },
+ "clip_016": {
+  "model": "f5_winter",
+  "line_id": "scene3_L074"
+ },
+ "clip_017": {
+  "model": "f5_accent_v2",
+  "line_id": "scene3_L007"
+ },
+ "clip_018": {
+  "model": "higgs_clean",
+  "line_id": "scene3_L001"
+ },
+ "clip_019": {
+  "model": "f5_winter",
+  "line_id": "scene3_L007"
+ },
+ "clip_020": {
+  "model": "higgs_clean",
+  "line_id": "scene3_L074"
+ },
+ "clip_021": {
+  "model": "higgs_clean",
+  "line_id": "scene3_L085"
+ },
+ "clip_022": {
+  "model": "f5_accent_v2",
+  "line_id": "scene3_L038"
+ },
+ "clip_023": {
+  "model": "f5_winter",
+  "line_id": "scene3_L038"
+ },
+ "clip_024": {
+  "model": "higgs_clean",
+  "line_id": "scene3_L007"
+ },
+ "clip_025": {
+  "model": "f5_winter",
+  "line_id": "scene3_L010"
+ },
+ "clip_026": {
+  "model": "higgs_clean",
+  "line_id": "scene3_L010"
+ },
+ "clip_027": {
+  "model": "f5_accent_v2",
+  "line_id": "scene3_L020"
+ },
+ "clip_028": {
+  "model": "f5_winter_v2",
+  "line_id": "scene3_L007"
+ },
+ "clip_029": {
+  "model": "confucius4_clean",
+  "line_id": "scene3_L001"
+ },
+ "clip_030": {
+  "model": "f5_accent_v2",
+  "line_id": "scene3_L074"
+ },
+ "clip_031": {
+  "model": "confucius4_clean",
+  "line_id": "scene3_L020"
+ },
+ "clip_032": {
+  "model": "f5_accent_v2",
+  "line_id": "scene3_L030"
+ },
+ "clip_033": {
+  "model": "f5_winter",
+  "line_id": "scene3_L085"
+ },
+ "clip_034": {
+  "model": "f5_winter_v2",
+  "line_id": "scene3_L038"
+ },
+ "clip_035": {
+  "model": "f5_winter_v2",
+  "line_id": "scene3_L020"
+ },
+ "clip_036": {
+  "model": "f5_winter_v2",
+  "line_id": "scene3_L074"
+ },
+ "clip_037": {
+  "model": "confucius4_clean",
+  "line_id": "scene3_L085"
+ },
+ "clip_038": {
+  "model": "f5_accent_v2",
+  "line_id": "scene3_L085"
+ },
+ "clip_039": {
+  "model": "confucius4_clean",
+  "line_id": "scene3_L030"
+ },
+ "clip_040": {
+  "model": "higgs_clean",
+  "line_id": "scene3_L020"
+ },
+ "clip_041": {
+  "model": "f5_accent",
+  "line_id": "scene3_L001"
+ }
+}
