@@ -280,6 +280,26 @@ Completed owner action — L005 alternate aligner comparison (2026-12-31)
 
 The owner committed `results/alignment/scene3_l005_alternate_aligner_large_lv60k.json` in merge commit [`506bb07`](https://github.com/Zh09-hak/SupraVoice/commit/506bb07dd781a94bae383602b80da9cd58173e8f). The LARGE_LV60K model returned 11 aligned words, zero unaligned words and zero errors. It placed the supplied first token `It's` at 26.290–26.431 s (score 0.292), with a word-envelope interval of 26.290–28.830 s.
 
-Critical owner correction: after listening to the source, the owner confirmed `It's` is **not audible**; it came from subtitles. This is a transcript-content error, not an alignment failure. A forced aligner can assign positions to supplied words without verifying that they were spoken. Do not use this token's timestamp or score as evidence of alignment quality, and do not promote this output to production. Full result and correction: `docs/SCENE3_L005_ALTERNATE_ALIGNER_RECHECK_RESULTS.md`.
+Owner listening update: the owner cannot clearly hear `It's` in L005, but it may be present very quietly. Its status is unresolved, not confirmed absent or confirmed present. The wording originated from subtitle-derived text; preserve that provenance. Forced alignment cannot independently verify lexical presence, so neither the BASE nor LARGE model's timestamp/score settles audibility. Keep all historical diagnostics unchanged and do not promote this output to production. Full result and updated interpretation: `docs/SCENE3_L005_ALTERNATE_ALIGNER_RECHECK_RESULTS.md`.
 
-Next project action: audio-verify the exact L005 wording before any further alignment. Keep subtitle-derived text separate from the audio-verified transcript. Once the actual spoken wording is confirmed, create a new corrected diagnostic input/output pair; retain historical experiments unchanged. Do not alter the manual whole-utterance timing reference, original full-scene alignment, or production timestamps as part of this transcript correction.
+Next project action: continue with the prepared selective manual-window diagnostic for other unresolved QC cases (see the checkpoint below). Keep L005 `It's` unresolved and potentially very quiet; no further L005 alignment or transcript edit is requested now. Retain its subtitle-derived provenance and all historical artifacts. Do not alter the manual whole-utterance timing reference, original full-scene alignment, or production timestamps.
+
+
+### Prepared checkpoint — selective Scene 3 QC manual-window recheck (2026-12-31)
+
+A small five-row diagnostic is prepared for unresolved crop-edge cases:
+
+- Input: `reference/utterance_timing/scene3_qc_selective_retry_manual_window_input.csv`.
+- Instructions: `docs/SCENE3_QC_SELECTIVE_RETRY_MANUAL_WINDOW.md`.
+- Expected output: `results/alignment/scene3_qc_selective_retry_manual_windows_150ms.json`.
+
+Selected lines: L010, L018, L019, L046, and L052. All five have owner-verified whole-utterance timing intervals. The selected cases cover a pinned/low-score initial word (L010, L046), a low-score crop-edge onset (L019), and a low-score crop-edge final word (L052). L018 is included again only as the paired utterance for L019 so the run can calculate cross-utterance word intersections. This repeats the same controlled L018 manual window; it is not a request for the owner to listen again.
+
+Important retained evidence:
+- The owner reports L010's `What` begins at approximately 36.70 s; the 36.650 s reference is the start of the whole utterance, not a word boundary.
+- L018/L019 have a confirmed real speech overlap. Preserve it regardless of the new model's overlap flag.
+- L019/L020 have a confirmed no-overlap decision. L020 is not in this diagnostic.
+- L005 remains unresolved: `It's` may be very quiet. Do not classify it as absent, delete it, or run another isolated alignment now.
+- L002/L003's owner-confirmed overlap and all other prior overlap decisions remain unchanged.
+
+Run only this five-row diagnostic with the existing BASE alignment model, CPU, and 0.15 s padding. Compare it with the baseline and previous manual-window output. The run is a crop/alignment diagnostic anchored to manual whole-utterance windows, not an independent timing benchmark. Commit only the new output JSON; do not modify production timestamps, transcript text, speaker assignments, or reference annotations.
