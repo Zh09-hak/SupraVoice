@@ -177,3 +177,21 @@ The current Scene 3 benchmark evaluates utterance spans, not individual word bou
 The owner reports L019 and L020 are spoken by one person, but the corrected transcript retains anonymous labels speaker_3 and speaker_2. Keep this as a separate diarization/segmentation consistency review. Do not change canonical speaker identities or Registry enrollment as part of timing annotation.
 
 No additional ASR run, speaker enrollment, Registry v2 threshold change, or full-scene alignment rerun is needed.
+
+### Added milestone — non-destructive alignment quality control (2026-12-31)
+
+A standalone QC pass now inspects existing WhisperX-style alignment JSON without loading a speech model or modifying alignment artifacts.
+
+- Core logic: supravoice/alignment_qc.py.
+- CLI: scripts/supravoice_alignment_qc.py.
+- Tests: tests/test_alignment_qc.py.
+- User instructions: docs/ALIGNMENT_QUALITY_CONTROL.md.
+
+Default diagnostic heuristics:
+- Flag a first/last aligned word within 0.10 seconds of the recorded audio crop boundary.
+- Report individual alignment scores below 0.50.
+- Report missing/invalid alignment windows, malformed word intervals, unaligned tokens, and existing cross-utterance overlap flags.
+
+These values are review heuristics only. Alignment scores are not calibrated probabilities; technical status "aligned" is not proof of correct placement. QC writes separate JSON and Markdown reports and never changes source timestamps, transcript rows, or production artifacts.
+
+Next owner action: run the core unit tests, generate QC reports for the fmv_0200 15-utterance pilot and corrected Scene 3 alignment, then inspect crop-edge and low-score findings. Keep all original alignment JSON files unchanged. Do not promote diagnostic warnings to automatic timestamp edits or production acceptance rules.
