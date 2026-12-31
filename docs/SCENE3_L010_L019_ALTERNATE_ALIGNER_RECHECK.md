@@ -30,7 +30,7 @@ Do not edit the input CSV.
 Use the dedicated Python 3.13 WhisperX environment from the repository root:
 
 ~~~powershell
-.\\.venv-whisperx\\Scripts\\python.exe scripts\\supravoice_force_align.py --audio samples\\fmv_0391_channel03.wav --input reference\\utterance_timing\\scene3_l010_l019_left_context_recheck_input.csv --output results\\alignment\\scene3_l010_l019_alternate_aligner_large_lv60k.json --language en --device cpu --model-name WAV2VEC2_ASR_LARGE_LV60K_960H --threads 4 --padding-seconds 0.15
+.\.venv-whisperx\Scripts\python.exe scripts\supravoice_force_align.py --audio samples\fmv_0391_channel03.wav --input reference\utterance_timing\scene3_l010_l019_left_context_recheck_input.csv --output results\alignment\scene3_l010_l019_alternate_aligner_large_lv60k.json --language en --device cpu --model-name WAV2VEC2_ASR_LARGE_LV60K_960H --threads 4 --padding-seconds 0.15
 ~~~
 
 ## Compare
