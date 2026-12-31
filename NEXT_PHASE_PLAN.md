@@ -268,4 +268,8 @@ Selected lines:
 
 Use verified manual utterance windows with standard 0.15 s padding. This is diagnostic only, not a new independent benchmark or a production update. L029/L041 and fmv_0200 GT029 are excluded because their manual-window diagnostics already exist.
 
-Owner action: run the single command in docs/SCENE3_QC_MANUAL_WINDOW_RECHECK.md and commit only `results/alignment/scene3_qc_manual_window_recheck_150ms.json`. Keep all existing annotations and full-scene alignment unchanged.
+Completed owner action — four-line manual-window recheck (2026-12-31)
+
+The owner ran and committed `results/alignment/scene3_qc_manual_window_recheck_150ms.json` in commit [`6a5a7ab`](https://github.com/Zh09-hak/SupraVoice/commit/6a5a7abecc4c50876297a5ab11ca540968405ad0). All four rows aligned (40 word records, zero unaligned words/errors). L037 now matches its verified utterance boundaries within 11 ms. L005's end improved by 350 ms but its first word remains at the crop start with score 0.000; L018's end improved by 337 ms but remains 213 ms early; L020 improved only modestly and its first word remains at the crop start with score 0.343. Preserve the confirmed L018/L019 overlap and L019/L020 no-overlap decisions. No production timestamps or references were changed. Full comparison: `docs/SCENE3_QC_MANUAL_WINDOW_RECHECK_RESULTS.md`.
+
+Next owner action: run the isolated L005 left-context diagnostic in `docs/SCENE3_L005_LEFT_CONTEXT_RECHECK.md`. It adds left-side context only (resulting crop begins 300 ms before the verified start), keeps the right crop boundary unchanged, and writes a separate output JSON. Commit only `results/alignment/scene3_l005_left_context_recheck_300ms.json`. Do not widen global padding or modify production timestamps.
