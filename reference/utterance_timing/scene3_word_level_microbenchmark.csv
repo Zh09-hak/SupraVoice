@@ -1,0 +1,9 @@
+annotation_id,line_id,word_index,word,search_window_start_seconds,search_window_end_seconds,manual_word_start_seconds,manual_word_end_seconds,lexical_status,boundary_confidence,notes
+scene3_WB001,scene3_L010,1,What,36.450,36.900,,,,,
+scene3_WB002,scene3_L018,9,trust,62.700,63.450,,,,,
+scene3_WB003,scene3_L018,10,these,62.950,63.650,,,,,
+scene3_WB004,scene3_L018,11,two.,63.300,63.800,,,,,
+scene3_WB005,scene3_L019,1,"Then,",63.250,63.700,,,,,
+scene3_WB006,scene3_L019,3,the,63.600,63.900,,,,,
+scene3_WB007,scene3_L046,1,Hold,157.450,157.750,,,,,
+scene3_WB008,scene3_L052,3,thing,176.150,176.600,,,,,
