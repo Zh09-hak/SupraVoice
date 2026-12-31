@@ -305,38 +305,33 @@ The run reports four L018/L019 word-intersection candidates (35, 145, 65 and 15 
 
 Full comparison and decisions: `docs/SCENE3_QC_SELECTIVE_RETRY_RESULTS.md`. The output is diagnostic only. No transcript, speaker assignment, reference, overlap verdict, or production timestamp was changed.
 
-### Prepared checkpoint — isolated L010/L019 left-context recheck (2026-12-31)
+### Completed checkpoint — isolated L010/L019 left-context recheck (2026-12-31)
 
-The next targeted experiment is prepared:
+The owner ran and committed `results/alignment/scene3_l010_l019_left_context_recheck_300ms.json` in commit [`977a78d`](https://github.com/Zh09-hak/SupraVoice/commit/977a78db2cec6788bccdef1c5038656ac010ba86).
 
 - Input: `reference/utterance_timing/scene3_l010_l019_left_context_recheck_input.csv`.
-- Instructions: `docs/SCENE3_L010_L019_LEFT_CONTEXT_RECHECK.md`.
-- Expected output: `results/alignment/scene3_l010_l019_left_context_recheck_300ms.json`.
+- Model: `WAV2VEC2_ASR_BASE_960H`, CPU, standard 0.15 s padding.
+- 3/3 aligned, 0 partial, 0 unaligned, 0 errors; 3 word-intersection candidates.
+- GitHub Actions `Python core tests` passed (run [`52954357118`](https://github.com/Zh09-hak/SupraVoice/actions/runs/52954357118)).
+- Full interpretation: `docs/SCENE3_L010_L019_LEFT_CONTEXT_RECHECK_RESULTS.md`.
 
-Only L010 and L019 receive an additional 150 ms of left context, producing crops 300 ms before their verified whole-utterance starts. Their right boundaries remain unchanged. L018 is repeated with its prior window solely so the run can report the L018/L019 word-intersection candidates in the same output.
+Results against verified **whole-utterance** intervals (word-envelope errors, start/end):
+- L010: reference 36.650–38.300 s; new envelope 36.390–38.127 s (−260/−173 ms). The first token `What` moved from 36.500 s to 36.390 s after the crop start moved from 36.500 s to 36.350 s. It is now 40 ms inside the crop, score 0.214, but its true word onset remains unresolved. The owner's approximate ~36.70 s word-onset observation is separate from the whole-utterance reference.
+- L018: unchanged from the prior paired run; envelope 61.251–63.687 s against 61.300–63.900 s (−49/−213 ms). This remains the overlap-context control.
+- L019: reference 63.500–64.550 s; new envelope 63.200–64.538 s (−300/−12 ms). `Then,` moved exactly with the expanded crop start (63.350 → 63.200 s) and remains at the new crop boundary; score changed 0.468 → 0.342. This is strong evidence of continued crop-edge sensitivity in this test, not proof of the true word onset or lexical presence.
 
-The purpose is narrow: test whether L010 `What` (score 0.000) and L019 `Then,` (score 0.468) move away from the crop start. Preserve all owner-reviewed overlap decisions, especially the confirmed L018/L019 real overlap and L019/L020 no-overlap. This is a diagnostic, not an independent word-boundary benchmark. Commit only the new output JSON; do not modify production timestamps, transcript text, speaker assignments, reference annotations, or the existing overlap review.
+The run reports three unreviewed L018/L019 word-intersection candidates: L018 `trust` / L019 `Then,` (185 ms); L018 `these` / L019 `get` (122 ms); and L018 `two.` / L019 `the` (1 ms). Preserve the owner's confirmed real speech overlap between L018/L019, but do not treat the exact word-pair candidates as confirmed. Preserve the separate owner-confirmed L019/L020 no-overlap decision.
 
+The output is diagnostic only. Do not increase global padding or promote timestamps to production. No transcript, speaker assignment, reference, overlap verdict, or production timestamp was changed.
 
-### Completed owner action — L010/L019 isolated 300 ms left-context recheck (2026-12-31)
+### Prepared checkpoint — isolated L010/L019 alternate-model comparison (2026-12-31)
 
-The owner committed `results/alignment/scene3_l010_l019_left_context_recheck_300ms.json` in commit [`977a78d`](https://github.com/Zh09-hak/SupraVoice/commit/977a78db2cec6788bccdef1c5038656ac010ba86). The BASE model was run on CPU with the same right boundaries as the prior manual-window experiment and an additional 150 ms of left context for L010/L019 (300 ms total before their verified whole-utterance starts). L018 was repeated unchanged as the overlap-comparison row.
+The next experiment changes **only the alignment model** while reusing the exact same three-row manifest, audio, transcript text, CPU device, thread count, and 0.15 s padding.
 
-- 3/3 aligned, 0 partial, 0 unaligned, 0 errors. The `Python core tests` CI run passed: [`52954357118`](https://github.com/Zh09-hak/SupraVoice/actions/runs/52954357118).
-- L010 envelope error against its verified whole-utterance interval changed from −150/−232 ms in the 150 ms run to −260/−173 ms. Its first token `What` moved from the exact crop start to 40 ms inside the crop, and its diagnostic score rose from 0.000 to 0.214; however, the token moved 110 ms earlier in absolute time and remains poorly aligned. Keep the owner's approximate ~36.70 s word-onset observation separate from the whole-utterance start.
-- L019 envelope error changed from −150/−11 ms to −300/−11 ms. Its first token `Then,` remained exactly at the new crop start (63.200 s), with its score decreasing from 0.468 to 0.342. More left context did not resolve the boundary pinning.
-- L018 was unchanged (−49/−213 ms). Three L018/L019 model-generated word-intersection candidates were reported; their exact pairs changed from the four candidates in the prior crop. Keep them unreviewed. Preserve the owner's confirmed real speech overlap in the L018/L019 passage and separate L019/L020 no-overlap verdict.
-- Full comparison: `docs/SCENE3_L010_L019_LEFT_CONTEXT_RECHECK_RESULTS.md`.
-
-This output is diagnostic only. Do not widen global padding, change transcript or reference data, alter overlap decisions, or promote the new word timestamps to production.
-
-### Prepared checkpoint — L010/L019 alternate-aligner comparison (2026-12-31)
-
-The next experiment changes only the aligner model while keeping the exact 300 ms-left-context crops, CPU device, and 0.15 s padding unchanged.
-
-- Input: reuse `reference/utterance_timing/scene3_l010_l019_left_context_recheck_input.csv`.
+- Input: `reference/utterance_timing/scene3_l010_l019_left_context_recheck_input.csv`.
 - Instructions: `docs/SCENE3_L010_L019_ALTERNATE_ALIGNER_RECHECK.md`.
 - Expected output: `results/alignment/scene3_l010_l019_alternate_aligner_large_lv60k.json`.
-- Model: `WAV2VEC2_ASR_LARGE_LV60K_960H`, CPU.
+- Model: `WAV2VEC2_ASR_LARGE_LV60K_960H`.
+- L018 remains as the unchanged control for the overlapping passage.
 
-The purpose is to determine whether L010 `What` and L019 `Then,` behave differently under the alternate model on identical audio crops. Include unchanged L018 only as the comparison row for overlap diagnostics. This does not validate transcript audibility or word-level timestamps. Preserve all owner-reviewed overlap decisions and historical outputs. Commit only the new output JSON.
+Compare first-token positions, word envelopes, unaligned/error counts, and overlap candidates against the BASE model's same-window output. Model scores are diagnostics and are not directly calibrated across checkpoints. Preserve the whole-utterance references, all prior results, owner-confirmed overlap decisions, and production timestamps. Commit only the new LARGE-model JSON.
