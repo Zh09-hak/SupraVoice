@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "model": "WAV2VEC2_ASR_LARGE_LV60K_960H",
+  "model_revision": null,
+  "backend": "whisperx_alignment",
+  "language": "en",
+  "device": "cpu",
+  "sample_rate_hz": 16000,
+  "timing_quality": "forced_alignment",
+  "audio": {
+    "source_file": "fmv_0391_channel03.wav",
+    "duration_seconds": 284.6167,
+    "source_sample_rate": 48000,
+    "source_channels": 1,
+    "selected_channel_zero_based": null,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "audio_stream": null,
+    "timeline_offset_seconds": 0.0,
+    "timestamps_follow_input_manifest_timebase": true
+  },
+  "input": {
+    "manifest_file": "scene3_l005_left_context_recheck_input.csv",
+    "rows_processed": 1,
+    "limit": null,
+    "padding_seconds": 0.15
+  },
+  "summary": {
+    "aligned": 1,
+    "partial": 0,
+    "unaligned": 0,
+    "skipped_event": 0,
+    "skipped_empty": 0,
+    "error": 0,
+    "word_overlap_region_count": 0
+  },
+  "aligned_records": [
+    {
+      "line_id": "scene3_L005",
+      "source_text": "It's not my fucking problem that you people don't understand that.",
+      "start": 26.4,
+      "end": 28.7,
+      "source_start": 26.4,
+      "source_end": 28.7,
+      "type": "speech",
+      "words": [
+        {
+          "word": "It's",
+          "start": 26.29,
+          "end": 26.431,
+          "alignment_score": 0.292
+        },
+        {
+          "word": "not",
+          "start": 26.452,
+          "end": 26.572,
+          "alignment_score": 0.403
+        },
+        {
+          "word": "my",
+          "start": 26.593,
+          "end": 26.714,
+          "alignment_score": 0.966
+        },
+        {
+          "word": "fucking",
+          "start": 26.794,
+          "end": 27.117,
+          "alignment_score": 0.378
+        },
+        {
+          "word": "problem",
+          "start": 27.157,
+          "end": 27.419,
+          "alignment_score": 0.814
+        },
+        {
+          "word": "that",
+          "start": 27.439,
+          "end": 27.52,
+          "alignment_score": 0.892
+        },
+        {
+          "word": "you",
+          "start": 27.56,
+          "end": 27.661,
+          "alignment_score": 0.888
+        },
+        {
+          "word": "people",
+          "start": 27.721,
+          "end": 27.923,
+          "alignment_score": 0.948
+        },
+        {
+          "word": "don't",
+          "start": 27.963,
+          "end": 28.084,
+          "alignment_score": 0.892
+        },
+        {
+          "word": "understand",
+          "start": 28.124,
+          "end": 28.528,
+          "alignment_score": 0.898
+        },
+        {
+          "word": "that.",
+          "start": 28.548,
+          "end": 28.83,
+          "alignment_score": 0.601
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 26.25,
+        "end": 28.85
+      },
+      "status": "aligned"
+    }
+  ],
+  "word_overlap_regions": []
+}
