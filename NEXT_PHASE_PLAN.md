@@ -195,3 +195,33 @@ Default diagnostic heuristics:
 These values are review heuristics only. Alignment scores are not calibrated probabilities; technical status "aligned" is not proof of correct placement. QC writes separate JSON and Markdown reports and never changes source timestamps, transcript rows, or production artifacts.
 
 Next owner action: run the core unit tests, generate QC reports for the fmv_0200 15-utterance pilot and corrected Scene 3 alignment, then inspect crop-edge and low-score findings. Keep all original alignment JSON files unchanged. Do not promote diagnostic warnings to automatic timestamp edits or production acceptance rules.
+
+### Completed checkpoint — QC reports for Scene 3 and fmv_0200 (2026-12-31)
+
+Both QC artifacts are now present:
+- Scene 3: `results/alignment/scene3_whisperx_alignment_reviewed_qc.json` and `.md`.
+- fmv_0200: `results/alignment/fmv_0200_timing_pilot_qc.json` and `.md`.
+
+The fmv_0200 QC report was generated from the already-committed `fmv_0200_timing_pilot_150ms.json`; no WhisperX inference was rerun and the source alignment JSON was not modified. Its source blob SHA at report generation was `d75fa7609629b09308fb2b323d78a1ba735f52c6`.
+
+fmv_0200 summary (15 utterances / 207 word records):
+- 15/15 technical status aligned; 0 partial, 0 unaligned, 0 errors.
+- 34/207 word scores below the diagnostic 0.50 threshold.
+- One crop-start warning: GT029. Its first timestamp (114.2899 s) is 0.1 ms before the rounded recorded crop start (114.2900 s), and its low-scoring words include "They" 0.124 and "all" 0.088.
+- No crop-end warnings and no cross-utterance word-overlap flags.
+- 11/15 utterances have at least one QC warning; 35 warnings total.
+
+GT029's separate verified manual-window diagnostic remains decisive for this specific case: with the manually verified crop, the phrase aligned at 115.421–116.229 s against the 115.450–116.200 s reference. Preserve both diagnostic artifacts; do not rewrite the original 15-line pilot timestamps.
+
+Scene 3 QC summary (88 utterances / 716 word records):
+- 88/88 technical status aligned.
+- 125/716 word scores below 0.50.
+- 15 crop-start warnings, 16 crop-end warnings, and 9 records carrying a cross-utterance overlap flag.
+- 64/88 utterances with at least one warning; 165 warnings total.
+
+Interpretation cautions:
+- QC thresholds are triage heuristics, not calibrated accuracy criteria.
+- Scene 3 overlap flags are candidates; compare them with the existing owner-reviewed `scene3_word_overlap_review.json` before creating any new review task. Do not ask the owner to repeat already-completed overlap listening.
+- Known Scene 3 cases such as the rejected L010 "What" timestamp and the L029/L041 manual-window rechecks must retain their existing evidence and dispositions.
+
+Next step: produce a deduplicated, evidence-aware manual review queue prioritizing unresolved crop-edge cases and representative low-score words. Carry forward existing owner verdicts as resolved context; do not rerun full-scene alignment, increase global padding, or auto-edit production timestamps.
