@@ -39,13 +39,15 @@ def analyze_alignment_quality(
     *,
     crop_edge_threshold_seconds: float = 0.10,
     low_score_threshold: float = 0.50,
+    boundary_edge_context_seconds: float = 0.15,
 ) -> dict[str, Any]:
     """Analyze alignment records and return a separate, non-destructive QC report.
 
     A crop-edge warning is raised when the chronologically first or last aligned
     word is within the configured distance of the actual alignment audio window.
-    Low word scores are surfaced individually. Neither condition automatically
-    invalidates a whole utterance.
+    Low word scores are surfaced individually. A separate combined warning
+    marks low-scoring first/last words near a crop edge. None of these conditions
+    automatically invalidates a whole utterance.
     """
     if not isinstance(alignment, dict):
         raise ValueError("Alignment input must be a JSON object")
@@ -55,10 +57,13 @@ def analyze_alignment_quality(
 
     edge_threshold = _finite_number(crop_edge_threshold_seconds)
     score_threshold = _finite_number(low_score_threshold)
+    boundary_context = _finite_number(boundary_edge_context_seconds)
     if edge_threshold is None or edge_threshold < 0:
         raise ValueError("crop_edge_threshold_seconds must be finite and non-negative")
     if score_threshold is None or not 0.0 <= score_threshold <= 1.0:
         raise ValueError("low_score_threshold must be finite and between 0 and 1")
+    if boundary_context is None or boundary_context < 0:
+        raise ValueError("boundary_edge_context_seconds must be finite and non-negative")
 
     status_counts: Counter[str] = Counter()
     warning_counts: Counter[str] = Counter()
@@ -68,6 +73,8 @@ def analyze_alignment_quality(
     missing_score_count = 0
     crop_start_count = 0
     crop_end_count = 0
+    boundary_low_score_start_count = 0
+    boundary_low_score_end_count = 0
     invalid_interval_count = 0
     overlap_record_count = 0
     unaligned_record_count = 0
@@ -84,7 +91,7 @@ def analyze_alignment_quality(
             raise ValueError(f"{line_id}: 'words' must be an array")
 
         issues: list[dict[str, Any]] = []
-        valid_intervals: list[tuple[float, float]] = []
+        valid_intervals: list[tuple[float, float, int, str]] = []
         low_score_words: list[dict[str, Any]] = []
         total_words += len(words)
 
@@ -112,7 +119,7 @@ def analyze_alignment_quality(
                     word=word_text,
                 ))
             else:
-                valid_intervals.append((start, end))
+                valid_intervals.append((start, end, word_index, word_text))
 
             if "alignment_score" not in word or word.get("alignment_score") is None:
                 missing_score_count += 1
@@ -150,6 +157,7 @@ def analyze_alignment_quality(
 
         window = record.get("alignment_window")
         crop_margins: dict[str, float] | None = None
+        boundary_word_scores: dict[str, dict[str, Any]] | None = None
         if window is not None:
             if not isinstance(window, dict):
                 issues.append(_issue(
@@ -167,10 +175,28 @@ def analyze_alignment_quality(
                         severity="high",
                     ))
                 elif valid_intervals:
-                    first_start = min(item[0] for item in valid_intervals)
-                    last_end = max(item[1] for item in valid_intervals)
+                    first_interval = min(valid_intervals, key=lambda item: (item[0], item[1], item[2]))
+                    last_interval = max(valid_intervals, key=lambda item: (item[1], item[0], -item[2]))
+                    first_start = first_interval[0]
+                    last_end = last_interval[1]
                     start_margin = first_start - window_start
                     end_margin = window_end - last_end
+                    first_word = words[first_interval[2]]
+                    last_word = words[last_interval[2]]
+                    first_score = _finite_number(first_word.get("alignment_score"))
+                    last_score = _finite_number(last_word.get("alignment_score"))
+                    boundary_word_scores = {
+                        "start": {
+                            "word_index": first_interval[2],
+                            "word": first_interval[3],
+                            "alignment_score": first_score,
+                        },
+                        "end": {
+                            "word_index": last_interval[2],
+                            "word": last_interval[3],
+                            "alignment_score": last_score,
+                        },
+                    }
                     crop_margins = {
                         "start": round(start_margin, 4),
                         "end": round(end_margin, 4),
@@ -198,6 +224,38 @@ def analyze_alignment_quality(
                             severity="high" if end_margin < 0 else "warning",
                             margin_seconds=round(end_margin, 4),
                             threshold_seconds=edge_threshold,
+                        ))
+                    if (
+                        start_margin <= boundary_context
+                        and first_score is not None
+                        and first_score < score_threshold
+                    ):
+                        boundary_low_score_start_count += 1
+                        issues.append(_issue(
+                            "LOW_SCORE_NEAR_CROP_START",
+                            "The first aligned word is near the crop start and has a low alignment score.",
+                            word_index=first_interval[2],
+                            word=first_interval[3],
+                            alignment_score=first_score,
+                            margin_seconds=round(start_margin, 4),
+                            context_threshold_seconds=boundary_context,
+                            score_threshold=score_threshold,
+                        ))
+                    if (
+                        end_margin <= boundary_context
+                        and last_score is not None
+                        and last_score < score_threshold
+                    ):
+                        boundary_low_score_end_count += 1
+                        issues.append(_issue(
+                            "LOW_SCORE_NEAR_CROP_END",
+                            "The last aligned word is near the crop end and has a low alignment score.",
+                            word_index=last_interval[2],
+                            word=last_interval[3],
+                            alignment_score=last_score,
+                            margin_seconds=round(end_margin, 4),
+                            context_threshold_seconds=boundary_context,
+                            score_threshold=score_threshold,
                         ))
         elif valid_intervals:
             issues.append(_issue(
@@ -240,6 +298,7 @@ def analyze_alignment_quality(
             "word_count": len(words),
             "valid_word_interval_count": len(valid_intervals),
             "crop_edge_margins_seconds": crop_margins,
+            "boundary_word_scores": boundary_word_scores,
             "low_score_words": low_score_words,
             "unaligned_words": [str(item) for item in unaligned_words],
             "word_overlap_detected": overlap_detected,
@@ -270,6 +329,7 @@ def analyze_alignment_quality(
         "thresholds": {
             "crop_edge_seconds": edge_threshold,
             "low_alignment_score": score_threshold,
+            "boundary_edge_context_seconds": boundary_context,
         },
         "summary": {
             "records_total": len(records),
@@ -279,6 +339,8 @@ def analyze_alignment_quality(
             "words_without_score_count": missing_score_count,
             "crop_edge_start_record_count": crop_start_count,
             "crop_edge_end_record_count": crop_end_count,
+            "low_score_near_crop_start_record_count": boundary_low_score_start_count,
+            "low_score_near_crop_end_record_count": boundary_low_score_end_count,
             "invalid_word_interval_count": invalid_interval_count,
             "records_with_unaligned_words": unaligned_record_count,
             "records_with_word_overlap_flag": overlap_record_count,
@@ -310,6 +372,7 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         f"- Manifest: {source.get('manifest_file') or 'unknown'}",
         f"- Crop-edge threshold: {thresholds.get('crop_edge_seconds')} s",
         f"- Low-score threshold: {thresholds.get('low_alignment_score')}",
+        f"- Boundary-word context: {thresholds.get('boundary_edge_context_seconds')} s",
         "",
         "## Summary",
         "",
@@ -320,6 +383,8 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         f"| Low-score words | {summary.get('low_score_word_count', 0)} |",
         f"| Records near crop start | {summary.get('crop_edge_start_record_count', 0)} |",
         f"| Records near crop end | {summary.get('crop_edge_end_record_count', 0)} |",
+        f"| Low-score boundary words near crop start | {summary.get('low_score_near_crop_start_record_count', 0)} |",
+        f"| Low-score boundary words near crop end | {summary.get('low_score_near_crop_end_record_count', 0)} |",
         f"| Records with warnings | {summary.get('records_with_warnings', 0)} |",
         f"| Total warnings | {summary.get('warning_count', 0)} |",
         "",
