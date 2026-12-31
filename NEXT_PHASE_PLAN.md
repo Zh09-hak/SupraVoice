@@ -285,21 +285,34 @@ Owner listening update: the owner cannot clearly hear `It's` in L005, but it may
 Next project action: continue with the prepared selective manual-window diagnostic for other unresolved QC cases (see the checkpoint below). Keep L005 `It's` unresolved and potentially very quiet; no further L005 alignment or transcript edit is requested now. Retain its subtitle-derived provenance and all historical artifacts. Do not alter the manual whole-utterance timing reference, original full-scene alignment, or production timestamps.
 
 
-### Prepared checkpoint — selective Scene 3 QC manual-window recheck (2026-12-31)
+### Completed checkpoint — selective Scene 3 QC manual-window recheck (2026-12-31)
 
-A small five-row diagnostic is prepared for unresolved crop-edge cases:
+The owner ran and committed `results/alignment/scene3_qc_selective_retry_manual_windows_150ms.json` in commit [`2452a2a`](https://github.com/Zh09-hak/SupraVoice/commit/2452a2adb74b523a59001854201723c0fbe09037).
 
 - Input: `reference/utterance_timing/scene3_qc_selective_retry_manual_window_input.csv`.
-- Instructions: `docs/SCENE3_QC_SELECTIVE_RETRY_MANUAL_WINDOW.md`.
-- Expected output: `results/alignment/scene3_qc_selective_retry_manual_windows_150ms.json`.
+- Model: `WAV2VEC2_ASR_BASE_960H`, CPU, standard 0.15 s padding.
+- 5/5 aligned, 0 partial, 0 unaligned, 0 errors; four cross-utterance word-overlap candidates.
+- GitHub Actions `Python core tests` passed (run `52952956015`).
 
-Selected lines: L010, L018, L019, L046, and L052. All five have owner-verified whole-utterance timing intervals. The selected cases cover a pinned/low-score initial word (L010, L046), a low-score crop-edge onset (L019), and a low-score crop-edge final word (L052). L018 is included again only as the paired utterance for L019 so the run can calculate cross-utterance word intersections. This repeats the same controlled L018 manual window; it is not a request for the owner to listen again.
+Envelope-boundary errors against the verified **whole-utterance** intervals (start/end):
+- L010: −230/−222 ms baseline → −150/−232 ms. The first token `What` remains pinned to the crop start at 36.500 s with score 0.000. Owner's approximate word-onset observation (~36.70 s) remains separate from the utterance boundary.
+- L018: −48/−550 ms → −49/−213 ms, matching its previous controlled manual-window output. It is included as the unchanged comparison row for L019.
+- L019: −248/−20 ms → −150/−11 ms. The first token `Then,` remains at crop start (63.350 s), score 0.468.
+- L046: +240/−191 ms → −10/−191 ms. The stale onset window is corrected by the manual crop; `Hold` score remains 0.314.
+- L052: −22/−240 ms → −29/−173 ms. The final `thing` score remains low (0.244) but the word is about 323 ms from the crop end, so this is not a simple crop-edge case.
 
-Important retained evidence:
-- The owner reports L010's `What` begins at approximately 36.70 s; the 36.650 s reference is the start of the whole utterance, not a word boundary.
-- L018/L019 have a confirmed real speech overlap. Preserve it regardless of the new model's overlap flag.
-- L019/L020 have a confirmed no-overlap decision. L020 is not in this diagnostic.
-- L005 remains unresolved: `It's` may be very quiet. Do not classify it as absent, delete it, or run another isolated alignment now.
-- L002/L003's owner-confirmed overlap and all other prior overlap decisions remain unchanged.
+The run reports four L018/L019 word-intersection candidates (35, 145, 65 and 15 ms). Keep them as unreviewed model candidates only. The owner-confirmed real L018/L019 speech overlap remains authoritative; do not replace the existing overlap review or infer that the exact model word pairs are correct. Preserve the separate owner-confirmed L019/L020 no-overlap decision.
 
-Run only this five-row diagnostic with the existing BASE alignment model, CPU, and 0.15 s padding. Compare it with the baseline and previous manual-window output. The run is a crop/alignment diagnostic anchored to manual whole-utterance windows, not an independent timing benchmark. Commit only the new output JSON; do not modify production timestamps, transcript text, speaker assignments, or reference annotations.
+Full comparison and decisions: `docs/SCENE3_QC_SELECTIVE_RETRY_RESULTS.md`. The output is diagnostic only. No transcript, speaker assignment, reference, overlap verdict, or production timestamp was changed.
+
+### Prepared checkpoint — isolated L010/L019 left-context recheck (2026-12-31)
+
+The next targeted experiment is prepared:
+
+- Input: `reference/utterance_timing/scene3_l010_l019_left_context_recheck_input.csv`.
+- Instructions: `docs/SCENE3_L010_L019_LEFT_CONTEXT_RECHECK.md`.
+- Expected output: `results/alignment/scene3_l010_l019_left_context_recheck_300ms.json`.
+
+Only L010 and L019 receive an additional 150 ms of left context, producing crops 300 ms before their verified whole-utterance starts. Their right boundaries remain unchanged. L018 is repeated with its prior window solely so the run can report the L018/L019 word-intersection candidates in the same output.
+
+The purpose is narrow: test whether L010 `What` (score 0.000) and L019 `Then,` (score 0.468) move away from the crop start. Preserve all owner-reviewed overlap decisions, especially the confirmed L018/L019 real overlap and L019/L020 no-overlap. This is a diagnostic, not an independent word-boundary benchmark. Commit only the new output JSON; do not modify production timestamps, transcript text, speaker assignments, reference annotations, or the existing overlap review.
