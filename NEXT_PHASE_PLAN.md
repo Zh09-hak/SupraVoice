@@ -342,14 +342,36 @@ Findings:
 
 Decision: retain both diagnostics, keep BASE as the current default, and do not change production timestamps or global padding. The three-row model comparison is not enough to justify switching the alignment model. No transcript, speaker assignment, reference, overlap verdict, or production timestamp was changed.
 
-### Prepared checkpoint — five-row identical-window alternate-model comparison (2026-12-31)
+### Completed checkpoint — five-row identical-window BASE/LARGE comparison (2026-12-31)
 
-The next experiment compares BASE and LARGE on the same five utterances using the already committed owner-reviewed whole-utterance crop manifest.
+The owner ran and committed `results/alignment/scene3_qc_selective_retry_manual_windows_large_lv60k.json` in commit [`5606fd0`](https://github.com/Zh09-hak/SupraVoice/commit/5606fd0e6efaf11f144f7a71ebcfaef126b6a911).
 
 - Input: `reference/utterance_timing/scene3_qc_selective_retry_manual_window_input.csv`.
 - BASE output: `results/alignment/scene3_qc_selective_retry_manual_windows_150ms.json`.
-- Instructions: `docs/SCENE3_QC_SELECTIVE_RETRY_ALTERNATE_ALIGNER.md`.
-- Expected output: `results/alignment/scene3_qc_selective_retry_manual_windows_large_lv60k.json`.
-- Model: `WAV2VEC2_ASR_LARGE_LV60K_960H`, CPU, 4 threads, 0.15 s padding.
+- LARGE model: `WAV2VEC2_ASR_LARGE_LV60K_960H`, CPU, 4 threads, 0.15 s padding.
+- 5/5 aligned, 0 partial, 0 unaligned, 0 errors; one word-intersection candidate in the LARGE result.
+- Full comparison: `docs/SCENE3_QC_SELECTIVE_RETRY_ALTERNATE_ALIGNER_RESULTS.md`.
 
-The five lines are L010, L018, L019, L046, and L052. Reuse the identical input manifest, audio, transcripts, and crop windows; change only the aligner model. This expands the model comparison to L046's previously weak first token and L052's low-scoring interior final word. Compare placement and consistency, not score magnitude alone. Keep all results diagnostic, preserve owner-reviewed overlap decisions, and commit only the new LARGE-model JSON.
+Word-envelope errors against verified **whole-utterance** intervals (start/end):
+- L010: BASE −150/−232 ms → LARGE −49/−192 ms. `What` moved from the crop start to 101 ms inside the crop; score 0.000 → 0.360. The next token `the` is lower (0.763 → 0.500), and `me?` is 0.100.
+- L018: BASE −49/−213 ms → LARGE −49/−394 ms. The ending moved 181 ms earlier; the final words shift by 181–363 ms. No word-level reference exists to decide which model is right.
+- L019: BASE −150/−11 ms → LARGE −110/−11 ms. `Then,` is only 40 ms inside the crop and its score falls 0.468 → 0.383; `the` is 0.086.
+- L046: BASE −10/−191 ms → LARGE −30/−171 ms. `Hold` score increases 0.314 → 0.442, but remains below the diagnostic 0.50 threshold. Boundary changes are small and mixed.
+- L052: BASE −29/−173 ms → LARGE −9/−153 ms. `thing` score increases 0.244 → 0.535 without moving its start; it ends 20 ms later and remains about 303 ms before the crop end.
+
+The number of words below the diagnostic score threshold 0.50 is 9/41 for BASE and 10/41 for LARGE. BASE reported four L018/L019 word-intersection candidates; LARGE reported one different candidate. The confirmed real overlap between the utterances is preserved, but the exact model word pairs remain unreviewed.
+
+Decision: retain the LARGE output as a diagnostic, keep BASE as current default, and do not change global padding or production timestamps. The five-row comparison does not justify selecting a model based on score totals or technical aligned status.
+
+### Prepared checkpoint — blinded word-level microbenchmark (2026-12-31)
+
+The next step is to create a small independent word-level reference, because current manual annotations provide verified **whole-utterance** boundaries only. The model comparisons cannot establish exact word placement without word-level ground truth.
+
+Prepared files:
+- Template: `reference/utterance_timing/scene3_word_level_microbenchmark.csv`.
+- Instructions: `docs/SCENE3_WORD_LEVEL_MICROBENCHMARK.md`.
+- Audio: `samples/fmv_0391_channel03.wav`.
+
+The template selects eight disputed words: L010 `What`; L018 `trust`, `these`, `two`; L019 `Then,` and `the`; L046 `Hold`; L052 `thing`. Annotate their audible word start/end times independently in the original audio timeline. Mark lexical presence separately as heard, uncertain, or not audible. Do not inspect BASE/LARGE timestamps while annotating, do not infer words from subtitles, and allow L018/L019 word intervals to overlap. If a word is uncertain or not audible, leave its boundary fields blank.
+
+After annotation, commit only the completed CSV. Compare BASE and LARGE against this small independent word-level reference. Do not generalize the result to all Scene 3 dialogue or modify any production timing or prior artifacts.
