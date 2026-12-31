@@ -29,6 +29,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         alignment,
         crop_edge_threshold_seconds=args.crop_edge_threshold_seconds,
         low_score_threshold=args.low_score_threshold,
+        boundary_edge_context_seconds=args.boundary_edge_context_seconds,
     )
     report["source"]["alignment_file"] = source.name
 
@@ -79,6 +80,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=0.50,
         help="warn for individual word scores below this value (default: 0.50)",
     )
+    parser.add_argument(
+        "--boundary-edge-context-seconds",
+        type=float,
+        default=0.15,
+        help="experimental combined warning context for low-scoring first/last words near crop edges (default: 0.15)",
+    )
     return parser
 
 
@@ -95,6 +102,11 @@ def main() -> None:
         or not 0.0 <= args.low_score_threshold <= 1.0
     ):
         parser.error("--low-score-threshold must be finite and between 0 and 1")
+    if (
+        not math.isfinite(args.boundary_edge_context_seconds)
+        or args.boundary_edge_context_seconds < 0
+    ):
+        parser.error("--boundary-edge-context-seconds must be finite and non-negative")
     try:
         run(args)
     except (ValueError, OSError) as exc:
