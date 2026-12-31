@@ -324,14 +324,32 @@ The run reports three unreviewed L018/L019 word-intersection candidates: L018 `t
 
 The output is diagnostic only. Do not increase global padding or promote timestamps to production. No transcript, speaker assignment, reference, overlap verdict, or production timestamp was changed.
 
-### Prepared checkpoint — isolated L010/L019 alternate-model comparison (2026-12-31)
+### Completed checkpoint — isolated L010/L019 alternate-model comparison (2026-12-31)
 
-The next experiment changes **only the alignment model** while reusing the exact same three-row manifest, audio, transcript text, CPU device, thread count, and 0.15 s padding.
+The owner ran and committed `results/alignment/scene3_l010_l019_alternate_aligner_large_lv60k.json` in commit [`979c7cb`](https://github.com/Zh09-hak/SupraVoice/commit/979c7cb2c6d35be4123eebe0063c84a6344ed5c5).
 
 - Input: `reference/utterance_timing/scene3_l010_l019_left_context_recheck_input.csv`.
-- Instructions: `docs/SCENE3_L010_L019_ALTERNATE_ALIGNER_RECHECK.md`.
-- Expected output: `results/alignment/scene3_l010_l019_alternate_aligner_large_lv60k.json`.
-- Model: `WAV2VEC2_ASR_LARGE_LV60K_960H`.
-- L018 remains as the unchanged control for the overlapping passage.
+- Model: `WAV2VEC2_ASR_LARGE_LV60K_960H`, CPU, same three audio crops and 0.15 s padding as the BASE comparison.
+- 3/3 aligned, 0 partial, 0 unaligned, 0 errors; two word-intersection candidates.
+- GitHub Actions `Python core tests` passed (run [`52960036457`](https://github.com/Zh09-hak/SupraVoice/actions/runs/52960036457)).
+- Full comparison: `docs/SCENE3_L010_L019_ALTERNATE_ALIGNER_RECHECK_RESULTS.md`.
 
-Compare first-token positions, word envelopes, unaligned/error counts, and overlap candidates against the BASE model's same-window output. Model scores are diagnostics and are not directly calibrated across checkpoints. Preserve the whole-utterance references, all prior results, owner-confirmed overlap decisions, and production timestamps. Commit only the new LARGE-model JSON.
+Findings:
+- L010 `What`: BASE 36.390–36.592 s (40 ms inside crop), LARGE 36.592–36.713 s (242 ms inside crop). LARGE moves the first token 202 ms later. The LARGE whole word-envelope start is 58 ms before the verified utterance start, compared with 260 ms early for BASE. This is a meaningful change, not proof of exact word onset. The next token `the` has a much lower LARGE score (0.286 vs BASE 0.902), so the change is not a uniform improvement.
+- L019 `Then,`: BASE 63.200–63.403 s at the crop boundary; LARGE 63.220–63.382 s, only 20 ms inside. The full envelope start moves 20 ms later; the end is unchanged. The onset remains unresolved.
+- L018: the envelope end moves from 63.687 s (BASE) to 63.506 s (LARGE), 181 ms earlier. Several late-word positions shift materially between checkpoints; with only whole-utterance reference boundaries, neither model's word placements can be called correct.
+- The exact L018/L019 word-pair overlap candidates differ between models. Preserve the owner-confirmed real speech overlap between these utterances and the separate L019/L020 no-overlap verdict; do not promote individual word-pair candidates.
+
+Decision: retain both diagnostics, keep BASE as the current default, and do not change production timestamps or global padding. The three-row model comparison is not enough to justify switching the alignment model. No transcript, speaker assignment, reference, overlap verdict, or production timestamp was changed.
+
+### Prepared checkpoint — five-row identical-window alternate-model comparison (2026-12-31)
+
+The next experiment compares BASE and LARGE on the same five utterances using the already committed owner-reviewed whole-utterance crop manifest.
+
+- Input: `reference/utterance_timing/scene3_qc_selective_retry_manual_window_input.csv`.
+- BASE output: `results/alignment/scene3_qc_selective_retry_manual_windows_150ms.json`.
+- Instructions: `docs/SCENE3_QC_SELECTIVE_RETRY_ALTERNATE_ALIGNER.md`.
+- Expected output: `results/alignment/scene3_qc_selective_retry_manual_windows_large_lv60k.json`.
+- Model: `WAV2VEC2_ASR_LARGE_LV60K_960H`, CPU, 4 threads, 0.15 s padding.
+
+The five lines are L010, L018, L019, L046, and L052. Reuse the identical input manifest, audio, transcripts, and crop windows; change only the aligner model. This expands the model comparison to L046's previously weak first token and L052's low-scoring interior final word. Compare placement and consistency, not score magnitude alone. Keep all results diagnostic, preserve owner-reviewed overlap decisions, and commit only the new LARGE-model JSON.
