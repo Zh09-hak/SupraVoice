@@ -253,3 +253,19 @@ Updated QC reports:
 - `results/alignment/fmv_0200_gt029_manual_window_150ms_qc.json/.md`
 
 Next step: build a selective retry *diagnostic* for a handful of unresolved combined-warning cases. It should compare original vs expanded-context alignments, detect neighbor-window/word conflicts, and keep both outputs. It must not overwrite production timestamps or blindly increase global padding. Existing owner-reviewed overlap decisions and known Scene 3/GT029 manual-window rechecks must be carried forward as resolved evidence.
+
+### Prepared checkpoint — QC-selected Scene 3 manual-window recheck (2026-12-31)
+
+A four-line diagnostic is prepared in:
+- Input: `reference/utterance_timing/scene3_qc_manual_window_recheck_input.csv`.
+- Instructions: `docs/SCENE3_QC_MANUAL_WINDOW_RECHECK.md`.
+
+Selected lines:
+- L005: final word score 0.187 at crop end; full-scene end is about 240 ms early.
+- L018: final word score 0.142 at crop end; full-scene end is about 550 ms early. Preserve the owner-confirmed real overlap with L019.
+- L020: both crop edges are near; full-scene start/end are about 239/341 ms early. Preserve the owner-confirmed no-overlap verdict with L019.
+- L037: last word is effectively at the crop end (0.1 ms margin), but its score is 0.536; tests edge-only behavior.
+
+Use verified manual utterance windows with standard 0.15 s padding. This is diagnostic only, not a new independent benchmark or a production update. L029/L041 and fmv_0200 GT029 are excluded because their manual-window diagnostics already exist.
+
+Owner action: run the single command in docs/SCENE3_QC_MANUAL_WINDOW_RECHECK.md and commit only `results/alignment/scene3_qc_manual_window_recheck_150ms.json`. Keep all existing annotations and full-scene alignment unchanged.
