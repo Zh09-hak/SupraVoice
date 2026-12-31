@@ -30,6 +30,8 @@ class AlignmentQualityControlTests(unittest.TestCase):
         record = report["records"][0]
         codes = [item["code"] for item in record["warnings"]]
         self.assertIn("CROP_EDGE_START", codes)
+        self.assertIn("LOW_SCORE_NEAR_CROP_START", codes)
+        self.assertNotIn("LOW_SCORE_NEAR_CROP_END", codes)
         self.assertNotIn("CROP_EDGE_END", codes)
         self.assertEqual(report["summary"]["crop_edge_start_record_count"], 1)
         self.assertEqual(report["summary"]["low_score_word_count"], 2)
@@ -58,10 +60,33 @@ class AlignmentQualityControlTests(unittest.TestCase):
 
         self.assertNotIn("CROP_EDGE_START", codes)
         self.assertNotIn("CROP_EDGE_END", codes)
+        self.assertNotIn("LOW_SCORE_NEAR_CROP_START", codes)
+        self.assertNotIn("LOW_SCORE_NEAR_CROP_END", codes)
         self.assertEqual([item["word"] for item in record["low_score_words"]], ["the"])
         self.assertEqual(report["summary"]["records_with_warnings"], 1)
         self.assertAlmostEqual(record["crop_edge_margins_seconds"]["start"], 0.121, places=3)
         self.assertAlmostEqual(record["crop_edge_margins_seconds"]["end"], 0.121, places=3)
+
+    def test_flags_low_boundary_score_at_141ms_even_without_standard_edge_warning(self):
+        report = analyze_alignment_quality({
+            "aligned_records": [{
+                "line_id": "scene3_L029",
+                "status": "aligned",
+                "alignment_window": {"start": 95.93, "end": 96.813},
+                "words": [
+                    {"word": "Now", "start": 96.0709, "end": 96.1709, "alignment_score": 0.222},
+                    {"word": "if", "start": 96.2319, "end": 96.2719, "alignment_score": 0.011},
+                    {"word": "we're", "start": 96.2919, "end": 96.3919, "alignment_score": 0.085},
+                ],
+            }]
+        })
+        codes = [item["code"] for item in report["records"][0]["warnings"]]
+        self.assertNotIn("CROP_EDGE_START", codes)
+        self.assertIn("LOW_SCORE_NEAR_CROP_START", codes)
+        warning = next(item for item in report["records"][0]["warnings"]
+                       if item["code"] == "LOW_SCORE_NEAR_CROP_START")
+        self.assertEqual(warning["word"], "Now")
+        self.assertAlmostEqual(warning["margin_seconds"], 0.1409, places=3)
 
     def test_reports_missing_window_invalid_intervals_and_unaligned_tokens(self):
         report = analyze_alignment_quality({
@@ -97,6 +122,8 @@ class AlignmentQualityControlTests(unittest.TestCase):
             analyze_alignment_quality({"aligned_records": []}, low_score_threshold=1.2)
         with self.assertRaisesRegex(ValueError, "non-negative"):
             analyze_alignment_quality({"aligned_records": []}, crop_edge_threshold_seconds=-0.1)
+        with self.assertRaisesRegex(ValueError, "boundary_edge_context_seconds"):
+            analyze_alignment_quality({"aligned_records": []}, boundary_edge_context_seconds=-0.1)
         with self.assertRaisesRegex(ValueError, "aligned_records"):
             analyze_alignment_quality({"segments": []})
 
@@ -136,6 +163,7 @@ class AlignmentQualityControlTests(unittest.TestCase):
                 markdown_output=None,
                 crop_edge_threshold_seconds=0.10,
                 low_score_threshold=0.50,
+                boundary_edge_context_seconds=0.15,
             ))
             markdown_output = output.with_suffix(".md")
             self.assertTrue(output.is_file())
