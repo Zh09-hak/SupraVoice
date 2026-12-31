@@ -225,3 +225,31 @@ Interpretation cautions:
 - Known Scene 3 cases such as the rejected L010 "What" timestamp and the L029/L041 manual-window rechecks must retain their existing evidence and dispositions.
 
 Next step: produce a deduplicated, evidence-aware manual review queue prioritizing unresolved crop-edge cases and representative low-score words. Carry forward existing owner verdicts as resolved context; do not rerun full-scene alignment, increase global padding, or auto-edit production timestamps.
+
+### QC refinement — low-scoring boundary words near crop edges (2026-12-31)
+
+A second, combined review signal was added after comparing the two manually timed scene samples. The existing hard crop-edge warning remains at 0.10 s. A new experimental warning is emitted when the first/last aligned word is within 0.15 s of the crop edge AND that boundary word's score is below 0.50:
+
+- `LOW_SCORE_NEAR_CROP_START`
+- `LOW_SCORE_NEAR_CROP_END`
+
+The individual word-score warnings remain unchanged. This combined warning is a triage cue only; it does not trigger realignment or reject an utterance.
+
+Exploratory comparison on 64 verified utterances (49 Scene 3 + 15 fmv_0200):
+- 18 utterances had at least one aligned-word-envelope boundary error above 200 ms; four were above 500 ms.
+- The combined 0.15 s + boundary-score-below-0.50 rule flagged 17 utterances; 11/17 also had a boundary error above 200 ms, and all four above-500-ms cases were flagged.
+- This is a small, project-specific sample, not an independent calibration set. At least one flagged case (fmv_0200 GT035) had good utterance boundaries, so false positives remain expected.
+- Simply widening the general crop-edge threshold from 0.10 to 0.15 s would produce more warnings (30/64 in this sample) and is not adopted.
+
+The most useful contrast is GT029:
+- Original fmv_0200 crop: first word was at the crop boundary with low score; QC now reports both `CROP_EDGE_START` and `LOW_SCORE_NEAR_CROP_START`.
+- Verified manual-window recheck: no crop-edge or combined boundary warning; only the interior word "the" remains low-scoring.
+- Scene 3 L029 is now caught by the combined warning at a 140.9 ms start margin even though it falls outside the original 100 ms hard-edge threshold.
+- Scene 3 L041 is also caught (first word "So," score 0.0 at 61 ms from crop start).
+
+Updated QC reports:
+- `results/alignment/fmv_0200_timing_pilot_qc.json/.md`
+- `results/alignment/scene3_whisperx_alignment_reviewed_qc.json/.md`
+- `results/alignment/fmv_0200_gt029_manual_window_150ms_qc.json/.md`
+
+Next step: build a selective retry *diagnostic* for a handful of unresolved combined-warning cases. It should compare original vs expanded-context alignments, detect neighbor-window/word conflicts, and keep both outputs. It must not overwrite production timestamps or blindly increase global padding. Existing owner-reviewed overlap decisions and known Scene 3/GT029 manual-window rechecks must be carried forward as resolved evidence.
