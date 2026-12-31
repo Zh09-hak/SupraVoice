@@ -6,6 +6,7 @@
 - Manifest: fmv_0200_timing_pilot_input.csv
 - Crop-edge threshold: 0.1 s
 - Low-score threshold: 0.5
+- Boundary-word context: 0.15 s
 
 ## Summary
 
@@ -16,8 +17,10 @@
 | Low-score words | 34 |
 | Records near crop start | 1 |
 | Records near crop end | 0 |
+| Low-score boundary words near crop start | 2 |
+| Low-score boundary words near crop end | 0 |
 | Records with warnings | 11 |
-| Total warnings | 35 |
+| Total warnings | 37 |
 
 ## Records requiring review
 
@@ -53,6 +56,7 @@
 - **LOW_ALIGNMENT_SCORE** ("all", index 1): Word score is below the diagnostic review threshold.; score=0.088
 - **LOW_ALIGNMENT_SCORE** ("same?", index 3): Word score is below the diagnostic review threshold.; score=0.467
 - **CROP_EDGE_START**: The first aligned word begins before the recorded audio crop boundary.; margin=-0.0001 s
+- **LOW_SCORE_NEAR_CROP_START** ("They", index 0): The first aligned word is near the crop start and has a low alignment score.; margin=-0.0001 s
 
 ### GT035 — aligned
 
@@ -62,6 +66,7 @@
 - **LOW_ALIGNMENT_SCORE** ("Lincoln,", index 3): Word score is below the diagnostic review threshold.; score=0.498
 - **LOW_ALIGNMENT_SCORE** ("you're", index 4): Word score is below the diagnostic review threshold.; score=0.141
 - **LOW_ALIGNMENT_SCORE** ("ever", index 11): Word score is below the diagnostic review threshold.; score=0.46
+- **LOW_SCORE_NEAR_CROP_START** ("You", index 0): The first aligned word is near the crop start and has a low alignment score.; margin=0.1409 s
 
 ### GT043 — aligned
 
