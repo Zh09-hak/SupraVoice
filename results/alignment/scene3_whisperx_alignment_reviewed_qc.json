@@ -1,0 +1,3664 @@
+{
+  "schema_version": 1,
+  "report_type": "alignment_quality_control",
+  "source": {
+    "backend": "whisperx_alignment",
+    "model": "WAV2VEC2_ASR_BASE_960H",
+    "language": "en",
+    "device": "cpu",
+    "audio_file": "fmv_0391_channel03.wav",
+    "manifest_file": "scene3_dub_script_corrected.csv",
+    "padding_seconds": 0.15,
+    "alignment_file": "scene3_whisperx_alignment_reviewed.json"
+  },
+  "thresholds": {
+    "crop_edge_seconds": 0.1,
+    "low_alignment_score": 0.5
+  },
+  "summary": {
+    "records_total": 88,
+    "status_counts": {
+      "aligned": 88
+    },
+    "words_total": 716,
+    "low_score_word_count": 125,
+    "words_without_score_count": 0,
+    "crop_edge_start_record_count": 15,
+    "crop_edge_end_record_count": 16,
+    "invalid_word_interval_count": 0,
+    "records_with_unaligned_words": 0,
+    "records_with_word_overlap_flag": 9,
+    "records_with_warnings": 64,
+    "warning_count": 165,
+    "warnings_by_code": {
+      "CROP_EDGE_END": 16,
+      "CROP_EDGE_START": 15,
+      "CROSS_UTTERANCE_WORD_OVERLAP": 9,
+      "LOW_ALIGNMENT_SCORE": 125
+    }
+  },
+  "records": [
+    {
+      "line_id": "scene3_L001",
+      "status": "aligned",
+      "word_count": 7,
+      "valid_word_interval_count": 7,
+      "crop_edge_margins_seconds": {
+        "start": 0.242,
+        "end": 0.242
+      },
+      "low_score_words": [
+        {
+          "word_index": 4,
+          "word": "what",
+          "alignment_score": 0.49,
+          "start": 17.301,
+          "end": 17.463
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 4,
+          "word": "what",
+          "alignment_score": 0.49,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L002",
+      "status": "aligned",
+      "word_count": 15,
+      "valid_word_interval_count": 15,
+      "crop_edge_margins_seconds": {
+        "start": 0.241,
+        "end": 0.0
+      },
+      "low_score_words": [
+        {
+          "word_index": 13,
+          "word": "ambushed",
+          "alignment_score": 0.496,
+          "start": 21.727,
+          "end": 22.049
+        },
+        {
+          "word_index": 14,
+          "word": "us.",
+          "alignment_score": 0.442,
+          "start": 22.15,
+          "end": 22.23
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": true,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 13,
+          "word": "ambushed",
+          "alignment_score": 0.496,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 14,
+          "word": "us.",
+          "alignment_score": 0.442,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.0,
+          "threshold_seconds": 0.1
+        },
+        {
+          "code": "CROSS_UTTERANCE_WORD_OVERLAP",
+          "severity": "warning",
+          "message": "Record participates in a cross-utterance word-overlap candidate."
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L003",
+      "status": "aligned",
+      "word_count": 5,
+      "valid_word_interval_count": 5,
+      "crop_edge_margins_seconds": {
+        "start": 0.101,
+        "end": 0.202
+      },
+      "low_score_words": [
+        {
+          "word_index": 2,
+          "word": "were",
+          "alignment_score": 0.427,
+          "start": 22.717,
+          "end": 22.878
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": true,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "were",
+          "alignment_score": 0.427,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROSS_UTTERANCE_WORD_OVERLAP",
+          "severity": "warning",
+          "message": "Record participates in a cross-utterance word-overlap candidate."
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L004",
+      "status": "aligned",
+      "word_count": 3,
+      "valid_word_interval_count": 3,
+      "crop_edge_margins_seconds": {
+        "start": 0.304,
+        "end": 0.385
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L005",
+      "status": "aligned",
+      "word_count": 11,
+      "valid_word_interval_count": 11,
+      "crop_edge_margins_seconds": {
+        "start": 0.242,
+        "end": 0.0
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "It's",
+          "alignment_score": 0.098,
+          "start": 26.402,
+          "end": 26.503
+        },
+        {
+          "word_index": 1,
+          "word": "not",
+          "alignment_score": 0.001,
+          "start": 26.523,
+          "end": 26.584
+        },
+        {
+          "word_index": 3,
+          "word": "fucking",
+          "alignment_score": 0.481,
+          "start": 26.806,
+          "end": 27.149
+        },
+        {
+          "word_index": 9,
+          "word": "understand",
+          "alignment_score": 0.066,
+          "start": 28.117,
+          "end": 28.339
+        },
+        {
+          "word_index": 10,
+          "word": "that.",
+          "alignment_score": 0.187,
+          "start": 28.359,
+          "end": 28.46
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "It's",
+          "alignment_score": 0.098,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "not",
+          "alignment_score": 0.001,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 3,
+          "word": "fucking",
+          "alignment_score": 0.481,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 9,
+          "word": "understand",
+          "alignment_score": 0.066,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 10,
+          "word": "that.",
+          "alignment_score": 0.187,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.0,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L006",
+      "status": "aligned",
+      "word_count": 10,
+      "valid_word_interval_count": 10,
+      "crop_edge_margins_seconds": {
+        "start": 0.02,
+        "end": 0.0
+      },
+      "low_score_words": [
+        {
+          "word_index": 1,
+          "word": "well,",
+          "alignment_score": 0.387,
+          "start": 28.883,
+          "end": 29.044
+        },
+        {
+          "word_index": 9,
+          "word": "problem.",
+          "alignment_score": 0.473,
+          "start": 30.637,
+          "end": 30.94
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "well,",
+          "alignment_score": 0.387,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 9,
+          "word": "problem.",
+          "alignment_score": 0.473,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.02,
+          "threshold_seconds": 0.1
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.0,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L007",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.0,
+        "end": 0.102
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "What",
+          "alignment_score": 0.209,
+          "start": 30.96,
+          "end": 31.102
+        },
+        {
+          "word_index": 1,
+          "word": "the",
+          "alignment_score": 0.007,
+          "start": 31.122,
+          "end": 31.183
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "What",
+          "alignment_score": 0.209,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "the",
+          "alignment_score": 0.007,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.0,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L008",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.123,
+        "end": 0.245
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L009",
+      "status": "aligned",
+      "word_count": 10,
+      "valid_word_interval_count": 10,
+      "crop_edge_margins_seconds": {
+        "start": 0.342,
+        "end": 0.242
+      },
+      "low_score_words": [
+        {
+          "word_index": 2,
+          "word": "isn't",
+          "alignment_score": 0.447,
+          "start": 34.023,
+          "end": 34.144
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": true,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "isn't",
+          "alignment_score": 0.447,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROSS_UTTERANCE_WORD_OVERLAP",
+          "severity": "warning",
+          "message": "Record participates in a cross-utterance word-overlap candidate."
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L010",
+      "status": "aligned",
+      "word_count": 9,
+      "valid_word_interval_count": 9,
+      "crop_edge_margins_seconds": {
+        "start": 0.02,
+        "end": 0.142
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "What",
+          "alignment_score": 0.0,
+          "start": 36.42,
+          "end": 36.501
+        },
+        {
+          "word_index": 7,
+          "word": "to",
+          "alignment_score": 0.414,
+          "start": 37.957,
+          "end": 37.998
+        },
+        {
+          "word_index": 8,
+          "word": "me?",
+          "alignment_score": 0.473,
+          "start": 38.018,
+          "end": 38.078
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": true,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "What",
+          "alignment_score": 0.0,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 7,
+          "word": "to",
+          "alignment_score": 0.414,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 8,
+          "word": "me?",
+          "alignment_score": 0.473,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.02,
+          "threshold_seconds": 0.1
+        },
+        {
+          "code": "CROSS_UTTERANCE_WORD_OVERLAP",
+          "severity": "warning",
+          "message": "Record participates in a cross-utterance word-overlap candidate."
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L011",
+      "status": "aligned",
+      "word_count": 5,
+      "valid_word_interval_count": 5,
+      "crop_edge_margins_seconds": {
+        "start": 0.041,
+        "end": 0.284
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "Put",
+          "alignment_score": 0.18,
+          "start": 38.121,
+          "end": 38.202
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "Put",
+          "alignment_score": 0.18,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.041,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L012",
+      "status": "aligned",
+      "word_count": 23,
+      "valid_word_interval_count": 23,
+      "crop_edge_margins_seconds": {
+        "start": 0.382,
+        "end": 0.121
+      },
+      "low_score_words": [
+        {
+          "word_index": 1,
+          "word": "gonna",
+          "alignment_score": 0.37,
+          "start": 45.852,
+          "end": 46.033
+        },
+        {
+          "word_index": 12,
+          "word": "I",
+          "alignment_score": 0.036,
+          "start": 48.082,
+          "end": 48.102
+        },
+        {
+          "word_index": 13,
+          "word": "don't",
+          "alignment_score": 0.131,
+          "start": 48.122,
+          "end": 48.222
+        },
+        {
+          "word_index": 15,
+          "word": "to",
+          "alignment_score": 0.495,
+          "start": 48.343,
+          "end": 48.383
+        },
+        {
+          "word_index": 16,
+          "word": "hear",
+          "alignment_score": 0.249,
+          "start": 48.403,
+          "end": 48.483
+        },
+        {
+          "word_index": 17,
+          "word": "any",
+          "alignment_score": 0.0,
+          "start": 48.503,
+          "end": 48.564
+        },
+        {
+          "word_index": 19,
+          "word": "of",
+          "alignment_score": 0.012,
+          "start": 48.724,
+          "end": 48.764
+        },
+        {
+          "word_index": 20,
+          "word": "this",
+          "alignment_score": 0.345,
+          "start": 48.785,
+          "end": 48.905
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "gonna",
+          "alignment_score": 0.37,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 12,
+          "word": "I",
+          "alignment_score": 0.036,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 13,
+          "word": "don't",
+          "alignment_score": 0.131,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 15,
+          "word": "to",
+          "alignment_score": 0.495,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 16,
+          "word": "hear",
+          "alignment_score": 0.249,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 17,
+          "word": "any",
+          "alignment_score": 0.0,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 19,
+          "word": "of",
+          "alignment_score": 0.012,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 20,
+          "word": "this",
+          "alignment_score": 0.345,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L013",
+      "status": "aligned",
+      "word_count": 3,
+      "valid_word_interval_count": 3,
+      "crop_edge_margins_seconds": {
+        "start": 0.081,
+        "end": 0.122
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.081,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L014",
+      "status": "aligned",
+      "word_count": 7,
+      "valid_word_interval_count": 7,
+      "crop_edge_margins_seconds": {
+        "start": 0.02,
+        "end": 0.161
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.02,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L015",
+      "status": "aligned",
+      "word_count": 3,
+      "valid_word_interval_count": 3,
+      "crop_edge_margins_seconds": {
+        "start": 0.184,
+        "end": 0.102
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L016",
+      "status": "aligned",
+      "word_count": 16,
+      "valid_word_interval_count": 16,
+      "crop_edge_margins_seconds": {
+        "start": 0.241,
+        "end": 0.261
+      },
+      "low_score_words": [
+        {
+          "word_index": 14,
+          "word": "him",
+          "alignment_score": 0.448,
+          "start": 59.167,
+          "end": 59.268
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 14,
+          "word": "him",
+          "alignment_score": 0.448,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L017",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.205,
+        "end": 0.021
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.021,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L018",
+      "status": "aligned",
+      "word_count": 11,
+      "valid_word_interval_count": 11,
+      "crop_edge_margins_seconds": {
+        "start": 0.202,
+        "end": 0.0
+      },
+      "low_score_words": [
+        {
+          "word_index": 8,
+          "word": "trust",
+          "alignment_score": 0.186,
+          "start": 62.805,
+          "end": 62.967
+        },
+        {
+          "word_index": 9,
+          "word": "these",
+          "alignment_score": 0.407,
+          "start": 63.068,
+          "end": 63.229
+        },
+        {
+          "word_index": 10,
+          "word": "two.",
+          "alignment_score": 0.142,
+          "start": 63.249,
+          "end": 63.35
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": true,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 8,
+          "word": "trust",
+          "alignment_score": 0.186,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 9,
+          "word": "these",
+          "alignment_score": 0.407,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 10,
+          "word": "two.",
+          "alignment_score": 0.142,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.0,
+          "threshold_seconds": 0.1
+        },
+        {
+          "code": "CROSS_UTTERANCE_WORD_OVERLAP",
+          "severity": "warning",
+          "message": "Record participates in a cross-utterance word-overlap candidate."
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L019",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.122,
+        "end": 0.02
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "Then,",
+          "alignment_score": 0.375,
+          "start": 63.252,
+          "end": 63.414
+        },
+        {
+          "word_index": 1,
+          "word": "get",
+          "alignment_score": 0.38,
+          "start": 63.434,
+          "end": 63.556
+        },
+        {
+          "word_index": 2,
+          "word": "the",
+          "alignment_score": 0.224,
+          "start": 63.576,
+          "end": 63.718
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": true,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "Then,",
+          "alignment_score": 0.375,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "get",
+          "alignment_score": 0.38,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "the",
+          "alignment_score": 0.224,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.02,
+          "threshold_seconds": 0.1
+        },
+        {
+          "code": "CROSS_UTTERANCE_WORD_OVERLAP",
+          "severity": "warning",
+          "message": "Record participates in a cross-utterance word-overlap candidate."
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L020",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.081,
+        "end": 0.061
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "It's",
+          "alignment_score": 0.315,
+          "start": 64.411,
+          "end": 64.635
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": true,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "It's",
+          "alignment_score": 0.315,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.081,
+          "threshold_seconds": 0.1
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.061,
+          "threshold_seconds": 0.1
+        },
+        {
+          "code": "CROSS_UTTERANCE_WORD_OVERLAP",
+          "severity": "warning",
+          "message": "Record participates in a cross-utterance word-overlap candidate."
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L021",
+      "status": "aligned",
+      "word_count": 4,
+      "valid_word_interval_count": 4,
+      "crop_edge_margins_seconds": {
+        "start": 0.02,
+        "end": 0.265
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.02,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L022",
+      "status": "aligned",
+      "word_count": 1,
+      "valid_word_interval_count": 1,
+      "crop_edge_margins_seconds": {
+        "start": 0.062,
+        "end": 0.289
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.062,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L023",
+      "status": "aligned",
+      "word_count": 7,
+      "valid_word_interval_count": 7,
+      "crop_edge_margins_seconds": {
+        "start": 0.3439,
+        "end": 0.3231
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L024",
+      "status": "aligned",
+      "word_count": 25,
+      "valid_word_interval_count": 25,
+      "crop_edge_margins_seconds": {
+        "start": 0.0999,
+        "end": 0.3811
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "But",
+          "alignment_score": 0.167,
+          "start": 70.2999,
+          "end": 70.3799
+        },
+        {
+          "word_index": 11,
+          "word": "killed",
+          "alignment_score": 0.344,
+          "start": 73.7089,
+          "end": 73.9899
+        },
+        {
+          "word_index": 13,
+          "word": "and",
+          "alignment_score": 0.332,
+          "start": 74.4309,
+          "end": 74.4909
+        },
+        {
+          "word_index": 20,
+          "word": "your",
+          "alignment_score": 0.494,
+          "start": 76.1959,
+          "end": 76.4359
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "But",
+          "alignment_score": 0.167,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 11,
+          "word": "killed",
+          "alignment_score": 0.344,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 13,
+          "word": "and",
+          "alignment_score": 0.332,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 20,
+          "word": "your",
+          "alignment_score": 0.494,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.0999,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L025",
+      "status": "aligned",
+      "word_count": 12,
+      "valid_word_interval_count": 12,
+      "crop_edge_margins_seconds": {
+        "start": 0.242,
+        "end": 0.101
+      },
+      "low_score_words": [
+        {
+          "word_index": 5,
+          "word": "to",
+          "alignment_score": 0.363,
+          "start": 78.887,
+          "end": 78.968
+        },
+        {
+          "word_index": 10,
+          "word": "and",
+          "alignment_score": 0.234,
+          "start": 80.197,
+          "end": 80.258
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 5,
+          "word": "to",
+          "alignment_score": 0.363,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 10,
+          "word": "and",
+          "alignment_score": 0.234,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L026",
+      "status": "aligned",
+      "word_count": 10,
+      "valid_word_interval_count": 10,
+      "crop_edge_margins_seconds": {
+        "start": 0.182,
+        "end": 0.06
+      },
+      "low_score_words": [
+        {
+          "word_index": 5,
+          "word": "you",
+          "alignment_score": 0.491,
+          "start": 81.871,
+          "end": 81.952
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 5,
+          "word": "you",
+          "alignment_score": 0.491,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.06,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L027",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.1029,
+        "end": 0.2051
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L028",
+      "status": "aligned",
+      "word_count": 16,
+      "valid_word_interval_count": 16,
+      "crop_edge_margins_seconds": {
+        "start": 0.281,
+        "end": 0.703
+      },
+      "low_score_words": [
+        {
+          "word_index": 8,
+          "word": "getting",
+          "alignment_score": 0.331,
+          "start": 86.168,
+          "end": 86.349
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 8,
+          "word": "getting",
+          "alignment_score": 0.331,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L029",
+      "status": "aligned",
+      "word_count": 14,
+      "valid_word_interval_count": 14,
+      "crop_edge_margins_seconds": {
+        "start": 0.1409,
+        "end": 0.4221
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "Now",
+          "alignment_score": 0.222,
+          "start": 96.0709,
+          "end": 96.1709
+        },
+        {
+          "word_index": 1,
+          "word": "if",
+          "alignment_score": 0.011,
+          "start": 96.2319,
+          "end": 96.2719
+        },
+        {
+          "word_index": 2,
+          "word": "we're",
+          "alignment_score": 0.085,
+          "start": 96.2919,
+          "end": 96.3919
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "Now",
+          "alignment_score": 0.222,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "if",
+          "alignment_score": 0.011,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "we're",
+          "alignment_score": 0.085,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L030",
+      "status": "aligned",
+      "word_count": 25,
+      "valid_word_interval_count": 25,
+      "crop_edge_margins_seconds": {
+        "start": 0.2809,
+        "end": 0.1601
+      },
+      "low_score_words": [
+        {
+          "word_index": 12,
+          "word": "need",
+          "alignment_score": 0.252,
+          "start": 109.6409,
+          "end": 109.7809
+        },
+        {
+          "word_index": 13,
+          "word": "to",
+          "alignment_score": 0.482,
+          "start": 109.8009,
+          "end": 109.8809
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 12,
+          "word": "need",
+          "alignment_score": 0.252,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 13,
+          "word": "to",
+          "alignment_score": 0.482,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L031",
+      "status": "aligned",
+      "word_count": 8,
+      "valid_word_interval_count": 8,
+      "crop_edge_margins_seconds": {
+        "start": 0.2019,
+        "end": 0.3231
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "It's",
+          "alignment_score": 0.456,
+          "start": 112.9319,
+          "end": 113.0329
+        },
+        {
+          "word_index": 6,
+          "word": "in",
+          "alignment_score": 0.243,
+          "start": 113.9229,
+          "end": 113.9629
+        },
+        {
+          "word_index": 7,
+          "word": "'Nam",
+          "alignment_score": 0.387,
+          "start": 113.9829,
+          "end": 114.3069
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "It's",
+          "alignment_score": 0.456,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 6,
+          "word": "in",
+          "alignment_score": 0.243,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 7,
+          "word": "'Nam",
+          "alignment_score": 0.387,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L032",
+      "status": "aligned",
+      "word_count": 20,
+      "valid_word_interval_count": 20,
+      "crop_edge_margins_seconds": {
+        "start": 0.301,
+        "end": 0.361
+      },
+      "low_score_words": [
+        {
+          "word_index": 10,
+          "word": "of",
+          "alignment_score": 0.247,
+          "start": 117.874,
+          "end": 117.935
+        },
+        {
+          "word_index": 14,
+          "word": "But",
+          "alignment_score": 0.329,
+          "start": 119.677,
+          "end": 119.738
+        },
+        {
+          "word_index": 15,
+          "word": "let's",
+          "alignment_score": 0.422,
+          "start": 119.758,
+          "end": 119.858
+        },
+        {
+          "word_index": 16,
+          "word": "not",
+          "alignment_score": 0.201,
+          "start": 119.878,
+          "end": 119.958
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 10,
+          "word": "of",
+          "alignment_score": 0.247,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 14,
+          "word": "But",
+          "alignment_score": 0.329,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 15,
+          "word": "let's",
+          "alignment_score": 0.422,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 16,
+          "word": "not",
+          "alignment_score": 0.201,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L033",
+      "status": "aligned",
+      "word_count": 11,
+      "valid_word_interval_count": 11,
+      "crop_edge_margins_seconds": {
+        "start": 0.242,
+        "end": 0.363
+      },
+      "low_score_words": [
+        {
+          "word_index": 4,
+          "word": "out",
+          "alignment_score": 0.161,
+          "start": 122.146,
+          "end": 122.227
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 4,
+          "word": "out",
+          "alignment_score": 0.161,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L034",
+      "status": "aligned",
+      "word_count": 8,
+      "valid_word_interval_count": 8,
+      "crop_edge_margins_seconds": {
+        "start": 0.242,
+        "end": 0.222
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L035",
+      "status": "aligned",
+      "word_count": 3,
+      "valid_word_interval_count": 3,
+      "crop_edge_margins_seconds": {
+        "start": 0.284,
+        "end": 0.02
+      },
+      "low_score_words": [
+        {
+          "word_index": 2,
+          "word": "traffic.",
+          "alignment_score": 0.418,
+          "start": 126.935,
+          "end": 127.26
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": true,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "traffic.",
+          "alignment_score": 0.418,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.02,
+          "threshold_seconds": 0.1
+        },
+        {
+          "code": "CROSS_UTTERANCE_WORD_OVERLAP",
+          "severity": "warning",
+          "message": "Record participates in a cross-utterance word-overlap candidate."
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L036",
+      "status": "aligned",
+      "word_count": 8,
+      "valid_word_interval_count": 8,
+      "crop_edge_margins_seconds": {
+        "start": 0.0199,
+        "end": 0.1621
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "And",
+          "alignment_score": 0.418,
+          "start": 127.0799,
+          "end": 127.1609
+        },
+        {
+          "word_index": 2,
+          "word": "do",
+          "alignment_score": 0.0,
+          "start": 127.3429,
+          "end": 127.3839
+        },
+        {
+          "word_index": 7,
+          "word": "after?",
+          "alignment_score": 0.461,
+          "start": 128.4759,
+          "end": 128.6379
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": true,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "And",
+          "alignment_score": 0.418,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "do",
+          "alignment_score": 0.0,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 7,
+          "word": "after?",
+          "alignment_score": 0.461,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.0199,
+          "threshold_seconds": 0.1
+        },
+        {
+          "code": "CROSS_UTTERANCE_WORD_OVERLAP",
+          "severity": "warning",
+          "message": "Record participates in a cross-utterance word-overlap candidate."
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L037",
+      "status": "aligned",
+      "word_count": 12,
+      "valid_word_interval_count": 12,
+      "crop_edge_margins_seconds": {
+        "start": 0.2209,
+        "end": 0.0001
+      },
+      "low_score_words": [
+        {
+          "word_index": 3,
+          "word": "gonna",
+          "alignment_score": 0.456,
+          "start": 129.9859,
+          "end": 130.1869
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 3,
+          "word": "gonna",
+          "alignment_score": 0.456,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.0001,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L038",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.0,
+        "end": 0.244
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "Cassandra's",
+          "alignment_score": 0.428,
+          "start": 133.06,
+          "end": 133.691
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "Cassandra's",
+          "alignment_score": 0.428,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.0,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L039",
+      "status": "aligned",
+      "word_count": 7,
+      "valid_word_interval_count": 7,
+      "crop_edge_margins_seconds": {
+        "start": 0.3219,
+        "end": 0.2621
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L040",
+      "status": "aligned",
+      "word_count": 14,
+      "valid_word_interval_count": 14,
+      "crop_edge_margins_seconds": {
+        "start": 0.383,
+        "end": 0.101
+      },
+      "low_score_words": [
+        {
+          "word_index": 4,
+          "word": "will",
+          "alignment_score": 0.086,
+          "start": 138.146,
+          "end": 138.247
+        },
+        {
+          "word_index": 8,
+          "word": "we'd",
+          "alignment_score": 0.348,
+          "start": 138.791,
+          "end": 138.952
+        },
+        {
+          "word_index": 9,
+          "word": "right",
+          "alignment_score": 0.317,
+          "start": 138.972,
+          "end": 139.113
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 4,
+          "word": "will",
+          "alignment_score": 0.086,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 8,
+          "word": "we'd",
+          "alignment_score": 0.348,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 9,
+          "word": "right",
+          "alignment_score": 0.317,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L041",
+      "status": "aligned",
+      "word_count": 7,
+      "valid_word_interval_count": 7,
+      "crop_edge_margins_seconds": {
+        "start": 0.061,
+        "end": 0.444
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "So,",
+          "alignment_score": 0.0,
+          "start": 142.411,
+          "end": 142.471
+        },
+        {
+          "word_index": 1,
+          "word": "first",
+          "alignment_score": 0.233,
+          "start": 142.491,
+          "end": 142.653
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "So,",
+          "alignment_score": 0.0,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "first",
+          "alignment_score": 0.233,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.061,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L042",
+      "status": "aligned",
+      "word_count": 14,
+      "valid_word_interval_count": 14,
+      "crop_edge_margins_seconds": {
+        "start": 0.201,
+        "end": 0.1
+      },
+      "low_score_words": [
+        {
+          "word_index": 1,
+          "word": "as",
+          "alignment_score": 0.32,
+          "start": 144.932,
+          "end": 145.434
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "as",
+          "alignment_score": 0.32,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.1,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L043",
+      "status": "aligned",
+      "word_count": 8,
+      "valid_word_interval_count": 8,
+      "crop_edge_margins_seconds": {
+        "start": 0.262,
+        "end": 0.302
+      },
+      "low_score_words": [
+        {
+          "word_index": 3,
+          "word": "and",
+          "alignment_score": 0.382,
+          "start": 149.898,
+          "end": 149.959
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 3,
+          "word": "and",
+          "alignment_score": 0.382,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L044",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.322,
+        "end": 0.584
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "Markano",
+          "alignment_score": 0.494,
+          "start": 151.712,
+          "end": 152.196
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "Markano",
+          "alignment_score": 0.494,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L045",
+      "status": "aligned",
+      "word_count": 7,
+      "valid_word_interval_count": 7,
+      "crop_edge_margins_seconds": {
+        "start": 0.243,
+        "end": 0.02
+      },
+      "low_score_words": [
+        {
+          "word_index": 6,
+          "word": "him.",
+          "alignment_score": 0.452,
+          "start": 155.968,
+          "end": 156.07
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 6,
+          "word": "him.",
+          "alignment_score": 0.452,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.02,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L046",
+      "status": "aligned",
+      "word_count": 12,
+      "valid_word_interval_count": 12,
+      "crop_edge_margins_seconds": {
+        "start": 0.0,
+        "end": 0.241
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "Hold",
+          "alignment_score": 0.002,
+          "start": 157.79,
+          "end": 157.87
+        },
+        {
+          "word_index": 1,
+          "word": "on.",
+          "alignment_score": 0.333,
+          "start": 157.891,
+          "end": 157.951
+        },
+        {
+          "word_index": 2,
+          "word": "What",
+          "alignment_score": 0.433,
+          "start": 157.971,
+          "end": 158.072
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "Hold",
+          "alignment_score": 0.002,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "on.",
+          "alignment_score": 0.333,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "What",
+          "alignment_score": 0.433,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.0,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L047",
+      "status": "aligned",
+      "word_count": 5,
+      "valid_word_interval_count": 5,
+      "crop_edge_margins_seconds": {
+        "start": 0.303,
+        "end": 0.364
+      },
+      "low_score_words": [
+        {
+          "word_index": 1,
+          "word": "it's",
+          "alignment_score": 0.241,
+          "start": 163.046,
+          "end": 163.147
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "it's",
+          "alignment_score": 0.241,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L048",
+      "status": "aligned",
+      "word_count": 8,
+      "valid_word_interval_count": 8,
+      "crop_edge_margins_seconds": {
+        "start": 0.323,
+        "end": 0.181
+      },
+      "low_score_words": [
+        {
+          "word_index": 2,
+          "word": "who",
+          "alignment_score": 0.325,
+          "start": 165.569,
+          "end": 165.69
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "who",
+          "alignment_score": 0.325,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L049",
+      "status": "aligned",
+      "word_count": 12,
+      "valid_word_interval_count": 12,
+      "crop_edge_margins_seconds": {
+        "start": 0.342,
+        "end": 0.201
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L050",
+      "status": "aligned",
+      "word_count": 9,
+      "valid_word_interval_count": 9,
+      "crop_edge_margins_seconds": {
+        "start": 0.242,
+        "end": 0.323
+      },
+      "low_score_words": [
+        {
+          "word_index": 8,
+          "word": "it.",
+          "alignment_score": 0.333,
+          "start": 172.936,
+          "end": 172.997
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 8,
+          "word": "it.",
+          "alignment_score": 0.333,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L051",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.283,
+        "end": 0.283
+      },
+      "low_score_words": [
+        {
+          "word_index": 5,
+          "word": "it.",
+          "alignment_score": 0.336,
+          "start": 175.137,
+          "end": 175.197
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 5,
+          "word": "it.",
+          "alignment_score": 0.336,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L052",
+      "status": "aligned",
+      "word_count": 3,
+      "valid_word_interval_count": 3,
+      "crop_edge_margins_seconds": {
+        "start": 0.328,
+        "end": 0.0
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "One",
+          "alignment_score": 0.464,
+          "start": 175.828,
+          "end": 175.91
+        },
+        {
+          "word_index": 2,
+          "word": "thing",
+          "alignment_score": 0.06,
+          "start": 176.258,
+          "end": 176.36
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "One",
+          "alignment_score": 0.464,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "thing",
+          "alignment_score": 0.06,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.0,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L053",
+      "status": "aligned",
+      "word_count": 10,
+      "valid_word_interval_count": 10,
+      "crop_edge_margins_seconds": {
+        "start": 0.3429,
+        "end": 0.3021
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "Y'all",
+          "alignment_score": 0.15,
+          "start": 177.9229,
+          "end": 178.0639
+        },
+        {
+          "word_index": 1,
+          "word": "know",
+          "alignment_score": 0.186,
+          "start": 178.0839,
+          "end": 178.2049
+        },
+        {
+          "word_index": 3,
+          "word": "building",
+          "alignment_score": 0.49,
+          "start": 178.4069,
+          "end": 178.7089
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "Y'all",
+          "alignment_score": 0.15,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "know",
+          "alignment_score": 0.186,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 3,
+          "word": "building",
+          "alignment_score": 0.49,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L054",
+      "status": "aligned",
+      "word_count": 1,
+      "valid_word_interval_count": 1,
+      "crop_edge_margins_seconds": {
+        "start": 0.206,
+        "end": 0.247
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L055",
+      "status": "aligned",
+      "word_count": 4,
+      "valid_word_interval_count": 4,
+      "crop_edge_margins_seconds": {
+        "start": 0.344,
+        "end": 0.506
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "He's",
+          "alignment_score": 0.247,
+          "start": 181.604,
+          "end": 181.725
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "He's",
+          "alignment_score": 0.247,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L056",
+      "status": "aligned",
+      "word_count": 8,
+      "valid_word_interval_count": 8,
+      "crop_edge_margins_seconds": {
+        "start": 0.504,
+        "end": 0.302
+      },
+      "low_score_words": [
+        {
+          "word_index": 2,
+          "word": "it",
+          "alignment_score": 0.26,
+          "start": 186.441,
+          "end": 186.501
+        },
+        {
+          "word_index": 3,
+          "word": "so",
+          "alignment_score": 0.038,
+          "start": 186.522,
+          "end": 186.562
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "it",
+          "alignment_score": 0.26,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 3,
+          "word": "so",
+          "alignment_score": 0.038,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L057",
+      "status": "aligned",
+      "word_count": 8,
+      "valid_word_interval_count": 8,
+      "crop_edge_margins_seconds": {
+        "start": 0.404,
+        "end": 0.081
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.081,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L058",
+      "status": "aligned",
+      "word_count": 13,
+      "valid_word_interval_count": 13,
+      "crop_edge_margins_seconds": {
+        "start": 0.0199,
+        "end": 0.1211
+      },
+      "low_score_words": [
+        {
+          "word_index": 1,
+          "word": "when",
+          "alignment_score": 0.482,
+          "start": 191.2509,
+          "end": 191.9159
+        },
+        {
+          "word_index": 5,
+          "word": "what",
+          "alignment_score": 0.453,
+          "start": 192.4589,
+          "end": 192.5799
+        },
+        {
+          "word_index": 6,
+          "word": "we're",
+          "alignment_score": 0.263,
+          "start": 192.5999,
+          "end": 192.7209
+        },
+        {
+          "word_index": 9,
+          "word": "it'll",
+          "alignment_score": 0.22,
+          "start": 193.0629,
+          "end": 193.2039
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "when",
+          "alignment_score": 0.482,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 5,
+          "word": "what",
+          "alignment_score": 0.453,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 6,
+          "word": "we're",
+          "alignment_score": 0.263,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 9,
+          "word": "it'll",
+          "alignment_score": 0.22,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_START",
+          "severity": "warning",
+          "message": "The first aligned word is at or very near the start of the audio crop.",
+          "margin_seconds": 0.0199,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L059",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.222,
+        "end": 0.322
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L060",
+      "status": "aligned",
+      "word_count": 4,
+      "valid_word_interval_count": 4,
+      "crop_edge_margins_seconds": {
+        "start": 0.323,
+        "end": 0.101
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L061",
+      "status": "aligned",
+      "word_count": 1,
+      "valid_word_interval_count": 1,
+      "crop_edge_margins_seconds": {
+        "start": 0.2849,
+        "end": 0.5291
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L062",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.283,
+        "end": 0.788
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L063",
+      "status": "aligned",
+      "word_count": 5,
+      "valid_word_interval_count": 5,
+      "crop_edge_margins_seconds": {
+        "start": 0.344,
+        "end": 0.323
+      },
+      "low_score_words": [
+        {
+          "word_index": 2,
+          "word": "the",
+          "alignment_score": 0.131,
+          "start": 204.136,
+          "end": 204.217
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "the",
+          "alignment_score": 0.131,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L064",
+      "status": "aligned",
+      "word_count": 1,
+      "valid_word_interval_count": 1,
+      "crop_edge_margins_seconds": {
+        "start": 0.2259,
+        "end": 0.2461
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L065",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.326,
+        "end": 0.264
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L066",
+      "status": "aligned",
+      "word_count": 4,
+      "valid_word_interval_count": 4,
+      "crop_edge_margins_seconds": {
+        "start": 0.244,
+        "end": 0.224
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L067",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.226,
+        "end": 0.0
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "Don't",
+          "alignment_score": 0.328,
+          "start": 222.326,
+          "end": 222.511
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "Don't",
+          "alignment_score": 0.328,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.0,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L068",
+      "status": "aligned",
+      "word_count": 13,
+      "valid_word_interval_count": 13,
+      "crop_edge_margins_seconds": {
+        "start": 0.181,
+        "end": 0.161
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "They're",
+          "alignment_score": 0.004,
+          "start": 223.321,
+          "end": 223.462
+        },
+        {
+          "word_index": 4,
+          "word": "or",
+          "alignment_score": 0.322,
+          "start": 224.347,
+          "end": 224.548
+        },
+        {
+          "word_index": 7,
+          "word": "at",
+          "alignment_score": 0.371,
+          "start": 225.112,
+          "end": 225.152
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "They're",
+          "alignment_score": 0.004,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 4,
+          "word": "or",
+          "alignment_score": 0.322,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 7,
+          "word": "at",
+          "alignment_score": 0.371,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L069",
+      "status": "aligned",
+      "word_count": 14,
+      "valid_word_interval_count": 14,
+      "crop_edge_margins_seconds": {
+        "start": 0.302,
+        "end": 0.121
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "At",
+          "alignment_score": 0.048,
+          "start": 226.802,
+          "end": 226.842
+        },
+        {
+          "word_index": 4,
+          "word": "of",
+          "alignment_score": 0.02,
+          "start": 227.507,
+          "end": 227.548
+        },
+        {
+          "word_index": 5,
+          "word": "them",
+          "alignment_score": 0.001,
+          "start": 227.568,
+          "end": 227.648
+        },
+        {
+          "word_index": 12,
+          "word": "for",
+          "alignment_score": 0.13,
+          "start": 228.736,
+          "end": 228.837
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "At",
+          "alignment_score": 0.048,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 4,
+          "word": "of",
+          "alignment_score": 0.02,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 5,
+          "word": "them",
+          "alignment_score": 0.001,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 12,
+          "word": "for",
+          "alignment_score": 0.13,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L070",
+      "status": "aligned",
+      "word_count": 9,
+      "valid_word_interval_count": 9,
+      "crop_edge_margins_seconds": {
+        "start": 0.1819,
+        "end": 0.4041
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "Well,",
+          "alignment_score": 0.271,
+          "start": 229.4819,
+          "end": 229.6229
+        },
+        {
+          "word_index": 1,
+          "word": "if",
+          "alignment_score": 0.001,
+          "start": 229.6429,
+          "end": 229.6839
+        },
+        {
+          "word_index": 2,
+          "word": "it",
+          "alignment_score": 0.008,
+          "start": 229.7039,
+          "end": 229.7449
+        },
+        {
+          "word_index": 4,
+          "word": "to",
+          "alignment_score": 0.4,
+          "start": 229.9869,
+          "end": 230.0269
+        },
+        {
+          "word_index": 6,
+          "word": "I'll",
+          "alignment_score": 0.142,
+          "start": 230.3299,
+          "end": 230.4309
+        },
+        {
+          "word_index": 8,
+          "word": "it.",
+          "alignment_score": 0.436,
+          "start": 230.7949,
+          "end": 230.8759
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "Well,",
+          "alignment_score": 0.271,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "if",
+          "alignment_score": 0.001,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "it",
+          "alignment_score": 0.008,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 4,
+          "word": "to",
+          "alignment_score": 0.4,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 6,
+          "word": "I'll",
+          "alignment_score": 0.142,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 8,
+          "word": "it.",
+          "alignment_score": 0.436,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L071",
+      "status": "aligned",
+      "word_count": 19,
+      "valid_word_interval_count": 19,
+      "crop_edge_margins_seconds": {
+        "start": 0.241,
+        "end": 0.321
+      },
+      "low_score_words": [
+        {
+          "word_index": 3,
+          "word": "a",
+          "alignment_score": 0.277,
+          "start": 232.565,
+          "end": 232.585
+        },
+        {
+          "word_index": 6,
+          "word": "and",
+          "alignment_score": 0.473,
+          "start": 233.107,
+          "end": 233.187
+        },
+        {
+          "word_index": 9,
+          "word": "I'm",
+          "alignment_score": 0.164,
+          "start": 233.609,
+          "end": 233.689
+        },
+        {
+          "word_index": 10,
+          "word": "going",
+          "alignment_score": 0.011,
+          "start": 233.73,
+          "end": 233.83
+        },
+        {
+          "word_index": 11,
+          "word": "to",
+          "alignment_score": 0.01,
+          "start": 233.85,
+          "end": 233.89
+        },
+        {
+          "word_index": 12,
+          "word": "need",
+          "alignment_score": 0.331,
+          "start": 233.91,
+          "end": 234.051
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 3,
+          "word": "a",
+          "alignment_score": 0.277,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 6,
+          "word": "and",
+          "alignment_score": 0.473,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 9,
+          "word": "I'm",
+          "alignment_score": 0.164,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 10,
+          "word": "going",
+          "alignment_score": 0.011,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 11,
+          "word": "to",
+          "alignment_score": 0.01,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 12,
+          "word": "need",
+          "alignment_score": 0.331,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L072",
+      "status": "aligned",
+      "word_count": 11,
+      "valid_word_interval_count": 11,
+      "crop_edge_margins_seconds": {
+        "start": 0.403,
+        "end": 0.141
+      },
+      "low_score_words": [
+        {
+          "word_index": 3,
+          "word": "where",
+          "alignment_score": 0.438,
+          "start": 237.209,
+          "end": 237.33
+        },
+        {
+          "word_index": 4,
+          "word": "I",
+          "alignment_score": 0.479,
+          "start": 237.35,
+          "end": 237.39
+        },
+        {
+          "word_index": 7,
+          "word": "them,",
+          "alignment_score": 0.456,
+          "start": 237.813,
+          "end": 237.954
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 3,
+          "word": "where",
+          "alignment_score": 0.438,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 4,
+          "word": "I",
+          "alignment_score": 0.479,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 7,
+          "word": "them,",
+          "alignment_score": 0.456,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L073",
+      "status": "aligned",
+      "word_count": 5,
+      "valid_word_interval_count": 5,
+      "crop_edge_margins_seconds": {
+        "start": 0.303,
+        "end": 0.182
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L074",
+      "status": "aligned",
+      "word_count": 8,
+      "valid_word_interval_count": 8,
+      "crop_edge_margins_seconds": {
+        "start": 0.283,
+        "end": 0.324
+      },
+      "low_score_words": [
+        {
+          "word_index": 5,
+          "word": "when",
+          "alignment_score": 0.303,
+          "start": 241.301,
+          "end": 241.422
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 5,
+          "word": "when",
+          "alignment_score": 0.303,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L075",
+      "status": "aligned",
+      "word_count": 25,
+      "valid_word_interval_count": 25,
+      "crop_edge_margins_seconds": {
+        "start": 0.3009,
+        "end": 0.4411
+      },
+      "low_score_words": [
+        {
+          "word_index": 22,
+          "word": "of",
+          "alignment_score": 0.096,
+          "start": 248.5059,
+          "end": 248.5469
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 22,
+          "word": "of",
+          "alignment_score": 0.096,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L076",
+      "status": "aligned",
+      "word_count": 13,
+      "valid_word_interval_count": 13,
+      "crop_edge_margins_seconds": {
+        "start": 0.282,
+        "end": 0.181
+      },
+      "low_score_words": [
+        {
+          "word_index": 1,
+          "word": "on",
+          "alignment_score": 0.0,
+          "start": 250.535,
+          "end": 250.575
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "on",
+          "alignment_score": 0.0,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L077",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.1429,
+        "end": 0.2861
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L078",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.345,
+        "end": 0.284
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L079",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.283,
+        "end": 0.223
+      },
+      "low_score_words": [
+        {
+          "word_index": 1,
+          "word": "I",
+          "alignment_score": 0.0,
+          "start": 256.456,
+          "end": 256.476
+        },
+        {
+          "word_index": 3,
+          "word": "my",
+          "alignment_score": 0.399,
+          "start": 256.658,
+          "end": 256.759
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "I",
+          "alignment_score": 0.0,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 3,
+          "word": "my",
+          "alignment_score": 0.399,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L080",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.268,
+        "end": 0.165
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "And",
+          "alignment_score": 0.465,
+          "start": 260.318,
+          "end": 260.4
+        },
+        {
+          "word_index": 1,
+          "word": "the",
+          "alignment_score": 0.327,
+          "start": 260.441,
+          "end": 260.585
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "And",
+          "alignment_score": 0.465,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "the",
+          "alignment_score": 0.327,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L081",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.263,
+        "end": 0.364
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L082",
+      "status": "aligned",
+      "word_count": 2,
+      "valid_word_interval_count": 2,
+      "crop_edge_margins_seconds": {
+        "start": 0.344,
+        "end": 0.344
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L083",
+      "status": "aligned",
+      "word_count": 9,
+      "valid_word_interval_count": 9,
+      "crop_edge_margins_seconds": {
+        "start": 0.201,
+        "end": 0.443
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L084",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.342,
+        "end": 0.322
+      },
+      "low_score_words": [
+        {
+          "word_index": 1,
+          "word": "weren't",
+          "alignment_score": 0.119,
+          "start": 268.003,
+          "end": 268.164
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "weren't",
+          "alignment_score": 0.119,
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L085",
+      "status": "aligned",
+      "word_count": 1,
+      "valid_word_interval_count": 1,
+      "crop_edge_margins_seconds": {
+        "start": 0.268,
+        "end": 0.185
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L086",
+      "status": "aligned",
+      "word_count": 6,
+      "valid_word_interval_count": 6,
+      "crop_edge_margins_seconds": {
+        "start": 0.365,
+        "end": 0.061
+      },
+      "low_score_words": [
+        {
+          "word_index": 1,
+          "word": "want",
+          "alignment_score": 0.111,
+          "start": 273.966,
+          "end": 274.047
+        },
+        {
+          "word_index": 2,
+          "word": "to",
+          "alignment_score": 0.115,
+          "start": 274.067,
+          "end": 274.108
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 1,
+          "word": "want",
+          "alignment_score": 0.111,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 2,
+          "word": "to",
+          "alignment_score": 0.115,
+          "threshold": 0.5
+        },
+        {
+          "code": "CROP_EDGE_END",
+          "severity": "warning",
+          "message": "The last aligned word is at or very near the end of the audio crop.",
+          "margin_seconds": 0.061,
+          "threshold_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "line_id": "scene3_L087",
+      "status": "aligned",
+      "word_count": 7,
+      "valid_word_interval_count": 7,
+      "crop_edge_margins_seconds": {
+        "start": 0.242,
+        "end": 0.303
+      },
+      "low_score_words": [],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": []
+    },
+    {
+      "line_id": "scene3_L088",
+      "status": "aligned",
+      "word_count": 9,
+      "valid_word_interval_count": 9,
+      "crop_edge_margins_seconds": {
+        "start": 0.262,
+        "end": 0.141
+      },
+      "low_score_words": [
+        {
+          "word_index": 0,
+          "word": "It's",
+          "alignment_score": 0.004,
+          "start": 278.002,
+          "end": 278.083
+        },
+        {
+          "word_index": 5,
+          "word": "we",
+          "alignment_score": 0.346,
+          "start": 279.272,
+          "end": 279.352
+        }
+      ],
+      "unaligned_words": [],
+      "word_overlap_detected": false,
+      "warnings": [
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 0,
+          "word": "It's",
+          "alignment_score": 0.004,
+          "threshold": 0.5
+        },
+        {
+          "code": "LOW_ALIGNMENT_SCORE",
+          "severity": "warning",
+          "message": "Word score is below the diagnostic review threshold.",
+          "word_index": 5,
+          "word": "we",
+          "alignment_score": 0.346,
+          "threshold": 0.5
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Alignment scores are model diagnostics, not calibrated probabilities.",
+    "An aligned status means timestamps were returned; it does not prove that the transcript was aligned to the correct occurrence in the audio.",
+    "Warnings are review cues only. This report never changes timestamps or source annotations.",
+    "A clean QC report does not replace listening review or independent timing evaluation."
+  ]
+}
