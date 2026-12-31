@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "model": "WAV2VEC2_ASR_LARGE_LV60K_960H",
+  "model_revision": null,
+  "backend": "whisperx_alignment",
+  "language": "en",
+  "device": "cpu",
+  "sample_rate_hz": 16000,
+  "timing_quality": "forced_alignment",
+  "audio": {
+    "source_file": "fmv_0391_channel03.wav",
+    "duration_seconds": 284.6167,
+    "source_sample_rate": 48000,
+    "source_channels": 1,
+    "selected_channel_zero_based": null,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "audio_stream": null,
+    "timeline_offset_seconds": 0.0,
+    "timestamps_follow_input_manifest_timebase": true
+  },
+  "input": {
+    "manifest_file": "scene3_l010_l019_left_context_recheck_input.csv",
+    "rows_processed": 3,
+    "limit": null,
+    "padding_seconds": 0.15
+  },
+  "summary": {
+    "aligned": 3,
+    "partial": 0,
+    "unaligned": 0,
+    "skipped_event": 0,
+    "skipped_empty": 0,
+    "error": 0,
+    "word_overlap_region_count": 2
+  },
+  "aligned_records": [
+    {
+      "line_id": "scene3_L010",
+      "source_text": "What the fuck did you just say to me?",
+      "start": 36.5,
+      "end": 38.3,
+      "source_start": 36.5,
+      "source_end": 38.3,
+      "type": "speech",
+      "words": [
+        {
+          "word": "What",
+          "start": 36.592,
+          "end": 36.713,
+          "alignment_score": 0.328
+        },
+        {
+          "word": "the",
+          "start": 36.734,
+          "end": 36.915,
+          "alignment_score": 0.286
+        },
+        {
+          "word": "fuck",
+          "start": 37.037,
+          "end": 37.279,
+          "alignment_score": 0.674
+        },
+        {
+          "word": "did",
+          "start": 37.299,
+          "end": 37.42,
+          "alignment_score": 0.883
+        },
+        {
+          "word": "you",
+          "start": 37.44,
+          "end": 37.541,
+          "alignment_score": 0.997
+        },
+        {
+          "word": "just",
+          "start": 37.582,
+          "end": 37.743,
+          "alignment_score": 0.754
+        },
+        {
+          "word": "say",
+          "start": 37.763,
+          "end": 37.925,
+          "alignment_score": 0.674
+        },
+        {
+          "word": "to",
+          "start": 37.945,
+          "end": 38.026,
+          "alignment_score": 0.266
+        },
+        {
+          "word": "me?",
+          "start": 38.046,
+          "end": 38.107,
+          "alignment_score": 0.208
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 36.35,
+        "end": 38.45
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L018",
+      "source_text": "and fuck you if you think I'd ever trust these two.",
+      "start": 61.3,
+      "end": 63.9,
+      "source_start": 61.3,
+      "source_end": 63.9,
+      "type": "speech",
+      "words": [
+        {
+          "word": "and",
+          "start": 61.251,
+          "end": 61.331,
+          "alignment_score": 0.975
+        },
+        {
+          "word": "fuck",
+          "start": 61.432,
+          "end": 61.674,
+          "alignment_score": 0.774
+        },
+        {
+          "word": "you",
+          "start": 61.714,
+          "end": 61.835,
+          "alignment_score": 0.959
+        },
+        {
+          "word": "if",
+          "start": 61.875,
+          "end": 61.935,
+          "alignment_score": 0.951
+        },
+        {
+          "word": "you",
+          "start": 61.956,
+          "end": 62.076,
+          "alignment_score": 0.891
+        },
+        {
+          "word": "think",
+          "start": 62.117,
+          "end": 62.278,
+          "alignment_score": 0.85
+        },
+        {
+          "word": "I'd",
+          "start": 62.318,
+          "end": 62.459,
+          "alignment_score": 0.751
+        },
+        {
+          "word": "ever",
+          "start": 62.6,
+          "end": 62.761,
+          "alignment_score": 0.975
+        },
+        {
+          "word": "trust",
+          "start": 62.801,
+          "end": 63.023,
+          "alignment_score": 0.278
+        },
+        {
+          "word": "these",
+          "start": 63.043,
+          "end": 63.385,
+          "alignment_score": 0.608
+        },
+        {
+          "word": "two.",
+          "start": 63.406,
+          "end": 63.506,
+          "alignment_score": 0.266
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": true,
+      "word_overlap_detected": true,
+      "alignment_window": {
+        "start": 61.15,
+        "end": 64.05
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L019",
+      "source_text": "Then, get the fuck out then.",
+      "start": 63.35,
+      "end": 64.55,
+      "source_start": 63.35,
+      "source_end": 64.55,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Then,",
+          "start": 63.22,
+          "end": 63.382,
+          "alignment_score": 0.259
+        },
+        {
+          "word": "get",
+          "start": 63.403,
+          "end": 63.565,
+          "alignment_score": 0.373
+        },
+        {
+          "word": "the",
+          "start": 63.585,
+          "end": 63.707,
+          "alignment_score": 0.33
+        },
+        {
+          "word": "fuck",
+          "start": 63.768,
+          "end": 64.011,
+          "alignment_score": 0.633
+        },
+        {
+          "word": "out",
+          "start": 64.132,
+          "end": 64.254,
+          "alignment_score": 0.985
+        },
+        {
+          "word": "then.",
+          "start": 64.295,
+          "end": 64.538,
+          "alignment_score": 0.694
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": true,
+      "word_overlap_detected": true,
+      "alignment_window": {
+        "start": 63.2,
+        "end": 64.7
+      },
+      "status": "aligned"
+    }
+  ],
+  "word_overlap_regions": [
+    {
+      "start": 63.22,
+      "end": 63.382,
+      "duration_seconds": 0.162,
+      "first": {
+        "line_id": "scene3_L018",
+        "word_index": 9,
+        "word": "these",
+        "alignment_score": 0.608
+      },
+      "second": {
+        "line_id": "scene3_L019",
+        "word_index": 0,
+        "word": "Then,",
+        "alignment_score": 0.259
+      },
+      "review_status": "unreviewed_candidate"
+    },
+    {
+      "start": 63.406,
+      "end": 63.506,
+      "duration_seconds": 0.1,
+      "first": {
+        "line_id": "scene3_L019",
+        "word_index": 1,
+        "word": "get",
+        "alignment_score": 0.373
+      },
+      "second": {
+        "line_id": "scene3_L018",
+        "word_index": 10,
+        "word": "two.",
+        "alignment_score": 0.266
+      },
+      "review_status": "unreviewed_candidate"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+﻿line_id,character,start,end,dub_seconds,speed,gain_db,fits_window,overflow_seconds
+scene3_L001,Cassandra,16.32,18.00,2.28,1.000,-0.7,yes,0.00
+scene3_L002,Cassandra,18.72,22.08,3.49,1.027,+1.8,yes,0.00
+scene3_L003,Vito,22.24,23.84,1.63,1.000,+1.6,yes,0.00
+scene3_L004,Vito,24.55,25.83,1.09,1.000,+3.4,yes,0.00

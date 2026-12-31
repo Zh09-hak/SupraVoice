@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "model": {
+    "backend": "sherpa_onnx",
+    "model_id": "replace-with-model-id",
+    "revision": null,
+    "embedding_dimension": 192,
+    "sample_rate_hz": 16000,
+    "normalization": "l2",
+    "preprocessing_profile_id": "mono_16k_replace-with-channel-and-preprocessing-profile"
+  },
+  "speakers": {}
+}

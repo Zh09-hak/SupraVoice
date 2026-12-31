@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "artifact_type": "independent_word_timing_annotation_sample",
+  "scene_id": "scene3",
+  "status": "awaiting_manual_annotation",
+  "source_audio": "samples/fmv_0391_channel03.wav",
+  "timebase": "Original extracted source-audio timeline in seconds.",
+  "source_artifacts": {
+    "alignment_file": "results/alignment/scene3_whisperx_alignment_reviewed.json",
+    "alignment_blob_sha": "115a4ec3223f53213d5b6256c760a557342d14ff",
+    "transcript_file": "results/dub/scene3_dub_script_corrected.csv",
+    "transcript_blob_sha": "73c6f79c51df16e3206691a812fabc42909a6a8e",
+    "overlap_review_file": "results/alignment/scene3_word_overlap_review.json",
+    "overlap_review_blob_sha": "8ade6051b68a079d851897034f5d42c74e6872bf"
+  },
+  "model": {
+    "name": "WAV2VEC2_ASR_BASE_960H",
+    "backend": "whisperx_alignment",
+    "language": "en",
+    "device": "cpu"
+  },
+  "sample_design": {
+    "total_aligned_words_available": 716,
+    "representative_count": 60,
+    "challenge_count": 30,
+    "seed": 20261220,
+    "deterministic_shuffle": "32-bit LCG: (1664525*x + 1013904223) mod 2^32",
+    "representative_sampling": "Six words without replacement from each of ten equal-duration source-timeline bins; challenge words excluded first.",
+    "challenge_sampling": "15 lowest-score non-overlap words, all seven unique owner-confirmed overlap words, five shortest remaining predicted intervals under 100 ms, and three remaining lexical stress cases.",
+    "challenge_tag_counts": {
+      "low_alignment_score": 15,
+      "owner_confirmed_overlap": 7,
+      "short_predicted_duration": 5,
+      "lexical_stress": 3
+    },
+    "time_bins": [
+      {
+        "bin": 1,
+        "start_seconds": 0,
+        "end_seconds": 28.462,
+        "selected_count": 6
+      },
+      {
+        "bin": 2,
+        "start_seconds": 28.462,
+        "end_seconds": 56.923,
+        "selected_count": 6
+      },
+      {
+        "bin": 3,
+        "start_seconds": 56.923,
+        "end_seconds": 85.385,
+        "selected_count": 6
+      },
+      {
+        "bin": 4,
+        "start_seconds": 85.385,
+        "end_seconds": 113.847,
+        "selected_count": 6
+      },
+      {
+        "bin": 5,
+        "start_seconds": 113.847,
+        "end_seconds": 142.308,
+        "selected_count": 6
+      },
+      {
+        "bin": 6,
+        "start_seconds": 142.308,
+        "end_seconds": 170.77,
+        "selected_count": 6
+      },
+      {
+        "bin": 7,
+        "start_seconds": 170.77,
+        "end_seconds": 199.232,
+        "selected_count": 6
+      },
+      {
+        "bin": 8,
+        "start_seconds": 199.232,
+        "end_seconds": 227.693,
+        "selected_count": 6
+      },
+      {
+        "bin": 9,
+        "start_seconds": 227.693,
+        "end_seconds": 256.155,
+        "selected_count": 6
+      },
+      {
+        "bin": 10,
+        "start_seconds": 256.155,
+        "end_seconds": 284.617,
+        "selected_count": 6
+      }
+    ]
+  },
+  "annotation_policy": {
+    "reference_fields": [
+      "reference_start_seconds",
+      "reference_end_seconds"
+    ],
+    "status_field": "reference_status",
+    "allowed_statuses": [
+      "pending",
+      "verified",
+      "ambiguous",
+      "not_present"
+    ],
+    "predicted_word_timestamps_and_scores_omitted_from_annotation_csv": true,
+    "do_not_consult_alignment_json_or_challenge_tags_while_manually_annotating": true,
+    "overlapping_reference_intervals_are_allowed": true
+  },
+  "annotation_csv": "reference/word_timing/scene3_word_timing_annotations.csv",
+  "challenge_selection": [
+    {
+      "line_id": "scene3_L002",
+      "word_index": 3,
+      "token": "Marcano",
+      "tags": [
+        "lexical_stress"
+      ]
+    },
+    {
+      "line_id": "scene3_L002",
+      "word_index": 14,
+      "token": "us.",
+      "tags": [
+        "owner_confirmed_overlap"
+      ]
+    },
+    {
+      "line_id": "scene3_L003",
+      "word_index": 0,
+      "token": "My",
+      "tags": [
+        "owner_confirmed_overlap"
+      ]
+    },
+    {
+      "line_id": "scene3_L005",
+      "word_index": 0,
+      "token": "It's",
+      "tags": [
+        "lexical_stress"
+      ]
+    },
+    {
+      "line_id": "scene3_L005",
+      "word_index": 1,
+      "token": "not",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L005",
+      "word_index": 8,
+      "token": "don't",
+      "tags": [
+        "lexical_stress"
+      ]
+    },
+    {
+      "line_id": "scene3_L007",
+      "word_index": 1,
+      "token": "the",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L010",
+      "word_index": 0,
+      "token": "What",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L012",
+      "word_index": 12,
+      "token": "I",
+      "tags": [
+        "short_predicted_duration"
+      ]
+    },
+    {
+      "line_id": "scene3_L012",
+      "word_index": 17,
+      "token": "any",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L018",
+      "word_index": 10,
+      "token": "two.",
+      "tags": [
+        "owner_confirmed_overlap"
+      ]
+    },
+    {
+      "line_id": "scene3_L019",
+      "word_index": 0,
+      "token": "Then,",
+      "tags": [
+        "owner_confirmed_overlap"
+      ]
+    },
+    {
+      "line_id": "scene3_L034",
+      "word_index": 4,
+      "token": "an",
+      "tags": [
+        "short_predicted_duration"
+      ]
+    },
+    {
+      "line_id": "scene3_L035",
+      "word_index": 2,
+      "token": "traffic.",
+      "tags": [
+        "owner_confirmed_overlap"
+      ]
+    },
+    {
+      "line_id": "scene3_L036",
+      "word_index": 0,
+      "token": "And",
+      "tags": [
+        "owner_confirmed_overlap"
+      ]
+    },
+    {
+      "line_id": "scene3_L036",
+      "word_index": 1,
+      "token": "what",
+      "tags": [
+        "owner_confirmed_overlap"
+      ]
+    },
+    {
+      "line_id": "scene3_L036",
+      "word_index": 2,
+      "token": "do",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L041",
+      "word_index": 0,
+      "token": "So,",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L046",
+      "word_index": 0,
+      "token": "Hold",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L068",
+      "word_index": 0,
+      "token": "They're",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L068",
+      "word_index": 7,
+      "token": "at",
+      "tags": [
+        "short_predicted_duration"
+      ]
+    },
+    {
+      "line_id": "scene3_L069",
+      "word_index": 5,
+      "token": "them",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L070",
+      "word_index": 1,
+      "token": "if",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L070",
+      "word_index": 2,
+      "token": "it",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L071",
+      "word_index": 3,
+      "token": "a",
+      "tags": [
+        "short_predicted_duration"
+      ]
+    },
+    {
+      "line_id": "scene3_L071",
+      "word_index": 11,
+      "token": "to",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L076",
+      "word_index": 1,
+      "token": "on",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L078",
+      "word_index": 4,
+      "token": "a",
+      "tags": [
+        "short_predicted_duration"
+      ]
+    },
+    {
+      "line_id": "scene3_L079",
+      "word_index": 1,
+      "token": "I",
+      "tags": [
+        "low_alignment_score"
+      ]
+    },
+    {
+      "line_id": "scene3_L088",
+      "word_index": 0,
+      "token": "It's",
+      "tags": [
+        "low_alignment_score"
+      ]
+    }
+  ]
+}

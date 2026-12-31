@@ -1,0 +1,14 @@
+﻿threshold,true_positive_known,false_positive_total,false_negative_known,known_query_count,unknown_query_count,unknown_false_accepts,known_recall,unknown_reject_rate,purpose
+0.35,48,2,0,48,15,2,1.0,0.866667,exploratory_only_not_a_calibrated_threshold
+0.4,48,1,0,48,15,1,1.0,0.933333,exploratory_only_not_a_calibrated_threshold
+0.45,46,1,2,48,15,1,0.958333,0.933333,exploratory_only_not_a_calibrated_threshold
+0.5,44,0,4,48,15,0,0.916667,1.0,exploratory_only_not_a_calibrated_threshold
+0.55,39,0,9,48,15,0,0.8125,1.0,exploratory_only_not_a_calibrated_threshold
+0.6,33,0,15,48,15,0,0.6875,1.0,exploratory_only_not_a_calibrated_threshold
+0.65,25,0,23,48,15,0,0.520833,1.0,exploratory_only_not_a_calibrated_threshold
+0.7,9,0,39,48,15,0,0.1875,1.0,exploratory_only_not_a_calibrated_threshold
+0.75,1,0,47,48,15,0,0.020833,1.0,exploratory_only_not_a_calibrated_threshold
+0.8,0,0,48,48,15,0,0.0,1.0,exploratory_only_not_a_calibrated_threshold
+0.85,0,0,48,48,15,0,0.0,1.0,exploratory_only_not_a_calibrated_threshold
+0.9,0,0,48,48,15,0,0.0,1.0,exploratory_only_not_a_calibrated_threshold
+0.95,0,0,48,48,15,0,0.0,1.0,exploratory_only_not_a_calibrated_threshold

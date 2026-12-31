@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "description": "Project-owned canonical speaker IDs. The schema supports arbitrary projects; labels are exact aliases, not fuzzy matches.",
+  "speakers": [
+    {
+      "speaker_id": "donovan",
+      "display_name": "Donovan",
+      "aliases": []
+    },
+    {
+      "speaker_id": "lincoln",
+      "display_name": "Lincoln",
+      "aliases": []
+    },
+    {
+      "speaker_id": "senator_blake",
+      "display_name": "Senator Blake",
+      "aliases": [
+        "Senator Blade"
+      ]
+    },
+    {
+      "speaker_id": "cassandra",
+      "display_name": "Cassandra",
+      "aliases": []
+    },
+    {
+      "speaker_id": "vito",
+      "display_name": "Vito",
+      "aliases": []
+    },
+    {
+      "speaker_id": "thomas_burke",
+      "display_name": "Thomas Burke",
+      "aliases": [
+        "Burke"
+      ]
+    },
+    {
+      "speaker_id": "marcano",
+      "display_name": "Sal Marcano",
+      "aliases": [
+        "Marcano"
+      ]
+    },
+    {
+      "speaker_id": "sammy",
+      "display_name": "Sammy",
+      "aliases": []
+    },
+    {
+      "speaker_id": "ellis",
+      "display_name": "Ellis",
+      "aliases": []
+    },
+    {
+      "speaker_id": "danny",
+      "display_name": "Danny",
+      "aliases": []
+    },
+    {
+      "speaker_id": "giorgi",
+      "display_name": "Giorgi",
+      "aliases": []
+    },
+    {
+      "speaker_id": "father_james",
+      "display_name": "Father James",
+      "aliases": []
+    }
+  ]
+}

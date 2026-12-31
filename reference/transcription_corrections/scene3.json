@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "scene_id": "scene3",
+  "language": "en",
+  "description": "Owner-reviewed transcript corrections for a single scene. The correction engine itself is scene-agnostic.",
+  "correction_policy": "Exact stable line_id + expected_text validation; no fuzzy or global string replacement.",
+  "corrections": [
+    {
+      "line_id": "scene3_L002",
+      "expected_text": "You can blame Mark Connor all you want, but it was your men who ambushed me.",
+      "corrected_text": "You can blame Marcano all you want, but it was your men who ambushed us.",
+      "status": "approved",
+      "owner_note_original": "You can blame Mark Connor all you want, but it was your men who ambushed me."
+    },
+    {
+      "line_id": "scene3_L005",
+      "expected_text": "Not my fucking problem that you people don't understand.",
+      "corrected_text": "It's not my fucking problem that you people don't understand that.",
+      "status": "approved",
+      "owner_note_original": "Not my fucking problem that you people don't understand."
+    },
+    {
+      "line_id": "scene3_L007",
+      "expected_text": "This shit is this then.",
+      "corrected_text": "What the shit is this then?",
+      "status": "approved",
+      "owner_note_original": "This shit is this then."
+    },
+    {
+      "line_id": "scene3_L009",
+      "expected_text": "If it ain't the city's favorite pot-licking donkey Thomas Burke. What",
+      "corrected_text": "If it isn't the city's favorite pot-licking donkey Thomas Burke.",
+      "status": "approved",
+      "owner_note_original": "If it isn't the city's favorite pot-licking donkey Thomas Burke. What"
+    },
+    {
+      "line_id": "scene3_L012",
+      "expected_text": "It's gonna take all four of us to bring down Markana, so I don't want any more of this stupid bullshit.",
+      "corrected_text": "It's gonna take all four of us to bring down Marcano, so I don't want to hear any more of this stupid bullshit.",
+      "status": "approved",
+      "owner_note_original": "It's gonna take all four of us to bring down Markana, so I don't want any more of this stupid bullshit."
+    },
+    {
+      "line_id": "scene3_L013",
+      "expected_text": "Bring down Markana?",
+      "corrected_text": "Bring down Marcano?",
+      "status": "approved",
+      "owner_note_original": "Bring down Markana?"
+    },
+    {
+      "line_id": "scene3_L014",
+      "expected_text": "These two used to work for Markana.",
+      "corrected_text": "These two used to work for Marcano!",
+      "status": "approved",
+      "owner_note_original": "These two used to work for Markana."
+    },
+    {
+      "line_id": "scene3_L018",
+      "expected_text": "and fuck you if you think I'm ever gonna trust him.",
+      "corrected_text": "and fuck you if you think I'd ever trust these two.",
+      "status": "approved",
+      "owner_note_original": "and fuck you if you think I'm ever gonna trust him."
+    },
+    {
+      "line_id": "scene3_L019",
+      "expected_text": "Hey, get the fuck out there.",
+      "corrected_text": "Then, get the fuck out then.",
+      "status": "approved",
+      "owner_note_original": "Hey, get the fuck out there."
+    },
+    {
+      "line_id": "scene3_L020",
+      "expected_text": "There's no sweat off my ass.",
+      "corrected_text": "It's no sweat off my ass.",
+      "status": "approved",
+      "owner_note_original": "There's no sweat off my ass."
+    },
+    {
+      "line_id": "scene3_L024",
+      "expected_text": "That doesn't change the fact that I destroyed Barbieri's operations, killed Dousette and those other redneck motherfuckers, and saved Joas from Greco's men.",
+      "corrected_text": "But that doesn't change the fact that I destroyed Barbieri's operations, killed Doucet and those other redneck motherfuckers, and saved your ass from Greco's men.",
+      "status": "approved",
+      "owner_note_original": "That doesn't change the fact that I destroyed Barbieri's operations, killed Dousette and those other redneck motherfuckers, and saved Joas from Greco's men."
+    },
+    {
+      "line_id": "scene3_L025",
+      "expected_text": "So here's what you need to decide right fucking here now.",
+      "corrected_text": "So here's what you need to decide right fucking here and now.",
+      "status": "approved",
+      "owner_note_original": "So here's what you need to decide right fucking here now."
+    },
+    {
+      "line_id": "scene3_L026",
+      "expected_text": "Either fall in line or get the fuck out.",
+      "corrected_text": "Either fall in line or you get the fuck out.",
+      "status": "approved",
+      "owner_note_original": "Either fall in line or get the fuck out."
+    },
+    {
+      "line_id": "scene3_L029",
+      "expected_text": "if we're all done acting like goddamn children, let's go over the plan",
+      "corrected_text": "Now if we're all done acting like goddamn children, let's go over the plan",
+      "status": "approved",
+      "owner_note_original": "if we're all done acting like goddamn children, let's go over the plan"
+    },
+    {
+      "line_id": "scene3_L031",
+      "expected_text": "It's the same thing I did in Art",
+      "corrected_text": "It's the same thing I did in 'Nam",
+      "status": "approved",
+      "owner_note_original": "It's the same thing I did in Art"
+    },
+    {
+      "line_id": "scene3_L032",
+      "expected_text": "I know the military filled your noggin with all manner of tactics and schemes But let's overtake this shit.",
+      "corrected_text": "I know the military filled your noggin with all manner of tactics and schemes But let's not overthink this shit.",
+      "status": "approved",
+      "owner_note_original": "I know the military filled your noggin with all manner of tactics and schemes But let's overtake this shit."
+    },
+    {
+      "line_id": "scene3_L033",
+      "expected_text": "Say we go out to his house and shoot him.",
+      "corrected_text": "I say we go out to his house and shoot him.",
+      "status": "approved",
+      "owner_note_original": "Say we go out to his house and shoot him."
+    },
+    {
+      "line_id": "scene3_L035",
+      "expected_text": "Depending on Travis.",
+      "corrected_text": "Depending on traffic.",
+      "status": "approved",
+      "owner_note_original": "Depending on Travis."
+    },
+    {
+      "line_id": "scene3_L038",
+      "expected_text": "Sandra's right.",
+      "corrected_text": "Cassandra's right",
+      "status": "approved",
+      "owner_note_original": "Sandra's right."
+    },
+    {
+      "line_id": "scene3_L040",
+      "expected_text": "One of his brothers will take over, and we're right back where we started.",
+      "corrected_text": "One of his brothers will take over, and we'd right back where we started.",
+      "status": "approved",
+      "owner_note_original": "One of his brothers will take over, and we're right back where we started."
+    },
+    {
+      "line_id": "scene3_L041",
+      "expected_text": "we go after his lieutenants.",
+      "corrected_text": "So, first we go after his lieutenants.",
+      "status": "approved",
+      "owner_note_original": "we go after his lieutenants."
+    },
+    {
+      "line_id": "scene3_L042",
+      "expected_text": "Then, once they're killed, we seize their territory and move on to the Capos.",
+      "corrected_text": "Then, as they're killed, we seize their territory and move on to the capos.",
+      "status": "approved",
+      "owner_note_original": "Then, once they're killed, we seize their territory and move on to the Capos."
+    },
+    {
+      "line_id": "scene3_L045",
+      "expected_text": "And that's when we go after",
+      "corrected_text": "And that's when we go after him.",
+      "status": "approved",
+      "owner_note_original": "And that's when we go after"
+    },
+    {
+      "line_id": "scene3_L046",
+      "expected_text": "what happens to those territories we get from Markano's guys?",
+      "corrected_text": "Hold on. What happens to those territories we get from Marcano's guys?",
+      "status": "approved",
+      "owner_note_original": "what happens to those territories we get from Markano's guys?"
+    },
+    {
+      "line_id": "scene3_L052",
+      "expected_text": "One last",
+      "corrected_text": "One last thing",
+      "status": "approved",
+      "owner_note_original": "One last"
+    },
+    {
+      "line_id": "scene3_L056",
+      "expected_text": "Marcano's constructing this so we can go legit.",
+      "corrected_text": "Marcano's constructing it so he can go legit.",
+      "status": "approved",
+      "owner_note_original": "Marcano's constructing this so we can go legit."
+    },
+    {
+      "line_id": "scene3_L058",
+      "expected_text": "so once he figures out what we're up to, it'll limit his options.",
+      "corrected_text": "so when he figures out what we're up to, it'll limit his options.",
+      "status": "approved",
+      "owner_note_original": "so once he figures out what we're up to, it'll limit his options."
+    },
+    {
+      "line_id": "scene3_L067",
+      "expected_text": "Don't get.",
+      "corrected_text": "Don't care.",
+      "status": "approved",
+      "owner_note_original": "Don't get."
+    },
+    {
+      "line_id": "scene3_L068",
+      "expected_text": "They're all too greedy or pissed off of Marcano to back out now.",
+      "corrected_text": "They're all too greedy or pissed off at Marcano to back out now.",
+      "status": "approved",
+      "owner_note_original": "They're all too greedy or pissed off of Marcano to back out now."
+    },
+    {
+      "line_id": "scene3_L069",
+      "expected_text": "At least until one of them decides to try the crown on precise.",
+      "corrected_text": "At least until one of them decides to try the crown on for size.",
+      "status": "approved",
+      "owner_note_original": "At least until one of them decides to try the crown on precise."
+    },
+    {
+      "line_id": "scene3_L071",
+      "expected_text": "The photos were a nice start and all, but I'm gonna need some actionable intel on those lieutenants.",
+      "corrected_text": "The photos were a nice start and all, but I'm going to need some actionable intel on those lieutenants.",
+      "status": "approved",
+      "owner_note_original": "The photos were a nice start and all, but I'm gonna need some actionable intel on those lieutenants."
+    },
+    {
+      "line_id": "scene3_L072",
+      "expected_text": "A place of business, where I can find them, you name it. The",
+      "corrected_text": "Place of business, where I can find them, you name it.",
+      "status": "approved",
+      "owner_note_original": "A place of business, where I can find them, you name it. The"
+    },
+    {
+      "line_id": "scene3_L075",
+      "expected_text": "I was also able to recruit some concerned citizens who are more than happy to share what they know about Sal's coalition of WAP assholes.",
+      "corrected_text": "I was also able to recruit some \"concerned citizens\" who are more than happy to share what they know about Sal's coalition of wop assholes.",
+      "status": "approved",
+      "owner_note_original": "I was also able to recruit some concerned citizens who are more than happy to share what they know about Sal's coalition of WAP assholes."
+    },
+    {
+      "line_id": "scene3_L084",
+      "expected_text": "Well, you're playing fucking patty, K Christ.",
+      "corrected_text": "We weren't playing fucking paddy-cake, Christ.",
+      "status": "approved",
+      "owner_note_original": "Well, you're playing fucking patty, K Christ."
+    },
+    {
+      "line_id": "scene3_L088",
+      "expected_text": "It's the same basic op we ran over Nom.",
+      "corrected_text": "It's the same basic OP we ran over 'Nam.",
+      "status": "approved",
+      "owner_note_original": "It's the same basic op we ran over Nom."
+    }
+  ]
+}

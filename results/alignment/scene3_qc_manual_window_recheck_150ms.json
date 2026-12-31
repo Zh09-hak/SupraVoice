@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "model": "WAV2VEC2_ASR_BASE_960H",
+  "model_revision": null,
+  "backend": "whisperx_alignment",
+  "language": "en",
+  "device": "cpu",
+  "sample_rate_hz": 16000,
+  "timing_quality": "forced_alignment",
+  "audio": {
+    "source_file": "fmv_0391_channel03.wav",
+    "duration_seconds": 284.6167,
+    "source_sample_rate": 48000,
+    "source_channels": 1,
+    "selected_channel_zero_based": null,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "audio_stream": null,
+    "timeline_offset_seconds": 0.0,
+    "timestamps_follow_input_manifest_timebase": true
+  },
+  "input": {
+    "manifest_file": "scene3_qc_manual_window_recheck_input.csv",
+    "rows_processed": 4,
+    "limit": null,
+    "padding_seconds": 0.15
+  },
+  "summary": {
+    "aligned": 4,
+    "partial": 0,
+    "unaligned": 0,
+    "skipped_event": 0,
+    "skipped_empty": 0,
+    "error": 0,
+    "word_overlap_region_count": 0
+  },
+  "aligned_records": [
+    {
+      "line_id": "scene3_L005",
+      "source_text": "It's not my fucking problem that you people don't understand that.",
+      "start": 26.55,
+      "end": 28.7,
+      "source_start": 26.55,
+      "source_end": 28.7,
+      "type": "speech",
+      "words": [
+        {
+          "word": "It's",
+          "start": 26.4,
+          "end": 26.48,
+          "alignment_score": 0.0
+        },
+        {
+          "word": "not",
+          "start": 26.5,
+          "end": 26.581,
+          "alignment_score": 0.168
+        },
+        {
+          "word": "my",
+          "start": 26.621,
+          "end": 26.721,
+          "alignment_score": 0.932
+        },
+        {
+          "word": "fucking",
+          "start": 26.822,
+          "end": 27.143,
+          "alignment_score": 0.444
+        },
+        {
+          "word": "problem",
+          "start": 27.163,
+          "end": 27.404,
+          "alignment_score": 0.547
+        },
+        {
+          "word": "that",
+          "start": 27.424,
+          "end": 27.525,
+          "alignment_score": 0.927
+        },
+        {
+          "word": "you",
+          "start": 27.545,
+          "end": 27.685,
+          "alignment_score": 0.994
+        },
+        {
+          "word": "people",
+          "start": 27.725,
+          "end": 27.926,
+          "alignment_score": 0.934
+        },
+        {
+          "word": "don't",
+          "start": 27.966,
+          "end": 28.087,
+          "alignment_score": 0.867
+        },
+        {
+          "word": "understand",
+          "start": 28.107,
+          "end": 28.549,
+          "alignment_score": 0.603
+        },
+        {
+          "word": "that.",
+          "start": 28.569,
+          "end": 28.81,
+          "alignment_score": 0.556
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 26.4,
+        "end": 28.85
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L018",
+      "source_text": "and fuck you if you think I'd ever trust these two.",
+      "start": 61.3,
+      "end": 63.9,
+      "source_start": 61.3,
+      "source_end": 63.9,
+      "type": "speech",
+      "words": [
+        {
+          "word": "and",
+          "start": 61.251,
+          "end": 61.351,
+          "alignment_score": 0.894
+        },
+        {
+          "word": "fuck",
+          "start": 61.412,
+          "end": 61.694,
+          "alignment_score": 0.745
+        },
+        {
+          "word": "you",
+          "start": 61.714,
+          "end": 61.835,
+          "alignment_score": 0.885
+        },
+        {
+          "word": "if",
+          "start": 61.875,
+          "end": 61.935,
+          "alignment_score": 0.757
+        },
+        {
+          "word": "you",
+          "start": 61.956,
+          "end": 62.076,
+          "alignment_score": 0.989
+        },
+        {
+          "word": "think",
+          "start": 62.097,
+          "end": 62.278,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "I'd",
+          "start": 62.338,
+          "end": 62.459,
+          "alignment_score": 0.781
+        },
+        {
+          "word": "ever",
+          "start": 62.62,
+          "end": 62.962,
+          "alignment_score": 0.842
+        },
+        {
+          "word": "trust",
+          "start": 63.063,
+          "end": 63.385,
+          "alignment_score": 0.661
+        },
+        {
+          "word": "these",
+          "start": 63.406,
+          "end": 63.567,
+          "alignment_score": 0.298
+        },
+        {
+          "word": "two.",
+          "start": 63.587,
+          "end": 63.687,
+          "alignment_score": 0.397
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 61.15,
+        "end": 64.05
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L020",
+      "source_text": "It's no sweat off my ass.",
+      "start": 64.65,
+      "end": 65.95,
+      "source_start": 64.65,
+      "source_end": 65.95,
+      "type": "speech",
+      "words": [
+        {
+          "word": "It's",
+          "start": 64.5,
+          "end": 64.622,
+          "alignment_score": 0.343
+        },
+        {
+          "word": "no",
+          "start": 64.642,
+          "end": 64.784,
+          "alignment_score": 0.82
+        },
+        {
+          "word": "sweat",
+          "start": 64.824,
+          "end": 65.047,
+          "alignment_score": 0.906
+        },
+        {
+          "word": "off",
+          "start": 65.087,
+          "end": 65.189,
+          "alignment_score": 0.867
+        },
+        {
+          "word": "my",
+          "start": 65.229,
+          "end": 65.411,
+          "alignment_score": 0.879
+        },
+        {
+          "word": "ass.",
+          "start": 65.492,
+          "end": 65.654,
+          "alignment_score": 0.596
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 64.5,
+        "end": 66.1
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L037",
+      "source_text": "Everybody else just gonna lay down and die, you stupid ass motherfucker?",
+      "start": 129.2,
+      "end": 132.9,
+      "source_start": 129.2,
+      "source_end": 132.9,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Everybody",
+          "start": 129.2109,
+          "end": 129.5729,
+          "alignment_score": 0.899
+        },
+        {
+          "word": "else",
+          "start": 129.6329,
+          "end": 129.7539,
+          "alignment_score": 0.982
+        },
+        {
+          "word": "just",
+          "start": 129.7939,
+          "end": 129.9549,
+          "alignment_score": 0.796
+        },
+        {
+          "word": "gonna",
+          "start": 129.9949,
+          "end": 130.1959,
+          "alignment_score": 0.449
+        },
+        {
+          "word": "lay",
+          "start": 130.2159,
+          "end": 130.3569,
+          "alignment_score": 0.993
+        },
+        {
+          "word": "down",
+          "start": 130.3969,
+          "end": 130.5579,
+          "alignment_score": 0.996
+        },
+        {
+          "word": "and",
+          "start": 130.6379,
+          "end": 130.7179,
+          "alignment_score": 0.773
+        },
+        {
+          "word": "die,",
+          "start": 130.7589,
+          "end": 130.9799,
+          "alignment_score": 0.915
+        },
+        {
+          "word": "you",
+          "start": 130.9999,
+          "end": 131.1609,
+          "alignment_score": 0.909
+        },
+        {
+          "word": "stupid",
+          "start": 131.2609,
+          "end": 131.6829,
+          "alignment_score": 0.844
+        },
+        {
+          "word": "ass",
+          "start": 131.7839,
+          "end": 131.9849,
+          "alignment_score": 0.847
+        },
+        {
+          "word": "motherfucker?",
+          "start": 132.0649,
+          "end": 132.9089,
+          "alignment_score": 0.744
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 129.05,
+        "end": 133.05
+      },
+      "status": "aligned"
+    }
+  ],
+  "word_overlap_regions": []
+}

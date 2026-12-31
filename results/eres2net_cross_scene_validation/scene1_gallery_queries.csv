@@ -1,0 +1,64 @@
+﻿query_anchor_id,query_scene,true_speaker_id,true_speaker,query_condition,duration_seconds,is_gallery_known_speaker,top_candidate_id,top_candidate,top_cosine,runner_up_candidate_id,runner_up_candidate,runner_up_cosine,top1_margin,top1_correct,posthoc_status,decision
+D_S2_01,scene2,donovan,Donovan,scene2_mix,3.878,true,donovan,Donovan,0.449664,senator_blake,Senator Blake,0.382749,0.066915,true,known_correct,rank_only_no_identity_assignment
+D_S2_02,scene2,donovan,Donovan,scene2_mix,3.188,true,donovan,Donovan,0.578584,giorgi,Giorgi,0.367983,0.2106,true,known_correct,rank_only_no_identity_assignment
+D_S2_03,scene2,donovan,Donovan,scene2_mix,6.49,true,donovan,Donovan,0.533019,senator_blake,Senator Blake,0.417956,0.115062,true,known_correct,rank_only_no_identity_assignment
+D_S2_04,scene2,donovan,Donovan,scene2_mix,13.418,true,donovan,Donovan,0.685707,senator_blake,Senator Blake,0.394008,0.291699,true,known_correct,rank_only_no_identity_assignment
+L_S2_01,scene2,lincoln,Lincoln,scene2_mix,2.068,true,lincoln,Lincoln,0.594446,marcano,Sal Marcano,0.221936,0.37251,true,known_correct,rank_only_no_identity_assignment
+L_S2_02,scene2,lincoln,Lincoln,scene2_mix,1.538,true,lincoln,Lincoln,0.618206,marcano,Sal Marcano,0.195724,0.422482,true,known_correct,rank_only_no_identity_assignment
+L_S2_03,scene2,lincoln,Lincoln,scene2_mix,1.598,true,lincoln,Lincoln,0.528842,ellis,Ellis,0.174186,0.354656,true,known_correct,rank_only_no_identity_assignment
+scene3_T001,scene3,cassandra,Cassandra,scene3_channel03,1.68,false,senator_blake,Senator Blake,0.099398,father_james,Father James,0.073193,0.026204,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T002,scene3,cassandra,Cassandra,scene3_channel03,3.36,false,father_james,Father James,0.170888,giorgi,Giorgi,0.104752,0.066136,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T003,scene3,vito,Vito,scene3_channel03,1.6,false,senator_blake,Senator Blake,0.354641,marcano,Sal Marcano,0.212107,0.142534,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T005,scene3,vito,Vito,scene3_channel03,2.0,false,senator_blake,Senator Blake,0.328051,father_james,Father James,0.191515,0.136536,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T006,scene3,cassandra,Cassandra,scene3_channel03,2.08,false,father_james,Father James,0.147474,donovan,Donovan,0.103695,0.04378,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T009,scene3,vito,Vito,scene3_channel03,2.88,false,senator_blake,Senator Blake,0.287921,donovan,Donovan,0.188437,0.099483,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T010,scene3,thomas_burke,Thomas Burke,scene3_channel03,1.52,false,father_james,Father James,0.219346,senator_blake,Senator Blake,0.197105,0.022241,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T012,scene3,lincoln,Lincoln,scene3_channel03,4.4,true,lincoln,Lincoln,0.692419,marcano,Sal Marcano,0.21827,0.474149,true,known_correct,rank_only_no_identity_assignment
+scene3_T014,scene3,cassandra,Cassandra,scene3_channel03,2.16,false,sammy,Sammy,0.135997,father_james,Father James,0.086136,0.04986,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T016,scene3,cassandra,Cassandra,scene3_channel03,4.32,false,father_james,Father James,0.194601,senator_blake,Senator Blake,0.178762,0.015839,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T018,scene3,cassandra,Cassandra,scene3_channel03,2.0,false,father_james,Father James,0.142016,giorgi,Giorgi,0.065712,0.076304,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T023,scene3,lincoln,Lincoln,scene3_channel03,1.52,true,lincoln,Lincoln,0.549985,father_james,Father James,0.234462,0.315522,true,known_correct,rank_only_no_identity_assignment
+scene3_T024,scene3,lincoln,Lincoln,scene3_channel03,7.36,true,lincoln,Lincoln,0.708645,senator_blake,Senator Blake,0.262552,0.446093,true,known_correct,rank_only_no_identity_assignment
+scene3_T025,scene3,lincoln,Lincoln,scene3_channel03,2.4,true,lincoln,Lincoln,0.637975,senator_blake,Senator Blake,0.309785,0.328191,true,known_correct,rank_only_no_identity_assignment
+scene3_T026,scene3,lincoln,Lincoln,scene3_channel03,1.92,true,lincoln,Lincoln,0.459395,senator_blake,Senator Blake,0.332429,0.126966,true,known_correct,rank_only_no_identity_assignment
+scene3_T028,scene3,lincoln,Lincoln,scene3_channel03,5.2,true,lincoln,Lincoln,0.631712,senator_blake,Senator Blake,0.392517,0.239195,true,known_correct,rank_only_no_identity_assignment
+scene3_T029,scene3,lincoln,Lincoln,scene3_channel03,3.6,true,lincoln,Lincoln,0.679012,donovan,Donovan,0.305912,0.3731,true,known_correct,rank_only_no_identity_assignment
+scene3_T030,scene3,lincoln,Lincoln,scene3_channel03,6.4,true,lincoln,Lincoln,0.768626,donovan,Donovan,0.247075,0.521551,true,known_correct,rank_only_no_identity_assignment
+scene3_T031,scene3,lincoln,Lincoln,scene3_channel03,1.6,true,lincoln,Lincoln,0.674269,marcano,Sal Marcano,0.123575,0.550695,true,known_correct,rank_only_no_identity_assignment
+scene3_T032,scene3,thomas_burke,Thomas Burke,scene3_channel03,5.69,false,sammy,Sammy,0.460079,giorgi,Giorgi,0.346426,0.113652,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T033,scene3,thomas_burke,Thomas Burke,scene3_channel03,1.92,false,sammy,Sammy,0.22851,senator_blake,Senator Blake,0.201705,0.026806,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T034,scene3,thomas_burke,Thomas Burke,scene3_channel03,1.76,false,senator_blake,Senator Blake,0.248121,sammy,Sammy,0.210862,0.037259,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T037,scene3,cassandra,Cassandra,scene3_channel03,3.36,false,father_james,Father James,0.200963,giorgi,Giorgi,0.105732,0.095232,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T039,scene3,lincoln,Lincoln,scene3_channel03,2.32,true,lincoln,Lincoln,0.656181,father_james,Father James,0.339962,0.316219,true,known_correct,rank_only_no_identity_assignment
+scene3_T040,scene3,lincoln,Lincoln,scene3_channel03,2.56,true,lincoln,Lincoln,0.667479,senator_blake,Senator Blake,0.217968,0.449511,true,known_correct,rank_only_no_identity_assignment
+scene3_T041,scene3,lincoln,Lincoln,scene3_channel03,1.76,true,lincoln,Lincoln,0.570289,ellis,Ellis,0.165401,0.404889,true,known_correct,rank_only_no_identity_assignment
+scene3_T042,scene3,lincoln,Lincoln,scene3_channel03,4.0,true,lincoln,Lincoln,0.73025,marcano,Sal Marcano,0.209391,0.520859,true,known_correct,rank_only_no_identity_assignment
+scene3_T043,scene3,lincoln,Lincoln,scene3_channel03,2.16,true,lincoln,Lincoln,0.694554,senator_blake,Senator Blake,0.244962,0.449592,true,known_correct,rank_only_no_identity_assignment
+scene3_T044,scene3,lincoln,Lincoln,scene3_channel03,2.56,true,lincoln,Lincoln,0.735974,father_james,Father James,0.303176,0.432798,true,known_correct,rank_only_no_identity_assignment
+scene3_T046,scene3,vito,Vito,scene3_channel03,2.96,false,giorgi,Giorgi,0.206398,sammy,Sammy,0.181639,0.024758,,open_set_unknown,rank_only_no_identity_assignment
+scene3_T048,scene3,lincoln,Lincoln,scene3_channel03,2.24,true,lincoln,Lincoln,0.570161,father_james,Father James,0.315771,0.25439,true,known_correct,rank_only_no_identity_assignment
+scene3_T049,scene3,lincoln,Lincoln,scene3_channel03,2.8,true,lincoln,Lincoln,0.678609,senator_blake,Senator Blake,0.183615,0.494994,true,known_correct,rank_only_no_identity_assignment
+scene3_T050,scene3,lincoln,Lincoln,scene3_channel03,1.68,true,lincoln,Lincoln,0.663308,marcano,Sal Marcano,0.127295,0.536013,true,known_correct,rank_only_no_identity_assignment
+scene3_T051,scene3,lincoln,Lincoln,scene3_channel03,1.68,true,lincoln,Lincoln,0.493502,donovan,Donovan,0.226993,0.266508,true,known_correct,rank_only_no_identity_assignment
+scene3_T053,scene3,lincoln,Lincoln,scene3_channel03,2.24,true,lincoln,Lincoln,0.586061,ellis,Ellis,0.274154,0.311906,true,known_correct,rank_only_no_identity_assignment
+scene3_T055,scene3,lincoln,Lincoln,scene3_channel03,1.52,true,lincoln,Lincoln,0.615327,father_james,Father James,0.141352,0.473976,true,known_correct,rank_only_no_identity_assignment
+scene3_T056,scene3,lincoln,Lincoln,scene3_channel03,2.4,true,lincoln,Lincoln,0.712894,marcano,Sal Marcano,0.195037,0.517856,true,known_correct,rank_only_no_identity_assignment
+scene3_T057,scene3,lincoln,Lincoln,scene3_channel03,1.76,true,lincoln,Lincoln,0.687106,senator_blake,Senator Blake,0.115732,0.571374,true,known_correct,rank_only_no_identity_assignment
+scene3_T058,scene3,lincoln,Lincoln,scene3_channel03,2.8,true,lincoln,Lincoln,0.625718,donovan,Donovan,0.162068,0.46365,true,known_correct,rank_only_no_identity_assignment
+scene3_T059,scene3,lincoln,Lincoln,scene3_channel03,2.48,true,lincoln,Lincoln,0.725146,senator_blake,Senator Blake,0.226325,0.49882,true,known_correct,rank_only_no_identity_assignment
+scene3_T060,scene3,lincoln,Lincoln,scene3_channel03,1.76,true,lincoln,Lincoln,0.671287,donovan,Donovan,0.178465,0.492822,true,known_correct,rank_only_no_identity_assignment
+scene3_T062,scene3,lincoln,Lincoln,scene3_channel03,1.76,true,lincoln,Lincoln,0.504994,marcano,Sal Marcano,0.218625,0.286369,true,known_correct,rank_only_no_identity_assignment
+scene3_T063,scene3,lincoln,Lincoln,scene3_channel03,1.6,true,lincoln,Lincoln,0.442735,donovan,Donovan,0.239229,0.203505,true,known_correct,rank_only_no_identity_assignment
+scene3_T068,scene3,lincoln,Lincoln,scene3_channel03,3.12,true,lincoln,Lincoln,0.718142,father_james,Father James,0.22152,0.496623,true,known_correct,rank_only_no_identity_assignment
+scene3_T069,scene3,donovan,Donovan,scene3_channel03,2.48,true,donovan,Donovan,0.649049,giorgi,Giorgi,0.3485,0.300549,true,known_correct,rank_only_no_identity_assignment
+scene3_T070,scene3,lincoln,Lincoln,scene3_channel03,1.68,true,lincoln,Lincoln,0.645428,marcano,Sal Marcano,0.18222,0.463208,true,known_correct,rank_only_no_identity_assignment
+scene3_T071,scene3,lincoln,Lincoln,scene3_channel03,4.4,true,lincoln,Lincoln,0.705714,donovan,Donovan,0.170762,0.534952,true,known_correct,rank_only_no_identity_assignment
+scene3_T072,scene3,lincoln,Lincoln,scene3_channel03,2.48,true,lincoln,Lincoln,0.600897,donovan,Donovan,0.183323,0.417575,true,known_correct,rank_only_no_identity_assignment
+scene3_T073,scene3,donovan,Donovan,scene3_channel03,1.6,true,donovan,Donovan,0.595944,giorgi,Giorgi,0.260135,0.335809,true,known_correct,rank_only_no_identity_assignment
+scene3_T074,scene3,donovan,Donovan,scene3_channel03,1.52,true,donovan,Donovan,0.653973,marcano,Sal Marcano,0.36911,0.284863,true,known_correct,rank_only_no_identity_assignment
+scene3_T075,scene3,donovan,Donovan,scene3_channel03,6.88,true,donovan,Donovan,0.673056,giorgi,Giorgi,0.431508,0.241548,true,known_correct,rank_only_no_identity_assignment
+scene3_T076,scene3,donovan,Donovan,scene3_channel03,3.2,true,donovan,Donovan,0.666708,senator_blake,Senator Blake,0.307902,0.358805,true,known_correct,rank_only_no_identity_assignment
+scene3_T083,scene3,senator_blake,Senator Blake,scene3_channel03,2.64,true,senator_blake,Senator Blake,0.663147,father_james,Father James,0.286145,0.377002,true,known_correct,rank_only_no_identity_assignment
+scene3_T084,scene3,donovan,Donovan,scene3_channel03,2.8,true,donovan,Donovan,0.542081,senator_blake,Senator Blake,0.307002,0.235079,true,known_correct,rank_only_no_identity_assignment
+scene3_T087,scene3,donovan,Donovan,scene3_channel03,2.08,true,donovan,Donovan,0.689581,senator_blake,Senator Blake,0.33576,0.35382,true,known_correct,rank_only_no_identity_assignment
+scene3_T088,scene3,donovan,Donovan,scene3_channel03,2.32,true,donovan,Donovan,0.701285,senator_blake,Senator Blake,0.371304,0.329981,true,known_correct,rank_only_no_identity_assignment

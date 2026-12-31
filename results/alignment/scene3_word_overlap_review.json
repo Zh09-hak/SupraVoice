@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "artifact_type": "manual_word_overlap_review",
+  "scene_id": "scene3",
+  "reviewed_at": "2026-12-20",
+  "reviewed_by": "project_owner",
+  "review_method": "Manual listening to source audio by the project owner.",
+  "source_audio": "samples/fmv_0391_channel03.wav",
+  "source_transcript": "results/dub/scene3_dub_script_corrected.csv",
+  "source_alignment": "results/alignment/scene3_whisperx_alignment_reviewed.json",
+  "source_alignment_blob_sha": "115a4ec3223f53213d5b6256c760a557342d14ff",
+  "source_transcript_blob_sha": "73c6f79c51df16e3206691a812fabc42909a6a8e",
+  "review_summary": {
+    "detected_candidate_pairs": 6,
+    "confirmed_overlap_pairs": 4,
+    "confirmed_no_overlap_pairs": 2,
+    "confirmed_overlap_line_groups": 3,
+    "note": "The two L035/L036 word-pair candidates are both part of one short manually confirmed overlap between the same two utterances."
+  },
+  "word_overlap_reviews": [
+    {
+      "review_id": "scene3_L002_us__L003_My",
+      "lines": [
+        "scene3_L002",
+        "scene3_L003"
+      ],
+      "words": [
+        "us.",
+        "My"
+      ],
+      "aligner_candidate": {
+        "start": 22.191,
+        "end": 22.23,
+        "duration_seconds": 0.039
+      },
+      "decision": "confirmed_overlap",
+      "owner_note": "The owner confirmed by listening that 'us' and 'My' genuinely overlap. Preserve both timestamps; do not de-overlap or clip them."
+    },
+    {
+      "review_id": "scene3_L009_Burke__L010_What",
+      "lines": [
+        "scene3_L009",
+        "scene3_L010"
+      ],
+      "words": [
+        "Burke.",
+        "What"
+      ],
+      "aligner_candidate": {
+        "start": 36.42,
+        "end": 36.458,
+        "duration_seconds": 0.038
+      },
+      "decision": "confirmed_no_overlap",
+      "owner_note": "The owner confirmed there is no overlap. The single 'What' belongs to L010 and begins at approximately 36.70 s. The 36.420 s WhisperX onset is incorrect; see manual_word_timing_notes."
+    },
+    {
+      "review_id": "scene3_L018_two__L019_Then",
+      "lines": [
+        "scene3_L018",
+        "scene3_L019"
+      ],
+      "words": [
+        "two.",
+        "Then,"
+      ],
+      "aligner_candidate": {
+        "start": 63.252,
+        "end": 63.35,
+        "duration_seconds": 0.098
+      },
+      "decision": "confirmed_overlap",
+      "owner_note": "The owner confirmed this is a genuine speech overlap."
+    },
+    {
+      "review_id": "scene3_L019_then__L020_Its",
+      "lines": [
+        "scene3_L019",
+        "scene3_L020"
+      ],
+      "words": [
+        "then.",
+        "It's"
+      ],
+      "aligner_candidate": {
+        "start": 64.411,
+        "end": 64.53,
+        "duration_seconds": 0.119
+      },
+      "decision": "confirmed_no_overlap",
+      "owner_note": "The owner confirmed there is no overlap; the passage is spoken by one person. Do not treat this aligner intersection as simultaneous speech."
+    },
+    {
+      "review_id": "scene3_L035_traffic__L036_And",
+      "lines": [
+        "scene3_L035",
+        "scene3_L036"
+      ],
+      "words": [
+        "traffic.",
+        "And"
+      ],
+      "aligner_candidate": {
+        "start": 127.0799,
+        "end": 127.1609,
+        "duration_seconds": 0.081
+      },
+      "decision": "confirmed_overlap",
+      "owner_note": "The owner confirmed a very small but genuine overlap."
+    },
+    {
+      "review_id": "scene3_L035_traffic__L036_what",
+      "lines": [
+        "scene3_L035",
+        "scene3_L036"
+      ],
+      "words": [
+        "traffic.",
+        "what"
+      ],
+      "aligner_candidate": {
+        "start": 127.2019,
+        "end": 127.26,
+        "duration_seconds": 0.0581
+      },
+      "decision": "confirmed_overlap",
+      "owner_note": "Part of the same owner-confirmed brief L035/L036 speech overlap."
+    }
+  ],
+  "manual_word_timing_notes": [
+    {
+      "line_id": "scene3_L010",
+      "word": "What",
+      "whisperx_word_timestamp": {
+        "start": 36.42,
+        "end": 36.501,
+        "alignment_score": 0
+      },
+      "owner_observation": {
+        "approximate_start_seconds": 36.7,
+        "end_seconds": null
+      },
+      "assessment": "whisperx_onset_rejected",
+      "precision": "approximate_start_only",
+      "note": "The owner confirmed there is no L009/L010 overlap and heard the single 'What' start at approximately 36.70 s. The owner did not provide an end boundary. Do not treat 36.420–36.501 s as accepted timing or invent an end timestamp."
+    }
+  ],
+  "speaker_metadata_notes": [
+    {
+      "lines": [
+        "scene3_L019",
+        "scene3_L020"
+      ],
+      "csv_speaker_groups": {
+        "scene3_L019": "speaker_3",
+        "scene3_L020": "speaker_2"
+      },
+      "owner_observation": "One person speaks in this passage; there is no overlap.",
+      "follow_up": "Keep the overlap decision as confirmed_no_overlap. The difference in existing speaker-group labels is a separate diarization/segmentation consistency item; do not automatically rewrite speaker identities based on this timing review."
+    }
+  ],
+  "policy": {
+    "preserve_original_alignment": true,
+    "preserve_confirmed_real_overlaps": true,
+    "do_not_use_rejected_word_timestamps_as_ground_truth": true,
+    "approximate_manual_observations_are_not_exact_ground_truth": true
+  }
+}

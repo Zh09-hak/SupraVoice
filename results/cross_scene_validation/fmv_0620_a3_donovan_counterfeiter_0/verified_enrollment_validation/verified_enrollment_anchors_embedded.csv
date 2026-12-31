@@ -1,0 +1,15 @@
+﻿anchor_id,character_id,scene_id,source_key,source_wav,start_seconds,end_seconds,duration_seconds,acoustic_condition,verification_source,embedding_dimension
+D_S1_01,Donovan,scene1,scene1,samples/fmv_0200_channel03_full.wav,252.26,255.07,2.81,broadcast_filtered,review_queue.csv:S1_DON_01,192
+D_S1_02,Donovan,scene1,scene1,samples/fmv_0200_channel03_full.wav,257.68,259.72,2.04,broadcast_filtered,review_queue.csv:S1_DON_02,192
+D_S1_03,Donovan,scene1,scene1,samples/fmv_0200_channel03_full.wav,270.9,272.56,1.66,broadcast_filtered,review_queue.csv:S1_DON_03,192
+D_S2_01,Donovan,scene2,scene2,results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/fmv_0620_channel03.wav,15.031,18.909,3.878,scene2_mix,review_queue.csv:S2_DON_CAND_01,192
+D_S2_02,Donovan,scene2,scene2,results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/fmv_0620_channel03.wav,23.151,26.339,3.188,scene2_mix,review_queue.csv:S2_DON_CAND_02,192
+D_S2_03,Donovan,scene2,scene2,results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/fmv_0620_channel03.wav,40.879,47.369,6.49,scene2_mix,review_queue.csv:S2_DON_CAND_03,192
+D_S2_04,Donovan,scene2,scene2,results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/fmv_0620_channel03.wav,56.741,70.159,13.418,scene2_mix,review_queue.csv:S2_DON_CAND_04,192
+L_S1_01,Lincoln,scene1,scene1,samples/fmv_0200_channel03_full.wav,113.13,114.67,1.54,scene1_mix,review_queue.csv:S1_LIN_01,192
+L_S1_02,Lincoln,scene1,scene1,samples/fmv_0200_channel03_full.wav,381.52,383.12,1.6,scene1_mix,review_queue.csv:S1_LIN_02,192
+L_S2_01,Lincoln,scene2,scene2,results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/fmv_0620_channel03.wav,12.311,14.379,2.068,scene2_mix,review_queue.csv:S2_LIN_CAND_01,192
+L_S2_02,Lincoln,scene2,scene2,results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/fmv_0620_channel03.wav,19.281,20.819,1.538,scene2_mix,review_queue.csv:S2_LIN_CAND_02,192
+L_S2_03,Lincoln,scene2,scene2,results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/fmv_0620_channel03.wav,48.141,49.739,1.598,scene2_mix,review_queue.csv:S2_LIN_CAND_03,192
+SEN_S1_01,Senator Blake,scene1,scene1,samples/fmv_0200_channel03_full.wav,245.22,246.93,1.71,scene1_mix,review_queue.csv:S1_SEN_01,192
+SEN_S1_02,Senator Blake,scene1,scene1,samples/fmv_0200_channel03_full.wav,264.59,269.56,4.97,scene1_mix,review_queue.csv:S1_SEN_02,192

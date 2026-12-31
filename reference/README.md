@@ -70,3 +70,34 @@ The current verified pilot scores 62 single-speaker utterances covering all nine
 The repository includes a full 62-utterance scorecard for the saved 3D-Speaker variants, per-utterance predictions, and a leave-one-out cross-model fallback probe. See `results/diarization_benchmark/extended_model_comparison.md`. The evaluator accepts the 3D-Speaker JSON format where segment keys map to objects with `start`, `stop` and `speaker` fields; noise label `-1` is treated as unassigned.
 
 Run the fallback probe with `python scripts/supravoice_loo_consensus_fallback.py` from the repository root. This is a single-scene diagnostic, not production-validated.
+
+
+## Verified cross-scene enrollment anchors
+
+`verified_cross_scene_enrollment_anchors.csv` is a small owner-reviewed
+evaluation manifest with 14 timestamped crops:
+
+- 7 Donovan crops (3 from scene 1, 4 from scene 2).
+- 5 Lincoln crops (2 from scene 1, 3 from scene 2).
+- 2 Senator Blake crops from scene 1, used as different-speaker controls.
+
+The labels are based on the owner's listening review and the existing
+post-hoc scene-1 reference mapping. This manifest is **evaluation-only**:
+do not load its character labels into the inference path, use it for automatic
+production speaker assignment, or treat it as a general-purpose character
+database. The first-scene Donovan samples are marked as broadcast-filtered.
+The scene-2 Donovan crop that overlaps the radio voice is trimmed to start at
+40.879 s. The mixed police-radio/Lincoln material is not enrolled.
+
+Run from the repository root:
+
+```powershell
+python .\scripts\run_supravoice_verified_enrollment_validation.py --validate-only
+python .\scripts\run_supravoice_verified_enrollment_validation.py
+```
+
+The experiment writes pairwise scores, scene-1 gallery rankings and a JSON
+summary under
+`results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/verified_enrollment_validation/`.
+The embedding NPZ stays local and is ignored by Git. This is a small closed-set
+diagnostic, not open-set calibration or an identity probability.

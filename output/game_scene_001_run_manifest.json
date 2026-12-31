@@ -1,0 +1,75 @@
+{
+  "project_id": "sample_game_localization",
+  "scene_id": "game_scene_001",
+  "config_path": "project.json",
+  "source_audio": {
+    "source_path": "C:\\SupraVoice_Benchmark\\samples\\fmv_0200_channel03_full.wav",
+    "source_sample_rate": 48000,
+    "target_sample_rate": 16000,
+    "source_channels": 1,
+    "source_frames": 27537661,
+    "duration_seconds": 573.701271,
+    "selected_channel_zero_based": 0,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "normalized_channels": 1,
+    "normalized_samples": 9179221,
+    "audio_stream_start_time_seconds": 0.0,
+    "additional_time_offset_seconds": 0.0,
+    "timeline_offset_seconds": 0.0
+  },
+  "asr": {
+    "backend": "sherpa_parakeet",
+    "model_id": "nemo-parakeet-tdt-0.6b-v2-int8",
+    "revision": null,
+    "source_kind": "asr",
+    "timing_quality": "approximate_token_end",
+    "language": "en",
+    "metadata": {
+      "sample_rate_hz": 16000,
+      "language_hint": "en",
+      "chunk_min_seconds": 18.0,
+      "chunk_max_seconds": 28.0,
+      "token_duration_seconds": 0.16
+    },
+    "model_path": "C:\\SupraVoice_Benchmark\\models\\sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8",
+    "alignment_path": null,
+    "words_path": null
+  },
+  "speaker_embedding": {
+    "backend": "sherpa_onnx",
+    "model_id": "3dspeaker_speech_eres2net_sv_en_voxceleb_16k",
+    "revision": null,
+    "embedding_dimension": 192,
+    "sample_rate_hz": 16000,
+    "normalization": "l2",
+    "preprocessing_profile_id": "mono_16k_channel0_v1"
+  },
+  "segmentation": {
+    "pause_seconds": 0.3,
+    "minimum_turn_seconds": 0.3,
+    "split_on_punctuation": true
+  },
+  "clustering": {
+    "threshold": 0.75,
+    "short_turn_seconds": 0.8
+  },
+  "identity_matching": {
+    "registry_format": "v2",
+    "registry_path": "C:\\SupraVoice_Benchmark\\reference\\speaker_registry.v2.json",
+    "match_score_threshold": null,
+    "minimum_margin": 0.05,
+    "minimum_group_seconds": 4
+  },
+  "parakeet_chunking": {
+    "minimum_chunk_seconds": 18.0,
+    "maximum_chunk_seconds": 28.0,
+    "approximate_token_duration_seconds": 0.16
+  },
+  "correction_manifest": null,
+  "speaker_catalog": "C:\\SupraVoice_Benchmark\\reference\\speaker_catalog.json"
+}

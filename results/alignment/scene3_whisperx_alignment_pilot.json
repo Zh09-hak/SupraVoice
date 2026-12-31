@@ -1,0 +1,684 @@
+{
+  "schema_version": 1,
+  "model": "WAV2VEC2_ASR_BASE_960H",
+  "model_revision": null,
+  "backend": "whisperx_alignment",
+  "language": "en",
+  "device": "cpu",
+  "sample_rate_hz": 16000,
+  "timing_quality": "forced_alignment",
+  "audio": {
+    "source_file": "fmv_0391_channel03.wav",
+    "duration_seconds": 284.6167,
+    "source_sample_rate": 48000,
+    "source_channels": 1,
+    "selected_channel_zero_based": null,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "audio_stream": null,
+    "timeline_offset_seconds": 0.0,
+    "timestamps_follow_input_manifest_timebase": true
+  },
+  "input": {
+    "manifest_file": "scene3_dub_script.csv",
+    "rows_processed": 10,
+    "limit": 10,
+    "padding_seconds": 0.15
+  },
+  "summary": {
+    "aligned": 10,
+    "partial": 0,
+    "unaligned": 0,
+    "skipped_event": 0,
+    "skipped_empty": 0,
+    "error": 0
+  },
+  "aligned_records": [
+    {
+      "line_id": "scene3_L001",
+      "source_text": "You think I forgot what you did?",
+      "start": 16.32,
+      "end": 18.0,
+      "source_start": 16.32,
+      "source_end": 18.0,
+      "type": "speech",
+      "words": [
+        {
+          "word": "You",
+          "start": 16.412,
+          "end": 16.554,
+          "alignment_score": 0.938
+        },
+        {
+          "word": "think",
+          "start": 16.594,
+          "end": 16.756,
+          "alignment_score": 0.991
+        },
+        {
+          "word": "I",
+          "start": 16.817,
+          "end": 16.938,
+          "alignment_score": 0.747
+        },
+        {
+          "word": "forgot",
+          "start": 16.958,
+          "end": 17.281,
+          "alignment_score": 0.687
+        },
+        {
+          "word": "what",
+          "start": 17.301,
+          "end": 17.463,
+          "alignment_score": 0.49
+        },
+        {
+          "word": "you",
+          "start": 17.483,
+          "end": 17.625,
+          "alignment_score": 0.751
+        },
+        {
+          "word": "did?",
+          "start": 17.685,
+          "end": 17.908,
+          "alignment_score": 0.941
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 16.17,
+        "end": 18.15
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L002",
+      "source_text": "You can blame Mark Connor all you want, but it was your men who ambushed me.",
+      "start": 18.72,
+      "end": 22.08,
+      "source_start": 18.72,
+      "source_end": 22.08,
+      "type": "speech",
+      "words": [
+        {
+          "word": "You",
+          "start": 18.811,
+          "end": 18.932,
+          "alignment_score": 0.938
+        },
+        {
+          "word": "can",
+          "start": 18.952,
+          "end": 19.093,
+          "alignment_score": 0.779
+        },
+        {
+          "word": "blame",
+          "start": 19.113,
+          "end": 19.395,
+          "alignment_score": 0.821
+        },
+        {
+          "word": "Mark",
+          "start": 19.435,
+          "end": 19.616,
+          "alignment_score": 0.511
+        },
+        {
+          "word": "Connor",
+          "start": 19.676,
+          "end": 19.978,
+          "alignment_score": 0.624
+        },
+        {
+          "word": "all",
+          "start": 20.038,
+          "end": 20.199,
+          "alignment_score": 0.819
+        },
+        {
+          "word": "you",
+          "start": 20.239,
+          "end": 20.34,
+          "alignment_score": 0.908
+        },
+        {
+          "word": "want,",
+          "start": 20.36,
+          "end": 20.581,
+          "alignment_score": 0.762
+        },
+        {
+          "word": "but",
+          "start": 20.601,
+          "end": 20.702,
+          "alignment_score": 0.881
+        },
+        {
+          "word": "it",
+          "start": 20.742,
+          "end": 20.802,
+          "alignment_score": 0.739
+        },
+        {
+          "word": "was",
+          "start": 20.822,
+          "end": 20.943,
+          "alignment_score": 0.818
+        },
+        {
+          "word": "your",
+          "start": 20.963,
+          "end": 21.164,
+          "alignment_score": 0.748
+        },
+        {
+          "word": "men",
+          "start": 21.204,
+          "end": 21.446,
+          "alignment_score": 0.843
+        },
+        {
+          "word": "who",
+          "start": 21.486,
+          "end": 21.607,
+          "alignment_score": 0.911
+        },
+        {
+          "word": "ambushed",
+          "start": 21.727,
+          "end": 22.049,
+          "alignment_score": 0.496
+        },
+        {
+          "word": "me.",
+          "start": 22.069,
+          "end": 22.23,
+          "alignment_score": 0.542
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 18.57,
+        "end": 22.23
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L003",
+      "source_text": "My men were following orders.",
+      "start": 22.24,
+      "end": 23.84,
+      "source_start": 22.24,
+      "source_end": 23.84,
+      "type": "speech",
+      "words": [
+        {
+          "word": "My",
+          "start": 22.191,
+          "end": 22.333,
+          "alignment_score": 0.626
+        },
+        {
+          "word": "men",
+          "start": 22.413,
+          "end": 22.676,
+          "alignment_score": 0.831
+        },
+        {
+          "word": "were",
+          "start": 22.717,
+          "end": 22.878,
+          "alignment_score": 0.427
+        },
+        {
+          "word": "following",
+          "start": 22.939,
+          "end": 23.384,
+          "alignment_score": 0.834
+        },
+        {
+          "word": "orders.",
+          "start": 23.485,
+          "end": 23.788,
+          "alignment_score": 0.922
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 22.09,
+        "end": 23.99
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L004",
+      "source_text": "We got rules.",
+      "start": 24.55,
+      "end": 25.83,
+      "source_start": 24.55,
+      "source_end": 25.83,
+      "type": "speech",
+      "words": [
+        {
+          "word": "We",
+          "start": 24.704,
+          "end": 24.866,
+          "alignment_score": 0.897
+        },
+        {
+          "word": "got",
+          "start": 24.886,
+          "end": 25.089,
+          "alignment_score": 0.627
+        },
+        {
+          "word": "rules.",
+          "start": 25.149,
+          "end": 25.595,
+          "alignment_score": 0.906
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 24.4,
+        "end": 25.98
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L005",
+      "source_text": "Not my fucking problem that you people don't understand.",
+      "start": 26.31,
+      "end": 28.31,
+      "source_start": 26.31,
+      "source_end": 28.31,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Not",
+          "start": 26.422,
+          "end": 26.584,
+          "alignment_score": 0.497
+        },
+        {
+          "word": "my",
+          "start": 26.604,
+          "end": 26.745,
+          "alignment_score": 0.85
+        },
+        {
+          "word": "fucking",
+          "start": 26.806,
+          "end": 27.149,
+          "alignment_score": 0.481
+        },
+        {
+          "word": "problem",
+          "start": 27.169,
+          "end": 27.411,
+          "alignment_score": 0.668
+        },
+        {
+          "word": "that",
+          "start": 27.431,
+          "end": 27.532,
+          "alignment_score": 0.875
+        },
+        {
+          "word": "you",
+          "start": 27.552,
+          "end": 27.693,
+          "alignment_score": 0.958
+        },
+        {
+          "word": "people",
+          "start": 27.734,
+          "end": 27.935,
+          "alignment_score": 0.958
+        },
+        {
+          "word": "don't",
+          "start": 27.976,
+          "end": 28.097,
+          "alignment_score": 0.738
+        },
+        {
+          "word": "understand.",
+          "start": 28.117,
+          "end": 28.44,
+          "alignment_score": 0.357
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 26.16,
+        "end": 28.46
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L006",
+      "source_text": "Yeah, well, I'm about to make it your fucking problem.",
+      "start": 28.71,
+      "end": 30.79,
+      "source_start": 28.71,
+      "source_end": 30.79,
+      "type": "speech",
+      "words": [
+        {
+          "word": "Yeah,",
+          "start": 28.58,
+          "end": 28.863,
+          "alignment_score": 0.646
+        },
+        {
+          "word": "well,",
+          "start": 28.883,
+          "end": 29.044,
+          "alignment_score": 0.387
+        },
+        {
+          "word": "I'm",
+          "start": 29.084,
+          "end": 29.165,
+          "alignment_score": 0.96
+        },
+        {
+          "word": "about",
+          "start": 29.185,
+          "end": 29.407,
+          "alignment_score": 0.662
+        },
+        {
+          "word": "to",
+          "start": 29.447,
+          "end": 29.528,
+          "alignment_score": 0.79
+        },
+        {
+          "word": "make",
+          "start": 29.609,
+          "end": 29.79,
+          "alignment_score": 0.986
+        },
+        {
+          "word": "it",
+          "start": 29.831,
+          "end": 29.891,
+          "alignment_score": 0.808
+        },
+        {
+          "word": "your",
+          "start": 29.932,
+          "end": 30.133,
+          "alignment_score": 0.882
+        },
+        {
+          "word": "fucking",
+          "start": 30.254,
+          "end": 30.577,
+          "alignment_score": 0.687
+        },
+        {
+          "word": "problem.",
+          "start": 30.637,
+          "end": 30.94,
+          "alignment_score": 0.473
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 28.56,
+        "end": 30.94
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L007",
+      "source_text": "This shit is this then.",
+      "start": 31.11,
+      "end": 32.15,
+      "source_start": 31.11,
+      "source_end": 32.15,
+      "type": "speech",
+      "words": [
+        {
+          "word": "This",
+          "start": 30.96,
+          "end": 31.183,
+          "alignment_score": 0.398
+        },
+        {
+          "word": "shit",
+          "start": 31.285,
+          "end": 31.528,
+          "alignment_score": 0.759
+        },
+        {
+          "word": "is",
+          "start": 31.61,
+          "end": 31.691,
+          "alignment_score": 0.673
+        },
+        {
+          "word": "this",
+          "start": 31.732,
+          "end": 31.935,
+          "alignment_score": 0.536
+        },
+        {
+          "word": "then.",
+          "start": 31.955,
+          "end": 32.198,
+          "alignment_score": 0.73
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 30.96,
+        "end": 32.3
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L008",
+      "source_text": "God damn.",
+      "start": 32.71,
+      "end": 33.35,
+      "source_start": 32.71,
+      "source_end": 33.35,
+      "type": "speech",
+      "words": [
+        {
+          "word": "God",
+          "start": 32.683,
+          "end": 32.907,
+          "alignment_score": 0.627
+        },
+        {
+          "word": "damn.",
+          "start": 32.948,
+          "end": 33.255,
+          "alignment_score": 0.603
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 32.56,
+        "end": 33.5
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L009",
+      "source_text": "If it ain't the city's favorite pot-licking donkey Thomas Burke. What",
+      "start": 33.67,
+      "end": 36.55,
+      "source_start": 33.67,
+      "source_end": 36.55,
+      "type": "speech",
+      "words": [
+        {
+          "word": "If",
+          "start": 33.862,
+          "end": 33.943,
+          "alignment_score": 0.768
+        },
+        {
+          "word": "it",
+          "start": 33.963,
+          "end": 34.003,
+          "alignment_score": 0.984
+        },
+        {
+          "word": "ain't",
+          "start": 34.023,
+          "end": 34.144,
+          "alignment_score": 0.842
+        },
+        {
+          "word": "the",
+          "start": 34.164,
+          "end": 34.245,
+          "alignment_score": 0.887
+        },
+        {
+          "word": "city's",
+          "start": 34.265,
+          "end": 34.526,
+          "alignment_score": 0.796
+        },
+        {
+          "word": "favorite",
+          "start": 34.567,
+          "end": 34.848,
+          "alignment_score": 0.904
+        },
+        {
+          "word": "pot-licking",
+          "start": 34.868,
+          "end": 35.372,
+          "alignment_score": 0.825
+        },
+        {
+          "word": "donkey",
+          "start": 35.412,
+          "end": 35.754,
+          "alignment_score": 0.865
+        },
+        {
+          "word": "Thomas",
+          "start": 35.794,
+          "end": 36.116,
+          "alignment_score": 0.908
+        },
+        {
+          "word": "Burke.",
+          "start": 36.177,
+          "end": 36.458,
+          "alignment_score": 0.755
+        },
+        {
+          "word": "What",
+          "start": 36.579,
+          "end": 36.66,
+          "alignment_score": 0.0
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 33.52,
+        "end": 36.7
+      },
+      "status": "aligned"
+    },
+    {
+      "line_id": "scene3_L010",
+      "source_text": "What the fuck did you just say to me?",
+      "start": 36.55,
+      "end": 38.07,
+      "source_start": 36.55,
+      "source_end": 38.07,
+      "type": "speech",
+      "words": [
+        {
+          "word": "What",
+          "start": 36.42,
+          "end": 36.501,
+          "alignment_score": 0.0
+        },
+        {
+          "word": "the",
+          "start": 36.602,
+          "end": 36.744,
+          "alignment_score": 0.869
+        },
+        {
+          "word": "fuck",
+          "start": 37.047,
+          "end": 37.29,
+          "alignment_score": 0.64
+        },
+        {
+          "word": "did",
+          "start": 37.31,
+          "end": 37.431,
+          "alignment_score": 0.864
+        },
+        {
+          "word": "you",
+          "start": 37.452,
+          "end": 37.553,
+          "alignment_score": 0.982
+        },
+        {
+          "word": "just",
+          "start": 37.593,
+          "end": 37.735,
+          "alignment_score": 0.994
+        },
+        {
+          "word": "say",
+          "start": 37.775,
+          "end": 37.917,
+          "alignment_score": 0.68
+        },
+        {
+          "word": "to",
+          "start": 37.957,
+          "end": 37.998,
+          "alignment_score": 0.414
+        },
+        {
+          "word": "me?",
+          "start": 38.018,
+          "end": 38.078,
+          "alignment_score": 0.473
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "alignment_window": {
+        "start": 36.4,
+        "end": 38.22
+      },
+      "status": "aligned"
+    }
+  ]
+}

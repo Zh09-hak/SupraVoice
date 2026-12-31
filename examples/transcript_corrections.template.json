@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "scene_id": "scene_001",
+  "language": "en",
+  "description": "Owner-reviewed corrections keyed by stable line IDs. Replace this file with project-specific corrections.",
+  "corrections": []
+}

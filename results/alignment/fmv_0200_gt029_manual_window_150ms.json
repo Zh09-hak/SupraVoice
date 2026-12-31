@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "model": "WAV2VEC2_ASR_BASE_960H",
+  "model_revision": null,
+  "backend": "whisperx_alignment",
+  "language": "en",
+  "device": "cpu",
+  "sample_rate_hz": 16000,
+  "timing_quality": "forced_alignment",
+  "audio": {
+    "source_file": "fmv_0200_channel03_full.wav",
+    "duration_seconds": 573.7013,
+    "source_sample_rate": 48000,
+    "source_channels": 1,
+    "selected_channel_zero_based": null,
+    "downmix_policy": null,
+    "resampling": {
+      "method": "scipy.signal.resample_poly",
+      "up": 1,
+      "down": 3
+    },
+    "audio_stream": null,
+    "timeline_offset_seconds": 0.0,
+    "timestamps_follow_input_manifest_timebase": true
+  },
+  "input": {
+    "manifest_file": "fmv_0200_gt029_manual_window_recheck.csv",
+    "rows_processed": 1,
+    "limit": null,
+    "padding_seconds": 0.15
+  },
+  "summary": {
+    "aligned": 1,
+    "partial": 0,
+    "unaligned": 0,
+    "skipped_event": 0,
+    "skipped_empty": 0,
+    "error": 0,
+    "word_overlap_region_count": 0
+  },
+  "aligned_records": [
+    {
+      "line_id": "GT029",
+      "source_text": "They all the same?",
+      "start": 115.45,
+      "end": 116.2,
+      "source_start": 115.45,
+      "source_end": 116.2,
+      "type": "speech",
+      "words": [
+        {
+          "word": "They",
+          "start": 115.421,
+          "end": 115.583,
+          "alignment_score": 0.963
+        },
+        {
+          "word": "all",
+          "start": 115.663,
+          "end": 115.785,
+          "alignment_score": 0.988
+        },
+        {
+          "word": "the",
+          "start": 115.805,
+          "end": 115.865,
+          "alignment_score": 0.032
+        },
+        {
+          "word": "same?",
+          "start": 115.926,
+          "end": 116.229,
+          "alignment_score": 0.881
+        }
+      ],
+      "unaligned_words": [],
+      "overlap_detected": false,
+      "word_overlap_detected": false,
+      "alignment_window": {
+        "start": 115.3,
+        "end": 116.35
+      },
+      "status": "aligned"
+    }
+  ],
+  "word_overlap_regions": []
+}

@@ -1,0 +1,16 @@
+﻿group,turns,seconds,character,speaker_id,identity_status,closest_in_registry,closest_score,runner_up_score,margin
+speaker_1,1,1.12,,,too_little_speech,,,,
+speaker_2,2,1.60,,,too_little_speech,,,,
+speaker_3,17,21.44,,,uncalibrated,Lincoln,1.0000,0.3609,0.6391
+speaker_4,3,4.00,,,too_little_speech,,,,
+speaker_5,4,8.40,,,uncalibrated,Senator Blake,1.0000,0.3799,0.6201
+speaker_6,23,42.80,,,uncalibrated,Father James,0.9993,0.3524,0.6469
+speaker_7,11,13.92,,,uncalibrated,Donovan,1.0000,0.3799,0.6201
+speaker_8,4,6.96,,,uncalibrated,Ellis,0.9873,0.4598,0.5275
+speaker_9,4,5.84,,,uncalibrated,Giorgi,1.0000,0.4692,0.5308
+speaker_10,15,24.08,,,uncalibrated,Sal Marcano,1.0000,0.4946,0.5054
+speaker_11,2,3.04,,,too_little_speech,,,,
+speaker_12,22,28.64,,,uncalibrated,Sammy,0.9986,0.4644,0.5342
+speaker_13,1,1.12,,,too_little_speech,,,,
+speaker_14,1,1.20,,,too_little_speech,,,,
+speaker_15,1,0.96,,,too_little_speech,,,,

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "artifact_type": "word_timing_evaluation",
+  "evaluation_status": "no_verified_rows",
+  "reference_complete": false,
+  "summary": {
+    "reference_rows_total": 90,
+    "verified_reference_words": 0,
+    "pending_words": 90,
+    "ambiguous_words": 0,
+    "not_present_words": 0,
+    "matched_words": 0,
+    "missing_or_mismatched_predictions": 0,
+    "alignment_word_coverage_percent": null,
+    "status_counts": {
+      "ambiguous": 0,
+      "not_present": 0,
+      "pending": 90,
+      "verified": 0
+    }
+  },
+  "metrics": {
+    "all": {
+      "word_count": 0,
+      "start_boundary": {
+        "count": 0,
+        "mae_ms": null,
+        "median_absolute_error_ms": null,
+        "p90_absolute_error_ms": null,
+        "max_absolute_error_ms": null,
+        "signed_bias_ms": null,
+        "within_tolerance": {
+          "50_ms": {
+            "count": 0,
+            "percent": null
+          },
+          "100_ms": {
+            "count": 0,
+            "percent": null
+          },
+          "200_ms": {
+            "count": 0,
+            "percent": null
+          }
+        }
+      },
+      "end_boundary": {
+        "count": 0,
+        "mae_ms": null,
+        "median_absolute_error_ms": null,
+        "p90_absolute_error_ms": null,
+        "max_absolute_error_ms": null,
+        "signed_bias_ms": null,
+        "within_tolerance": {
+          "50_ms": {
+            "count": 0,
+            "percent": null
+          },
+          "100_ms": {
+            "count": 0,
+            "percent": null
+          },
+          "200_ms": {
+            "count": 0,
+            "percent": null
+          }
+        }
+      },
+      "all_boundaries": {
+        "count": 0,
+        "mae_ms": null,
+        "median_absolute_error_ms": null,
+        "p90_absolute_error_ms": null,
+        "max_absolute_error_ms": null,
+        "signed_bias_ms": null,
+        "within_tolerance": {
+          "50_ms": {
+            "count": 0,
+            "percent": null
+          },
+          "100_ms": {
+            "count": 0,
+            "percent": null
+          },
+          "200_ms": {
+            "count": 0,
+            "percent": null
+          }
+        }
+      },
+      "duration_mae_ms": null
+    },
+    "by_partition": {}
+  },
+  "unmatched_words": [],
+  "scored_words": [],
+  "metric_notes": [
+    "Errors are predicted boundary minus manual boundary; MAE and percentiles use absolute error.",
+    "Within-tolerance rates count individual boundaries, not whole words.",
+    "Only reference_status=verified rows enter timing metrics; other statuses remain visible in summary.",
+    "Predictions are matched by line_id and zero-based word_index, then normalized token text is checked.",
+    "Overlapping reference intervals are valid and are never clipped or de-overlapped.",
+    "Alignment scores are diagnostic metadata, not probabilities or timing-error estimates.",
+    "Scene 3 is an in-scene engineering diagnostic, not a held-out cross-game benchmark."
+  ],
+  "inputs": {
+    "reference_file": "reference/word_timing/scene3_word_timing_annotations.csv",
+    "alignment_file": "results/alignment/scene3_whisperx_alignment_reviewed.json"
+  },
+  "alignment_provenance": {
+    "model": "WAV2VEC2_ASR_BASE_960H",
+    "backend": "whisperx_alignment",
+    "language": "en",
+    "device": "cpu"
+  }
+}

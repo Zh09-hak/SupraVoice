@@ -1,0 +1,22 @@
+﻿query_anchor_id,query_character_ground_truth,query_scene,gallery_character,cosine_similarity,rank,is_correct_identity,correct_identity_rank_for_query,correct_identity_similarity_for_query,top1_correct_for_query
+D_S2_01,Donovan,scene2,Donovan,0.418473,1,true,1,0.418473,true
+D_S2_01,Donovan,scene2,Senator Blake,0.324863,2,false,1,0.418473,true
+D_S2_01,Donovan,scene2,Lincoln,0.026206,3,false,1,0.418473,true
+D_S2_02,Donovan,scene2,Donovan,0.54643,1,true,1,0.54643,true
+D_S2_02,Donovan,scene2,Senator Blake,0.299199,2,false,1,0.54643,true
+D_S2_02,Donovan,scene2,Lincoln,0.032599,3,false,1,0.54643,true
+D_S2_03,Donovan,scene2,Donovan,0.542157,1,true,1,0.542157,true
+D_S2_03,Donovan,scene2,Senator Blake,0.314317,2,false,1,0.542157,true
+D_S2_03,Donovan,scene2,Lincoln,0.019385,3,false,1,0.542157,true
+D_S2_04,Donovan,scene2,Donovan,0.653533,1,true,1,0.653533,true
+D_S2_04,Donovan,scene2,Senator Blake,0.31941,2,false,1,0.653533,true
+D_S2_04,Donovan,scene2,Lincoln,-0.005829,3,false,1,0.653533,true
+L_S2_01,Lincoln,scene2,Lincoln,0.574379,1,true,1,0.574379,true
+L_S2_01,Lincoln,scene2,Donovan,0.230113,2,false,1,0.574379,true
+L_S2_01,Lincoln,scene2,Senator Blake,0.137375,3,false,1,0.574379,true
+L_S2_02,Lincoln,scene2,Lincoln,0.491364,1,true,1,0.491364,true
+L_S2_02,Lincoln,scene2,Senator Blake,0.162063,2,false,1,0.491364,true
+L_S2_02,Lincoln,scene2,Donovan,0.125561,3,false,1,0.491364,true
+L_S2_03,Lincoln,scene2,Lincoln,0.604928,1,true,1,0.604928,true
+L_S2_03,Lincoln,scene2,Donovan,0.29117,2,false,1,0.604928,true
+L_S2_03,Lincoln,scene2,Senator Blake,0.130872,3,false,1,0.604928,true

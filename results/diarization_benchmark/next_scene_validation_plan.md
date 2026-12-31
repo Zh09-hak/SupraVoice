@@ -125,3 +125,69 @@ NeMo detected two simultaneous speakers, and both presets produced nearly identi
 **Verified Enrollment Validation** — see `verified_enrollment_validation_plan.md`. Turn the confirmed Donovan/Lincoln clips into channel-aware enrollment sets, run an ECAPA-only same/different pair evaluation (91 labeled pairs), and prepare the ground for open-set `unknown` handling. No NeMo rerun is needed:
 
     powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_supravoice_verified_enrollment_validation.ps1
+
+---
+
+## Historical implementation note
+
+The following describes the earlier branch-level enrollment experiment and is retained for provenance. For the authoritative merged validation runner, use `verified_enrollment_validation_plan.md` and `run_supravoice_verified_enrollment_validation.ps1` from the merged main line.
+
+## Verified enrollment validation — next experiment
+
+The owner completed the targeted listening queue. The evaluation manifest is
+`reference/verified_cross_scene_enrollment_anchors.csv`:
+
+- Donovan: three scene-1 broadcast-filtered anchors and four scene-2 anchors.
+- Lincoln: two scene-1 anchors and three scene-2 anchors.
+- Senator Blake: two scene-1 different-speaker controls, identified by the owner
+  as Senator Blake rather than Donovan.
+- The scene-2 Donovan crop originally starting at 40.491 s is trimmed to
+  40.879 s to exclude the first 0.388 s overlapping the radio speaker.
+- The mixed police-radio/Lincoln overlap is excluded from enrollment.
+
+First validate the inputs from the repository root:
+
+```powershell
+python .\scripts\run_supravoice_verified_enrollment_validation.py --validate-only
+```
+
+Then run the ECAPA-only experiment in the same Python environment used by the
+existing 3D-Speaker probe:
+
+```powershell
+python .\scripts\run_supravoice_verified_enrollment_validation.py
+```
+
+This reuses the existing ECAPA model and helper functions. It does not run
+NeMo, alter source audio, perform source separation, fine-tune the model, or
+merge identities. It extracts one embedding per verified crop, writes every
+pairwise cosine score, and ranks each scene-2 anchor against scene-1 character
+centroids.
+
+Expected output directory:
+
+`results/cross_scene_validation/fmv_0620_a3_donovan_counterfeiter_0/verified_enrollment_validation/`
+
+Outputs:
+
+- `verified_enrollment_anchors_embedded.csv` — crop provenance and embedding metadata.
+- `verified_enrollment_pairwise.csv` — all same-speaker and different-speaker pairs.
+- `verified_enrollment_cross_scene_ranking.csv` — scene-2 queries ranked against
+  scene-1 character centroids.
+- `verified_enrollment_summary.json` — grouped score distributions and ranking summary.
+- `verified_enrollment_anchor_embeddings.npz` — local embeddings, intentionally
+  Git-ignored.
+
+Interpretation safeguards:
+
+1. The anchor manifest is evaluation-only. Never load its character labels into
+   production inference or automatic clustering.
+2. Compare same-speaker cross-scene scores separately from same-scene scores.
+   First-scene Donovan samples have broadcast filtering, unlike scene-2 samples.
+3. The gallery ranking is a small closed-set test over Donovan, Lincoln and
+   Senator Blake only. It does not test unknown-speaker rejection.
+4. The 14 crops are limited and correlated. Report the individual scores and
+   distributions; do not treat them as a representative accuracy benchmark.
+5. Do not fine-tune ECAPA or select an open-set threshold yet. First inspect
+   the score distributions and per-anchor rankings.
+6. No NeMo Offline/Streaming rerun is required.

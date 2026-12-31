@@ -1,0 +1,15 @@
+anchor_id,character_id,scene_id,source_key,start_seconds,end_seconds,acoustic_condition,identity_verified,verification_source,notes
+D_S1_01,Donovan,scene1,scene1,252.260,255.070,broadcast_filtered,yes,review_queue.csv:S1_DON_01,Owner confirmed Donovan; old-TV/radio filtering.
+D_S1_02,Donovan,scene1,scene1,257.680,259.720,broadcast_filtered,yes,review_queue.csv:S1_DON_02,Owner confirmed Donovan; old-TV/radio filtering.
+D_S1_03,Donovan,scene1,scene1,270.900,272.560,broadcast_filtered,yes,review_queue.csv:S1_DON_03,Owner confirmed Donovan; shorter broadcast-filtered crop.
+D_S2_01,Donovan,scene2,scene2,15.031,18.909,scene2_mix,yes,review_queue.csv:S2_DON_CAND_01,Owner confirmed Donovan.
+D_S2_02,Donovan,scene2,scene2,23.151,26.339,scene2_mix,yes,review_queue.csv:S2_DON_CAND_02,Owner confirmed Donovan and same scene-2 cluster.
+D_S2_03,Donovan,scene2,scene2,40.879,47.369,scene2_mix,yes,review_queue.csv:S2_DON_CAND_03,Trimmed the original first 0.388 s to exclude overlap with the radio speaker.
+D_S2_04,Donovan,scene2,scene2,56.741,70.159,scene2_mix,yes,review_queue.csv:S2_DON_CAND_04,Owner confirmed Donovan; long anchor.
+L_S1_01,Lincoln,scene1,scene1,113.130,114.670,scene1_mix,yes,review_queue.csv:S1_LIN_01,Owner confirmed Lincoln by listening.
+L_S1_02,Lincoln,scene1,scene1,381.520,383.120,scene1_mix,yes,review_queue.csv:S1_LIN_02,Owner confirmed Lincoln by listening.
+L_S2_01,Lincoln,scene2,scene2,12.311,14.379,scene2_mix,yes,review_queue.csv:S2_LIN_CAND_01,Owner confirmed Lincoln.
+L_S2_02,Lincoln,scene2,scene2,19.281,20.819,scene2_mix,yes,review_queue.csv:S2_LIN_CAND_02,Owner confirmed Lincoln.
+L_S2_03,Lincoln,scene2,scene2,48.141,49.739,scene2_mix,yes,review_queue.csv:S2_LIN_CAND_03,Owner confirmed Lincoln.
+SEN_S1_01,Senator Blake,scene1,scene1,245.220,246.930,scene1_mix,yes,review_queue.csv:S1_SEN_01,Owner identified this as Senator Blake rather than Donovan.
+SEN_S1_02,Senator Blake,scene1,scene1,264.590,269.560,scene1_mix,yes,review_queue.csv:S1_SEN_02,Owner identified this as Senator Blake rather than Donovan.
